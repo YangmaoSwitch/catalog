@@ -29,7 +29,7 @@ quotas:
   scope: account
   models: 全部 serverless 模型
   condition: 新账号，验卡后解锁；每张卡 12 个月内只能解锁一次，预付卡不行
-  note: 每 30 天发放一次；属于上线优惠，调整会在价格页提前公告；免费账号最多 2 个并发请求，每个对话模型上所有免费账号共用 8 个并发席位，忙时直接返回 429
+  note: 每 30 天发放一次；属于上线优惠，调整会在价格页提前公告；从未付费的免费账号同时只能跑 1 个请求，每个对话模型上所有免费账号共用 8 个并发席位，忙时直接返回 429，且排在付费请求之后
   evidence: https://axforge.ai/pricing/
   quote: Every new account includes 3M free serverless tokens every 30 days, after a card check (nothing charged).
 overage: blocked
@@ -63,7 +63,7 @@ en:
   quotas:
   - models: All serverless models
     condition: New accounts, after a card check; each card unlocks it once in 12 months, prepaid cards cannot
-    note: Granted every 30 days; it is a launch offer and changes are announced on the pricing page; a free account runs 2 calls at once, and all free accounts share 8 seats per chat model, so busy models return 429 at once
+    note: Granted every 30 days; it is a launch offer and changes are announced on the pricing page; an account that never paid runs 1 call at a time, all free accounts share 8 seats per chat model so busy models return 429 at once, and free calls wait behind paying ones
   terms:
   - Free tokens are unlocked by a card check on Stripe (nothing charged); each card unlocks them once in 12 months, and prepaid cards cannot
   - API keys are personal and must not be shared, published or resold
