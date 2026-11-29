@@ -1,0 +1,67 @@
+id: flushapi
+name: FlushAPI
+homepage: https://flushapi.fun
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-11-29'
+summary: 基于 New API 的模型中转站，用 GitHub 新注册的账号自动获得 15 美元余额，按量从余额扣费；上游来源未公开。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://flushapi.fun/v1
+  anthropic_base_url: https://flushapi.fun
+  models_access: quota
+signup:
+  url: https://flushapi.fun/sign-up
+  requires:
+  - github
+  min_age: 18
+  notes: 只能用 GitHub 登录注册，密码注册已关闭。通过邀请链接注册可得 22.5 美元而不是 15 美元。部分模型标注只对管理员发放的 Super 分组开放。
+quotas:
+- unit: usd
+  amount: 15
+  period: one-time
+  scope: account
+  new_users: true
+  condition: 首次注册的新账号
+  note: 余额按各模型价格扣费，用完需用 ЮKassa 充值；通过邀请链接注册为 22.5 美元。官方未公布有效期。
+  evidence: https://flushapi.fun/docs
+  quote: Every new account gets $15 credit automatically.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://flushapi.fun/dashboard
+terms:
+- point: 每人只能有一个账号，为重复领取注册余额或邀请奖励注册多个账号会被全部封禁且不退款（2.2）
+  url: https://flushapi.fun/user-agreement
+- point: 禁止自动化批量注册账号（第 5 条）
+  url: https://flushapi.fun/user-agreement
+- point: 未经同意禁止向第三方转售 API 访问（第 5 条）
+  url: https://flushapi.fun/user-agreement
+- point: 用户须年满 18 岁（2.1）
+  url: https://flushapi.fun/user-agreement
+tags:
+- 聚合
+- 新人赠送
+sources:
+- https://flushapi.fun/docs
+- https://flushapi.fun/user-agreement
+- https://flushapi.fun/api/pricing
+- https://flushapi.fun/about
+en:
+  summary: Model relay built on New API; new accounts signed up with GitHub get a $15 balance automatically, charged per use; the upstream sources are not disclosed.
+  signup_notes: Sign-up is GitHub-only; password registration is disabled. Signing up through a referral link gives $22.5 instead of $15. Some models are marked as available only to the admin-assigned Super group.
+  tags:
+  - Aggregator
+  - New-user credit
+  quotas:
+  - condition: New accounts on first sign-up
+    note: The balance is charged at each model's price; top-ups go through YooKassa. Referral sign-ups get $22.5. No expiry is published.
+  terms:
+  - One account per user; multiple accounts to farm sign-up or referral bonuses lead to all linked accounts being banned without refund (2.2)
+  - Automated mass account registration is prohibited (section 5)
+  - Reselling API access to third parties without approval is prohibited (section 5)
+  - Users must be 18 or older (2.1)
