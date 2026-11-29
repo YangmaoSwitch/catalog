@@ -37,6 +37,7 @@ quotas:
   evidence: https://docs.moondream.ai/rate-limits
   quote: 2req/sec
 overage: unknown
+ended: '2026-11-29'
 onboarding:
   level: L2
   key_page: https://moondream.ai/c/cloud/api-keys
