@@ -1,0 +1,65 @@
+id: baseten
+name: Baseten
+homepage: https://www.baseten.co/
+region: global
+api_usable: true
+status: unconfirmed
+last_verified: '2026-11-29'
+summary: 推理平台，新工作区注册后获得一笔测试赠送额度，可用于按 token 计费的 Model APIs；官方未公布金额，没有长期免费档。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://inference.baseten.co/v1
+  anthropic_base_url: https://inference.baseten.co
+  models_access: quota
+signup:
+  url: https://app.baseten.co/signup
+  requires:
+  - email
+  notes: 文档未写明注册时必须绑卡；赠送额度用完且未添加付款方式时，平台会停用工作区的模型。未验证的 Basic 账号默认每个模型每分钟 15 次请求、10 万 token。
+quotas:
+- unit: usd
+  amount: null
+  period: one-time
+  scope: org
+  new_users: true
+  condition: 新建工作区
+  note: 官方未公布赠送金额；文档写明没有单独的免费档或永久免费计划，超出赠送额度后按标准价格计费；注册后未看到额度需联系官方。
+  evidence: https://docs.baseten.co/organization/billing
+  quote: New workspaces receive credits for testing and deployment.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://app.baseten.co/settings/api_keys
+terms:
+- point: 不得将服务提供给授权用户以外的人，不得转授权、转售或分时共享服务（4.3）
+  url: https://www.baseten.co/terms-and-conditions/
+- point: 客户需自行遵守出口管制和制裁法律（3.1）
+  url: https://www.baseten.co/terms-and-conditions/
+- point: 同步调用 Model APIs 时，官方称按零数据保留政策不存储输入和输出
+  url: https://docs.baseten.co/development/model-apis/overview
+tags:
+- 新人赠送
+- 试用
+sources:
+- https://www.baseten.co/pricing/
+- https://docs.baseten.co/organization/billing
+- https://docs.baseten.co/development/model-apis/overview
+- https://docs.baseten.co/development/model-apis/rate-limits-and-budgets
+- https://docs.baseten.co/quickstart
+- https://www.baseten.co/terms-and-conditions/
+en:
+  summary: Inference platform; new workspaces get one-time trial credits usable on token-billed Model APIs. The amount is not published and there is no perpetual free tier.
+  signup_notes: The docs do not say a card is required at sign-up; when credits run out and no payment method is on file, the workspace's models are deactivated. Unverified Basic accounts default to 15 requests and 100,000 tokens per minute per model.
+  tags:
+  - New-user credits
+  - Trial
+  quotas:
+  - condition: New workspaces
+    note: Amount not published; the docs state there is no separate free tier or perpetual free plan and usage beyond the starting credits is billed at standard prices; contact Baseten if credits are not applied after sign-up.
+  terms:
+  - Do not make the Services available to anyone other than Authorized Users, or sublicense, resell or time-share them (4.3)
+  - The customer is responsible for complying with export control and sanctions laws (3.1)
+  - Synchronous Model API requests are not stored, per Baseten's zero data retention policy
