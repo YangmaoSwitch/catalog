@@ -4,8 +4,8 @@ homepage: https://aiapi-pro.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-11-28'
-summary: 香港运营的国产模型聚合网关，智谱 GLM Flash 系列等 5 个模型免费调用，每天 10 次，另送 2 美元新人额度，无需信用卡和手机号。
+last_verified: '2026-11-29'
+summary: 香港运营的国产模型聚合网关，智谱 GLM Flash 系列等 5 个模型免费调用，每天 10 次，另送 2 美元新人额度（14 天有效），无需信用卡和手机号。
 api:
   protocol:
   - openai
@@ -30,7 +30,7 @@ quotas:
   reset: 00:00 Asia/Hong_Kong
   scope: account
   models: 全部免费模型合计
-  note: 另限每分钟 5 次；cogvideox-flash 视频每天最多 5 次；任意一次充值即取消每日上限和限速
+  note: 另限每分钟 5 次；cogvideox-flash 视频每天最多 5 次；任意一次充值即取消每日上限和限速（充值后免费视频每天 30 次、免费图片每天 50 次）
   evidence: https://aiapi-pro.com/free/index.html
   quote: 10 free-model calls per day and 5 requests per minute on the free tier, resetting at 00:00 UTC+8.
 - unit: usd
@@ -38,9 +38,11 @@ quotas:
   period: one-time
   scope: account
   condition: 新注册账号
-  note: 官网首页标注，官方未写明有效期和适用模型
-  evidence: https://aiapi-pro.com/
-  quote: Sign up to get $2.00 free credit and run any model
+  new_users: true
+  expires_days: 14
+  note: 官方 llms.txt 写明 14 天有效；官方未写明适用模型限制
+  evidence: https://aiapi-pro.com/llms.txt
+  quote: 'Free tier: $2 credit valid 14 days (no card), 5 free-to-call models, 10 free-model calls/day, 5 requests/min'
 overage: blocked
 expires: null
 onboarding:
@@ -65,7 +67,7 @@ sources:
 - https://aiapi-pro.com/free/index.html
 - https://aiapi-pro.com/terms.html
 en:
-  summary: Hong Kong-based gateway to Chinese models. Five models including Zhipu's GLM Flash series are free, 10 calls a day, plus $2 of credit for new users; no credit card or phone number needed.
+  summary: Hong Kong-based gateway to Chinese models. Five models including Zhipu's GLM Flash series are free, 10 calls a day, plus $2 of credit for new users (valid 14 days); no credit card or phone number needed.
   signup_notes: Email only; no credit card, deposit or phone number. Every registration goes through automated anti-abuse review, and high-risk sign-ups may be rejected or frozen.
   tags:
   - Free model
@@ -74,9 +76,9 @@ en:
   - Aggregator
   quotas:
   - models: All free models combined
-    note: Also 5 requests per minute; cogvideox-flash videos capped at 5 a day; any top-up removes the daily cap and rate limit
+    note: Also 5 requests per minute; cogvideox-flash videos capped at 5 a day; any top-up removes the daily cap and rate limit (after a top-up, free video 30/day and free image 50/day)
   - condition: Newly registered accounts
-    note: Stated on the homepage; expiry and eligible models are not stated
+    note: Official llms.txt states 14-day validity; eligible models are not stated
   terms:
   - One person, one account; automated, scripted, bulk or repeat registration is prohibited (4.1)
   - Accounts created to farm promotional credits are suspended without notice and the bonus reclaimed; the IPs involved may be banned (4.1)
