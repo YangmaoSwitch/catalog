@@ -5,7 +5,7 @@ homepage: https://siliconflow.cn
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-11-28'
+last_verified: '2026-11-29'
 summary: 部分模型长期免费（按模型限速）；实名认证送 16 元代金券，邀请好友实名双方各得 16 元（活动至 2026-12-31）。
 api:
   protocol:
@@ -27,6 +27,10 @@ api:
   - BAAI/bge-large-en-v1.5
   - Kwai-Kolors/Kolors
   - FunAudioLLM/SenseVoiceSmall
+  - XingChenAGI/XingChenASR-V3.2-Ultra
+  - XingChenAGI/XingChenGSR-V1.0
+  - XingChenAGI/XingChenASR-Diarize-V3.0
+  - XingChenAGI/XingChenASR-V3.2
 signup:
   url: https://cloud.siliconflow.cn
   requires:
