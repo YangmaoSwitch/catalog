@@ -1,0 +1,75 @@
+id: iamhc
+name: HCNSEC Public AI Gateway (formerly iamhc)
+name_zh: 新疆幻城网安公益大模型安全网关
+homepage: https://api.iamhc.cn
+region: cn
+api_usable: true
+status: unconfirmed
+last_verified: '2026-11-29'
+summary: 新疆幻城网安科技运营的 API 中转站（New API 站），用户协议写明每天给注册用户一定免费调用额度，具体数额未公布；另可通过小程序答题领兑换码换余额，付费 SVIP 有更多模型和更高速率。
+api:
+  protocol:
+  - openai
+  base_url: https://api.hcnsec.cn/v1
+  models_access: quota
+signup:
+  url: https://api.hcnsec.cn/sign-in
+  requires:
+  - email
+  - phone_cn
+  - real_name
+  notes: 邮箱注册仅限 gmail.com、163.com、126.com、qq.com、icloud.com、yahoo.com、foxmail.com；用户协议要求完成手机号实名认证。原域名 api.iamhc.cn 已迁移到 api.hcnsec.cn，旧地址会跳转。
+quotas:
+- unit: cny
+  amount: null
+  period: day
+  scope: account
+  evidence: https://api.hcnsec.cn/api/user-agreement
+  quote: 本公司向注册用户每日提供一定额度的免费调用量，该部分属公益性质；
+  note: 官方未公布具体数额。站内 FAQ 又说新用户默认赠送余额、余额用完可做任务或邀请获取，与“每日提供”的说法不完全一致，按未确认处理。协议写明免费额度可随时调整、缩减或取消。
+- unit: cny
+  amount: null
+  period: day
+  scope: account
+  evidence: https://api.hcnsec.cn/api/status
+  quote: 微信扫码进入小程序，完成每日答题即可获得签到兑换码，回站内「钱包」页兑换，每天最高可获得一万额度！
+  condition: 需在微信小程序答题获取兑换码，再到钱包页兑换
+  note: “一万额度”为站内额度单位，折合金额官方未写明，故不填数字。
+overage: blocked
+onboarding:
+  level: L2
+  key_page: https://api.hcnsec.cn/console/token
+terms:
+- point: 禁止用脚本或工具批量刷取接口调用量、领取免费额度
+  url: https://api.hcnsec.cn/api/user-agreement
+- point: 严禁转让、出租、出借、分享或公开 API 密钥
+  url: https://api.hcnsec.cn/api/user-agreement
+- point: 未经书面授权不得二次中转、转售或分发
+  url: https://api.hcnsec.cn/api/user-agreement
+- point: 请求与返回内容经脱敏、匿名化后可用于模型训练，并可作为数据集出售给境内外第三方
+  url: https://api.hcnsec.cn/api/user-agreement
+- point: 选择境外算力线路时请求内容会跨境传输；仅限年满 18 周岁用户
+  url: https://api.hcnsec.cn/api/privacy-policy
+tags:
+- 每日赠送
+sources:
+- https://api.iamhc.cn
+- https://api.hcnsec.cn/api/status
+- https://api.hcnsec.cn/api/user-agreement
+- https://api.hcnsec.cn/api/privacy-policy
+- https://api.hcnsec.cn/api/about
+en:
+  summary: An API relay (New API site) run by Xinjiang Huancheng Wang'an Technology. Its user agreement says registered users get a certain free daily call allowance, amount not published; balance can also be earned by redeeming codes from a quiz mini-program. Paid SVIP gets more models and higher speed.
+  signup_notes: Email sign-up only for gmail.com, 163.com, 126.com, qq.com, icloud.com, yahoo.com, foxmail.com; the user agreement requires real-name verification by phone number. The old domain api.iamhc.cn moved to api.hcnsec.cn and redirects there.
+  tags:
+  - Daily credits
+  quotas:
+  - note: Amount not published. The site FAQ instead describes a default sign-up balance topped up by tasks or invitations, which does not fully match "daily"; treated as unconfirmed. The agreement says the free allowance may be changed, reduced or cancelled at any time.
+  - condition: Answer quizzes in a WeChat mini-program to get a code, then redeem it on the wallet page
+    note: '"10,000 quota" is an internal unit; its money value is not stated, so no number is given.'
+  terms:
+  - No scripts or tools to farm API calls or free allowance
+  - API keys must not be transferred, rented, lent, shared or published
+  - No re-relaying, reselling or redistribution without written permission
+  - Requests and responses may, after de-identification and anonymisation, be used for model training and sold as datasets to third parties in and outside China
+  - Requests are sent abroad when an overseas compute line is chosen; users must be 18 or older
