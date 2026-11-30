@@ -39,3 +39,22 @@ jobs:
           git add catalog.json models.json
           git commit -qm "catalog.json from ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" dist
+      # WEBSITE_DISPATCH_TOKEN: fine-grained token for YangmaoSwitch/website only, permission Actions: read and write
+      - name: Ask the website to rebuild
+        if: github.event_name != 'pull_request'
+        env:
+          TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::notice::WEBSITE_DISPATCH_TOKEN is not set; the website picks this up on its hourly check"
+            exit 0
+          fi
+          code=$(curl -sS -o resp.txt -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/YangmaoSwitch/website/actions/workflows/pages.yml/dispatches \
+            -d '{"ref":"main"}') || code=000
+          if [ "$code" = 204 ]; then
+            echo "website rebuild requested"
+          else
+            echo "::warning::website rebuild request failed (HTTP $code): $(head -c 300 resp.txt)"
+          fi

@@ -36,6 +36,8 @@ overage: blocked               # blocked（超额即停）/ auto_paid（自动�
 expires: null                  # 赠金的有效期
 ends: null                     # 官方公布的活动或服务截止日期；过了这天自动显示为已下线
 ended: null                    # 免费活动已下线的日期：条目保留并标注“已下线”，不删除、不下架
+ended_quote: "..."            # 证明已下线的官方原文（逐字），写 ended 时一并写；之后复查据此知道为什么下线
+ended_evidence: https://...    # ended_quote 出自的官方页面；单项额度下线时这两项写在那条 quota 上
 
 onboarding:
   level: L3                    # L1 / L2 / L3

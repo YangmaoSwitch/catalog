@@ -25,7 +25,7 @@ A structured catalog of free LLM API quotas, kept as current and complete as we 
 - 每条都要带**官方证据链接**和**最后核实日期**。只见于社区消息的，标 `status: unconfirmed`，不计入总数。
 - 每条额度带 `quote`：从证据页面逐字复制的一句原文。新上架的条目必须有；早期条目缺的，agent 复查时补上（复查结论为“未变”时必须给出每项额度的原文，给不出就转人工），`scripts/build.py` 每次列出还缺原文的额度。之后定期比对，原文不见了就优先复查。
 - 只给新用户的活动标 `new_users: true`，页面显示“新用户活动”。
-- 活动结束时**不删除、不下架**：官方公布了截止日期的写 `ends`，过期后自动显示“已下线”；已确认结束的写 `ended`（整个平台）或 `quotas[].ended`（某一项额度）。已下线的额度在排序中按付费计算。
+- 活动结束时**不删除、不下架**：官方公布了截止日期的写 `ends`，过期后自动显示“已下线”；已确认结束的写 `ended`（整个平台）或 `quotas[].ended`（某一项额度），并用 `ended_quote` / `ended_evidence` 记下证明结束的官方原文和链接。自动复查不会撤销“已下线”，恢复须人工确认。已下线的额度在排序中按付费计算。
 
 ## 发布
 
@@ -38,7 +38,7 @@ A structured catalog of free LLM API quotas, kept as current and complete as we 
 
 `models.json` 的每个模型带 `key`（跨平台合并用的规范名，规则见 `build_models.py` 的 `model_key`，桌面端用同一规则）。模型的 `id` 决定官网模型页的地址，一经发布就沿用上一版的 `id`，不随描述来源变化。`build_models.py` 需要读取上一版 `models.json` 来沿用 `id` 和各免费额度的首次出现日期；读不到时构建失败、不发布，线上保留上一版（只有第一次构建用 `ALLOW_NO_PREVIOUS=1`）。
 
-官网按计划每小时检查一次 `dist` 是否有新提交，有就重建。但 GitHub 定时任务实际经常被跳过（2026-11-27 至 11-30 只触发 7 次，间隔 5–10 小时），所以目录更新后通常要 5–10 小时才上线。
+官网按计划每小时检查一次 `dist` 是否有新提交，有就重建。但 GitHub 定时任务实际经常被跳过（2026-11-27 至 11-30 只触发 7 次，间隔 5–10 小时），所以目录更新后通常要 5–10 小时才上线。仓库密钥里配置了 `WEBSITE_DISPATCH_TOKEN`（只对 website 仓库有 Actions 读写权限的细粒度令牌）后，每次发布完会直接通知官网重建，几分钟内上线，每小时检查作为兜底。
 
 ## 平台入驻
 

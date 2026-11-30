@@ -261,6 +261,15 @@
             "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
             "description": "This quota has ended (date); kept and marked as ended"
           },
+          "ended_quote": {
+            "type": "string",
+            "description": "One sentence copied exactly from the official page that shows the offer ended; later re-checks see why it was marked ended"
+          },
+          "ended_evidence": {
+            "type": "string",
+            "format": "uri",
+            "description": "The official page ended_quote was copied from"
+          },
           "quote": {
             "type": "string",
             "description": "One sentence copied exactly from the evidence page that states this quota; compared automatically to notice changes"
@@ -301,6 +310,15 @@
       ],
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
       "description": "The free offer has ended (date). The entry stays listed and is marked as ended; it is not deleted or delisted"
+    },
+    "ended_quote": {
+      "type": "string",
+      "description": "One sentence copied exactly from the official page that shows the offer ended; later re-checks see why it was marked ended"
+    },
+    "ended_evidence": {
+      "type": "string",
+      "format": "uri",
+      "description": "The official page ended_quote was copied from"
     },
     "onboarding": {
       "type": "object",

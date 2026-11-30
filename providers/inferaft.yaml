@@ -38,6 +38,8 @@ quotas:
   evidence: https://inferaft.com/llms.txt
 overage: blocked
 ended: '2026-11-27'
+ended_quote: 'Plans have explicit rolling usage limits. There is no free tier: every model needs a plan.'
+ended_evidence: https://inferaft.com/llms.txt
 expires: null
 onboarding:
   level: L2

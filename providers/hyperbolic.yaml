@@ -45,6 +45,8 @@ quotas:
   evidence: https://hyperbolic.ai/docs/general/account-management
 overage: blocked
 ended: '2026-11-27'
+ended_quote: Personal accounts on the Free Tier can no longer use inference, even with a verified phone number.
+ended_evidence: https://hyperbolic.ai/docs/changelog
 expires: null
 onboarding:
   level: L2

@@ -32,6 +32,8 @@ quotas:
   note: 另有每秒请求数、每分钟 token 数限制；数值见后台 Limits 页，超出返回 429
 overage: blocked
 ended: '2026-11-23'
+ended_quote: Free mode includes a monthly usage budget for trying Vibe and Studio. It doesn't include API access. Creating API keys and using the API require billing activation and pay-as-you-go.
+ended_evidence: https://docs.mistral.ai/admin/billing-usage/usage-limits
 onboarding:
   level: L1
   key_page: https://console.mistral.ai/api-keys
