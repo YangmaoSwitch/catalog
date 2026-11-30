@@ -44,8 +44,8 @@ quotas:
   period: minute
   scope: account
   models: stealth/glyph-cluster
-  note: 模型目录标为 Free，不扣余额，限速 8 RPM；Alpha 隐身测试模型，不提供零数据保留，提示词和回复可能被保留并用于训练；未公布截止日期
-  evidence: https://enter.pollinations.ai/models
+  note: 模型目录标为 Free，不扣余额，限速 8 RPM；Alpha 隐身测试模型，不提供零数据保留，提示词和回复可能被保留并用于训练；未公布截止日期；2026-11-30 复查时状态为 Down（24 小时成功率约 72%），默认模型目录会隐藏 Down 状态的模型
+  evidence: https://enter.pollinations.ai/models?q=glyph
   quote: 8 RPM
 overage: blocked
 expires: null
@@ -87,7 +87,7 @@ en:
     note: 28 quests worth $202.5 of Quest balance in total; quests are in alpha and availability and amounts may change
   - condition: Complete the "Use a text model" quest (first successful request)
   - models: stealth/glyph-cluster
-    note: Marked Free in the model catalog (no balance charged), limited to 8 RPM; alpha stealth model without zero data retention, prompts and replies may be retained and used for training; no end date announced
+    note: Marked Free in the model catalog (no balance charged), limited to 8 RPM; alpha stealth model without zero data retention, prompts and replies may be retained and used for training; no end date announced; at the 2026-11-30 re-check it was marked Down (about 72% success over 24 hours), and the default model catalog hides models marked Down
   terms:
   - Quest balance cannot pay for paid_only models; an exhausted balance or key budget returns 402
   - Identical requests may be answered from a shared cache; change the prompt or seed for a new result
