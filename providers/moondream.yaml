@@ -4,7 +4,7 @@ homepage: https://moondream.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-11-29'
+last_verified: '2026-11-30'
 summary: Moondream 视觉语言模型的云 API，每个工作区每月含 5 美元用量额度，超出部分按 token 计费。
 api:
   protocol:
@@ -37,7 +37,6 @@ quotas:
   evidence: https://docs.moondream.ai/rate-limits
   quote: 2req/sec
 overage: unknown
-ended: '2026-11-29'
 onboarding:
   level: L2
   key_page: https://moondream.ai/c/cloud/api-keys
