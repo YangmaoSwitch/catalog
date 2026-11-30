@@ -38,7 +38,7 @@ A structured catalog of free LLM API quotas, kept as current and complete as we 
 
 `models.json` 的每个模型带 `key`（跨平台合并用的规范名，规则见 `build_models.py` 的 `model_key`，桌面端用同一规则）。模型的 `id` 决定官网模型页的地址，一经发布就沿用上一版的 `id`，不随描述来源变化。`build_models.py` 需要读取上一版 `models.json` 来沿用 `id` 和各免费额度的首次出现日期；读不到时构建失败、不发布，线上保留上一版（只有第一次构建用 `ALLOW_NO_PREVIOUS=1`）。
 
-官网按计划每小时检查一次 `dist` 是否有新提交，有就重建。但 GitHub 定时任务实际经常被跳过（2026-11-27 至 11-30 只触发 7 次，间隔 5–10 小时），所以目录更新后通常要 5–10 小时才上线。仓库密钥里配置了 `WEBSITE_DISPATCH_TOKEN`（只对 website 仓库有 Actions 读写权限的细粒度令牌）后，每次发布完会直接通知官网重建，几分钟内上线，每小时检查作为兜底。
+官网按计划每小时检查一次 `dist` 是否有新提交，有就重建。但 GitHub 定时任务实际经常被跳过（2026-11-27 至 11-30 只触发 7 次，间隔 5–10 小时），所以目录更新后通常要 5–10 小时才上线。
 
 ## 平台入驻
 
