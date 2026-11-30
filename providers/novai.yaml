@@ -42,7 +42,7 @@ quotas:
   expires_days: 14
   note: 官方 llms.txt 写明 14 天有效；官方未写明适用模型限制
   evidence: https://aiapi-pro.com/llms.txt
-  quote: 'Free tier: $2 credit valid 14 days (no card), 5 free-to-call models, 10 free-model calls/day, 5 requests/min'
+  quote: 'Free tier: $2 credit valid 14 days (no card), 5 free-to-call models, 10 free-model calls/day, 5 requests/min.'
 overage: blocked
 expires: null
 onboarding:
