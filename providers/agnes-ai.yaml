@@ -4,7 +4,7 @@ homepage: https://agnes-ai.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-11-30'
+last_verified: '2026-12-01'
 summary: Agnes 自研的 Flash 系列文本、图像和视频模型目前按 0 元计费，免费用户按每分钟请求数限速。
 api:
   protocol:
@@ -16,12 +16,11 @@ api:
   models_access: paid
   free_models:
   - agnes-3.0-flash
-  - agnes-2.5-flash
   - agnes-image-2.5-flash
   - agnes-image-2.1-flash
   - agnes-image-2.0-flash
   - agnes-video-2.5-flash
-  free_model_rule: 价格页的“Angel User Trial Price”为 0 元的模型；促销结束时间以平台公告为准，agnes-2.5-flash 将于 2026-11-30 下线
+  free_model_rule: 价格页的“Angel User Trial Price”为 0 元的模型；促销结束时间以平台公告为准，agnes-2.5-flash 已于 2026-11-30 下线
 signup:
   url: https://platform.agnes-ai.com
   requires:
@@ -61,7 +60,7 @@ sources:
 en:
   summary: Agnes's own Flash text, image and video models are currently billed at $0; free users are limited by requests per minute.
   signup_notes: Google or GitHub sign-in also works; not available in sanctioned jurisdictions
-  free_model_rule: Models whose “Angel User Trial Price” is $0 on the pricing page; promotion end dates follow platform announcements, and agnes-2.5-flash retires on 2026-11-30
+  free_model_rule: Models whose “Angel User Trial Price” is $0 on the pricing page; promotion end dates follow platform announcements, and agnes-2.5-flash was retired on 2026-11-30
   tags:
   - Free model
   - Limited-time free
