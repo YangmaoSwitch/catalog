@@ -6,7 +6,7 @@ region: cn
 api_usable: true
 status: verified
 last_verified: '2026-12-01'
-summary: 部分模型长期免费（按模型限速）；实名认证送 16 元代金券，邀请好友实名双方各得 16 元（活动至 2026-12-31）。
+summary: 部分模型长期免费（按模型限速），Xing4.1-Preview 限时免费；实名认证送 16 元代金券，邀请好友实名双方各得 16 元（活动至 2026-12-31）。
 api:
   protocol:
   - openai
@@ -42,7 +42,7 @@ quotas:
   scope: model
   evidence: https://www.siliconflow.cn/pricing
   models: 定价页标“免费”的模型
-  note: 按模型限速，部分模型已改为随负载自动调整的动态限流（2026-11-16 起）；XingChenAGI/Xing4.0-29B 将于 2026-12-04 下线
+  note: 按模型限速，部分模型已改为随负载自动调整的动态限流（2026-11-16 起）；XingChenAGI/Xing4.0-29B 将于 2026-12-04 下线；XingChenAGI/Xing4.1-Preview 为限时免费（2026-12-01 上线公告，未公布截止日期）
   quote: 生成图片每图片免费
 - unit: cny
   amount: 16
@@ -71,15 +71,17 @@ terms:
   url: https://api-docs.siliconflow.cn/cn/legals/terms-of-service
 tags:
 - 永久免费
+- 限时免费
 - 新人
 en:
-  summary: Some models are free long-term (rate-limited per model); real-name verification earns a 16 CNY voucher, and inviting a friend who verifies gives both sides 16 CNY (campaign until 2026-12-31).
+  summary: Some models are free long-term (rate-limited per model), and Xing4.1-Preview is free for a limited time; real-name verification earns a 16 CNY voucher, and inviting a friend who verifies gives both sides 16 CNY (campaign until 2026-12-31).
   tags:
   - Always free
+  - Limited-time free
   - New users
   quotas:
   - models: Models marked “free” on the pricing page
-    note: Rate-limited per model; some models use dynamic rate limits that follow load (since 2026-11-16); XingChenAGI/Xing4.0-29B goes offline on 2026-12-04
+    note: Rate-limited per model; some models use dynamic rate limits that follow load (since 2026-11-16); XingChenAGI/Xing4.0-29B goes offline on 2026-12-04; XingChenAGI/Xing4.1-Preview is free for a limited time (launch announced 2026-12-01, no end date published)
   - condition: Real-name verification
     note: Offer ends 2026-12-31; voucher valid 180 days from receipt, usable platform-wide (including Pro models)
   - condition: Invite a friend who signs up and completes real-name verification (per invitee)
