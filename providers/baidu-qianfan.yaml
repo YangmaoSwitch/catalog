@@ -1,0 +1,56 @@
+id: baidu-qianfan
+name: Baidu Qianfan
+name_zh: 百度千帆
+homepage: https://cloud.baidu.com/product-s/qianfan_home
+region: cn
+api_usable: true
+status: verified
+last_verified: '2026-12-01'
+summary: 新用户注册并完成实名认证后送 20 元代金券，全平台可用，有效期一个月；没有长期免费模型，其余按量付费。
+api:
+  protocol:
+  - openai
+  base_url: https://qianfan.baidubce.com/v2
+  models_access: quota
+signup:
+  url: https://login.bce.baidu.com/
+  requires:
+  - phone_cn
+  - real_name
+  notes: 需注册百度智能云账号并完成实名认证
+quotas:
+- unit: cny
+  amount: 20
+  period: one-time
+  scope: account
+  evidence: https://cloud.baidu.com/doc/qianfan/s/Jm8r1826a
+  quote: 当前新用户注册百度千帆·大模型服务及Agent开发平台 ，实名认证后即送20元代金券！全平台无门槛使用，有效期一个月。
+  condition: 新用户注册并完成实名认证
+  expires_days: 30
+  new_users: true
+  note: 代金券形式，有效期官方写为一个月；用完后按量后付费计费
+overage: unknown
+onboarding:
+  level: L1
+  key_page: https://console.bce.baidu.com/iam/#/iam/apikey/list
+  key_pattern: bce-v3/
+terms:
+- point: 调用模型 API 需使用控制台创建的 API Key，以 Bearer 方式鉴权
+  url: https://cloud.baidu.com/doc/qianfan-api/s/ym9chdsy5
+tags:
+- 新人赠送
+sources:
+- https://cloud.baidu.com/doc/qianfan/s/Jm8r1826a
+- https://cloud.baidu.com/doc/qianfan/s/1mh4su5jg
+- https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya
+- https://cloud.baidu.com/doc/qianfan-api/s/ym9chdsy5
+en:
+  summary: New users who sign up and pass real-name verification get a CNY 20 voucher usable across the platform for one month; there are no ongoing free models and other usage is pay-as-you-go.
+  signup_notes: Requires a Baidu AI Cloud account with real-name verification
+  tags:
+  - New-user credits
+  quotas:
+  - condition: New users after sign-up and real-name verification
+    note: Given as a voucher valid for one month per the official page; after it runs out, usage is billed pay-as-you-go
+  terms:
+  - Model API calls use an API Key created in the console, sent as a Bearer token
