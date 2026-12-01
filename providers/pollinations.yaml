@@ -4,7 +4,7 @@ homepage: https://pollinations.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-11-30'
+last_verified: '2026-12-01'
 summary: 开源社区运营的多模态生成平台，完成官方任务可获得 Quest 余额，用于调用文本、图像等常规模型；另有少数模型（如 Glyph Cluster 隐身测试模型）标为免费。
 api:
   protocol:
@@ -46,7 +46,7 @@ quotas:
   models: stealth/glyph-cluster
   note: 模型目录标为 Free，不扣余额，限速 8 RPM；Alpha 隐身测试模型，不提供零数据保留，提示词和回复可能被保留并用于训练；未公布截止日期；2026-11-30 复查时状态为 Down（24 小时成功率约 72%），默认模型目录会隐藏 Down 状态的模型
   evidence: https://enter.pollinations.ai/models?q=glyph
-  quote: 8 RPM
+  quote: 8 requests per minute
 overage: blocked
 expires: null
 onboarding:
