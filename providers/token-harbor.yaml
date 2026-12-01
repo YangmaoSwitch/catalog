@@ -4,16 +4,19 @@ homepage: https://tokenharbor.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-11-30'
-summary: 新加坡公司运营的聚合网关，名称以 :free 结尾的模型免费调用，按滚动 7 天发放免费额度，无需信用卡；不对中国大陆和香港开放。
+last_verified: '2026-12-01'
+summary: 新加坡公司运营的聚合网关，名称以 :free 结尾的模型免费调用，按滚动 7 天发放免费额度，无需信用卡；新用户注册 14 天内首次充值按 100% 匹配赠送（最多 100 美元，需消费解锁）；不对中国大陆和香港开放。
 api:
   protocol:
   - openai
   - anthropic
   base_url: https://tokenharbor.ai/v1
   models_access: paid
-  free_pattern: :free$
-  free_model_rule: 模型 ID 以 :free 结尾，当前名单见官网模型页 Free 分类；需先在控制台开启免费模型，名单随时调整
+  free_pattern: ':free$'
+  free_models:
+  - mimo-v2.6-flash:free
+  - deepseek-v4.1-flash:free
+  free_model_rule: 模型 ID 以 :free 结尾，当前名单见官网模型页 Free 分类；需先在控制台开启免费模型，名单随时调整；另有限时活动（campaign）免费线路，有截止日期，单独计额度或与免费档共用额度，在控制台显示
 signup:
   url: https://tokenharbor.ai/login?mode=signup
   requires:
@@ -51,6 +54,15 @@ quotas:
   note: 另限每小时 1800 次；按 IP 每分钟 100 次、每小时 3000 次；单次请求最大 4 MB
   evidence: https://tokenharbor.ai/docs/api/rate-limits
   quote: 60 requests/minute and 1,800 requests/hour per account
+- unit: usd
+  amount: 100
+  period: one-time
+  scope: account
+  new_users: true
+  condition: 注册后 14 天内首次充值，按充值金额 100% 匹配，最多 100 美元
+  note: 赠金为促销额度，可用于任何模型，不可提现；到账时为锁定状态，每消费 1 美元自有充值余额解锁 1 美元；退款或拒付时先扣回锁定部分；所有奖励与促销额度合计每账户终身上限 500 美元
+  evidence: https://tokenharbor.ai/docs/billing/cashback
+  quote: 'Your first wallet top-up is matched 100%, up to $100:'
 overage: blocked
 expires: null
 onboarding:
@@ -71,6 +83,7 @@ terms:
 tags:
 - 聚合
 - 免费模型
+- 新人赠送
 sources:
 - https://tokenharbor.ai/pricing
 - https://tokenharbor.ai/docs/billing/cashback
@@ -79,17 +92,20 @@ sources:
 - https://tokenharbor.ai/faq
 - https://tokenharbor.ai/terms
 en:
-  summary: Aggregator gateway run by a Singapore company. Models whose IDs end in :free are free, with an allowance on a rolling 7-day period, no credit card needed; not available in mainland China or Hong Kong.
+  summary: Aggregator gateway run by a Singapore company. Models whose IDs end in :free are free, with an allowance on a rolling 7-day period, no credit card needed; new users get their first top-up within 14 days of sign-up matched 100% (up to $100, unlocked by spending); not available in mainland China or Hong Kong.
   signup_notes: Free sign-up with no credit card; the wallet starts at $0 with no sign-up credit. Region is judged by the country your connection exits from, and a paid plan does not bypass the restriction.
-  free_model_rule: Model ID ends in :free; see the Free tab on the models page. Free models must first be enabled in the dashboard, and the list changes over time; Crimea, Donetsk and Luhansk are also unavailable
+  free_model_rule: Model ID ends in :free; see the Free tab on the models page. Free models must first be enabled in the dashboard, and the list changes over time; there are also limited-time campaign free routes with an end date, metered separately or against the free-tier allowance, shown on the dashboard; Crimea, Donetsk and Luhansk are also unavailable
   tags:
   - Aggregator
   - Free model
+  - New-user gift
   quotas:
   - models: All :free models combined
     note: A personal rolling 7×24-hour period starts with your first free request; the allowance is measured by list-price value and shown only as a 0–100% bar; no amount is published
   - condition: Free accounts (no top-up, no Pass)
     note: Also 1,800 per hour; per IP 100 per minute and 3,000 per hour; 4 MB maximum request size
+  - condition: First top-up within 14 days of registering, matched 100% up to $100
+    note: Promotional credit usable on any model, not withdrawable; credited locked, and every $1 spent from your own paid balance unlocks $1; locked part is taken back first on refund or chargeback; all rewards and promotional credits share a $500 lifetime cap per account
   terms:
   - Once free models are enabled, free-route prompts and responses may be kept and analyzed, staff may read them, and providers serving free models may train on them (7.2, 7.3)
   - Using outputs to train, fine-tune or distill models is prohibited (section 3)
