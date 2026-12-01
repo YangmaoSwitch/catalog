@@ -4,8 +4,8 @@ homepage: https://llmtr.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-11-30'
-summary: 土耳其的模型聚合网关，目录中标为免费的模型（如 Nemotron 3 Ultra、Qwen3.8 27B Free，以及限时免费到 2026-12-31 的 Sage-S2.1-Flash）调用不扣余额，按每日配额限量，邮箱验证码注册即可使用。
+last_verified: '2026-12-01'
+summary: 土耳其的模型聚合网关，目录中标为免费的模型（如 Nemotron 3 Ultra、Qwen3.8 27B Free、Inkling 2 Mini Free，以及限时免费到 2026-12-31 的 Sage-S2.1-Flash）调用不扣余额，按每日配额限量，邮箱验证码注册即可使用。
 api:
   protocol:
   - openai
@@ -20,6 +20,7 @@ api:
   - liquid/lfm3-1.7b-free
   - parallel/parallel-free
   - internlm/sage-s2.1-flash-free
+  - thinkingmachines/inkling-2-mini-free
   free_model_rule: 目录中标为免费、价格为 0 的模型；EVREN 系列价格为 0 是因为要自带 EVREN Key，不算免费；部分免费模型有截止日期（如 liquid/lfm3-1.7b-free 到 2026-12-30、internlm/sage-s2.1-flash-free 到 2026-12-31 24:00、parallel/parallel-free 到 2027-01-04，土耳其时间），名单随时调整
 signup:
   url: https://llmtr.com
@@ -69,7 +70,7 @@ sources:
 - https://llmtr.com/docs/faq/
 - https://llmtr.com/terms
 en:
-  summary: Turkish model aggregator gateway. Models marked free in the catalog, such as Nemotron 3 Ultra, Qwen3.8 27B Free and Sage-S2.1-Flash (free until 2026-12-31), cost nothing within a daily quota; sign up with an email one-time code.
+  summary: Turkish model aggregator gateway. Models marked free in the catalog, such as Nemotron 3 Ultra, Qwen3.8 27B Free, Inkling 2 Mini Free and Sage-S2.1-Flash (free until 2026-12-31), cost nothing within a daily quota; sign up with an email one-time code.
   signup_notes: Sign up with email and a one-time code; free models need no top-up. Paid models need a top-up from $5 or $10, with an 8% platform fee added at top-up.
   free_model_rule: Models marked free with a price of 0 in the catalog. EVREN models show 0 because they need your own EVREN key and are not free. Some free models have end dates (liquid/lfm3-1.7b-free until 2026-12-30, internlm/sage-s2.1-flash-free until 2026-12-31 24:00, parallel/parallel-free until 2027-01-04, Turkey time), and the list changes over time
   tags:
