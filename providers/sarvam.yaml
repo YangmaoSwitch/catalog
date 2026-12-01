@@ -4,7 +4,7 @@ homepage: https://www.sarvam.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-11-30'
+last_verified: '2026-12-01'
 summary: 印度 Sarvam AI 的模型 API，每个通过验证的新用户注册送 100 卢比额度，永不过期，可用于大模型对话及语音、翻译等全部接口。
 api:
   protocol:
@@ -34,7 +34,7 @@ quotas:
   models: sarvam-105b、sarvam-105b-conversations
   condition: 按量付费档（另 gemma4、glm5.3、deepseekv4.1-flash-1017 为每分钟 50 次）
   evidence: https://docs.sarvam.ai/api-reference-docs/getting-started/pricing
-  quote: Rate Limit60 req/min200 req/min300 req/min
+  quote: Rate Limit60 req/min200 req/min1,000 req/min2,000 req/min
 overage: blocked
 expires: null
 onboarding:
