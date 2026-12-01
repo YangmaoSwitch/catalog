@@ -6,12 +6,13 @@ region: cn
 api_usable: true
 status: unconfirmed
 last_verified: '2026-12-01'
-summary: 新疆幻城网安科技运营的 API 中转站（New API 站），用户协议写明每天给注册用户一定免费调用额度，具体数额未公布；另可通过小程序答题领兑换码换余额，付费 SVIP 有更多模型和更高速率。
+summary: 新疆幻城网安科技运营的 API 中转站（New API 站），用户协议写明每天给注册用户一定免费调用额度，具体数额未公布；另可通过小程序答题领兑换码换余额；2026-12-01 公告 step-5 正式版限时对用户免费；付费 SVIP 有更多模型和更高速率。
 api:
   protocol:
   - openai
   base_url: https://api.hcnsec.cn/v1
   models_access: quota
+  free_model_rule: 2026-12-01 公告：step-5 正式版（原内测模型 HungerG）限时免费，结束时间未公布；准确模型 ID 以登录后模型广场为准。
 signup:
   url: https://api.hcnsec.cn/sign-in
   requires:
@@ -35,6 +36,15 @@ quotas:
   quote: 微信扫码进入小程序，完成每日答题即可获得签到兑换码，回站内「钱包」页兑换，每天最高可获得一万额度！
   condition: 需在微信小程序答题获取兑换码，再到钱包页兑换
   note: “一万额度”为站内额度单位，折合金额官方未写明，故不填数字。
+- unit: requests
+  amount: null
+  period: day
+  scope: account
+  models: step-5
+  evidence: https://api.hcnsec.cn/api/status
+  quote: step-5正式版已上线，也就是之前内测模型HungerG限时免费用户可用，质量堪比glm-5.2
+  condition: 限时免费，结束时间未公布
+  note: 站内公告（2026-12-01）写明限时免费，未公布用量上限和截止日期；准确模型 ID 需登录模型广场查看。
 overage: blocked
 onboarding:
   level: L2
@@ -52,6 +62,7 @@ terms:
   url: https://api.hcnsec.cn/api/privacy-policy
 tags:
 - 每日赠送
+- 限时免费
 sources:
 - https://api.iamhc.cn
 - https://api.hcnsec.cn/api/status
@@ -59,14 +70,19 @@ sources:
 - https://api.hcnsec.cn/api/privacy-policy
 - https://api.hcnsec.cn/api/about
 en:
-  summary: An API relay (New API site) run by Xinjiang Huancheng Wang'an Technology. Its user agreement says registered users get a certain free daily call allowance, amount not published; balance can also be earned by redeeming codes from a quiz mini-program. Paid SVIP gets more models and higher speed.
+  summary: An API relay (New API site) run by Xinjiang Huancheng Wang'an Technology. Its user agreement says registered users get a certain free daily call allowance, amount not published; balance can also be earned by redeeming codes from a quiz mini-program. A 2026-12-01 announcement makes the official step-5 model free for a limited time. Paid SVIP gets more models and higher speed.
   signup_notes: Email sign-up only for gmail.com, 163.com, 126.com, qq.com, icloud.com, yahoo.com, foxmail.com; the user agreement requires real-name verification by phone number. The old domain api.iamhc.cn moved to api.hcnsec.cn and redirects there.
+  free_model_rule: 'Announcement of 2026-12-01: the official step-5 release (formerly the internal test model HungerG) is free for a limited time, end date not given; check the exact model ID in the model square after logging in.'
   tags:
   - Daily credits
+  - Limited-time free
   quotas:
   - note: Amount not published. The site FAQ instead describes a default sign-up balance topped up by tasks or invitations, which does not fully match "daily"; treated as unconfirmed. The agreement says the free allowance may be changed, reduced or cancelled at any time.
   - condition: Answer quizzes in a WeChat mini-program to get a code, then redeem it on the wallet page
     note: '"10,000 quota" is an internal unit; its money value is not stated, so no number is given.'
+  - models: step-5
+    condition: Free for a limited time; end date not announced
+    note: Site announcement (2026-12-01) says limited-time free; no usage cap or end date given. The exact model ID is only visible in the model square after logging in.
   terms:
   - No scripts or tools to farm API calls or free allowance
   - API keys must not be transferred, rented, lent, shared or published
