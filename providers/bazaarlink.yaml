@@ -5,7 +5,7 @@ homepage: https://bazaarlink.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-01'
+last_verified: '2026-12-02'
 summary: 台湾的模型聚合网关，免费模型每个账户每天 60 个加权单位、每分钟 10 次，充值后翻倍，无需信用卡。
 api:
   protocol:
@@ -16,12 +16,12 @@ api:
   models_access: paid
   free_pattern: :free$
   free_models:
+  - deepseek/deepseek-flash-free
   - qwen/qwen3.7-flash
   - stealth/glyph-cluster
   - nvidia/nemotron-3.5-lightning-free
   - deepseek/deepseek-v4-flash-0731free
   - recursive/flint-v1.0
-  - reflection/beam-free
   - auto:free
   free_model_rule: 平台按模型授予免费额度，/v1/models 中以 :free 结尾的条目为免费；给付费模型自行加 :free 不会变免费
 signup:
