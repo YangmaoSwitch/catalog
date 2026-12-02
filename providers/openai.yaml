@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-02'
-summary: OpenAI API 的数据共享计划：符合资格的组织开启“与 OpenAI 共享流量”后，每天在指定模型上获得免费 Token，00:00 UTC 重置。账户余额须为正（要先充值），共享的提示词和回复会提供给 OpenAI；超出部分按原价从余额扣费。
+summary: OpenAI API 的两类免费内容：一是数据共享计划，符合资格的组织开启“与 OpenAI 共享流量”后，每天在指定模型上获得免费 Token（00:00 UTC 重置），账户余额须为正，共享的提示词和回复会提供给 OpenAI，超出部分按原价扣费；二是付费 ChatGPT Pro 或 Business 订阅的所有者可把订阅关联到自己的 API 组织，每月领取最多 500 美元 API 额度，当期未用完即作废。
 api:
   protocol:
   - openai
@@ -67,6 +67,15 @@ quotas:
   note: 单次请求若使当天累计超过上限，整次请求按原价计费；不含微调模型、微调训练、评测和工具调用
   evidence: https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai
   quote: Eligible Launch and Grow organizations receive up to 1 million tokens for the first group and 10 million for the second.
+- unit: usd
+  amount: 500
+  period: month
+  scope: org
+  models: 关联组织的付费 API 用量（Responses、Agents、Decisions、GPT-Live/Realtime、Images、内置工具等）；不含通过 API Key 使用 Codex
+  condition: 需有已付费至少 7 天的 ChatGPT Pro 或 Business 订阅（试用和赠送订阅不算），且同时是该订阅和接收额度的 API 组织的所有者，两边用同一邮箱；Pro 100/200/500 美元档分别每月 100/200/500 美元，Business 每个付费 Standard 席位 20 美元、Premium 席位 100 美元，每个工作区每月最多 500 美元
+  note: 订阅续费时自动发放，首次按剩余天数折算；未用完的额度在当期账单周期结束时作废，不累计；免费额度先于已购额度使用，用完且无已购额度时请求返回 429；不需要 API 付款方式
+  evidence: https://developers.openai.com/api/docs/guides/chatgpt-api-credits.md
+  quote: Business API Credits are pooled and capped at $500 per workspace per month.
 overage: auto_paid
 onboarding:
   level: L2
@@ -80,13 +89,15 @@ terms:
   url: https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai
 tags:
 - 每日赠送
+- 每月赠送
 sources:
 - https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai
 en:
-  summary: OpenAI API data sharing program. Eligible organizations that turn on sharing traffic with OpenAI get free daily tokens on listed models, reset at 00:00 UTC. The account balance must be positive (a top-up is needed), shared prompts and completions go to OpenAI, and usage beyond the limit is charged at normal rates.
+  summary: 'OpenAI API has two free offers. First, a data sharing program: eligible organizations that turn on sharing traffic with OpenAI get free daily tokens on listed models (reset at 00:00 UTC); the account balance must be positive, shared prompts and completions go to OpenAI, and usage beyond the limit is charged at normal rates. Second, owners of a paid ChatGPT Pro or Business subscription can link it to an API organization they own and claim up to $500 per month in API credits, which expire at the end of each billing cycle.'
   signup_notes: Only organization owners can turn it on in the data sharing settings; you qualify only if the page shows "You're eligible for free daily usage on traffic shared with OpenAI", and after enabling it shows "You're enrolled for complimentary daily tokens". A positive account balance is required
   tags:
   - Daily credits
+  - Monthly credits
   quotas:
   - models: Large model group (gpt-6.1-sol, gpt-6-sol, gpt-5.5, gpt-5.4, gpt-5.2, gpt-5.1, gpt-5, gpt-4.1, gpt-4o, o3 and others), shared within the group
     condition: Eligible organizations with data sharing on; only traffic shared with OpenAI counts; 250K for Build, 1M for Launch and Grow
@@ -94,6 +105,9 @@ en:
   - models: Small model group (gpt-5.6-terra, gpt-5.6-luna, gpt-5.4-mini, gpt-5.4-nano, gpt-5-mini, gpt-5-nano, gpt-4.1-mini, gpt-4.1-nano, gpt-4o-mini, o4-mini, codex-mini-latest and others), shared within the group
     condition: Eligible organizations with data sharing on; only traffic shared with OpenAI counts; 2.5M for Build, 10M for Launch and Grow
     note: A request that takes the day's total past the limit is billed in full; fine-tuned models, fine-tuning training, evals and tool use are not included
+  - models: Paid API usage of the linked organization (Responses, Agents, Decisions, GPT-Live/Realtime, Images, built-in tools and more); Codex usage through API keys is not covered
+    condition: Requires a paid ChatGPT Pro or Business subscription at least seven days old (free trials and complimentary subscriptions don't qualify), and you must own both the subscription and the receiving API organization with the same email; Pro $100/$200/$500 tiers get $100/$200/$500 per month, Business gets $20 per paid Standard seat and $100 per paid Premium seat, capped at $500 per workspace per month
+    note: Granted automatically on renewal, the first grant is prorated; unused credits expire at the end of the billing cycle and don't roll over; free credits are used before purchased credits, and with no credits left requests fail with HTTP 429; no API payment method required
   terms:
   - Free tokens only apply to traffic shared with OpenAI; inputs and outputs of those requests are provided to OpenAI
   - A positive account balance is required to use the models and the free tokens
