@@ -4,8 +4,8 @@ homepage: https://regolo.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-01'
-summary: 意大利云厂商 Seeweb 的欧盟模型推理服务，新用户可免费试用 30 天，期间每天 100 万 token，可用全部 Core 模型，无需信用卡。
+last_verified: '2026-12-02'
+summary: 意大利云厂商 Seeweb 的欧盟模型推理服务，新用户可免费试用 30 天，期间每天 100 万 token，可用全部 Core 模型，无需信用卡；初创团队另可申请 Builder Program，获批后 60 天内每天最多 5000 万 token。
 api:
   protocol:
   - openai
@@ -25,9 +25,20 @@ quotas:
   models: 全部 Core 对话模型（按模型倍率折算，小模型 ×0.5，大模型最高 ×5）
   condition: 新用户 30 天免费试用期内
   expires_days: 30
+  new_users: true
   note: 试用期限速更严格；官方未写明每日重置时区
   evidence: https://regolo.ai/pricing/
   quote: 1M tokens per day
+- unit: tokens
+  amount: 50000000
+  period: day
+  scope: account
+  models: 全部 Core 模型
+  condition: 初创团队申请 Builder Program 并获批（48 小时内审核，名额有限）；需在官网放 Regolo 标志、发布使用内容并在演示中提及
+  expires_days: 60
+  note: 页面同时写“60 天无限 token”和“每天最多 5000 万 token”，按保守值填写；结束后活跃团队可再申请最高 2000 欧元的代金券
+  evidence: https://regolo.ai/builder-program/
+  quote: Up to 50,000,000 tokens/day
 overage: blocked
 expires: null
 onboarding:
@@ -51,7 +62,7 @@ sources:
 - https://docs.regolo.ai/getting-started/sign-up/
 - https://regolo.ai/terms-and-conditions/
 en:
-  summary: EU inference service from Italian cloud provider Seeweb. New users get a free 30-day trial with 1M tokens per day on all Core models; no credit card needed.
+  summary: EU inference service from Italian cloud provider Seeweb. New users get a free 30-day trial with 1M tokens per day on all Core models; no credit card needed. Startups can also apply to the Builder Program for up to 50M tokens per day for 60 days if accepted.
   signup_notes: Sign up with email, verify it, then create an API key under Virtual Keys in the dashboard. The free trial needs no credit card; after it ends you subscribe or switch to pay-as-you-go (paid via PayPal).
   tags:
   - Trial
@@ -60,6 +71,9 @@ en:
   - models: All Core chat models (weighted by a per-model multiplier, ×0.5 for small models up to ×5 for large ones)
     condition: During the 30-day free trial for new users
     note: Stricter rate limits apply during the trial; the daily reset time zone is not stated
+  - models: All Core models
+    condition: Startups that apply to the Builder Program and are accepted (reviewed within 48 hours, limited seats); in return you add the Regolo logo to your site, publish usage content and mention Regolo in demos
+    note: The page says both "60 days unlimited tokens" and "up to 50M tokens/day"; the conservative figure is used. Active teams can later apply for a voucher of up to €2,000
   terms:
   - The 30-day free subscription can be used only once per subscriber; violators are banned
   - Login credentials and API keys are personal and must not be transferred or used by third parties (7.2)
