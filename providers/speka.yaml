@@ -3,31 +3,19 @@ name: Speka
 homepage: https://speka.me
 region: global
 api_usable: true
-status: verified
-last_verified: '2026-12-01'
-summary: OpenAI 兼容的模型网关，注册即送一次性 1 美元额度，无需信用卡；免费档每分钟 2 次请求、1 个 Key，只能调用单价不超过每百万 token 1 美元的模型。
+status: unconfirmed
+last_verified: '2026-12-02'
+summary: OpenAI 兼容的模型网关，注册即送一次性 1 美元额度，无需信用卡；免费档每分钟 2 次请求、1 个 Key，只能调用单价不超过每百万 token 1 美元的模型。但同一首页的价格区又写“免费账号需先购买额度才能调用模型”，两处说法矛盾，额度是否仍发放待确认。
 api:
   protocol:
   - openai
   base_url: https://speka.me/v1
   models_access: paid
   quota_models:
-  - nvidia/nemotron-3-super-120b-a12b
-  - nvidia/nemotron-3-nano-30b-a3b
-  - nvidia/llama-3.3-nemotron-super-49b-v1.5
-  - nvidia/nvidia-nemotron-nano-9b-v2
-  - meta/llama-3.3-70b-instruct
-  - meta/llama-3.1-8b-instruct
-  - meta/llama-3.2-3b-instruct
-  - mistralai/mistral-nemotron
-  - mistralai/mistral-medium-3.5-128b
-  - stepfun-ai/step-3.7-flash
-  - openai/gpt-oss-120b
-  - openai/gpt-oss-20b
   - poolside/laguna-xs-2.1
-  - meta/llama-3.2-90b-vision-instruct
-  - nvidia/nemotron-nano-12b-v2-vl
-  - meta/llama-3.2-11b-vision-instruct
+  - nvidia/nemotron-3.5-bolt-e4b
+  - nvidia/nemotron-3.5-lightning-30b-a3b
+  - stepfun-ai/step-5-preview
 signup:
   url: https://speka.me/signup
   requires:
@@ -77,7 +65,7 @@ sources:
 - https://speka.me/acceptable-use
 - https://speka.me/privacy
 en:
-  summary: OpenAI-compatible model gateway; sign-up gives a one-time $1 credit with no credit card. The free tier allows 2 requests per minute, 1 key, and only models priced up to $1 per 1M tokens.
+  summary: OpenAI-compatible model gateway; sign-up gives a one-time $1 credit with no credit card. The free tier allows 2 requests per minute, 1 key, and only models priced up to $1 per 1M tokens. However, the pricing section of the same home page says a free account must buy credits before calling models, so whether the credit is still given is unconfirmed.
   signup_notes: The sign-up page says no card is required; an API key is created automatically after sign-up and shown only once. The sign-up form pre-ticks showing your email in the community feed; you can untick it.
   tags:
   - Aggregator
