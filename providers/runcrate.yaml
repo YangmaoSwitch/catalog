@@ -4,7 +4,7 @@ homepage: https://www.runcrate.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-01'
+last_verified: '2026-12-02'
 summary: GPU 云和推理平台，用 GitHub 登录即可每周免费调用 5 个开源模型，额度每周一重置；用完即停，在控制台开启 Extra usage 后才从余额扣费。
 api:
   protocol:
