@@ -1,0 +1,70 @@
+id: scnet
+name: SCNet
+name_zh: 超算互联网
+homepage: https://www.scnet.cn/home/subject/maas/index.html
+region: cn
+api_usable: true
+status: verified
+last_verified: '2026-12-02'
+summary: 国家超算互联网（曙光智算运营）的模型服务，活动期间新注册用户可免费领 1000 万 GLM-5.3-Flash Tokens，到账后 30 天有效，每个账号限领 1 次，总量有限先到先得；赠送额度用完后自动扣现金余额。
+api:
+  protocol:
+  - openai
+  base_url: https://api.scnet.cn/api/llm/v1
+  models_access: paid
+  quota_models:
+  - GLM-5.3-Flash
+signup:
+  url: https://www.scnet.cn/home/subject/maas/index.html
+  requires:
+  - phone_cn
+  notes: 仅限活动期间（2026-08-13 至 2026-12-31）在超算互联网新注册的用户；平台按手机号、身份证、支付账号、邮箱、设备和 IP 判断是否同一人，同一人的多个账号不算新人
+quotas:
+- unit: tokens
+  amount: 10000000
+  period: one-time
+  scope: account
+  models: GLM-5.3-Flash（实际发放的模型可能按供应情况调整，以到账时平台显示为准）
+  condition: 活动期间新注册用户，每个账号限领 1 次；总量有限，领完即止
+  new_users: true
+  expires_days: 30
+  note: 领取后实时到账，到账后 30 天有效；赠送 token 优先使用，用完后自动扣减现金余额
+  evidence: https://www.scnet.cn/home/subject/maas/index.html
+  quote: 免费领1000万Tokens
+overage: auto_paid
+expires: 30 天
+ends: '2026-12-31'
+onboarding:
+  level: L2
+  key_page: https://www.scnet.cn/ui/console/index.html
+terms:
+- point: 同一自然人的多个账号均不视为新人账号，重复领取会被取消资格、收回福利，并可能被限制或注销账号
+  url: https://www.scnet.cn/home/subject/maas/index.html
+- point: 禁止使用虚拟号码、接码平台、模拟器、多开工具或脚本参与活动
+  url: https://www.scnet.cn/home/subject/maas/index.html
+- point: 赠送 token 用完后自动扣减现金余额，不想扣费需在用完前停止使用
+  url: https://www.scnet.cn/home/subject/maas/index.html
+- point: 活动奖励不可折现、不可转赠
+  url: https://www.scnet.cn/home/subject/maas/index.html
+tags:
+- 新人赠送
+- 限时免费
+sources:
+- https://www.scnet.cn/home/subject/maas/index.html
+- https://www.scnet.cn/help/docs/mainsite/maas/api/chat.html
+- https://www.scnet.cn/help/docs/mainsite/maas/api/modulequery.html
+en:
+  summary: Model service of China's national SCNet supercomputing network (run by Sugon). During the promotion, newly registered users can claim 10 million GLM-5.3-Flash tokens for free, valid 30 days after they arrive, once per account and while stock lasts; after the gift runs out, usage is charged to the cash balance.
+  signup_notes: Only users who first register on SCNet during the promotion (2026-08-13 to 2026-12-31); the platform matches phone number, ID number, payment account, email, device and IP, and several accounts of one person do not count as new
+  tags:
+  - New-user credits
+  - Limited-time free
+  quotas:
+  - models: GLM-5.3-Flash (the model granted may change with supply; what the platform shows on arrival applies)
+    condition: New users registered during the promotion, once per account; limited stock, first come first served
+    note: Credited immediately and valid for 30 days; the gift is used first, then usage is deducted from the cash balance
+  terms:
+  - Several accounts of the same person do not count as new users; duplicate claims lose eligibility and the gift, and the account may be restricted or closed
+  - Virtual numbers, SMS-receiving services, emulators, multi-account tools and scripts are not allowed
+  - Once the gift tokens are used up, usage is deducted from the cash balance; stop before then to avoid charges
+  - Promotion rewards cannot be cashed out or transferred

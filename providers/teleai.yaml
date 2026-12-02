@@ -1,0 +1,57 @@
+id: teleai
+name: TeleAI Open Platform
+name_zh: 天翼AI开放平台
+homepage: https://www.teleai.com.cn
+region: cn
+api_usable: true
+status: unconfirmed
+last_verified: '2026-12-02'
+summary: 中国电信天翼AI的星辰MaaS平台，提供自研星辰大模型（Xing4.1-Preview 等）的 OpenAI 兼容接口。官网首页写“10亿 Tokens 免费领”，领券页需登录，适用模型、有效期和领取次数公开页面未写明。
+api:
+  protocol:
+  - openai
+  base_url: https://api-maas.teleai.com.cn/v1
+  models_access: paid
+  models:
+  - Xing4.1-Preview
+  - Xing4.0-29B-A4B
+  - TeleChat3-438B-A24B
+signup:
+  url: https://console.teleai.com.cn/model-service-web/coupon
+  requires:
+  - phone_cn
+  - real_name
+  notes: 调用前需在“开通管理”完成实名认证，再订阅模型并领取免费额度或开通按量后付费，然后在 API Key 页面创建应用获取密钥
+quotas:
+- unit: tokens
+  amount: 1000000000
+  period: one-time
+  scope: account
+  condition: 在领券页领取，限时活动
+  note: 官网首页活动入口写“10亿 Tokens 免费领”，领券页需登录后查看；适用模型、有效期、截止日期和领取次数公开页面未写明，以领券页为准
+  evidence: https://www.teleai.com.cn/
+  quote: 10亿 Tokens 免费领
+overage: unknown
+onboarding:
+  level: L2
+  key_page: https://console.teleai.com.cn/model-service-web/coupon
+terms:
+- point: 调用流程为实名认证、订阅模型（领取免费额度或开通按量后付费）、创建应用、调用接口
+  url: https://www.teleai.com.cn/doc/HYOwsY0aKj5ABH0JOHpn/KPEIxpB0MGChEQy2bxUT
+tags:
+- 限时免费
+sources:
+- https://www.teleai.com.cn/
+- https://www.teleai.com.cn/doc/HYOwsY0aKj5ABH0JOHpn/KPEIxpB0MGChEQy2bxUT
+- https://www.teleai.com.cn/doc/gWIMlX7SG3URnprakWGF/zBu7z5IBYuEJwcDsFB8g
+- https://www.teleai.com.cn/doc/cQo5DXMRNoHECdaPasOv/hjQ3zhABy0YZFlT3o42b
+en:
+  summary: China Telecom TeleAI's Xingchen MaaS platform, with an OpenAI-compatible API for its own Xingchen models (Xing4.1-Preview and others). The homepage says "1 billion tokens free"; the coupon page needs a login, and the public pages do not state the models, validity or claim limit.
+  signup_notes: Complete identity verification under Activation management, subscribe to a model and claim the free quota or enable pay-as-you-go, then create an application on the API Key page to get a key
+  tags:
+  - Limited-time free
+  quotas:
+  - condition: Claimed on the coupon page; limited-time promotion
+    note: The homepage promotion says "10亿 Tokens 免费领" (1 billion tokens free); the coupon page needs a login. Models, validity, end date and claim limit are not stated on public pages; the coupon page applies
+  terms:
+  - The steps are identity verification, subscribing to a model (claim the free quota or enable pay-as-you-go), creating an application, then calling the API

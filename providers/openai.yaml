@@ -1,0 +1,100 @@
+id: openai
+name: OpenAI API
+homepage: https://platform.openai.com
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-02'
+summary: OpenAI API 的数据共享计划：符合资格的组织开启“与 OpenAI 共享流量”后，每天在指定模型上获得免费 Token，00:00 UTC 重置。账户余额须为正（要先充值），共享的提示词和回复会提供给 OpenAI；超出部分按原价从余额扣费。
+api:
+  protocol:
+  - openai
+  base_url: https://api.openai.com/v1
+  models_access: paid
+  quota_models:
+  - gpt-6.1-sol
+  - gpt-6-astra
+  - gpt-6-sol
+  - gpt-6-luna
+  - gpt-5.6-sol
+  - gpt-5.5-2026-04-23
+  - gpt-5.4-2026-03-05
+  - gpt-5.2-2025-12-11
+  - gpt-5.1-2025-11-13
+  - gpt-5.1-codex
+  - gpt-5-codex
+  - gpt-5-2025-08-07
+  - gpt-5-chat-latest
+  - gpt-4.1-2025-04-14
+  - gpt-4o-2024-11-20
+  - o3-2025-04-16
+  - gpt-5.6-terra
+  - gpt-5.6-luna
+  - gpt-5.4-mini-2026-03-17
+  - gpt-5.4-nano-2026-03-17
+  - gpt-5.1-codex-mini
+  - gpt-5-mini-2025-08-07
+  - gpt-5-nano-2025-08-07
+  - gpt-4.1-mini-2025-04-14
+  - gpt-4.1-nano-2025-04-14
+  - gpt-4o-mini-2024-07-18
+  - o4-mini-2025-04-16
+  - codex-mini-latest
+signup:
+  url: https://platform.openai.com/settings/organization/data-controls/sharing
+  requires:
+  - email
+  - card
+  notes: 只有组织所有者能在数据共享设置页开启；页面显示“You're eligible for free daily usage on traffic shared with OpenAI”才有资格，开启后显示“You’re enrolled for complimentary daily tokens”。账户余额须为正才能使用
+quotas:
+- unit: tokens
+  amount: 250000
+  period: day
+  reset: 00:00 UTC
+  scope: org
+  models: 大模型组（gpt-6.1-sol、gpt-6-sol、gpt-5.5、gpt-5.4、gpt-5.2、gpt-5.1、gpt-5、gpt-4.1、gpt-4o、o3 等），组内共用
+  condition: 符合资格并开启数据共享的组织；只算共享给 OpenAI 的流量；Build 档 25 万，Launch 和 Grow 档 100 万
+  note: 单次请求若使当天累计超过上限，整次请求按原价计费；不含微调模型、微调训练、评测和工具调用
+  evidence: https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai
+  quote: Eligible Build organizations receive up to 250,000 tokens for the first group and 2.5 million for the second.
+- unit: tokens
+  amount: 2500000
+  period: day
+  reset: 00:00 UTC
+  scope: org
+  models: 小模型组（gpt-5.6-terra、gpt-5.6-luna、gpt-5.4-mini、gpt-5.4-nano、gpt-5-mini、gpt-5-nano、gpt-4.1-mini、gpt-4.1-nano、gpt-4o-mini、o4-mini、codex-mini-latest 等），组内共用
+  condition: 符合资格并开启数据共享的组织；只算共享给 OpenAI 的流量；Build 档 250 万，Launch 和 Grow 档 1000 万
+  note: 单次请求若使当天累计超过上限，整次请求按原价计费；不含微调模型、微调训练、评测和工具调用
+  evidence: https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai
+  quote: Eligible Launch and Grow organizations receive up to 1 million tokens for the first group and 10 million for the second.
+overage: auto_paid
+onboarding:
+  level: L2
+  key_page: https://platform.openai.com/api-keys
+terms:
+- point: 免费 Token 只给共享给 OpenAI 的流量，开启后这些请求的输入和输出会提供给 OpenAI
+  url: https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai
+- point: 账户余额须为正才能使用模型和免费 Token
+  url: https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai
+- point: 不是所有组织都有资格；OpenAI 终止该计划前会提前 30 天通知
+  url: https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai
+tags:
+- 每日赠送
+sources:
+- https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai
+en:
+  summary: OpenAI API data sharing program. Eligible organizations that turn on sharing traffic with OpenAI get free daily tokens on listed models, reset at 00:00 UTC. The account balance must be positive (a top-up is needed), shared prompts and completions go to OpenAI, and usage beyond the limit is charged at normal rates.
+  signup_notes: Only organization owners can turn it on in the data sharing settings; you qualify only if the page shows "You're eligible for free daily usage on traffic shared with OpenAI", and after enabling it shows "You're enrolled for complimentary daily tokens". A positive account balance is required
+  tags:
+  - Daily credits
+  quotas:
+  - models: Large model group (gpt-6.1-sol, gpt-6-sol, gpt-5.5, gpt-5.4, gpt-5.2, gpt-5.1, gpt-5, gpt-4.1, gpt-4o, o3 and others), shared within the group
+    condition: Eligible organizations with data sharing on; only traffic shared with OpenAI counts; 250K for Build, 1M for Launch and Grow
+    note: A request that takes the day's total past the limit is billed in full; fine-tuned models, fine-tuning training, evals and tool use are not included
+  - models: Small model group (gpt-5.6-terra, gpt-5.6-luna, gpt-5.4-mini, gpt-5.4-nano, gpt-5-mini, gpt-5-nano, gpt-4.1-mini, gpt-4.1-nano, gpt-4o-mini, o4-mini, codex-mini-latest and others), shared within the group
+    condition: Eligible organizations with data sharing on; only traffic shared with OpenAI counts; 2.5M for Build, 10M for Launch and Grow
+    note: A request that takes the day's total past the limit is billed in full; fine-tuned models, fine-tuning training, evals and tool use are not included
+  terms:
+  - Free tokens only apply to traffic shared with OpenAI; inputs and outputs of those requests are provided to OpenAI
+  - A positive account balance is required to use the models and the free tokens
+  - Not every organization is eligible; OpenAI gives 30 days notice before ending the program
