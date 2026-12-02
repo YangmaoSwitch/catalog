@@ -3,9 +3,9 @@ name: Morph (MorphLLM)
 homepage: https://www.morphllm.com
 region: global
 api_usable: true
-status: unconfirmed
-last_verified: '2026-11-30'
-summary: 面向编程智能体的推理平台，按量付费；价格页写有每月 200 次免费请求，但没有说明适用的模型和计划。
+status: verified
+last_verified: '2026-12-02'
+summary: 面向编程智能体的推理平台，按量付费；免费档每月 200 次请求，可用于 Fast Apply、WarpGrep 和 Compact 三类接口，对话模型不在其内。
 api:
   protocol:
   - openai
@@ -23,10 +23,11 @@ quotas:
   amount: 200
   period: month
   scope: account
-  note: 价格页在 Ultra 订阅卡片下方列出“200 req free every month”，页面未说明它属于哪个计划、适用哪些模型、何时重置，官方文档中也未找到对应说明；免费部分用完后的计费方式未公布。
-  evidence: https://www.morphllm.com/pricing
-  quote: 200 reqfree every month
-overage: unknown
+  models: Fast Apply、WarpGrep、Compact
+  note: 价格页 FAQ 写明对 Fast Apply、WarpGrep、Compact 的每次 API 调用计 1 次，用完后按 token 单价或订阅额度计费；订阅表另列 Free 计划每月 25 万 credits（1 credit 约 0.00001 美元），两者关系未写明。价格页网页版常对程序返回 429，证据改用同一页的 Markdown 版。
+  evidence: https://www.morphllm.com/pricing.md
+  quote: Each API call to Fast Apply, WarpGrep, or Compact counts as one request against the free-tier 200/mo cap.
+overage: auto_paid
 onboarding:
   level: L2
   key_page: https://www.morphllm.com/dashboard/api-keys
@@ -41,18 +42,20 @@ tags:
 - 每月赠送
 sources:
 - https://www.morphllm.com/pricing
+- https://www.morphllm.com/pricing.md
 - https://docs.morphllm.com
 - https://docs.morphllm.com/llms.txt
 - https://docs.morphllm.com/general-inference
 - https://docs.morphllm.com/ultra-plan
 - https://www.morphllm.com/privacy/tos
 en:
-  summary: Inference platform for coding agents, pay as you go; the pricing page lists 200 free requests every month but does not say which models or plan they apply to.
+  summary: Inference platform for coding agents, pay as you go. The free tier gives 200 requests a month for the Fast Apply, WarpGrep and Compact endpoints; chat models are not included.
   signup_notes: Sign up with email or phone on the sign-in page; pay-as-you-go top-ups start at $10, and the first top-up adds $5 (requires paying first, so not a free allowance).
   tags:
   - Monthly credits
   quotas:
-  - note: The pricing page lists "200 req free every month" below the Ultra subscription card, without saying which plan or models it covers or when it resets; no matching statement was found in the docs. Billing after the free part is used up is not stated.
+  - models: Fast Apply, WarpGrep, Compact
+    note: The pricing FAQ says each API call to Fast Apply, WarpGrep or Compact counts as one request; after that, per-token or plan-credit pricing applies. The plan table also lists a Free plan with 250K credits a month (1 credit is about $0.00001); how the two relate is not stated. The HTML pricing page often answers 429 to programs, so the evidence is the Markdown version of the same page.
   terms:
   - Inputs and outputs are not used to train models; content on free and paid tiers is kept at most 30 days
   - Rate limits can be changed at any time without individual notice
