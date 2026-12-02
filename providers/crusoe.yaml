@@ -21,6 +21,7 @@ api:
   - qwen/Qwen3.8-27B
   - zai-org/GLM-5.3
   - zai-org/GLM-5.3-Flash
+  - zai-org/GLM-5.4
 signup:
   url: https://console.crusoecloud.com/request-foundry
   requires:
