@@ -21,7 +21,6 @@ api:
   - stealth/glyph-cluster
   - nvidia/nemotron-3.5-lightning-free
   - deepseek/deepseek-v4-flash-0731free
-  - recursive/flint-v1.0
   - reflection/beam-contributor
   - auto:free
   free_model_rule: 平台按模型授予免费额度，/v1/models 中以 :free 结尾的条目为免费；给付费模型自行加 :free 不会变免费
