@@ -14,6 +14,7 @@ api:
   quota_models:
   - mistralai/mistral-large-4-1t-a52b
   - poolside/laguna-xs-2.1
+  - thinkingmachines/inkling-2-small
   - nvidia/nemotron-3.5-bolt-e4b
   - nvidia/nemotron-3.5-lightning-30b-a3b
   - stepfun-ai/step-5-preview
