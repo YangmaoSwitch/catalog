@@ -4,8 +4,8 @@ homepage: https://hanzo.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-02'
-summary: 美国 Hanzo AI 的模型平台，免费计划无需信用卡，每天有一份可用于 enso-auto 路由模型和 Kai 决策接口的免费额度；官方原写每天各 50 次，该文档页已 404，现页面不再公布具体次数。
+last_verified: '2026-12-03'
+summary: 美国 Hanzo AI 的模型平台，免费计划无需信用卡，每天有一份免费额度，可用于 Enso Free、Zen Free 免费模型（官方示例模型 ID 为 zen-free）和 Kai 决策接口；官方不公布具体次数。
 api:
   protocol:
   - openai
@@ -15,7 +15,7 @@ api:
   models_url: https://api.hanzo.ai/v1/models
   models_access: paid
   free_models:
-  - enso-auto
+  - zen-free
 signup:
   url: https://platform.hanzo.ai/signup
   requires:
@@ -27,11 +27,11 @@ quotas:
   amount: null
   period: day
   scope: account
-  models: enso-auto
+  models: Enso Free、Zen Free（官方 /agents 页示例模型 ID 为 zen-free）
   condition: 个人账号的免费计划
-  note: 原文档写每天 50 次，该页（docs.hanzo.ai/docs/agents.md）2026-12-01 起 404，现价格页只写“每日额度”、不公布次数，故不填数字。用完返回 429，到窗口重置为止；GET /v1/billing/tier 可查剩余。
-  evidence: https://hanzo.ai/pricing
-  quote: Enso Auto on the Free plan, on a daily pool.
+  note: 官方页面只写每日额度、不公布次数，故不填数字。用完返回 429，到窗口重置为止；GET /v1/billing/tier 可查剩余。2026-12-03 起官方示例由 enso-auto 改为 zen-free，模型列表中 enso-auto 已标为非免费；价格页结构化数据写的是 Enso Free 和 Zen Free。
+  evidence: https://hanzo.ai/agents
+  quote: A person on the Free plan gets free model requests and Kai decisions; the request after the allowance answers 429 until its window resets.
 - unit: requests
   amount: null
   period: day
@@ -40,7 +40,7 @@ quotas:
   condition: 个人账号的免费计划
   evidence: https://hanzo.ai/pricing
   quote: Daily allowance across free models and Kai
-  note: 原文档写每天 50 次，该页已 404，现页面不公布次数。
+  note: 官方页面不公布次数。
 overage: blocked
 expires: null
 onboarding:
@@ -73,18 +73,18 @@ sources:
 - https://api.hanzo.ai/v1/billing/plans
 - https://hanzo.ai/terms
 en:
-  summary: Model platform from Hanzo AI in the US. The free plan needs no card and gives a daily allowance for the enso-auto router model and the Kai decision endpoint. The docs used to say 50 of each a day; that page is now 404 and the current pages give no number.
+  summary: Model platform from Hanzo AI in the US. The free plan needs no card and gives a daily allowance for the Enso Free and Zen Free models (the official example model ID is zen-free) and the Kai decision endpoint; no number is published.
   signup_notes: Sign in with an email code, Google or GitHub, or register by signing with a wallet; neither sign-up nor creating a key needs a card.
   tags:
   - Always free
   - Daily credits
   quotas:
-  - models: enso-auto
+  - models: Enso Free, Zen Free (the official /agents page uses model ID zen-free)
     condition: Free plan of a personal account
-    note: The docs used to say 50 a day; that page (docs.hanzo.ai/docs/agents.md) has returned 404 since 2026-12-01, and the pricing page only says "daily pool" with no number, so none is given. Past the allowance you get 429 until the window resets; GET /v1/billing/tier shows what is left.
+    note: The official pages only say there is a daily allowance and give no number, so none is given. Past the allowance you get 429 until the window resets; GET /v1/billing/tier shows what is left. As of 2026-12-03 the official example uses zen-free instead of enso-auto, and the model list marks enso-auto as not free; the pricing page's structured data names Enso Free and Zen Free.
   - models: kai (the /v1/decisions endpoint, not chat)
     condition: Free plan of a personal account
-    note: The docs used to say 50 a day; that page is now 404 and the current pages give no number.
+    note: The official pages give no number.
   terms:
   - One person, one account; accounts must not be opened to get around a limit, suspension or price (section 2)
   - Passwords and API keys must not be shared, and nobody else may use your account (section 2)
