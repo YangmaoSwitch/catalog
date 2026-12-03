@@ -5,7 +5,7 @@ homepage: https://cloud.baidu.com/product-s/qianfan_home
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-02'
+last_verified: '2026-12-03'
 summary: 新用户注册并完成实名认证后送 20 元代金券，全平台可用，有效期一个月；首次开通千帆时另为 17 个指定预置模型各送 100 万 tokens，有效期 3 个月，仅抵扣在线推理；没有长期免费模型，其余按量付费。
 api:
   protocol:
