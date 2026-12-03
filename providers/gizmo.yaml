@@ -11,7 +11,7 @@ api:
   - openai
   base_url: https://api.gizmoplatforms.com/api/v1
   models_access: paid
-  free_model_rule: 模型列表中名称带 (free)、价格为 $0 / $0 的模型免费，例如 Nemotron 3.5 Lightning (free)、Nemotron 3 Ultra (free)、Flint 1.1 (free)、LFM3-1.7B (free)、ERNIE-5.5-Flash-Preview (free)、Toolcall (free)；Particle-1 已改为收费。准确的模型 ID 需用 Key 调用 /api/v1/models 查看。
+  free_model_rule: 模型列表中名称带 (free)、价格为 $0 / $0 的模型免费，目前有 Nemotron 3.5 Lightning (free)、Nemotron 3 Ultra (free)、Flint 1.1 (free)、LFM3-1.7B (free)、ERNIE-5.5-Flash-Preview (free)、Particle-1 (free)（与收费版 Particle-1 并列）；Toolcall (free) 已不在模型列表中。准确的模型 ID 需用 Key 调用 /api/v1/models 查看。
 signup:
   url: https://gizmoplatforms.com/signup
   requires: []
@@ -59,7 +59,7 @@ sources:
 en:
   summary: Model aggregator API; free accounts need no credit card and can call a few models marked free, with a monthly free-model request quota whose size is not published; other models are pay as you go.
   signup_notes: The sign-up page says it is free to start with no card needed; paid models require a card and credits.
-  free_model_rule: Models whose names end in (free) and are priced $0 / $0 are free, e.g. Nemotron 3.5 Lightning (free), Nemotron 3 Ultra (free), Flint 1.1 (free), LFM3-1.7B (free), ERNIE-5.5-Flash-Preview (free), Toolcall (free); Particle-1 is now paid. Exact model IDs are listed by /api/v1/models with a key.
+  free_model_rule: Models whose names end in (free) and are priced $0 / $0 are free; currently Nemotron 3.5 Lightning (free), Nemotron 3 Ultra (free), Flint 1.1 (free), LFM3-1.7B (free), ERNIE-5.5-Flash-Preview (free) and Particle-1 (free) (listed alongside the paid Particle-1); Toolcall (free) is no longer in the model list. Exact model IDs are listed by /api/v1/models with a key.
   tags:
   - Aggregator
   - Free model
