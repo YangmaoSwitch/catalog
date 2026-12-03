@@ -4,7 +4,7 @@ homepage: https://www.meganova.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-02'
+last_verified: '2026-12-03'
 summary: 以角色扮演模型见长的推理平台，免费注册的 Tier 1 账号每天可免费调用 Manta Mini、Manta Flash、Mistral Small 等 8 个文本模型各 50 次，UTC 零点重置，无需信用卡；另有 Artemis 和 Skyfall 两个新模型限时免费预览至 2026-12-02，需 Tier 2 及以上。
 api:
   protocol:
@@ -66,6 +66,9 @@ quotas:
   note: 预览期至 2026-12-02（UTC），之后恢复按量付费；两个模型均为 64K 上下文
   evidence: https://blog.meganova.ai/a-thanksgiving-writing-prompt-for-free-artemis-and-skyfall-models/
   quote: Tier 2 accounts get 50 free requests a day during the preview.
+  ended: '2026-12-03'
+  ended_quote: The free preview for both models ends on December 2, 2026 (UTC).
+  ended_evidence: https://blog.meganova.ai/free-quota-reminder-artemis-31b-v1-2-skyfall-31b-v4-2-preview/
 overage: blocked
 expires: null
 onboarding:
