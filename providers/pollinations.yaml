@@ -47,6 +47,9 @@ quotas:
   note: 模型目录标为 Free，不扣余额，限速 8 RPM；Alpha 隐身测试模型，不提供零数据保留，提示词和回复可能被保留并用于训练；未公布截止日期；2026-12-02 复查时状态为 Degraded（24 小时成功率约 88.6%），默认模型目录会隐藏 Down 状态的模型
   evidence: https://enter.pollinations.ai/models?q=glyph
   quote: 8 requests per minute
+  ended: '2026-12-03'
+  ended_quote: No official models match “glyph”.
+  ended_evidence: https://enter.pollinations.ai/models?q=glyph
 overage: blocked
 expires: null
 onboarding:
