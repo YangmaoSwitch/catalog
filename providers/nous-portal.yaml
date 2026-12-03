@@ -15,7 +15,6 @@ api:
   free_pattern: :free$
   free_models:
   - stepfun/step-3.7-flash:free
-  - upstage/solar-mini4:free
   free_model_rule: 模型 ID 以 :free 结尾；免费模型名单随时调整
 signup:
   url: https://portal.nousresearch.com/login
