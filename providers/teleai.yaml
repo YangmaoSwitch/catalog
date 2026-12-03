@@ -5,8 +5,9 @@ homepage: https://www.teleai.com.cn
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-02'
-summary: 中国电信天翼AI的星辰MaaS平台，提供自研星辰大模型（Xing4.1-Preview 等）的 OpenAI 兼容接口。官网首页写“10亿 Tokens 免费领”，领券页需登录，适用模型、有效期和领取次数公开页面未写明。
+last_verified: '2026-12-03'
+summary: 中国电信天翼AI的星辰MaaS平台，提供自研星辰大模型（Xing4.1-Preview 等）的 OpenAI 兼容接口。2026.11.27–12.15 活动期间每个主账号可领一张 Xing4.1-Preview 10亿 Tokens 资源包券，领券后 10 日内在开通管理用券 0 元购买资源包；其余模型按量付费。
+ends: '2026-12-15'
 api:
   protocol:
   - openai
@@ -16,6 +17,8 @@ api:
   - Xing4.1-Preview
   - Xing4.0-29B-A4B
   - TeleChat3-438B-A24B
+  quota_models:
+  - Xing4.1-Preview
 signup:
   url: https://console.teleai.com.cn/model-service-web/coupon
   requires:
@@ -27,10 +30,12 @@ quotas:
   amount: 1000000000
   period: one-time
   scope: account
-  condition: 在领券页领取，限时活动
-  note: 官网首页活动入口写“10亿 Tokens 免费领”，领券页需登录后查看；适用模型、有效期、截止日期和领取次数公开页面未写明，以领券页为准
-  evidence: https://www.teleai.com.cn/
-  quote: 10亿 Tokens 免费领
+  models: Xing4.1-Preview
+  condition: 活动时间 2026.11.27 00:00—2026.12.15 23:59 内在领券页领取；每个账号限领一次，仅主账号可领；领券后在开通管理购买价值999元的10亿Tokens资源包，用券核销后0元购买
+  expires_days: 10
+  note: 领取后需在10日内完成核销，逾期失效。官网首页活动入口写“10亿 Tokens 免费领”
+  evidence: https://console.teleai.com.cn/model-service-web/coupon
+  quote: 本券为Xing4.1-Preview 10亿Tokens资源包核销券，领取后发放至平台账号，需在10日内完成核销，逾期失效。
 overage: unknown
 onboarding:
   level: L2
@@ -46,12 +51,13 @@ sources:
 - https://www.teleai.com.cn/doc/gWIMlX7SG3URnprakWGF/zBu7z5IBYuEJwcDsFB8g
 - https://www.teleai.com.cn/doc/cQo5DXMRNoHECdaPasOv/hjQ3zhABy0YZFlT3o42b
 en:
-  summary: China Telecom TeleAI's Xingchen MaaS platform, with an OpenAI-compatible API for its own Xingchen models (Xing4.1-Preview and others). The homepage says "1 billion tokens free"; the coupon page needs a login, and the public pages do not state the models, validity or claim limit.
+  summary: China Telecom TeleAI's Xingchen MaaS platform, with an OpenAI-compatible API for its own Xingchen models (Xing4.1-Preview and others). From 2026-11-27 to 2026-12-15 each main account can claim one voucher for a 1-billion-token Xing4.1-Preview pack, which must be redeemed within 10 days to buy the pack for 0 yuan; other models are pay-as-you-go.
   signup_notes: Complete identity verification under Activation management, subscribe to a model and claim the free quota or enable pay-as-you-go, then create an application on the API Key page to get a key
   tags:
   - Limited-time free
   quotas:
-  - condition: Claimed on the coupon page; limited-time promotion
-    note: The homepage promotion says "10亿 Tokens 免费领" (1 billion tokens free); the coupon page needs a login. Models, validity, end date and claim limit are not stated on public pages; the coupon page applies
+  - models: Xing4.1-Preview
+    condition: Claim on the coupon page during 2026-11-27 00:00 to 2026-12-15 23:59; one per account, main accounts only; then buy the 1-billion-token pack (list price 999 yuan) under Activation management and redeem the voucher to pay 0 yuan
+    note: The voucher must be redeemed within 10 days of claiming or it expires. The homepage promotion says "10亿 Tokens 免费领" (1 billion tokens free)
   terms:
   - The steps are identity verification, subscribing to a model (claim the free quota or enable pay-as-you-go), creating an application, then calling the API
