@@ -1,0 +1,93 @@
+id: kado
+name: Kado
+homepage: https://kado.so/
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-04'
+summary: 靠广告支撑的 OpenAI 兼容网关，Managed Free 档长期免费（无付费档），每个终端用户每 UTC 日最多 1,000 次请求，超过 200 次后转到 Overflow 模型；回复中可能插入赞助商优惠信息。
+api:
+  protocol:
+  - openai
+  base_url: https://api.kado.so/v1
+  models_url: https://api.kado.so/v1/models
+  models_access: free
+  free_models:
+  - kado
+  - kado-overflow
+  free_model_rule: kado 对应 DeepSeek-V4.1-Flash-1017，kado-overflow 对应 DeepSeek-V4-Flash，均部署在 Microsoft Azure；每个请求必须带 safety_identifier（终端用户匿名 ID）。
+signup:
+  url: https://kado.so/sign-up
+  requires:
+  - google
+  - github
+  notes: 邮箱密码注册暂时关闭，只能用 Google 或 GitHub 登录；注册后在 Dashboard → API Keys 创建 Managed Free 密钥。
+quotas:
+- unit: requests
+  amount: 1000
+  period: day
+  reset: 00:00 UTC
+  scope: account
+  models: kado、kado-overflow 合计
+  note: 按每个 safety_identifier（终端用户）计算，另有每日 2M 有效 token 上限，先到为准；超出返回 429，到 UTC 零点恢复。工作区层面另有每日熔断限制，数值未公布。
+  evidence: https://kado.so/docs/products/llm
+  quote: 1,000 requests or 2M effective tokens / UTC day
+- unit: requests
+  amount: 200
+  period: day
+  reset: 00:00 UTC
+  scope: account
+  models: kado
+  note: 软上限，按每个终端用户计算（或 400k 有效 token）；超过后请求自动转到 kado-overflow，不会停止服务。
+  evidence: https://kado.so/docs/products/llm
+  quote: 200 requests or 400k effective tokens / UTC day
+- unit: requests
+  amount: 60
+  period: minute
+  scope: account
+  note: 按每个终端用户计算；另限同时进行 5 个请求，超出返回 429。
+  evidence: https://kado.so/docs/products/llm
+  quote: 60 requests / min
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+terms:
+- point: 免费推理靠广告支撑，用户进行商品比较等商业类提问时，赞助商优惠会被插入模型上下文
+  url: https://kado.so/docs/products/llm
+- point: 不得绕过限速、熔断或安全控制，不得在 safety_identifier 中发送邮箱、手机号等个人信息
+  url: https://kado.so/legal/terms
+- point: 官方称不出售用户数据、不用对话训练模型
+  url: https://kado.so/llms-full.txt
+- point: 不适合编程代理、离线批处理和大型企业内部用途
+  url: https://kado.so/llms-full.txt
+tags:
+- 永久免费
+- 免费模型
+- 每日赠送
+sources:
+- https://kado.so/
+- https://kado.so/docs/products/llm
+- https://kado.so/llms-full.txt
+- https://kado.so/legal/terms
+- https://kado.so/sign-up
+- https://api.kado.so/v1/models
+en:
+  summary: Ad-supported OpenAI-compatible gateway; the Managed Free tier is permanently free (there is no paid tier), up to 1,000 requests per end user per UTC day, routed to the Overflow model after 200; sponsor offers may be injected into replies.
+  free_model_rule: kado maps to DeepSeek-V4.1-Flash-1017 and kado-overflow to DeepSeek-V4-Flash, both hosted on Microsoft Azure; every request must include a safety_identifier (pseudonymous end-user ID).
+  signup_notes: Email/password sign-up is temporarily disabled; sign in with Google or GitHub, then create a Managed Free key under Dashboard → API Keys.
+  tags:
+  - Permanently free
+  - Free model
+  - Daily credits
+  quotas:
+  - models: kado and kado-overflow combined
+    note: Counted per safety_identifier (end user), also capped at 2M effective tokens per day, whichever comes first; returns 429 until UTC midnight. Workspace-level daily circuit breakers also apply; values not published.
+  - models: kado
+    note: Soft limit per end user (or 400k effective tokens); beyond it requests are routed to kado-overflow instead of being blocked.
+  - note: Per end user; also 5 concurrent requests, 429 when exceeded.
+  terms:
+  - Free inference is ad-funded; on commercial queries such as product comparisons, sponsor offers are injected into model context
+  - Do not circumvent rate limits, circuit breakers or security controls, and do not send PII such as emails or phone numbers in safety_identifier
+  - Kado states it does not sell user data or train on conversations
+  - Not designed for coding agents, offline batch jobs or large enterprise internal workloads
