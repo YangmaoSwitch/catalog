@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-04'
-summary: 按次付费的模型网关，官方标为免费的 8 个聊天模型无需钱包、无需注册即可调用，按 IP 限速每分钟 30 次、每小时 300 次；其余模型需用 USDC 或账户余额付费。
+summary: 按次付费的模型网关，官方标为免费的 9 个聊天模型无需钱包、无需注册即可调用，按 IP 限速每分钟 30 次、每小时 300 次；其余模型需用 USDC 或账户余额付费。
 api:
   protocol:
   - openai
@@ -15,13 +15,14 @@ api:
   models_access: paid
   free_models:
   - nvidia/minimax-m3.1-flash
-  - nvidia/muse-glimmer-30b
   - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
   - nvidia/nemotron-3-ultra-550b
   - nvidia/nemotron-3.5-bolt
   - nvidia/nemotron-3.5-lightning
   - nvidia/nemotron-3-super-120b
   - poolside/laguna-xs-2.1
+  - stepfun/step-5-preview
+  - thinkingmachines/inkling-2-small
   free_model_rule: /v1/models 中 billing_mode 为 free 的模型免费，无需付款头。
 signup:
   url: https://blockrun.ai
@@ -69,7 +70,7 @@ sources:
 - https://user.blockrun.ai/dashboard/keys
 - https://blockrun.ai/terms
 en:
-  summary: Pay-per-call model gateway; the 8 chat models marked free can be called with no wallet and no sign-up, rate-limited per IP to 30 requests per minute and 300 per hour; other models are paid in USDC or from an account balance.
+  summary: Pay-per-call model gateway; the 9 chat models marked free can be called with no wallet and no sign-up, rate-limited per IP to 30 requests per minute and 300 per hour; other models are paid in USDC or from an account balance.
   signup_notes: Free models need no wallet, payment header or sign-up; paid models are paid per call from a USDC wallet, or with an API key from user.blockrun.ai (Google sign-in) and a topped-up balance.
   free_model_rule: Models listed in /v1/models with billing_mode free are free and need no payment header.
   tags:
