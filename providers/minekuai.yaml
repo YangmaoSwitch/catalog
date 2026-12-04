@@ -5,7 +5,7 @@ homepage: https://minekuai.cn
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-03'
+last_verified: '2026-12-04'
 summary: 麦块云本地部署的 DeepSeek V4.1 Flash 1017 在公开模型列表中标价为 0；注册即为 Lite 免费档，调用消耗免费额度，额度来自每日签到鱼币兑换及邀请、新手任务，用尽后调用被拒绝。原不限量通道已取消，具体额度官方未公布。
 api:
   protocol:
@@ -54,6 +54,11 @@ overage: blocked
 onboarding:
   level: L1
   key_page: https://minekuai.cn
+terms:
+- point: 不得批量注册小号领取免费额度、签到和邀请奖励，被封禁后不得换号继续使用
+  url: https://minekuai.cn/llm
+- point: 不得用多个账号、多把密钥规避限速和额度，不得刷量或持续高频调用占用共享算力
+  url: https://minekuai.cn/llm
 tags:
 - 免费模型
 - 每日赠送
@@ -73,3 +78,6 @@ en:
   - models: DeepSeek V4.1 Flash 1017
     condition: Inviting friends and completing newbie tasks
     note: Permanent allowance; amount not published
+  terms:
+  - Mass-registering accounts to collect free allowance, check-in or invite rewards is prohibited; banned users may not continue on new accounts
+  - Using multiple accounts or keys to get around rate limits and allowances, inflating usage, or sustained high-frequency calls that tie up shared capacity are prohibited
