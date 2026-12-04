@@ -4,7 +4,7 @@ homepage: https://hanzo.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-03'
+last_verified: '2026-12-04'
 summary: 美国 Hanzo AI 的模型平台，免费计划无需信用卡，每天有一份免费额度，可用于 Enso Free、Zen Free 免费模型（官方示例模型 ID 为 zen-free）和 Kai 决策接口；官方不公布具体次数。
 api:
   protocol:
