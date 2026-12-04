@@ -7,7 +7,7 @@ api_usable: true
 status: verified
 last_verified: '2026-12-04'
 ends: '2026-12-31'
-summary: 活动期间（2026-09-07 至 2026-12-31）首次开通万擎并完成实名认证的用户获赠 ¥20 代金券，可用于在线推理和 API 调用，30 天内有效；平台本身按量付费，没有长期免费额度。
+summary: 活动期间（2026-09-07 至 2026-12-31）首次开通万擎并完成实名认证的用户获赠 ¥20 代金券，可用于在线推理和 API 调用，30 天内有效；新个人用户首次充值另获等额代金券（最高 ¥5,000，需先付费）；平台本身按量付费，没有长期免费额度。
 api:
   protocol:
   - openai
@@ -32,6 +32,17 @@ quotas:
   note: 自发放之日起 30 个自然日有效，逾期作废；活动时间 2026-09-07 至 2026-12-31；2026-08-06 至 09-06 开通的用户也视为新户
   evidence: https://www.streamlake.com/marketing/wanqing-privilege
   quote: 资格确认后，¥20 代金券将自动发放至账户内，无需手动领取。
+- unit: cny
+  amount: null
+  period: one-time
+  scope: account
+  new_users: true
+  expires_days: 180
+  condition: 开通万擎并完成首次充值的新个人用户；须先付费充值，资格期内仅 1 次，限个人用户
+  models: 万擎模型调用（赠送代金券）
+  note: 首充等额赠送代金券，单笔充值 ¥1–¥5,000，最高赠送 ¥5,000；赠送额等于实际充值金额，不是免费额度；代金券 180 天有效、调用时优先消耗；使用赠送代金券后本次充值不支持退款；活动时间 2026-09-07 至 2026-12-31
+  evidence: https://www.streamlake.com/marketing/wanqing-privilege
+  quote: 首次充值等额赠送，最高赠送 ¥5,000
 overage: unknown
 onboarding:
   level: L3
@@ -55,7 +66,7 @@ sources:
 - https://www.streamlake.com/document/WANQING/mdsosw46egl9m9lfbg
 - https://www.streamlake.com/document/POL/16u3z8
 en:
-  summary: During the campaign (2026-09-07 to 2026-12-31), users who activate Vanchin for the first time and pass identity verification get a ¥20 voucher for online inference and API calls, valid for 30 days; otherwise the platform is pay-as-you-go with no ongoing free quota.
+  summary: During the campaign (2026-09-07 to 2026-12-31), users who activate Vanchin for the first time and pass identity verification get a ¥20 voucher for online inference and API calls, valid for 30 days; new individual users also get a matching voucher on their first top-up (up to ¥5,000, payment required); otherwise the platform is pay-as-you-go with no ongoing free quota.
   signup_notes: Sign up with a mainland China (+86) phone number; the voucher requires identity verification and activating Vanchin; you must create an inference endpoint in the console before calling the API
   free_model_rule: No free models; the model field must be an inference endpoint ID created in the console (like ep-xxx), not a generic model name
   tags:
@@ -65,6 +76,9 @@ en:
   - models: Online inference (model playground and API calls)
     condition: First-time Vanchin activation during the campaign with identity verification; one voucher per verified identity
     note: Valid for 30 calendar days from issue, then void; campaign runs 2026-09-07 to 2026-12-31; users who activated between 2026-08-06 and 09-06 also count as new
+  - models: Vanchin model calls (bonus voucher)
+    condition: New individual users who activate Vanchin and make their first top-up; payment required, once per eligibility period, individuals only
+    note: The first top-up is matched with an equal voucher, single top-up ¥1–¥5,000, bonus capped at ¥5,000; the bonus equals what you pay, so it is not free credit on its own; voucher valid 180 days and used first; once the bonus is used the top-up cannot be refunded; campaign runs 2026-09-07 to 2026-12-31
   terms:
   - One verified identity counts as one account and can claim once; bulk sign-ups or fake verification lose eligibility and the benefits are taken back
   - No frequent or bulk registration; accounts may not be given, lent, rented, transferred or sold to others
