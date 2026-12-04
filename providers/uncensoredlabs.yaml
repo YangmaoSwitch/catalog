@@ -1,0 +1,65 @@
+id: uncensoredlabs
+name: UncensoredLabs
+homepage: https://uncensoredlabs.dev/
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-04'
+summary: 托管 DeepSeek、GLM、Kimi、MiniMax 原版及 abliterated（去拒答）版本的预付费 API，新账号一次性赠送 0.10 美元用量额度，用完需用加密货币充值。
+api:
+  protocol:
+  - openai
+  base_url: https://uncensoredlabs.dev/v1
+  models_url: https://uncensoredlabs.dev/v1/models
+  models_access: quota
+signup:
+  url: https://uncensoredlabs.dev/signup
+  requires: []
+  notes: 可用邮箱注册，也可生成匿名 16 位账号密钥注册；充值仅支持加密货币（经 OxaPay）。
+quotas:
+- unit: usd
+  amount: 0.1
+  period: one-time
+  scope: account
+  new_users: true
+  models: 全部模型，按正常单价扣费
+  note: 赠送额度不可提现，不算作付费充值；正常模型价格和请求限制照常适用
+  evidence: https://uncensoredlabs.dev/terms
+  quote: New accounts receive a one-time $0.10 usage credit grant.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+terms:
+- point: 禁止绕过账号限制，未经授权不得转售访问权限
+  url: https://uncensoredlabs.dev/acceptable-use
+- point: 只能用于合法用途；违规或密钥泄露可能导致账号被暂停
+  url: https://uncensoredlabs.dev/acceptable-use
+- point: 官方称应用服务器不保存提示词和回复，也不用于训练；保留用量和计费元数据
+  url: https://uncensoredlabs.dev/
+- point: 请求失败或中断不一定免费，预留额度可能待对账后才结算
+  url: https://uncensoredlabs.dev/terms
+tags:
+- 新人赠送
+- 试用
+sources:
+- https://uncensoredlabs.dev/
+- https://uncensoredlabs.dev/pricing
+- https://uncensoredlabs.dev/docs
+- https://uncensoredlabs.dev/docs/billing
+- https://uncensoredlabs.dev/terms
+- https://uncensoredlabs.dev/acceptable-use
+en:
+  summary: Prepaid API hosting standard and abliterated (refusal-removed) DeepSeek, GLM, Kimi and MiniMax models; new accounts get a one-time $0.10 usage credit, after which crypto top-ups are needed.
+  signup_notes: Sign up with email or generate an anonymous 16-digit account key; top-ups are crypto only (via OxaPay).
+  tags:
+  - New-user credit
+  - Trial
+  quotas:
+  - models: All models, charged at normal prices
+    note: Promotional credit has no cash value and does not count as a paid deposit; normal model prices and request limits apply
+  terms:
+  - Do not bypass account limits or resell access without authorization
+  - Lawful use only; accounts may be suspended for abuse or compromised keys
+  - The operator says application servers do not store prompts or responses or use them for training; usage and billing metadata are kept
+  - Failed or interrupted requests are not necessarily free; reserved credit may stay held until reconciliation
