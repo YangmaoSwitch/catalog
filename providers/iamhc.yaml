@@ -6,13 +6,13 @@ region: cn
 api_usable: true
 status: unconfirmed
 last_verified: '2026-12-04'
-summary: 新疆幻城网安科技运营的 API 中转站（New API 站），用户协议写明每天给注册用户一定免费调用额度，具体数额未公布；另可通过小程序答题领兑换码换余额；2026-12-01 公告 step-5 正式版限时对用户免费；付费 SVIP 有更多模型和更高速率。
+summary: 新疆幻城网安科技运营的 API 中转站（New API 站），用户协议写明每天给注册用户一定免费调用额度，具体数额未公布；另可通过小程序答题领兑换码换余额；2026-12-01 公告 step-5 正式版、2026-12-03 公告 MiniMax M4 限时对免费用户开放；付费 SVIP 有更多模型和更高速率。
 api:
   protocol:
   - openai
   base_url: https://api.hcnsec.cn/v1
   models_access: quota
-  free_model_rule: 2026-12-01 公告：step-5 正式版（原内测模型 HungerG）限时免费，结束时间未公布；准确模型 ID 以登录后模型广场为准。
+  free_model_rule: 2026-12-01 公告：step-5 正式版（原内测模型 HungerG）限时免费；2026-12-03 公告：MiniMax M4 免费用户限时可用，后期将只允许 SVIP 使用；结束时间均未公布，准确模型 ID 以登录后模型广场为准。
 signup:
   url: https://api.hcnsec.cn/sign-in
   requires:
@@ -45,6 +45,15 @@ quotas:
   quote: step-5正式版已上线，也就是之前内测模型HungerG限时免费用户可用，质量堪比glm-5.2
   condition: 限时免费，结束时间未公布
   note: 站内公告（2026-12-01）写明限时免费，未公布用量上限和截止日期；准确模型 ID 需登录模型广场查看。
+- unit: requests
+  amount: null
+  period: day
+  scope: account
+  models: MiniMax M4
+  evidence: https://api.hcnsec.cn/api/status
+  quote: MiniMax M4模型发布，免费用户限时可用
+  condition: 限时对免费用户开放，结束时间未公布
+  note: 站内公告（2026-12-03）写明免费用户限时可用、速度较慢、后期将只允许 SVIP 使用；未写明是否 0 元调用或用量上限，准确模型 ID 需登录模型广场查看。
 overage: blocked
 onboarding:
   level: L2
@@ -70,9 +79,9 @@ sources:
 - https://api.hcnsec.cn/api/privacy-policy
 - https://api.hcnsec.cn/api/about
 en:
-  summary: An API relay (New API site) run by Xinjiang Huancheng Wang'an Technology. Its user agreement says registered users get a certain free daily call allowance, amount not published; balance can also be earned by redeeming codes from a quiz mini-program. A 2026-12-01 announcement makes the official step-5 model free for a limited time. Paid SVIP gets more models and higher speed.
+  summary: An API relay (New API site) run by Xinjiang Huancheng Wang'an Technology. Its user agreement says registered users get a certain free daily call allowance, amount not published; balance can also be earned by redeeming codes from a quiz mini-program. Announcements of 2026-12-01 and 2026-12-03 open the official step-5 model and MiniMax M4 to free users for a limited time. Paid SVIP gets more models and higher speed.
   signup_notes: Email sign-up only for gmail.com, 163.com, 126.com, qq.com, icloud.com, yahoo.com, foxmail.com; the user agreement requires real-name verification by phone number. The old domain api.iamhc.cn moved to api.hcnsec.cn and redirects there.
-  free_model_rule: 'Announcement of 2026-12-01: the official step-5 release (formerly the internal test model HungerG) is free for a limited time, end date not given; check the exact model ID in the model square after logging in.'
+  free_model_rule: 'Announcement of 2026-12-01: the official step-5 release (formerly the internal test model HungerG) is free for a limited time. Announcement of 2026-12-03: MiniMax M4 is available to free users for a limited time and will later be SVIP-only. No end dates given; check exact model IDs in the model square after logging in.'
   tags:
   - Daily credits
   - Limited-time free
@@ -83,6 +92,9 @@ en:
   - models: step-5
     condition: Free for a limited time; end date not announced
     note: Site announcement (2026-12-01) says limited-time free; no usage cap or end date given. The exact model ID is only visible in the model square after logging in.
+  - models: MiniMax M4
+    condition: Open to free users for a limited time; end date not announced
+    note: Site announcement (2026-12-03) says free users can use it for a limited time, it is slow, and it will later be SVIP-only; it does not say whether calls cost zero balance or give a usage cap. The exact model ID is only visible in the model square after logging in.
   terms:
   - No scripts or tools to farm API calls or free allowance
   - API keys must not be transferred, rented, lent, shared or published
