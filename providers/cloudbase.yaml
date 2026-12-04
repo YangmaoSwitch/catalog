@@ -1,0 +1,74 @@
+id: cloudbase
+name: Tencent CloudBase
+name_zh: 腾讯云开发 CloudBase
+homepage: https://cloudbase.net
+region: cn
+api_usable: true
+status: verified
+last_verified: '2026-12-04'
+summary: 腾讯云的后端开发平台，每个账号可建 1 个免费体验版环境，每月 3,000 资源点（1000 点约 1 元），可抵扣部分内置大模型（混元等）的 Token 用量，与数据库、存储等其他资源共用。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://your-env-id.api.tcloudbasegateway.com/v1/ai/cloudbase
+  anthropic_base_url: https://your-env-id.api.tcloudbasegateway.com/v1/ai/cloudbase
+  models_access: quota
+  models:
+  - hy4-flash
+  - hy4
+  - deepseek-v4.1-flash
+signup:
+  url: https://tcb.cloud.tencent.com/dev
+  requires:
+  - cloud_account
+  notes: 需要腾讯云账号并创建云开发环境；Base URL 中的 your-env-id 要换成自己的环境 ID，API Key 在控制台“环境配置 → API Key”创建，模型需在“AI → 生文模型”中开启。免费体验版只能开通部分模型（混元等），范围以控制台为准。
+quotas:
+- unit: points
+  amount: 3000
+  period: month
+  scope: project
+  models: 免费体验版可开通的内置模型（混元等，以控制台为准）
+  condition: 每个账号 1 个免费体验版环境，需用兑换码创建；每次手动续期 6 个月
+  note: 资源点为整个环境共用，数据库、存储、云函数等也会消耗；1000 点约等于 1 元；各模型每 Token 消耗的资源点未在文档公布，以控制台为准；免费环境不支持资源包和按量付费；小程序发布后环境在上线第 15 天到期。
+  evidence: https://cloud.tencent.com/document/product/876/127357
+  quote: 额度：免费环境每月提供 3,000 点资源点，供功能体验。
+overage: blocked
+expires: null
+onboarding:
+  level: L3
+  key_page: https://tcb.cloud.tencent.com/dev#/env/apikey
+terms:
+- point: 每个账号只能有 1 个免费体验环境，原环境到期转付费或销毁后才能再建
+  url: https://cloud.tencent.com/document/product/876/127357
+- point: 发现环境资源使用异常或违规，平台会先行采取限制措施
+  url: https://cloud.tencent.com/document/product/876/127357
+- point: 因 API Key 泄露、未鉴权调用等产生的 Token 消耗仍从资源点扣减
+  url: https://cloud.tencent.com/document/product/876/127357
+- point: 小程序成长计划赠送的 Token 只能由小程序来源调用，Web、脚本或第三方系统直接调用不抵扣
+  url: https://docs.cloudbase.net/ai/ai-inspire-plan-guide.md
+tags:
+- 每月赠送
+- 试用
+sources:
+- https://cloudbase.net
+- https://cloud.tencent.com/document/product/876/127357
+- https://docs.cloudbase.net/ai/quickstart/ai-tools.md
+- https://docs.cloudbase.net/ai/model/openai-sdk-access.md
+- https://docs.cloudbase.net/ai/model/overview.md
+- https://docs.cloudbase.net/ai/ai-inspire-plan-guide.md
+en:
+  summary: Tencent Cloud's backend platform. Each account can create one free trial environment with 3,000 resource points per month (1,000 points ≈ ¥1), usable for tokens of some built-in models (Hunyuan etc.) and shared with database, storage and other resources.
+  signup_notes: Needs a Tencent Cloud account and a CloudBase environment; replace your-env-id in the Base URL with your own environment ID. Create the API key under Environment settings → API Key and enable models under AI → Text models. The free trial edition can enable only some models (Hunyuan etc.), as shown in the console.
+  tags:
+  - Monthly credits
+  - Trial
+  quotas:
+  - models: Built-in models available to the free trial edition (Hunyuan etc., see console)
+    condition: One free trial environment per account, created with a one-time code; renewed manually 6 months at a time
+    note: Points are shared by the whole environment, including database, storage and functions; 1,000 points ≈ ¥1; points per token are not published in the docs (see console); the free environment cannot buy packs or use pay-as-you-go; after a mini program is published the environment expires on day 15 after launch.
+  terms:
+  - One free trial environment per account; a new one only after the old one is converted to paid or destroyed
+  - The platform may restrict environments with abnormal resource use or violations
+  - Token use caused by leaked API keys or unauthenticated calls is still deducted from points
+  - Mini Program Growth Plan tokens only apply to calls from mini programs, not from web pages, scripts or third-party systems
