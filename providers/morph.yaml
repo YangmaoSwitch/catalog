@@ -4,7 +4,7 @@ homepage: https://www.morphllm.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-04'
+last_verified: '2026-12-05'
 summary: 面向编程智能体的推理平台，按量付费；免费档每月 200 次请求，可用于 Fast Apply、WarpGrep 和 Compact 三类接口，对话模型不在其内。
 api:
   protocol:
