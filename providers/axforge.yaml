@@ -4,7 +4,7 @@ homepage: https://axforge.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-04'
+last_verified: '2026-12-05'
 summary: 欧盟自建 GPU 的模型推理服务，新账号每 30 天赠送 300 万 token，需先验卡解锁（不扣费）。
 api:
   protocol:
@@ -17,6 +17,8 @@ api:
   - glm-5.3-flash
   - mimo-v2.6-flash
   - deepseek-v4.1-flash
+  - qwen4-35b-a3b
+  - inkling-2-mini
 signup:
   url: https://console.axforge.ai/keys
   requires:
