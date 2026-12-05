@@ -4,7 +4,7 @@ homepage: https://uncensoredlabs.dev/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-04'
+last_verified: '2026-12-05'
 summary: 托管 DeepSeek、GLM、Kimi、MiniMax 原版及 abliterated（去拒答）版本的预付费 API，新账号一次性赠送 0.10 美元用量额度，用完需用加密货币充值。
 api:
   protocol:
