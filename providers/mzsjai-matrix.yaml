@@ -5,7 +5,7 @@ homepage: https://matrix.mzsjai.com
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-04'
+last_verified: '2026-12-05'
 summary: 摩智视界的 Matrix 是模型 API 聚合平台，按量付费；完成实名认证后一次性发放奖励额度到钱包，通过邀请链接注册时邀请双方也有注册奖励，官方均未公布具体数额，免费套餐不含每月积分。
 api:
   protocol:
