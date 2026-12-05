@@ -4,8 +4,8 @@ homepage: https://vectoree.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-04'
-summary: 面向编程智能体的后端云，模型网关聚合多家模型；用官方 CLI 登录并关联项目后赠送 5 美元，余额用完需充值。
+last_verified: '2026-12-05'
+summary: 面向编程智能体的后端云，模型网关聚合多家模型；新人共送 5 美元，分三步到账（关联 Google 或 GitHub 1 美元、连接检查 2 美元、保存银行卡 2 美元），余额用完需充值。
 api:
   protocol:
   - openai
@@ -15,14 +15,14 @@ signup:
   url: https://vectoree.ai/dashboard/login
   requires:
   - email
-  notes: 可用邮箱或 Google 登录；赠送额度要在执行 npx @vectoree/cli login 和 link 关联项目后到账，项目 Key 以 sk-ve-v1- 开头
+  notes: 可用邮箱或 Google 登录；执行 npx @vectoree/cli login 和 link 关联项目，项目 Key 以 sk-ve-v1- 开头；最后 2 美元要先保存银行卡
 quotas:
 - unit: usd
   amount: 5
   period: one-time
   scope: org
-  condition: 用 CLI 登录并关联项目后
-  note: 进入组织钱包，按模型目录价格扣费；官方未写明有效期
+  condition: 用 CLI 登录并关联项目后，分三步领取：关联 Google 或 GitHub 得 1 美元，连接检查通过得 2 美元，保存银行卡得 2 美元
+  note: 2026-11-23（1.0.6）起由一次到账改为三步，总额仍为 5 美元，不存卡只能拿到 3 美元；进入组织钱包，按模型目录价格扣费；官方未写明有效期
   evidence: https://vectoree.ai/pricing
   quote: $5 welcome credit after CLI login + link
 overage: blocked
@@ -48,17 +48,18 @@ sources:
 - https://vectoree.ai/
 - https://vectoree.ai/pricing
 - https://docs.vectoree.ai/billing.md
+- https://docs.vectoree.ai/changelog.md
 - https://docs.vectoree.ai/faq.md
 - https://vectoree.ai/terms
 en:
-  summary: Backend cloud for coding agents whose model gateway aggregates models from several vendors; $5 is credited after you log in and link a project with the official CLI, and the wallet must be topped up once it runs out.
-  signup_notes: Sign in with email or Google; the credit arrives after running npx @vectoree/cli login and link to attach a project, and project keys start with sk-ve-v1-
+  summary: Backend cloud for coding agents whose model gateway aggregates models from several vendors; new users get $5 in three steps ($1 for linking Google or GitHub, $2 after a connection check, $2 after saving a card), and the wallet must be topped up once it runs out.
+  signup_notes: Sign in with email or Google; run npx @vectoree/cli login and link to attach a project, and project keys start with sk-ve-v1-; the last $2 requires saving a card
   tags:
   - New users
   - Aggregator
   quotas:
-  - condition: After logging in and linking a project with the CLI
-    note: Goes into the organization wallet and is deducted at catalog prices; no expiry is stated
+  - condition: After logging in and linking a project with the CLI, claimed in three steps ($1 for linking Google or GitHub, $2 after a connection check, $2 after saving a card)
+    note: Since 2026-11-23 (1.0.6) it is paid in three steps instead of one payout, still $5 in total, so without a saved card you get $3; goes into the organization wallet and is deducted at catalog prices; no expiry is stated
   terms:
   - Gateway calls return an insufficient-balance error when the wallet is empty, with no silent charge
   - Bypassing rate limits or security is prohibited and may lead to suspension (section 5)

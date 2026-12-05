@@ -5,8 +5,8 @@ homepage: https://www.scnet.cn/home/subject/maas/index.html
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-04'
-summary: 国家超算互联网（曙光智算运营）的模型服务，活动期间新注册用户可免费领 1000 万 GLM-5.3-Flash Tokens，到账后 30 天有效，每个账号限领 1 次，总量有限先到先得；赠送额度用完后自动扣现金余额。
+last_verified: '2026-12-05'
+summary: 国家超算互联网（曙光智算运营）的模型服务，活动期间新注册用户可在 MaaS 特惠专场免费领 1000 万 GLM-5.3-Flash Tokens，另可在 11.11 年终钜惠页通过客户端领 1 亿 Tokens，均到账后 30 天有效、每个账号限领 1 次、库存有限；赠送额度用完后自动扣现金余额。
 api:
   protocol:
   - openai
@@ -31,6 +31,17 @@ quotas:
   note: 领取后实时到账，到账后 30 天有效；赠送 token 优先使用，用完后自动扣减现金余额
   evidence: https://www.scnet.cn/home/subject/maas/index.html
   quote: 免费领1000万Tokens
+- unit: tokens
+  amount: 100000000
+  period: one-time
+  scope: account
+  models: GLM-5.3-Flash（首期默认发放，实际模型可能按供应情况调整，以到账时平台显示为准）
+  condition: 活动期间（2026-11-06 至 2026-12-31）新注册用户，下载并登录客户端后在「新人专享」入口领取，每个新账号限领 1 次；每日库存有限，领完即止
+  new_users: true
+  expires_days: 30
+  note: 11.11 年终钜惠的新人礼 02；领取后实时到账，到账后 30 天有效；赠送 Tokens 优先使用，用完后自动扣减现金余额
+  evidence: https://www.scnet.cn/home/subject/double11/index.html
+  quote: 1亿 Tokens 免费领
 overage: auto_paid
 expires: 30 天
 ends: '2026-12-31'
@@ -40,7 +51,7 @@ onboarding:
 terms:
 - point: 同一自然人的多个账号均不视为新人账号，重复领取会被取消资格、收回福利，并可能被限制或注销账号
   url: https://www.scnet.cn/home/subject/maas/index.html
-- point: 禁止使用虚拟号码、接码平台、模拟器、多开工具或脚本参与活动
+- point: 禁止使用虚拟号码、短信代收平台、模拟器、多开工具或脚本自动化参与活动
   url: https://www.scnet.cn/home/subject/maas/index.html
 - point: 赠送 token 用完后自动扣减现金余额，不想扣费需在用完前停止使用
   url: https://www.scnet.cn/home/subject/maas/index.html
@@ -51,10 +62,11 @@ tags:
 - 限时免费
 sources:
 - https://www.scnet.cn/home/subject/maas/index.html
+- https://www.scnet.cn/home/subject/double11/index.html
 - https://www.scnet.cn/help/docs/mainsite/maas/api/chat.html
 - https://www.scnet.cn/help/docs/mainsite/maas/api/modulequery.html
 en:
-  summary: Model service of China's national SCNet supercomputing network (run by Sugon). During the promotion, newly registered users can claim 10 million GLM-5.3-Flash tokens for free, valid 30 days after they arrive, once per account and while stock lasts; after the gift runs out, usage is charged to the cash balance.
+  summary: Model service of China's national SCNet supercomputing network (run by Sugon). During the promotion, newly registered users can claim 10 million GLM-5.3-Flash tokens for free on the MaaS promotion page, plus 100 million tokens through the desktop client on the 11.11 year-end page; both are valid 30 days after they arrive, once per account and while stock lasts; after the gift runs out, usage is charged to the cash balance.
   signup_notes: Only users who first register on SCNet during the promotion (2026-08-13 to 2026-12-31); the platform matches phone number, ID number, payment account, email, device and IP, and several accounts of one person do not count as new
   tags:
   - New-user credits
@@ -63,6 +75,9 @@ en:
   - models: GLM-5.3-Flash (the model granted may change with supply; what the platform shows on arrival applies)
     condition: New users registered during the promotion, once per account; limited stock, first come first served
     note: Credited immediately and valid for 30 days; the gift is used first, then usage is deducted from the cash balance
+  - models: GLM-5.3-Flash (granted by default in the first batch; the model may change with supply, and what the platform shows on arrival applies)
+    condition: New users registered during the promotion (2026-11-06 to 2026-12-31) download and log in to the desktop client and claim it from the New User entry, once per new account; limited daily stock
+    note: New-user gift 02 of the 11.11 year-end promotion; credited immediately and valid for 30 days; the gift is used first, then usage is deducted from the cash balance
   terms:
   - Several accounts of the same person do not count as new users; duplicate claims lose eligibility and the gift, and the account may be restricted or closed
   - Virtual numbers, SMS-receiving services, emulators, multi-account tools and scripts are not allowed
