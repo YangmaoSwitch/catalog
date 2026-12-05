@@ -4,8 +4,8 @@ homepage: https://portal.nousresearch.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-04'
-summary: Nous Research 的模型聚合门户，免费计划可调用名称以 :free 结尾的免费模型，按标准限速。
+last_verified: '2026-12-05'
+summary: Nous Research 的模型聚合门户，免费计划可调用模型页"Free"筛选中的免费模型（多数 ID 以 :free 结尾，另有 stealth/tinsel-alpha），按标准限速。
 api:
   protocol:
   - openai
@@ -16,7 +16,8 @@ api:
   free_models:
   - stepfun/step-3.7-flash:free
   - upstage/solar-mini-4-5:free
-  free_model_rule: 模型 ID 以 :free 结尾；免费模型名单随时调整
+  - stealth/tinsel-alpha
+  free_model_rule: 模型 ID 以 :free 结尾，另有个别免费模型不带该后缀（如 stealth/tinsel-alpha）；以模型页 Free 筛选为准，名单随时调整
 signup:
   url: https://portal.nousresearch.com/login
   requires:
@@ -28,7 +29,7 @@ quotas:
   amount: null
   period: minute
   scope: account
-  models: :free 模型
+  models: 免费模型（:free 模型及 stealth/tinsel-alpha）
   condition: 免费计划
   note: 官方只写明"标准限速"，未公布具体数值；官方对比页称 API Key 需在充值或开通计划后创建
   evidence: https://portal.nousresearch.com/compare
@@ -54,14 +55,14 @@ sources:
 - https://portal.nousresearch.com/models
 - https://portal.nousresearch.com/terms
 en:
-  summary: Model aggregation portal from Nous Research. The free plan can call free models whose IDs end in :free, under standard rate limits.
+  summary: Model aggregation portal from Nous Research. The free plan can call the free models under the models page's Free filter (mostly IDs ending in :free, plus stealth/tinsel-alpha), under standard rate limits.
   signup_notes: The free plan covers free models only; paid models need credits. Identity or payment-method verification may be required before trials or credits are granted.
-  free_model_rule: Model ID ends in :free; the list of free models changes over time
+  free_model_rule: Model ID ends in :free, with a few free models lacking the suffix (e.g. stealth/tinsel-alpha); the Free filter on the models page is authoritative and the list changes over time
   tags:
   - Free model
   - Aggregator
   quotas:
-  - models: :free models
+  - models: Free models (:free models and stealth/tinsel-alpha)
     condition: Free plan
     note: Only "standard rate limits" are stated; no figures are published. The official compare page says API keys are created after adding credits or starting a plan
   terms:
