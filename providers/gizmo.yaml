@@ -4,14 +4,14 @@ homepage: https://gizmoplatforms.com/developers
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-04'
-summary: 模型聚合 API，免费账号无需信用卡，可调用标为 free 的少数模型，按月有免费模型请求额度，具体次数官方未公布；其余模型按量付费。
+last_verified: '2026-12-05'
+summary: 模型聚合 API，免费账号无需信用卡，可调用标价 $0 的少数模型，按月有免费模型请求额度，具体次数官方未公布；其余模型按量付费。
 api:
   protocol:
   - openai
   base_url: https://api.gizmoplatforms.com/api/v1
   models_access: paid
-  free_model_rule: 模型列表中名称带 (free)、价格为 $0 / $0 的模型免费，目前有 Nemotron 3.5 Lightning (free)、Nemotron 3 Ultra (free)、Flint 1.1 (free)、LFM3-1.7B (free)、ERNIE-5.5-Flash-Preview (free)、Particle-1 (free)（与收费版 Particle-1 并列）；Toolcall (free) 已不在模型列表中。准确的模型 ID 需用 Key 调用 /api/v1/models 查看。
+  free_model_rule: 模型列表中价格为 $0 / $0 的模型免费，多数名称带 (free)：目前有 Nemotron 3.5 Lightning (free)、Nemotron 3 Ultra (free)、Flint 1.1 (free)、LFM3-1.7B (free)、ERNIE-5.5-Flash-Preview (free)、Particle-1 (free)（与收费版 Particle-1 并列），另有名称不带 (free) 的 Stealth 模型 Tinsel Alpha（2026-12-05 起出现，标 $0 / $0）；Toolcall (free) 已不在模型列表中。准确的模型 ID 需用 Key 调用 /api/v1/models 查看。
 signup:
   url: https://gizmoplatforms.com/signup
   requires: []
@@ -33,6 +33,14 @@ quotas:
   note: 模型页标价 $0 / $0，写明在计划限制内免费，限制数值未公布；2026-12-03 起模型名由 Flint (free) 改为 Flint 1.1 (free)。
   evidence: https://gizmoplatforms.com/models/recursive
   quote: 1 Recursive model on Gizmo, all open-weight, 1 free within plan limits, up to 262k tokens of context.
+- unit: requests
+  amount: null
+  period: month
+  scope: account
+  models: Stealth Tinsel Alpha
+  note: 2026-12-05 新出现的 Stealth 模型，1.05M 上下文，模型页标价 $0 / $0，写明在计划限制内免费，限制数值未公布；名称不带 (free)，未公布截止日期。
+  evidence: https://gizmoplatforms.com/models/stealth
+  quote: 1 Stealth model on Gizmo, 1 free within plan limits, up to 1.05M tokens of context.
 overage: blocked
 expires: null
 onboarding:
@@ -57,9 +65,9 @@ sources:
 - https://gizmoplatforms.com/signup
 - https://gizmoplatforms.com/terms
 en:
-  summary: Model aggregator API; free accounts need no credit card and can call a few models marked free, with a monthly free-model request quota whose size is not published; other models are pay as you go.
+  summary: Model aggregator API; free accounts need no credit card and can call a few models priced $0, with a monthly free-model request quota whose size is not published; other models are pay as you go.
   signup_notes: The sign-up page says it is free to start with no card needed; paid models require a card and credits.
-  free_model_rule: Models whose names end in (free) and are priced $0 / $0 are free; currently Nemotron 3.5 Lightning (free), Nemotron 3 Ultra (free), Flint 1.1 (free), LFM3-1.7B (free), ERNIE-5.5-Flash-Preview (free) and Particle-1 (free) (listed alongside the paid Particle-1); Toolcall (free) is no longer in the model list. Exact model IDs are listed by /api/v1/models with a key.
+  free_model_rule: Models priced $0 / $0 are free, most with names ending in (free); currently Nemotron 3.5 Lightning (free), Nemotron 3 Ultra (free), Flint 1.1 (free), LFM3-1.7B (free), ERNIE-5.5-Flash-Preview (free) and Particle-1 (free) (listed alongside the paid Particle-1), plus the Stealth model Tinsel Alpha (no (free) suffix, listed at $0 / $0 as of 2026-12-05); Toolcall (free) is no longer in the model list. Exact model IDs are listed by /api/v1/models with a key.
   tags:
   - Aggregator
   - Free model
@@ -69,6 +77,8 @@ en:
     note: The docs mention a monthly free-model quota but do not publish the number. The Terms of Service say access requires a paid monthly plan, which conflicts with the free start on the pricing and sign-up pages, so this is kept as unconfirmed.
   - models: Recursive Flint 1.1 (free)
     note: The model page lists $0 / $0 and says it is free within plan limits; the limit is not published. Renamed from Flint (free) to Flint 1.1 (free) as of 2026-12-03.
+  - models: Stealth Tinsel Alpha
+    note: New Stealth model seen on 2026-12-05 with 1.05M context; the model page lists $0 / $0 and says it is free within plan limits; the limit is not published. Its name has no (free) suffix and no end date is announced.
   terms:
   - The Terms of Service (updated 2026-08-24) say access requires a paid monthly plan, which conflicts with the free plan on the pricing page.
   - Paid plans include weekly usage; usage beyond it draws from prepaid credits, with optional auto-refill.
