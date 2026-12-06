@@ -5,8 +5,8 @@ homepage: https://www.ctyun.cn/products/maas
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-05'
-summary: 天翼云星辰TokenHub 部分模型提供免费体验额度，额度数量因模型而异、有效期 2 周；官网另有“50万Tokens免费领取”活动。完成实名认证后可用 OpenAI 兼容接口调用，免费额度用完后默认转按量计费。
+last_verified: '2026-12-06'
+summary: 天翼云星辰TokenHub 为部分模型提供免费量包（原“免费体验”），每个模型限领一次、额度因模型而异、有效期 14 天；官网另有“50万Tokens免费领取”活动。完成实名认证后可用 OpenAI 兼容接口调用；未开通按量计费的用户量包用完即停，已开通的默认转按量计费。
 api:
   protocol:
   - openai
@@ -32,10 +32,10 @@ quotas:
   period: one-time
   scope: model
   expires_days: 14
-  models: 部分模型（以控制台“开启免费体验”弹窗为准）
-  evidence: https://www.ctyun.cn/document/11061839/11062238
-  quote: 有效期触发：主账号任一账号首次使用模型服务即启动2周有效期倒计时。
-  note: 每个模型的免费额度不等，官方文档未公布具体数值；主/子账号共用；不能与已购 Tokens 量包同时使用；用完或到期后若未勾选自动关闭服务，将转按量计费
+  models: 部分模型（以控制台“在线推理”中有“领取免费量包”按钮的模型为准）
+  evidence: https://www.ctyun.cn/document/11061839/11100599
+  quote: 免费量包有效期为14天，从领取并激活进入抵扣免费量包时开始计时。
+  note: 原“免费体验”现改为“免费量包”（官方称同一权益）；在在线推理页点击“领取免费量包”并支付 0 元领取，同一模型限领一次；各模型额度官方未统一公布；主/子用户共享，各模型量包互不通用；仅抵扣在线实时推理，不适用于编程 Token Plan、Token Plan 企业版；未开通按量计费的用户耗尽或到期后服务自动关闭，已开通按量计费且未开启自动关闭的转为按量付费；2026-11-03 前已领取的免费体验额度仍可继续使用
 overage: auto_paid
 onboarding:
   level: L3
@@ -56,14 +56,14 @@ sources:
 - https://www.ctyun.cn/document/11061839/11062267
 - https://www.ctyun.cn/document/11061839/11062312
 en:
-  summary: China Telecom eSurfing Cloud's TokenHub gives some models a free trial quota that varies by model and lasts 2 weeks; the homepage also advertises 500,000 free tokens. After identity verification it can be called through an OpenAI-compatible API, and usage switches to pay-as-you-go by default once the free quota runs out.
+  summary: China Telecom eSurfing Cloud's TokenHub offers a free token pack (formerly the "free trial") for some models. Each pack can be claimed once per model, its size varies by model, and it lasts 14 days. The homepage also advertises 500,000 free tokens. After identity verification the models can be called through an OpenAI-compatible API. Users without pay-as-you-go are stopped when the pack runs out, while users with pay-as-you-go switch to it by default.
   signup_notes: Personal or company identity verification is required; the main account must enable the service under Online Inference and create a service group under APP Key management to get an App Key
   tags:
   - Trial
   quotas:
   - note: The homepage promotion says 500,000 tokens can be claimed for free; applicable models, validity and conditions are not stated
-  - models: Some models (see the "start free trial" dialog in the console)
-    note: The free quota differs per model and the docs do not publish the amounts; shared by main and sub-accounts; cannot be used at the same time as a purchased token pack; after it runs out or expires, usage is billed pay-as-you-go unless auto-stop was ticked
+  - models: Some models (those with a "claim free pack" button under Online Inference in the console)
+    note: The former "free trial" is now a "free token pack", which the provider says is the same benefit. Claim it under Online Inference with a 0 CNY order, once per model. Per-model amounts are not published as a whole. The pack is shared by the main and sub-accounts, and packs cannot be moved between models. It covers online real-time inference only, not the coding Token Plan or the enterprise Token Plan. Users without pay-as-you-go have the service stopped when the pack runs out or expires; users with pay-as-you-go and no auto-stop are billed per use. Free-trial quotas claimed before 2026-11-03 can still be used.
   terms:
   - The free trial quota is shared by the main account and sub-accounts and cannot be allocated to sub-accounts
   - The provider asks you to keep the App Key safe and not share it publicly
