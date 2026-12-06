@@ -43,7 +43,7 @@ onboarding:
   level: L3                    # L1 / L2 / L3
   key_page: https://openrouter.ai/keys
   key_pattern: "^sk-or-v1-"
-  quota_api: GET https://openrouter.ai/api/v1/key
+  quota_api: GET https://openrouter.ai/api/v1/key   # 查询剩余额度的接口；格式各家不同，桌面端按官方文档逐家适配后读取
   # quota_headers: [x-ratelimit-remaining-requests]  # 带剩余额度的响应头（如 Groq）；桌面端读取，为 0 时按对应的 reset 头暂停该账号到重置时间
   oauth:
     authorize_url: https://openrouter.ai/auth
