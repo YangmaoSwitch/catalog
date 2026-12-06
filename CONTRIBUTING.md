@@ -22,7 +22,8 @@
 
 - `key_page`：用户创建 Key 的页面地址，用于深链接。
 - `key_pattern`：Key 的前缀或正则表达式，用于粘贴后自动识别是哪个平台。
-- `quota_api`：查询剩余额度的接口，或带剩余额度的响应头名，例如 `x-ratelimit-remaining-requests`。
+- `quota_headers`：带剩余额度的响应头名，例如 `x-ratelimit-remaining-requests`。桌面端会读取，报告为 0 时按对应的重置头（如 `x-ratelimit-reset-requests`，或 `x-ratelimit-reset`）暂停该账号到重置时间。
+- `quota_api`：查询剩余额度的接口（桌面端暂未读取）。
 
 ## L3 全自动：额外提供
 

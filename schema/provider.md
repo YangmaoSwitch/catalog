@@ -44,6 +44,7 @@ onboarding:
   key_page: https://openrouter.ai/keys
   key_pattern: "^sk-or-v1-"
   quota_api: GET https://openrouter.ai/api/v1/key
+  # quota_headers: [x-ratelimit-remaining-requests]  # 带剩余额度的响应头（如 Groq）；桌面端读取，为 0 时按对应的 reset 头暂停该账号到重置时间
   oauth:
     authorize_url: https://openrouter.ai/auth
     token_url: https://openrouter.ai/api/v1/auth/keys

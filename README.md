@@ -47,7 +47,7 @@ A structured catalog of free LLM API quotas, kept as current and complete as we 
 | 级别 | 平台要做的 | 用户能得到的 |
 |---|---|---|
 | **L1 收录** | 提 PR，新增 `providers/<id>.yaml` | 在官网和桌面端可见；注册链接可带你们自己的渠道码，用于统计来源 |
-| **L2 半自动** | 再提供 Key 页深链接、Key 前缀、查剩余额度的接口或响应头（先记入目录，桌面端暂未读取） | 一键打开 Key 页；粘贴 Key 即自动识别平台 |
+| **L2 半自动** | 再提供 Key 页深链接、Key 前缀、带剩余额度的响应头或查剩余额度的接口 | 一键打开 Key 页；粘贴 Key 即自动识别平台；响应头报告额度用完时，桌面端暂停该账号到重置时间、换下一家（查询接口暂未读取） |
 | **L3 全自动** | 再提供 **OAuth 2.0 PKCE 公共客户端**，回调到 `http://127.0.0.1:<任意端口>`，授权后签发一把只给本应用用的 Key，最好支持 Key 级额度上限 | 桌面端“一键开通” |
 
 详细要求见 [CONTRIBUTING.md](CONTRIBUTING.md)。L3 的参考实现是 [OpenRouter OAuth PKCE](https://openrouter.ai/docs/use-cases/oauth-pkce)。
