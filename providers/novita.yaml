@@ -4,8 +4,8 @@ homepage: https://novita.ai
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-05'
-summary: 开源模型推理与 GPU 云平台，注册账号发放代金券额度，官方文档未写明金额。
+last_verified: '2026-12-06'
+summary: 开源模型推理与 GPU 云平台，注册账号发放代金券（金额未公布）；通过邀请链接注册可得 $10 LLM API 额度。
 api:
   protocol:
   - openai
@@ -29,6 +29,15 @@ quotas:
   evidence: https://docs.novita.ai/guides/faq
   note: 官方文档只提到注册代金券，未写明金额和有效期
   quote: Our system automatically revokes vouchers when suspicious registration activity is detected (e.g., malicious sign-ups or multiple accounts from the same device).
+- unit: usd
+  amount: 10
+  period: one-time
+  scope: account
+  condition: 通过他人邀请链接注册的新用户（邀请人同样获得 $10）
+  new_users: true
+  evidence: https://novita.ai/referral
+  note: 邀请计划页面标题写明双方各得 $10 LLM API 额度；详细规则（累计上限、有效期）抓取时未显示，以官方页面为准
+  quote: Give $10, Earn $10 In LLM API credits
 overage: blocked
 expires: null
 onboarding:
@@ -39,6 +48,7 @@ terms:
   url: https://docs.novita.ai/guides/faq
 tags:
 - 新人
+- 新人赠送
 sources:
 - https://novita.ai/pricing
 - https://docs.novita.ai/guides/quickstart
@@ -46,12 +56,15 @@ sources:
 - https://docs.novita.ai/guides/faq
 - https://docs.novita.ai/guides/llm-rate-limits
 en:
-  summary: Open-model inference and GPU cloud platform; new accounts get a sign-up credit voucher, but the official docs do not state the amount.
+  summary: Open-model inference and GPU cloud platform; new accounts get a sign-up voucher (amount not published), and signing up through a referral link gives $10 in LLM API credits.
   signup_notes: Sign up with email or a Google or GitHub account; some models may require identity verification.
   tags:
   - New users
+  - New-user gift
   quotas:
   - condition: Sign-up voucher for new accounts
     note: The docs only mention a sign-up voucher, without the amount or validity
+  - condition: New users who sign up through someone's referral link (the referrer also gets $10)
+    note: The referral page title says both sides get $10 in LLM API credits; the detailed rules (cap, validity) did not show when fetched, so check the official page
   terms:
   - Sign-up vouchers are revoked automatically when suspicious registration is detected, such as malicious sign-ups or several accounts from the same device
