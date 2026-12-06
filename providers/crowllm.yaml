@@ -4,7 +4,7 @@ homepage: https://crowllm.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-05'
+last_verified: '2026-12-06'
 summary: 聚合网关，价格为 0 的“免费货架”模型不收费，无需绑卡；免费模型有每分钟次数上限（官方未公布具体数值），余额为 0 时能否继续调用官方只写明订阅套餐可以。另有付费充值翻倍活动（至 2026-12-31），需付款，不属于免费额度。
 api:
   protocol:
