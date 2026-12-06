@@ -4,8 +4,8 @@ homepage: https://inferbase.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-06'
-summary: 印度班加罗尔的模型网关，免费计划每月 5000 次请求，托管模型中输出价不超过每百万 token 2 美元的对话、嵌入和重排模型每天免费 100 次、合计 0.5 美元以内，无需信用卡。
+last_verified: '2026-12-07'
+summary: 印度班加罗尔的模型网关，免费计划每月 5000 次请求，托管模型中输出价不超过每百万 token 2 美元的对话、嵌入和重排模型每天免费 50 次、合计 0.5 美元以内，无需信用卡。
 api:
   protocol:
   - openai
@@ -30,21 +30,21 @@ quotas:
   evidence: https://inferbase.ai/pricing
   quote: 5,000 requests a month, on any model and any key
 - unit: requests
-  amount: 100
+  amount: 50
   period: day
   scope: org
   models: 符合条件的托管模型
-  note: 每次托管请求最多 8192 个输入 token、1024 个输出 token；官方未写明每日重置时区
+  note: 此前为每天 100 次，2026-12-06 晚复查时官方页面已改为 50 次（当天上午仍是 100 次，官方未公布生效日期）；每次托管请求最多 8192 个输入 token、1024 个输出 token；官方未写明每日重置时区；组织买过余额时，超出每日额度的请求默认由余额按价付费，可在设置中关闭，没有余额则拒绝
   evidence: https://inferbase.ai/pricing
-  quote: 100 managed requests and $0.50 of model usage a day, free
+  quote: 50 managed requests and $0.50 of model usage a day, free
 - unit: usd
   amount: 0.5
   period: day
   scope: org
   models: 符合条件的托管模型
-  note: 每日免费的模型用量上限，与每天 100 次同时生效
+  note: 每日免费的模型用量上限，与每天 50 次同时生效
   evidence: https://inferbase.ai/pricing
-  quote: 100 managed requests and $0.50 of model usage a day, free
+  quote: 50 managed requests and $0.50 of model usage a day, free
 - unit: requests
   amount: 60
   period: minute
@@ -86,7 +86,7 @@ sources:
 - https://inferbase.ai/terms
 - https://inferbase.ai/acceptable-use
 en:
-  summary: Model gateway based in Bengaluru, India. The free plan includes 5,000 requests a month, and managed chat, embedding and rerank models priced up to $2 per million output tokens are free for 100 requests and $0.50 of usage a day, no card required.
+  summary: Model gateway based in Bengaluru, India. The free plan includes 5,000 requests a month, and managed chat, embedding and rerank models priced up to $2 per million output tokens are free for 50 requests and $0.50 of usage a day, no card required.
   signup_notes: The free plan needs no payment method, and every new organization starts on it; you can also connect your own provider keys, whose requests count toward the monthly allowance.
   free_model_rule: On the free plan, managed chat, embedding and rerank models priced up to $2 per million output tokens are free within the daily limits; images, speech, transcription, video and pricier models need credit (from $10)
   tags:
@@ -98,9 +98,9 @@ en:
   - models: All models and keys combined (including requests on your own provider keys)
     note: Counted per calendar month (UTC); paused until the 1st once used up
   - models: Eligible managed models
-    note: Each managed request is capped at 8,192 input and 1,024 output tokens; the daily reset time zone is not stated
+    note: Previously 100 a day; on the evening of 2026-12-06 the official page said 50 (it still said 100 that morning; no effective date was announced); each managed request is capped at 8,192 input and 1,024 output tokens; the daily reset time zone is not stated; if the organization has bought credit, requests past the daily limits are paid from it at the listed price unless that is turned off, and refused without credit
   - models: Eligible managed models
-    note: Daily cap on free model usage, applied together with the 100 requests a day
+    note: Daily cap on free model usage, applied together with the 50 requests a day
   - {}
   - models: Managed models
   terms:
