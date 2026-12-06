@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-06'
-summary: 免费档按组织限速，响应头返回剩余额度。
+summary: 免费计划按模型限速，组织内共享：gpt-oss-120b、gpt-oss-20b、Qwen3.8-27B 每分钟 30 次、每天 1000 次，每分钟 8000、每天 20 万 tokens；响应头返回剩余额度。
 api:
   protocol:
   - openai
@@ -18,12 +18,41 @@ signup:
   - email
 quotas:
 - unit: requests
-  amount: null
-  period: day
-  scope: org
+  amount: 30
+  period: minute
+  reset: rolling
+  scope: model
+  models: openai/gpt-oss-120b、openai/gpt-oss-20b、qwen/qwen3.8-27b
   evidence: https://console.groq.com/docs/rate-limits
-  note: 另有每分钟请求数、每分钟/每天 token 数；数值见控制台 Limits 页
-  quote: Rate limits apply at the organization level, not individual users.
+  note: 免费计划（Free Plan）；限额按组织计算，每个模型分别计数；其他模型限额不同（如 openai/gpt-oss-safeguard-20b 每分钟 3 次），以控制台 Limits 页为准
+  quote: openai/gpt-oss-120b 30 1K 8K 200K
+- unit: requests
+  amount: 1000
+  period: day
+  reset: rolling
+  scope: model
+  models: openai/gpt-oss-120b、openai/gpt-oss-20b、qwen/qwen3.8-27b
+  evidence: https://console.groq.com/docs/rate-limits
+  note: 页面写作 1K；官方未写每日重置时刻，按滚动 24 小时计；响应头 x-ratelimit-remaining-requests 返回当天剩余次数
+  quote: openai/gpt-oss-120b 30 1K 8K 200K
+- unit: tokens
+  amount: 8000
+  period: minute
+  reset: rolling
+  scope: model
+  models: openai/gpt-oss-120b、openai/gpt-oss-20b、qwen/qwen3.8-27b
+  evidence: https://console.groq.com/docs/rate-limits
+  note: 页面写作 8K；缓存命中的 token 不计入；响应头 x-ratelimit-remaining-tokens 返回本分钟剩余 tokens
+  quote: openai/gpt-oss-120b 30 1K 8K 200K
+- unit: tokens
+  amount: 200000
+  period: day
+  reset: rolling
+  scope: model
+  models: openai/gpt-oss-120b、openai/gpt-oss-20b、qwen/qwen3.8-27b
+  evidence: https://console.groq.com/docs/rate-limits
+  note: 页面写作 200K；官方未写每日重置时刻，按滚动 24 小时计
+  quote: openai/gpt-oss-120b 30 1K 8K 200K
 overage: blocked
 onboarding:
   level: L2
@@ -35,8 +64,15 @@ onboarding:
 tags:
 - 永久免费
 en:
-  summary: Free tier rate-limited per organization; response headers report what is left.
+  summary: Free plan rate-limited per model across the organization; gpt-oss-120b, gpt-oss-20b and Qwen3.8-27B get 30 requests a minute, 1,000 a day, 8,000 tokens a minute and 200,000 tokens a day; response headers report what is left.
   tags:
   - Always free
   quotas:
-  - note: Requests per minute and tokens per minute/day are also limited; see the Limits page in the console
+  - models: openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b
+    note: Free Plan; limits apply to the organization and are counted per model; other models have different limits (e.g. openai/gpt-oss-safeguard-20b at 3 requests a minute), see the Limits page in the console
+  - models: openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b
+    note: Shown as 1K; no daily reset time is published, so it is counted over a rolling 24 hours; the x-ratelimit-remaining-requests header reports what is left for the day
+  - models: openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b
+    note: Shown as 8K; cached tokens do not count; the x-ratelimit-remaining-tokens header reports what is left for the minute
+  - models: openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b
+    note: Shown as 200K; no daily reset time is published, so it is counted over a rolling 24 hours

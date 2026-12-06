@@ -21,6 +21,7 @@ signup:
   url: https://console.volcengine.com/ark
   requires:
   - phone_cn
+  notes: 用 API 调用前，须先在控制台“开通管理”页开通对应模型服务；未开通时只能在体验中心使用免费额度，API 调用返回 ModelNotOpen（当前账号暂未开通该模型服务）。开通后仍先扣免费额度；只想用免费额度可开启安心体验模式，接近免费额度时服务自动暂停，不产生费用。
 quotas:
 - unit: tokens
   amount: 500000
@@ -51,6 +52,7 @@ en:
   tags:
   - New users
   - Daily credits
+  signup_notes: Before calling the API, activate the model's service on the Activation management page in the console; until then the free quota works only in the Experience Center, and API calls return ModelNotOpen (the account has not activated the model service). After activation the free quota is still used first; to stay on the free quota only, turn on Worry-free trial mode, which pauses the service as the free quota runs out, with no charges.
   quotas:
   - models: Doubao-Seed-2.1-pro, Doubao-Seed-2.1-turbo and 2 more
   - models: Doubao-Seed-Evolving and others (per the activity page)
