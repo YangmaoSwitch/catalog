@@ -3,48 +3,43 @@ name: Speka
 homepage: https://speka.me
 region: global
 api_usable: true
-status: unconfirmed
-last_verified: '2026-12-04'
-ended: '2026-12-04'
-ended_quote: Model capacity costs real money, so every request is paid from prepaid credits.
-ended_evidence: https://speka.me/
-summary: OpenAI 兼容的模型网关，注册即送一次性 1 美元额度，无需信用卡；免费档每分钟 2 次请求、1 个 Key，只能调用单价不超过每百万 token 1 美元的模型。但同一首页的价格区又写“免费账号需先购买额度才能调用模型”，两处说法矛盾，额度是否仍发放待确认。
+status: verified
+last_verified: '2026-12-06'
+summary: OpenAI 兼容的模型网关。新账号绑卡后可试用 Builder 套餐 3 天，期间送 1 美元用量，可调用全部在线模型；试用期内在 Billing 取消不扣费，不取消则自动转为每月 19 美元（含 25 美元用量）。原“无需信用卡、送 1 美元终身额度”的免费档已取消。
 api:
   protocol:
   - openai
   base_url: https://speka.me/v1
-  models_access: paid
-  quota_models:
-  - mistralai/mistral-large-4-1t-a52b
-  - poolside/laguna-xs-2.1
-  - thinkingmachines/inkling-2-small
-  - nvidia/nemotron-3.5-bolt-e4b
-  - nvidia/nemotron-3.5-lightning-30b-a3b
-  - stepfun-ai/step-5-preview
+  models_access: quota
 signup:
   url: https://speka.me/signup
   requires:
   - email
-  notes: 注册页写明无需信用卡；注册后自动生成一个 API Key，只显示一次。注册页默认勾选“在社区动态中显示邮箱”，可取消。
+  - google
+  - card
+  notes: 可用邮箱密码或 Google 注册；注册后开通 3 天试用须绑卡。注册页默认勾选“在社区动态中显示邮箱”，可取消。注册后自动生成一个 API Key，只显示一次。
 quotas:
 - unit: usd
   amount: 1
   period: one-time
   scope: account
   new_users: true
-  models: 单价不超过每百万 token 1 美元的在线模型
+  expires_days: 3
+  condition: 绑卡开通 Builder 3 天试用
+  models: 全部在线模型
+  note: 试用期内取消不扣费；到期未取消自动按 19 美元/月续订（每月含 25 美元用量）。用量额度与充值余额是硬上限，不会产生超额账单。
   evidence: https://speka.me/
-  quote: Free to start — $1 lifetime credit on every account. No credit card required.
-  note: 一次性额度，不按月刷新（线索中“每月”的说法与官网不符）。官网写“every live model priced up to $1 / 1M tokens”，quota_models 按输入、输出单价都不超过 1 美元整理，属本条目的理解。
+  quote: 3 days free with $1 of usage (card required), then $19.00/month for $25.00 of usage. Cancel anytime in Billing.
 - unit: requests
-  amount: 2
+  amount: 60
   period: minute
   scope: account
-  condition: 免费档
+  condition: Builder 套餐（含试用）
+  note: 同时最多 8 个请求在途；最多 5 个 API Key
   evidence: https://speka.me/
-  quote: You get a $1 lifetime usage credit, 1 API key, 2 requests per minute, and every live model priced up to $1 per 1M tokens — enough to prototype and test.
-overage: blocked
-expires: null
+  quote: 60 requests / minute · 8 in flight
+overage: auto_paid
+expires: 3 天
 onboarding:
   level: L2
   key_page: https://speka.me/dashboard/keys
@@ -61,6 +56,7 @@ terms:
 tags:
 - 聚合
 - 新人赠送
+- 试用
 sources:
 - https://speka.me/
 - https://speka.me/signup
@@ -70,15 +66,18 @@ sources:
 - https://speka.me/acceptable-use
 - https://speka.me/privacy
 en:
-  summary: OpenAI-compatible model gateway; sign-up gives a one-time $1 credit with no credit card. The free tier allows 2 requests per minute, 1 key, and only models priced up to $1 per 1M tokens. However, the pricing section of the same home page says a free account must buy credits before calling models, so whether the credit is still given is unconfirmed.
-  signup_notes: The sign-up page says no card is required; an API key is created automatically after sign-up and shown only once. The sign-up form pre-ticks showing your email in the community feed; you can untick it.
+  summary: OpenAI-compatible model gateway. New accounts that add a card get a 3-day trial of the Builder plan with $1 of usage on all live models; cancel in Billing during the trial and nothing is charged, otherwise it renews automatically at $19/month (including $25 of usage). The earlier no-card $1 lifetime credit has been discontinued.
+  signup_notes: Sign up with email and password or Google; a card is required to start the 3-day trial. The sign-up form pre-ticks showing your email in the community feed; you can untick it. An API key is created automatically and shown only once.
   tags:
   - Aggregator
   - New-user credit
+  - Trial
   quotas:
-  - models: Live models priced up to $1 per 1M tokens
-    note: One-time credit, not refreshed monthly (the lead's "monthly" claim does not match the official site). The site says "every live model priced up to $1 / 1M tokens"; quota_models lists models whose input and output prices are both at most $1, which is this entry's reading.
-  - condition: Free tier
+  - models: All live models
+    condition: Add a card to start the 3-day Builder trial
+    note: Cancel during the trial and nothing is charged; if not cancelled it renews automatically at $19/month (including $25 of usage each month). Included usage plus top-up balance is a hard cap, so there are no overage bills.
+  - condition: Builder plan (including the trial)
+    note: Up to 8 requests in flight; up to 5 API keys
   terms:
   - Bypassing rate limits or quotas through key rotation, request flooding or proxy routing is prohibited and may lead to suspension
   - Reselling raw API access is prohibited
