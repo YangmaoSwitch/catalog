@@ -4,7 +4,7 @@ homepage: https://kado.so/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-05'
+last_verified: '2026-12-06'
 summary: 靠广告支撑的 OpenAI 兼容网关，Managed Free 档长期免费（无付费档），每个终端用户每 UTC 日最多 1,000 次请求，超过 200 次后转到 Overflow 模型；回复中可能插入赞助商优惠信息。
 api:
   protocol:
