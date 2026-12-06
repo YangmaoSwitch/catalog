@@ -5,8 +5,8 @@ homepage: https://z.ai/model-api
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-05'
-summary: 智谱国际站的 GLM-4.7-Flash、GLM-4.5-Flash 和 GLM-4.6V-Flash 三款模型免费调用，按模型限速。
+last_verified: '2026-12-06'
+summary: 智谱国际站的 GLM-4.7-Flash、GLM-4.5-Flash 和 GLM-4.6V-Flash 三款模型免费调用，按模型限速；新用户登录 ZCode 还可领取 5 天体验套餐，每天 800 万 token。
 api:
   protocol:
   - openai
@@ -35,6 +35,28 @@ quotas:
   models: GLM-4.7-Flash、GLM-4.5-Flash、GLM-4.6V-Flash
   note: 价格页标为免费，输入、输出和缓存均不计费；限速数值见控制台 Rate Limits 页
   quote: GLM-4.7-FlashFreeFreeFreeFree
+- unit: tokens
+  amount: 3000000
+  period: day
+  scope: account
+  evidence: https://zcode.z.ai/cn/docs/configuration
+  models: GLM-5.4
+  condition: 新用户登录 ZCode 后领取体验套餐（Start Plan），仅在 ZCode 内使用
+  expires_days: 5
+  new_users: true
+  note: 体验套餐为期 5 天，每天合计 800 万 token，期满失效；文档未说明可用 API Key 在 ZCode 之外调用，具体额度以登录后 Start Plan 页面为准
+  quote: GLM-5.4300 万 token / 日
+- unit: tokens
+  amount: 5000000
+  period: day
+  scope: account
+  evidence: https://zcode.z.ai/cn/docs/configuration
+  models: GLM-5.3-Flash
+  condition: 新用户登录 ZCode 后领取体验套餐（Start Plan），仅在 ZCode 内使用
+  expires_days: 5
+  new_users: true
+  note: 体验套餐为期 5 天，每天合计 800 万 token，期满失效；文档未说明可用 API Key 在 ZCode 之外调用，具体额度以登录后 Start Plan 页面为准
+  quote: GLM-5.3-Flash500 万 token / 日
 overage: blocked
 onboarding:
   level: L1
@@ -49,6 +71,8 @@ terms:
 tags:
 - 永久免费
 - 免费模型
+- 新人赠送
+- 试用
 sources:
 - https://docs.z.ai/guides/overview/pricing
 - https://docs.z.ai/guides/overview/quick-start
@@ -58,14 +82,22 @@ sources:
 - https://docs.z.ai/help/faq.md
 - https://docs.z.ai/legal-agreement/terms-of-use
 en:
-  summary: GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash are free to call on Zhipu's international platform, rate-limited per model.
+  summary: GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash are free to call on Zhipu's international platform, rate-limited per model; new users who log in to ZCode can also claim a 5-day trial plan with 8M tokens per day.
   signup_notes: Accounts and keys are separate from Zhipu's China site bigmodel.cn; also not available in Crimea, Donetsk or Zaporizhzhia
   tags:
   - Always free
   - Free model
+  - New-user gift
+  - Trial
   quotas:
   - models: GLM-4.7-Flash, GLM-4.5-Flash, GLM-4.6V-Flash
     note: Listed as free on the pricing page; input, output and cache are not billed. Rate limits are shown on the Rate Limits page in the console
+  - models: GLM-5.4
+    condition: New users claim the trial plan (Start Plan) after logging in to ZCode; usable inside ZCode only
+    note: The trial lasts 5 days with 8M tokens per day in total and then expires; the docs do not say it can be used with an API key outside ZCode. Actual amounts are shown on the Start Plan page after login
+  - models: GLM-5.3-Flash
+    condition: New users claim the trial plan (Start Plan) after logging in to ZCode; usable inside ZCode only
+    note: The trial lasts 5 days with 8M tokens per day in total and then expires; the docs do not say it can be used with an API key outside ZCode. Actual amounts are shown on the Start Plan page after login
   terms:
   - Using bots, spiders or other automated means to obtain unauthorized data or accounts is prohibited; if a terminated user re-registers under their own or another name, the platform may terminate access again
   - Content from individual users may be used to improve the service; content from businesses and developers using the API is not used for that without consent
