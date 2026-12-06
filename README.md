@@ -2,7 +2,7 @@
 
 各平台大模型**免费额度**的结构化目录。[羊毛switch 官网](https://github.com/YangmaoSwitch/website)和[桌面端](https://github.com/YangmaoSwitch/app)都只读这份数据。
 
-目前收录 99 家已核实平台，另有 11 家待确认（2026-11-27）。条目由人工整理，并接受用户和平台方提交（提 PR 或 [Issue](https://github.com/YangmaoSwitch/catalog/issues/new/choose)），核实后上架；我们用 agent 实时检查国内外最新的免费 Token，辅助发现新活动；已上架的条目每天逐家复查两次（旧额度还在不在、有没有新活动），结论都要有平台官方页面的原文为据。
+目前收录 108 家已核实平台，另有 14 家待确认，其中 6 家的免费活动已下线、条目保留（2026-12-06）。条目由人工整理，并接受用户和平台方提交（提 PR 或 [Issue](https://github.com/YangmaoSwitch/catalog/issues/new/choose)），核实后上架；我们用 agent 实时检查国内外最新的免费 Token，辅助发现新活动；已上架的条目每天逐家复查两次（旧额度还在不在、有没有新活动），结论都要有平台官方页面的原文为据。
 
 A structured catalog of free LLM API quotas, kept as current and complete as we can. The YangmaoSwitch website and desktop app are built from this data. Users and providers are welcome to submit new quotas or corrections; we verify them before listing.
 
@@ -47,7 +47,7 @@ A structured catalog of free LLM API quotas, kept as current and complete as we 
 | 级别 | 平台要做的 | 用户能得到的 |
 |---|---|---|
 | **L1 收录** | 提 PR，新增 `providers/<id>.yaml` | 在官网和桌面端可见；注册链接可带你们自己的渠道码，用于统计来源 |
-| **L2 半自动** | 再提供 Key 页深链接、Key 前缀、查剩余额度的接口或响应头 | 粘贴 Key 即自动识别；本地网关按真实剩余额度限量 |
+| **L2 半自动** | 再提供 Key 页深链接、Key 前缀、查剩余额度的接口或响应头（先记入目录，桌面端暂未读取） | 一键打开 Key 页；粘贴 Key 即自动识别平台 |
 | **L3 全自动** | 再提供 **OAuth 2.0 PKCE 公共客户端**，回调到 `http://127.0.0.1:<任意端口>`，授权后签发一把只给本应用用的 Key，最好支持 Key 级额度上限 | 桌面端“一键开通” |
 
 详细要求见 [CONTRIBUTING.md](CONTRIBUTING.md)。L3 的参考实现是 [OpenRouter OAuth PKCE](https://openrouter.ai/docs/use-cases/oauth-pkce)。
