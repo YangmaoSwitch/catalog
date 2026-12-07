@@ -4,7 +4,7 @@ homepage: https://openrouter.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-06'
+last_verified: '2026-12-07'
 summary: 聚合平台，名称以 :free 结尾的模型免费调用；另有标价为 0 的 stealth 测试模型（如 Tinsel Alpha）免费开放。
 api:
   protocol:
