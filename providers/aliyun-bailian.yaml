@@ -27,7 +27,7 @@ quotas:
   evidence: https://help.aliyun.com/zh/model-studio/new-free-quota
   expires_days: 90
   note: 每个模型单独一份
-  quote: 免费额度用完后自动转为按量付费。
+  quote: 每个模型均有独立的免费额度（通常为 100 万 Token），不能跨模型合并或转移使用。
 overage: auto_paid
 onboarding:
   level: L1
