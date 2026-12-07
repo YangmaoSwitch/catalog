@@ -5,7 +5,7 @@ homepage: https://api.iamhc.cn
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-06'
+last_verified: '2026-12-07'
 summary: 新疆幻城网安科技运营的 API 中转站（New API 站），用户协议写明每天给注册用户一定免费调用额度，具体数额未公布；另可通过小程序答题领兑换码换余额；2026-12-01 公告 step-5 正式版、2026-12-03 公告 MiniMax M4 限时对免费用户开放；付费 SVIP 有更多模型和更高速率。
 api:
   protocol:
