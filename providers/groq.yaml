@@ -4,7 +4,7 @@ homepage: https://groq.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-06'
+last_verified: '2026-12-07'
 summary: 免费计划按模型限速，组织内共享：gpt-oss-120b、gpt-oss-20b、Qwen3.8-27B 每分钟 30 次、每天 1000 次，每分钟 8000、每天 20 万 tokens；响应头返回剩余额度。
 api:
   protocol:
