@@ -4,7 +4,7 @@ homepage: https://inpherio.co.uk/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-06'
+last_verified: '2026-12-07'
 summary: 英国开源模型算力市场（主机由独立个人提供），邮箱验证后可免费调用标有 Free* 的模型，所有免费模型合计每天最多 100 次，每个模型每小时最多 50 次，无需信用卡。
 api:
   protocol:
