@@ -11,7 +11,7 @@ api:
   - openai
   base_url: https://api.gizmoplatforms.com/api/v1
   models_access: paid
-  free_model_rule: 模型列表中价格为 $0 / $0 的模型免费，多数名称带 (free)：目前有 Nemotron 3.5 Lightning (free)、Nemotron 3 Ultra (free)、Flint 1.1 (free)、LFM3-1.7B (free)、ERNIE-5.5-Flash-Preview (free)、Particle-1 (free)（与收费版 Particle-1 并列），另有名称不带 (free) 的 Stealth 模型 Tinsel Alpha（2026-12-05 起出现，标 $0 / $0）；Toolcall (free) 已不在模型列表中。准确的模型 ID 需用 Key 调用 /api/v1/models 查看。
+  free_model_rule: 模型列表中价格为 $0 / $0 的模型免费，多数名称带 (free)：目前有 Nemotron 3.5 Lightning (free)、Flint 1.1 (free)、LFM3-1.7B (free)、Particle-1 (free)（与收费版 Particle-1 并列），另有名称不带 (free) 的 Stealth 模型 Tinsel Alpha（2026-12-05 起出现，标 $0 / $0）；Toolcall (free) 已不在模型列表中；截至 2026-12-07，Nemotron 3 Ultra (free) 和 ERNIE-5.5-Flash-Preview (free) 已不再列出，同名模型现均为收费。准确的模型 ID 需用 Key 调用 /api/v1/models 查看。
 signup:
   url: https://gizmoplatforms.com/signup
   requires: []
@@ -67,7 +67,7 @@ sources:
 en:
   summary: Model aggregator API; free accounts need no credit card and can call a few models priced $0, with a monthly free-model request quota whose size is not published; other models are pay as you go.
   signup_notes: The sign-up page says it is free to start with no card needed; paid models require a card and credits.
-  free_model_rule: Models priced $0 / $0 are free, most with names ending in (free); currently Nemotron 3.5 Lightning (free), Nemotron 3 Ultra (free), Flint 1.1 (free), LFM3-1.7B (free), ERNIE-5.5-Flash-Preview (free) and Particle-1 (free) (listed alongside the paid Particle-1), plus the Stealth model Tinsel Alpha (no (free) suffix, listed at $0 / $0 as of 2026-12-05); Toolcall (free) is no longer in the model list. Exact model IDs are listed by /api/v1/models with a key.
+  free_model_rule: Models priced $0 / $0 are free, most with names ending in (free); currently Nemotron 3.5 Lightning (free), Flint 1.1 (free), LFM3-1.7B (free) and Particle-1 (free) (listed alongside the paid Particle-1), plus the Stealth model Tinsel Alpha (no (free) suffix, listed at $0 / $0 as of 2026-12-05); Toolcall (free) is no longer in the model list, and as of 2026-12-07 Nemotron 3 Ultra (free) and ERNIE-5.5-Flash-Preview (free) are no longer listed (the models of the same name are now paid). Exact model IDs are listed by /api/v1/models with a key.
   tags:
   - Aggregator
   - Free model
