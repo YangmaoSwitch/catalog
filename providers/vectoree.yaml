@@ -4,7 +4,7 @@ homepage: https://vectoree.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-06'
+last_verified: '2026-12-07'
 summary: 面向编程智能体的后端云，模型网关聚合多家模型；新人共送 5 美元，分三步到账（关联 Google 或 GitHub 1 美元、连接检查 2 美元、保存银行卡 2 美元），余额用完需充值。
 api:
   protocol:
