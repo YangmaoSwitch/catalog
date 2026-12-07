@@ -30,6 +30,8 @@ signup:
   url: https://cloud.siliconflow.cn
   requires:
   - phone_cn
+  - real_name
+  notes: 自 2026-05-15 起，未完成实名认证的账户无法使用平台功能（含免费模型），完成认证后解除限制（2026-05-07 更新公告）
 quotas:
 - unit: requests
   amount: null
@@ -70,6 +72,7 @@ tags:
 - 新人
 en:
   summary: Some models are free long-term (rate-limited per model), and Xing4.1-Preview is free for a limited time; real-name verification earns a 16 CNY voucher, and inviting a friend who verifies gives both sides 16 CNY (campaign until 2026-12-31).
+  signup_notes: Since 2026-05-15, accounts without real-name verification cannot use the platform (free models included) until they complete it (update notice of 2026-05-07)
   tags:
   - Always free
   - Limited-time free

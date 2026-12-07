@@ -4,8 +4,8 @@ homepage: https://vectoree.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-07'
-summary: 面向编程智能体的后端云，模型网关聚合多家模型；新人共送 5 美元，分三步到账（关联 Google 或 GitHub 1 美元、连接检查 2 美元、保存银行卡 2 美元），余额用完需充值。
+last_verified: '2026-12-08'
+summary: 面向编程智能体的后端云，模型网关聚合多家模型；新人完成三步新手引导最多得 3 美元，余额用完需充值。
 api:
   protocol:
   - openai
@@ -15,16 +15,16 @@ signup:
   url: https://vectoree.ai/dashboard/login
   requires:
   - email
-  notes: 可用邮箱或 Google 登录；执行 npx @vectoree/cli login 和 link 关联项目，项目 Key 以 sk-ve-v1- 开头；最后 2 美元要先保存银行卡
+  notes: 可用邮箱或 Google 登录；执行 npx @vectoree/cli login 和 link 关联项目，项目 Key 以 sk-ve-v1- 开头；新人额度分三步领取，每步金额和是否仍需保存银行卡官方现在不公布
 quotas:
 - unit: usd
-  amount: 5
+  amount: 3
   period: one-time
   scope: org
-  condition: 用 CLI 登录并关联项目后，分三步领取：关联 Google 或 GitHub 得 1 美元，连接检查通过得 2 美元，保存银行卡得 2 美元
-  note: 2026-11-23（1.0.6）起由一次到账改为三步，总额仍为 5 美元，不存卡只能拿到 3 美元；进入组织钱包，按模型目录价格扣费；官方未写明有效期
+  condition: 完成三步新手引导（用 CLI 登录并关联项目等）
+  note: 原为 5 美元（2026-11-23 的 1.0.6 起分三步：关联 Google 或 GitHub 1 美元、连接检查 2 美元、保存银行卡 2 美元）；2026-12-07 复查时定价页和首页已改为最多 3 美元、分三步，更新日志仍是旧的 5 美元说法；进入组织钱包，按模型目录价格扣费；官方未写明有效期
   evidence: https://vectoree.ai/pricing
-  quote: $5 welcome credit after CLI login + link
+  quote: Up to $3 welcome credit across 3 onboarding steps
 overage: blocked
 expires: null
 onboarding:
@@ -52,14 +52,14 @@ sources:
 - https://docs.vectoree.ai/faq.md
 - https://vectoree.ai/terms
 en:
-  summary: Backend cloud for coding agents whose model gateway aggregates models from several vendors; new users get $5 in three steps ($1 for linking Google or GitHub, $2 after a connection check, $2 after saving a card), and the wallet must be topped up once it runs out.
-  signup_notes: Sign in with email or Google; run npx @vectoree/cli login and link to attach a project, and project keys start with sk-ve-v1-; the last $2 requires saving a card
+  summary: Backend cloud for coding agents whose model gateway aggregates models from several vendors; new users get up to $3 across three onboarding steps, and the wallet must be topped up once it runs out.
+  signup_notes: Sign in with email or Google; run npx @vectoree/cli login and link to attach a project, and project keys start with sk-ve-v1-; the welcome credit is claimed in three steps, and the per-step amounts and whether saving a card is still one of them are no longer published
   tags:
   - New users
   - Aggregator
   quotas:
-  - condition: After logging in and linking a project with the CLI, claimed in three steps ($1 for linking Google or GitHub, $2 after a connection check, $2 after saving a card)
-    note: Since 2026-11-23 (1.0.6) it is paid in three steps instead of one payout, still $5 in total, so without a saved card you get $3; goes into the organization wallet and is deducted at catalog prices; no expiry is stated
+  - condition: Complete the three onboarding steps (log in with the CLI, link a project, and so on)
+    note: Previously $5 (from 1.0.6 on 2026-11-23, in three steps of $1 for linking Google or GitHub, $2 after a connection check and $2 after saving a card); at the 2026-12-07 re-check the pricing page and homepage said up to $3 across three steps, while the changelog still shows the old $5; goes into the organization wallet and is deducted at catalog prices; no expiry is stated
   terms:
   - Gateway calls return an insufficient-balance error when the wallet is empty, with no silent charge
   - Bypassing rate limits or security is prohibited and may lead to suspension (section 5)

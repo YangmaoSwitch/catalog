@@ -5,8 +5,8 @@ homepage: https://matrix.mzsjai.com
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-07'
-summary: 摩智视界的 Matrix 是模型 API 聚合平台，按量付费；完成实名认证后一次性发放奖励额度到钱包，通过邀请链接注册时邀请双方也有注册奖励，官方均未公布具体数额，免费套餐不含每月积分。
+last_verified: '2026-12-08'
+summary: 摩智视界的 Matrix 是模型 API 聚合平台，按量付费；完成实名认证后一次性发放奖励额度到钱包，通过邀请链接注册时邀请双方也有注册奖励，官方均未公布具体数额，免费套餐不含每月积分。赠送积分可调用 Qwen3.8-27B、Qwen3.6-35B-A3B 等模型，DeepSeek、Kimi、GLM 系列需付费积分。
 api:
   protocol:
   - openai
@@ -14,7 +14,9 @@ api:
   base_url: https://mzsjai.com/v1
   models_access: paid
   quota_models:
-  - deepseek/deepseek-v4-flash-w8a8
+  - qwen/qwen3.8-27b
+  - qwen/qwen3.6-35b-a3b
+  - qwen/qwen3-embedding-8b
 signup:
   url: https://matrix.mzsjai.com
   requires:
@@ -28,7 +30,7 @@ quotas:
   scope: account
   new_users: true
   condition: 完成个人或企业实名认证
-  note: 官方未公布奖励数额；奖励进入钱包余额，1 积分 = ¥0.01；公告称平台赠送积分可用于 deepseek/deepseek-v4-flash-w8a8，其他模型是否可用未写明
+  note: 官方未公布奖励数额；奖励进入钱包余额，1 积分 = ¥0.01；官方模型列表（/api/billing/models，2026-12-08）标明赠送积分可用于 Qwen3.8-27B、Qwen3.6-35B-A3B、Qwen3-Embedding-8B 及部分图像、视频、语音模型，DeepSeek、Kimi、GLM 系列需付费积分；2026-09-11 公告称可用赠送积分的 deepseek/deepseek-v4-flash-w8a8 已不在列表中
   evidence: https://matrix.mzsjai.com/docs/announcements/identity-verification
   quote: 完成认证会自动发放奖励额度，进入钱包余额，不需要手动领取
 - unit: credits
@@ -57,14 +59,15 @@ sources:
 - https://matrix.mzsjai.com/docs/announcements/identity-verification
 - https://matrix.mzsjai.com/docs/announcements/deepseek-v4-flash-w8a8
 - https://matrix.mzsjai.com/docs/matrix/developers/openai-compatible
+- https://matrix.mzsjai.com/api/billing/models
 en:
-  summary: Matrix by MoziaVision is a pay-as-you-go model API aggregator. Completing identity verification grants a one-time reward credited to the wallet, and signing up through an invite link gives both the inviter and the new user a registration reward. Neither amount is published. The free plan includes no monthly credits.
+  summary: Matrix by MoziaVision is a pay-as-you-go model API aggregator. Completing identity verification grants a one-time reward credited to the wallet, and signing up through an invite link gives both the inviter and the new user a registration reward. Neither amount is published. The free plan includes no monthly credits. Gifted credits can call models such as Qwen3.8-27B and Qwen3.6-35B-A3B; the DeepSeek, Kimi and GLM models need paid credits.
   signup_notes: Sign up with phone or email; the verification reward requires real-name verification (personal ID check or company verification); since 2026-09-30 top-ups also require real-name verification
   tags:
   - New-user credits
   quotas:
   - condition: Complete personal or company identity verification
-    note: Reward amount not published; credited to wallet balance, 1 credit = CNY 0.01; an announcement says gifted credits can be used for deepseek/deepseek-v4-flash-w8a8, other models not stated
+    note: Reward amount not published; credited to wallet balance, 1 credit = CNY 0.01; the official model list (/api/billing/models, 2026-12-08) marks gifted credits as usable for Qwen3.8-27B, Qwen3.6-35B-A3B, Qwen3-Embedding-8B and some image, video and audio models, while the DeepSeek, Kimi and GLM models need paid credits; deepseek/deepseek-v4-flash-w8a8, which the 2026-09-11 announcement said accepts gifted credits, is no longer listed
   - condition: Sign up through an existing user's invite link
     note: Registration reward amount not published officially (third-party lists claim 600 credits, not seen on official pages); credited automatically to the wallet, both inviter and invitee receive it
   terms:
