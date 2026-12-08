@@ -6,7 +6,7 @@ region: cn
 api_usable: true
 status: verified
 last_verified: '2026-12-08'
-summary: 七牛云限时免费模型 qiniu/conatus-free，完成实名认证后每日免费 1 亿 Token，充值满 100 元后提升至每日 10 亿 Token，额度用尽即停不扣费，活动延长至 2026-12-31；平台另有免费模型 Nemotron 3 Ultra Free，推理服务新用户可获 300 万 Token 资源包。
+summary: 七牛云限时免费模型 qiniu/conatus-free，完成实名认证后每日免费 1 亿 Token，充值满 100 元后提升至每日 10 亿 Token，额度用尽即停不扣费，活动延长至 2026-12-31；平台另有免费模型 Nemotron 3 Ultra Free，推理服务新用户可获 300 万 Token 资源包，新用户完成企业认证可再领 1200 万 Token。
 api:
   protocol:
   - openai
@@ -33,7 +33,7 @@ quotas:
   condition: 已实名认证用户
   evidence: https://www.qiniu.com/ai/free-models/conatus-2026
   quote: 已认证用户每日 1 亿 Token
-  note: 同一账号下所有 API Key 共享额度；每日 00:00（北京时间）重置，未使用额度不结转；活动结束后停止调用。活动页规则与 FAQ 写活动于 2026-12-31 23:59 结束，模型详情页与模型广场的描述也改为“10.24 至 12 月底”，仅两处状态角标仍显示至 11-30，按 12-31 填写 ends。
+  note: 同一账号下所有 API Key 共享额度；每日 00:00（北京时间）重置，未使用额度不结转；活动结束后停止调用。活动页规则与 FAQ 写活动于 2026-12-31 23:59 结束，模型详情页与模型广场也显示至 12.31。
 - unit: tokens
   amount: 1000000000
   period: day
@@ -61,6 +61,15 @@ quotas:
   evidence: https://developer.qiniu.com/aitokenapi/12898/ai-token-api-pricing
   quote: 现针对所有 AI 推理的新客户，免费赠送全系列共享 300 万 tokens 资源包，现在就立刻体验吧!
   note: 使用服务并产生计费后自动发放（约 1 小时延迟），全系列模型按比例抵扣；资源包用完后自动转为按量计费。
+- unit: tokens
+  amount: 12000000
+  period: one-time
+  scope: account
+  condition: 新用户完成企业认证
+  new_users: true
+  evidence: https://www.qiniu.com/ai
+  quote: 企业认证再领 1200 万 Token
+  note: AI 大模型平台页“新用户专享”栏写注册即领 300 万 Token，企业认证再领 1200 万 Token；该页未写有效期、抵扣范围和发放方式。
 overage: blocked
 ends: '2026-12-31'
 onboarding:
@@ -84,7 +93,7 @@ sources:
 - https://www.qiniu.com/ai/model/qiniu/conatus-free
 - https://www.qiniu.com/agreements/user-agreement
 en:
-  summary: Qiniu Cloud's limited-time free model qiniu/conatus-free; after real-name verification you get 100 million tokens free per day, raised to 1 billion per day after a recharge of 100+ CNY, and calls stop when the quota runs out with no charge; the activity is extended to 2026-12-31. The platform also offers the free model Nemotron 3 Ultra Free, and new inference users get a 3-million-token resource pack.
+  summary: Qiniu Cloud's limited-time free model qiniu/conatus-free; after real-name verification you get 100 million tokens free per day, raised to 1 billion per day after a recharge of 100+ CNY, and calls stop when the quota runs out with no charge; the activity is extended to 2026-12-31. The platform also offers the free model Nemotron 3 Ultra Free, new inference users get a 3-million-token resource pack, and new users who complete enterprise verification can claim another 12 million tokens.
   signup_notes: You must sign in to a Qiniu Cloud account and complete real-name verification to call the model for free; new registrants also get up to 20 million tokens.
   tags:
   - Limited-time free
@@ -93,7 +102,7 @@ en:
   quotas:
   - models: qiniu/conatus-free
     condition: Real-name verified users
-    note: All API keys under one account share the quota; resets daily at 00:00 Beijing time, unused quota does not carry over; calls stop after the activity ends. The activity page rules and FAQ say the activity ends 2026-12-31 23:59, and the model page and model square descriptions now say "10.24 to end of December"; only two status badges still show 11-30, so ends uses 12-31.
+    note: All API keys under one account share the quota; resets daily at 00:00 Beijing time, unused quota does not carry over; calls stop after the activity ends. The activity page rules and FAQ say the activity ends 2026-12-31 23:59, and the model page and model square also show it running to 12.31.
   - models: qiniu/conatus-free
     condition: Real-name verified with any single recharge over 100 CNY (multiple recharges do not accumulate)
     note: Raising the quota via recharge is not paid continuation; when the quota is exhausted requests are rejected and no balance, resource pack, subscription or points are deducted.
@@ -101,6 +110,8 @@ en:
     note: Quota not published; free but stability is not guaranteed, do not use in production.
   - condition: New inference users (accounts that have never used the inference service)
     note: Issued automatically after usage is first billed (about 1 hour delay), deducted proportionally across all models; after the pack runs out, usage is billed pay-as-you-go.
+  - condition: New users who complete enterprise verification
+    note: The "new user" block on the AI platform page says 3 million tokens on sign-up and another 12 million tokens after enterprise verification; the page does not state the validity period, deduction scope or how it is issued.
   terms:
   - Do not run programs or processes unrelated to the purchased service that heavily consume Qiniu Cloud resources (3.1.3.6)
   - Qiniu Cloud may freeze the account, restrict or terminate service for violating the agreement (8.1)
