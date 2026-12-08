@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: unconfirmed
 last_verified: '2026-12-08'
-summary: 新加坡 GPU 云厂商的模型 API 服务，页面有“免费试用”入口，文档称注册和充值可获代金券，但未写明金额。
+summary: 新加坡 GPU 云厂商的模型 API 服务，2026 年 3 月上线公告称向所有用户赠送 2 美元代金券（在 Models Console 领取），未写截止日期，目前是否仍发放未能确认；其余按量付费。
 api:
   protocol:
   - openai
@@ -25,6 +25,14 @@ quotas:
   note: 快速入门文档称“注册、充值即可获得代金券”，具体金额以官网首页为准，但首页未写明；模型 API 页的“免费试用”说明为折叠内容，未能读到
   evidence: https://www.hpc-ai.com/doc/docs/quickstart
   quote: Sign up, top up, and receive vouchers to boost your projects and workflows.
+- unit: usd
+  amount: 2
+  period: one-time
+  scope: account
+  condition: 注册后在 Models Console 领取代金券
+  note: 出自 2026-03-24 的模型 API 上线公告（上线促销），公告未写截止日期和代金券有效期；公告中提到的 Kimi K2.5、Minimax M2.5 已于 2026-08-24 下线，目前是否仍发放该代金券未能确认
+  evidence: https://www.hpc-ai.com/blog/Introducing-Model-API
+  quote: To celebrate the launch of Model APIs, we are offering $2 in free credits to all users.
 overage: manual
 expires: null
 onboarding:
@@ -42,12 +50,14 @@ sources:
 - https://www.hpc-ai.com/doc/docs/Model-APIs/User-Guides/QuickStart/
 - https://www.hpc-ai.com/doc/docs/billing/
 en:
-  summary: Model API service from a Singapore GPU cloud; the page has a "Start Free Trial" button and the docs say signing up and topping up earn vouchers, but no amount is given.
+  summary: Model API service from a Singapore GPU cloud; its March 2026 launch post offers $2 in free credits to all users (claimed as a voucher in the Models Console) with no end date stated, and it is not confirmed that the voucher is still issued; everything else is pay-as-you-go.
   signup_notes: Sign up with email (email verification required) or a Google account.
   tags:
   - Trial
   quotas:
   - condition: New accounts
     note: The quickstart says you "sign up, top up, and receive vouchers" and points to the home page for amounts, which does not state them; the Model APIs free-trial FAQ is collapsed and could not be read
+  - condition: Claim the voucher in the Models Console after signing up
+    note: From the Model APIs launch post dated 2026-03-24 (a launch promotion); the post gives no end date or voucher validity. The models it names (Kimi K2.5, Minimax M2.5) were discontinued on 2026-08-24, and it is not confirmed that the voucher is still issued
   terms:
   - Billing uses vouchers first (earliest expiry first), then monthly credits, then balance; balance cannot be withdrawn
