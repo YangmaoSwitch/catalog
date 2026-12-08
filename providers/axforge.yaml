@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-08'
-summary: 欧盟自建 GPU 的模型推理服务，新账号每 30 天赠送 300 万 token，需先验卡解锁（不扣费）。
+summary: 欧盟自建 GPU 的模型推理服务，新账号每 30 天赠送 300 万 token，需先验卡解锁（不扣费）；单次充值满 25 欧元另送 10 至 80 欧元赠金。
 api:
   protocol:
   - openai
@@ -38,6 +38,15 @@ quotas:
   note: 每 30 天发放一次；属于上线优惠，调整会在价格页提前公告；从未付费的免费账号同时只能跑 1 个请求，每个对话模型上所有免费账号共用 8 个并发席位，忙时直接返回 429，且排在付费请求之后
   evidence: https://axforge.ai/pricing/
   quote: Every new account includes 3M free serverless tokens every 30 days, after a card check (nothing charged).
+- unit: credits
+  amount: null
+  period: one-time
+  scope: account
+  models: 余额可支付的全部服务（模型调用、控制台对话、GPU 租用）
+  condition: 单次充值满 25 欧元：充 25 送 10、充 50 送 20、充 100 送 40、充 250 送 80（欧元）
+  note: 赠金以欧元计，本目录没有欧元单位，故数额写在条件里；赠金在自有充值余额用完后才使用，不过期，不可提现、退款或转让；实际赠送比例以付款前控制台和价格页显示为准；页面未写明可享受的次数
+  evidence: https://axforge.ai/terms.html
+  quote: 'A top-up of €25 or more adds bonus credit: €25 → +€10 · €50 → +€20 · €100 → +€40 · €250 → +€80.'
 overage: blocked
 expires: null
 onboarding:
@@ -62,7 +71,7 @@ sources:
 - https://dev.axforge.ai/docs/errors-limits/
 - https://axforge.ai/terms.html
 en:
-  summary: EU inference service on its own GPUs. New accounts get 3M free tokens every 30 days after a card check (nothing charged).
+  summary: EU inference service on its own GPUs. New accounts get 3M free tokens every 30 days after a card check (nothing charged); a single top-up of €25 or more adds €10 to €80 of bonus credit.
   signup_notes: An API key is created when you sign up in the console and is pinned to the Stockholm region. The free allowance is unlocked by a card check on Stripe (nothing charged); each card unlocks it once in 12 months and prepaid cards cannot. Top-ups are paid by card through Stripe.
   tags:
   - Monthly credits
@@ -70,6 +79,9 @@ en:
   - models: All serverless models
     condition: New accounts, after a card check; each card unlocks it once in 12 months, prepaid cards cannot
     note: Granted every 30 days; it is a launch offer and changes are announced on the pricing page; an account that never paid runs 1 call at a time, all free accounts share 8 seats per chat model so busy models return 429 at once, and free calls wait behind paying ones
+  - models: Everything the balance pays for (model calls, console chat, GPU rentals)
+    condition: 'A single top-up of €25 or more: €25 adds €10, €50 adds €20, €100 adds €40, €250 adds €80'
+    note: The bonus is in euros; this catalog has no euro unit, so the amounts are in the condition. Bonus credit is used after your own paid balance, does not expire, and cannot be withdrawn, refunded or transferred; the console and pricing page show the bonus in force before you pay; the pages do not say how many times it applies
   terms:
   - Free tokens are unlocked by a card check on Stripe (nothing charged); each card unlocks them once in 12 months, and prepaid cards cannot
   - API keys are personal and must not be shared, published or resold
