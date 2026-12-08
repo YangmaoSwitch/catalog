@@ -6,7 +6,7 @@ region: cn
 api_usable: true
 status: verified
 last_verified: '2026-12-08'
-summary: 新人部分模型各送 100 万 Token，90 天有效；用完默认自动转付费。
+summary: 新人部分模型各送 100 万 Token，90 天有效；用完默认自动转付费。通过学生认证的高校学生另可领 300 元优惠券。
 api:
   protocol:
   - openai
@@ -28,6 +28,16 @@ quotas:
   expires_days: 90
   note: 每个模型单独一份
   quote: 每个模型均有独立的免费额度（通常为 100 万 Token），不能跨模型合并或转移使用。
+  new_users: true
+- unit: cny
+  amount: 300
+  period: one-time
+  scope: account
+  condition: 通过阿里云学生认证的中国高校学生
+  expires_days: 365
+  note: 云工开物学生专属优惠券，持有学生认证期间每 12 个月可领一张，每日数量有限；只抵扣部分公共云产品（抵用专区含大模型），范围动态调整，部分商品只可抵扣一次，以下单时为准
+  evidence: https://university.aliyun.com/buycenter/
+  quote: 通过学生认证的高校学生，可领取300元云工开物学生专属优惠券。
 overage: auto_paid
 onboarding:
   level: L1
@@ -38,11 +48,13 @@ terms:
 tags:
 - 新人
 en:
-  summary: New users get 1M tokens for each of several models, valid for 90 days; billing switches to paid by default when used up.
+  summary: New users get 1M tokens for each of several models, valid for 90 days; billing switches to paid by default when used up. Verified university students can also claim a 300 yuan coupon.
   signup_notes: Beijing (North China 2) region only
   tags:
   - New users
   quotas:
   - note: A separate allowance for each model
+  - condition: Chinese university students who pass Alibaba Cloud student verification
+    note: Yungong Kaiwu student coupon; one coupon every 12 months while student verification is held, limited number per day; covers only some public cloud products (the coupon zone includes large models), the range changes over time, some items can be deducted only once, and the amount shown at checkout applies
   terms:
   - “Stop when the free quota runs out” must be turned on manually; it is off by default
