@@ -27,7 +27,7 @@ quotas:
   reset: 每个计费周期重置
   scope: account
   models: nutrient-s、nutrient-m、nutrient-l 等 AI Gateway 模型，按 token 计费
-  note: 5 美元为全部 Nutrient API（数据提取、Processor、Viewer、AI Gateway 等）共用；未用完的部分到期作废；未开通钱包时商业使用受限。
+  note: 5 美元为全部 Nutrient API（数据提取、Processor、Viewer、AI Gateway 等）共用；未用完的部分到期作废；未开通钱包时商业使用受限。另有测试 Key（pdf_test_ 开头），在组织开通测试 Key 权限时可发真实的纯文本请求且不消耗每月用量，有单独的速率和花费限制（官方未公布具体数值），不属于生产用途。
   evidence: https://www.nutrient.io/api/ai-gateway-api/
   quote: AI Gateway is billed on the same plans as every Nutrient API, and the free plan includes $5 of usage per month.
 overage: blocked
@@ -54,7 +54,7 @@ en:
   - Monthly credits
   quotas:
   - models: AI Gateway models such as nutrient-s, nutrient-m, nutrient-l, billed per token
-    note: The $5 is shared across all Nutrient APIs (Data Extraction, Processor, Viewer, AI Gateway, etc.); unused usage expires each period; commercial use is limited without a wallet.
+    note: The $5 is shared across all Nutrient APIs (Data Extraction, Processor, Viewer, AI Gateway, etc.); unused usage expires each period; commercial use is limited without a wallet. Test keys (prefix pdf_test_) make real text-only requests without consuming the monthly usage when test-key access is enabled for the organization; they have separate rate and spend limits (numbers not published) and are not a production tier.
   terms:
   - After the monthly usage is used up, requests pause until the next reset unless a wallet is set up
   - Limited commercial use on the free plan without a wallet
