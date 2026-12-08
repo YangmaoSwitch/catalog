@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-08'
-summary: 法国云厂商 OVHcloud 的模型服务，不带 Key 匿名调用全部模型免费，按 IP、按模型每分钟限 2 次。
+summary: 法国云厂商 OVHcloud 的模型服务，不带 Key 匿名调用全部模型免费，按 IP、按模型每分钟限 2 次；自研 Olala 系列 3 个模型在官方目录中标价为 0，带 Key 调用每分钟限 400 次。
 api:
   protocol:
   - openai
@@ -13,6 +13,11 @@ api:
   models_url: https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models
   modelsdev: ovhcloud
   models_access: free
+  free_models:
+  - Olala-v1.0-mini-7A1B
+  - Olala-v1.0-summarise
+  - Olala-v1.0-translate
+  free_model_rule: 匿名调用（不带 Key）全部模型免费；带 Key 调用时只有官方目录标价为 0 的模型不产生费用（目前为 Olala 系列 3 个模型），其余模型按量计费
 signup:
   url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
   requires: []
@@ -27,17 +32,32 @@ quotas:
   evidence: https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-capabilities
   note: 超出返回 429
   quote: 'Anonymous: 2 requests per minute, per IP and per model.'
+- unit: requests
+  amount: 400
+  period: minute
+  scope: project
+  models: Olala-v1.0-mini-7A1B、Olala-v1.0-summarise、Olala-v1.0-translate，每个模型单独计算
+  condition: 带 API Key 调用；Key 需要已绑定支付方式的 Public Cloud 项目
+  evidence: https://catalog.endpoints.ai.ovh.net/rest/v1/models_v2?id=eq.olala-v1-0-mini-7a1b
+  note: 官方目录接口中这 3 个模型的输入、输出标价均为 0（2026-11-18 上线），同一接口写明带 Key 限速 400 req/m；官方未公布免费期限，页面没有使用“免费”字样。Olala-v1.0-translate 只做翻译，请求需带 source_language 和 target_language 字段。超出返回 429
+  quote: '"price_unit":"million_input_tokens","price_usd":0,"price_xof":0}'
 overage: blocked
 onboarding:
   level: L1
 tags:
 - 永久免费
+- 免费模型
 en:
-  summary: Model service of the French cloud provider OVHcloud. Anonymous calls without a key are free for every model, limited to 2 requests per minute per IP and per model.
+  summary: Model service of the French cloud provider OVHcloud. Anonymous calls without a key are free for every model, limited to 2 requests per minute per IP and per model; three OVHcloud Olala models are listed at price 0 in the official catalog and allow 400 requests per minute with a key.
   signup_notes: Anonymous calls need no signup; creating an API key requires an OVHcloud account and a Public Cloud project with a payment method, and calls with a key are billed per use
+  free_model_rule: Anonymous calls (no key) are free for every model; with a key only the models listed at price 0 in the official catalog cost nothing (currently the three Olala models), the others are billed per use
   tags:
   - Always free
+  - Free models
   quotas:
   - models: Counted separately for each model
     condition: Anonymous calls without an API key
     note: 429 when exceeded
+  - models: Olala-v1.0-mini-7A1B, Olala-v1.0-summarise, Olala-v1.0-translate, counted separately for each model
+    condition: Calls with an API key; the key needs a Public Cloud project with a payment method
+    note: The official catalog API lists input and output price 0 for these three models (published 2026-11-18) and a keyed rate limit of 400 req/m; no end date is published and the pages do not use the word "free". Olala-v1.0-translate is translation-only and needs the source_language and target_language fields. 429 when exceeded
