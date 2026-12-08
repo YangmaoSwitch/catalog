@@ -29,7 +29,7 @@ quotas:
   period: day
   scope: account
   models: 全部 :free 免费模型合计
-  note: 模型列表页注明部分免费模型每次调用按多次计（如 DeepSeek V4 Flash 0731 每次计 14 次，DeepSeek V4.1 Flash 每次计 34 次，Amazon Nova Micro 每次计 12 次），倍数会调整，实际可用调用次数会更少。关联账号的 Discord 服务器标签、图片评分和邀请可增加每日额度（数量官方未公布）。重置时间官方未公布。
+  note: 模型列表页注明部分免费模型每次调用按多次计（如 DeepSeek V4 Flash 0731 每次计 14 次，DeepSeek V4.1 Flash 每次计 17 次，Amazon Nova Micro 每次计 12 次，Baidu ERNIE-5.5-Flash-Preview 每次计 80 次，即一次调用用完当日额度），倍数会调整，实际可用调用次数会更少。关联账号的 Discord 服务器标签、图片评分和邀请可增加每日额度（数量官方未公布）。重置时间官方未公布。
   evidence: https://composite.lucidity.sh/models/deepseek/deepseek-v4-flash-0731:free
   quote: Free - 80 requests/day shared across free models; each call counts as 14
 - unit: requests
@@ -72,7 +72,7 @@ en:
   - Daily allowance
   quotas:
   - models: All :free models combined
-    note: The model list says some free models count each call as several requests (e.g. DeepSeek V4 Flash 0731 counts as 14, DeepSeek V4.1 Flash as 34, Amazon Nova Micro as 12); the multipliers get adjusted, so fewer actual calls are possible. The Discord server tag, image ratings and invites add to a linked account's daily allowance (amount not published). Reset time not published.
+    note: The model list says some free models count each call as several requests (e.g. DeepSeek V4 Flash 0731 counts as 14, DeepSeek V4.1 Flash as 17, Amazon Nova Micro as 12, Baidu ERNIE-5.5-Flash-Preview as 80, so one call uses the whole daily allowance); the multipliers get adjusted, so fewer actual calls are possible. The Discord server tag, image ratings and invites add to a linked account's daily allowance (amount not published). Reset time not published.
   - models: Synth (lucidityai/synth-2.5-flash)
     note: Synth has no daily cap; free and BYOK requests share the 5-per-minute limit.
   terms:
