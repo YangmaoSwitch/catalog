@@ -4,7 +4,7 @@ homepage: https://llmtr.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-07'
+last_verified: '2026-12-08'
 summary: 土耳其的模型聚合网关，目录中标为免费的模型（如 Nemotron 3 Ultra、Qwen3.8 27B Free、Inkling 2 Mini Free，以及限时免费的 Kimi K3.1 Pro Free 到 2026-12-14、Mark 1x-27B Free 到 2026-12-07、Sage-S2.1-Flash 到 2026-12-31）调用不扣余额，按每日配额限量，邮箱验证码注册即可使用。
 api:
   protocol:
@@ -62,6 +62,9 @@ quotas:
   note: 限时免费到 2026-12-07 24:00（土耳其时间），若免费提前结束会提前下线，之后可用付费的 saanora/mark-1x-27b；官方未公布具体限额，繁忙时可能返回 503
   evidence: https://llmtr.com/models/saanora/mark-1x-27b-free
   quote: Mark 1x-27B, 7 Aralık 2026 24:00'e (TSİ) kadar ücretsizdir; ücretsiz kullanım daha önce sona ererse o tarihten önce kapanır.
+  ended: '2026-12-08'
+  ended_quote: Emekli Edildi
+  ended_evidence: https://llmtr.com/models/saanora/mark-1x-27b-free
 overage: blocked
 expires: null
 onboarding:
