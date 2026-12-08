@@ -1,0 +1,106 @@
+id: munito
+name: Munito AI
+homepage: https://munito.ai
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-08'
+summary: 面向欧洲的开放模型推理平台，验证手机号后可使用免费档：每个组织对每个对话模型每天可用 200 万或 400 万 token，运行在空闲算力上，优先级低于付费流量。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://api.munito.ai/inference/v1
+  anthropic_base_url: https://api.munito.ai/inference
+  models_url: https://api.munito.ai/inference/v1/models
+  models_access: quota
+signup:
+  url: https://console.munito.ai/registration
+  requires:
+  - email
+  - phone
+  min_age: 18
+  notes: 邮箱验证后可进入控制台；免费档需要再完成手机号验证并通过自动防滥用检查后才启用，用 Google 或 GitHub 登录不能代替手机号验证。条款写的是“在提供手机验证的情况下”，平台也可能对账号做人工审核。
+quotas:
+- unit: tokens
+  amount: 2000000
+  period: day
+  reset: 00:00 UTC
+  scope: model
+  models: deepseek-ai/deepseek-v4.1-flash-1017、zai-org/glm-5.3-flash、deepseek-ai/deepseek-v4-flash
+  condition: 组织处于免费档（已验证手机号、无余额）
+  note: 按组织、按模型分别计算，输入（含缓存读取）和输出 token 都计入；达到上限后该模型返回 429，其他模型不受影响。官方同一句还列出 munito/deepseek-v4.1-flash-1017-abliterated，但该模型不在公开的 /models 接口返回中，更新日志称它一次只向一个组织开放。免费档单次请求的提示加输出最多 256,000 token。
+  evidence: https://docs.munito.ai/rate-limits
+  quote: 2,000,000 tokens a day each.
+- unit: tokens
+  amount: 4000000
+  period: day
+  reset: 00:00 UTC
+  scope: model
+  models: 其余每个对话模型
+  condition: 组织处于免费档（已验证手机号、无余额）
+  note: 按组织、按模型分别计算，输入（含缓存读取）和输出 token 都计入；免费档使用空闲算力，官方说明视可用容量而定。
+  evidence: https://docs.munito.ai/rate-limits
+  quote: 'Each other chat model: 4,000,000 tokens a day.'
+- unit: requests
+  amount: 10
+  period: minute
+  scope: model
+  models: deepseek-ai/deepseek-v4-flash、zai-org/glm-5.3-flash
+  condition: 组织处于免费档
+  note: 同时限每分钟输入 150,000 token、输出 15,000 token。其他对话模型的免费档每分钟请求数为 1.5 至 200 次不等，各有每分钟输入和输出 token 限制，见该页各模型的表格；免费档限额不会自动提高。
+  evidence: https://docs.munito.ai/rate-limits.md
+  quote: '| Free | 10 | 150,000 | 15,000 |'
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://console.munito.ai/keys
+  key_pattern: ^munitoai_
+terms:
+- point: 不得绕过用量限制，不得未经授权使用他人的凭证（第 5 条）
+  url: https://legal.munito.ai/terms
+- point: 不得共享密码，不得在客户端代码中公开 API Key（第 3 条）
+  url: https://legal.munito.ai/terms
+- point: 不使用输入和输出训练模型，默认零数据留存（第 4 条）
+  url: https://legal.munito.ai/terms
+- point: 注册须年满 18 岁（第 1 条）
+  url: https://legal.munito.ai/terms
+- point: 购买的余额用完后，组织回到免费档，直到再次充值（第 7 条）
+  url: https://legal.munito.ai/terms
+- point: 免费档运行在空闲算力上，优先级低于付费流量，容量不作保障
+  url: https://docs.munito.ai/rate-limits
+tags:
+- 每日赠送
+sources:
+- https://munito.ai/pricing
+- https://docs.munito.ai/rate-limits
+- https://docs.munito.ai/rate-limits.md
+- https://docs.munito.ai/pricing
+- https://docs.munito.ai/faq
+- https://docs.munito.ai/quickstart
+- https://docs.munito.ai/security.md
+- https://docs.munito.ai/changelog.md
+- https://legal.munito.ai/terms
+en:
+  summary: Open-model inference platform for Europe; after phone verification the free tier gives each organization 2 or 4 million tokens a day on each chat model, on spare capacity at a lower priority than paid traffic.
+  signup_notes: A verified email gives console access; the free tier is activated only after phone verification and automatic abuse checks, and Google or GitHub sign-in does not replace the phone check. The terms say "where phone verification is available", and an account can be held for manual review.
+  tags:
+  - Daily credits
+  quotas:
+  - models: deepseek-ai/deepseek-v4.1-flash-1017, zai-org/glm-5.3-flash, deepseek-ai/deepseek-v4-flash
+    condition: Organization on the free tier (verified phone number, no credit balance)
+    note: Counted per organization and per model; input tokens (cache reads included) and output tokens count. At the limit that model returns 429 and the other models keep working. The same official sentence also names munito/deepseek-v4.1-flash-1017-abliterated, which the public /models endpoint does not return; the changelog says it is given to one organization at a time. On the free tier a request can use at most 256,000 tokens, prompt and output together.
+  - models: Each other chat model
+    condition: Organization on the free tier (verified phone number, no credit balance)
+    note: Counted per organization and per model; input tokens (cache reads included) and output tokens count. The free tier runs on spare capacity and is subject to available capacity.
+  - models: deepseek-ai/deepseek-v4-flash, zai-org/glm-5.3-flash
+    condition: Organization on the free tier
+    note: Also 150,000 input tokens and 15,000 output tokens per minute. Other chat models have free-tier limits from 1.5 to 200 requests per minute, each with its own per-minute input and output token limits; see the per-model tables on that page. Free limits do not rise automatically.
+  terms:
+  - Do not bypass usage limits or use another person's credentials without authorization (section 5)
+  - Do not share your password or publish API keys in client code (section 3)
+  - Inputs and outputs are not used to train models; zero data retention is the default (section 4)
+  - You must be at least 18 to create an account (section 1)
+  - When purchased credits are used up, the organization moves back to the free tier until credits are added (section 7)
+  - The free tier runs on spare capacity at a lower priority than paid traffic; capacity is not guaranteed
