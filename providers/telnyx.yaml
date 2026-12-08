@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-08'
-summary: 通信云平台，提供 OpenAI 兼容的推理 API（GLM、Kimi、DeepSeek、Qwen 等开源模型）；试用账号赠送 5 美元测试额度，可用于推理，用完需付费充值。
+summary: 通信云平台，提供 OpenAI 兼容的推理 API（GLM、Kimi、DeepSeek、Qwen 等开源模型）；试用账号赠送 5 美元测试额度，可用于推理，用完需付费充值；官网对比页另写每月 100 万免费 token，但价格页和文档未列出该额度。
 api:
   protocol:
   - openai
@@ -23,10 +23,17 @@ quotas:
   period: one-time
   scope: account
   new_users: true
-  condition: 试用（Trial）账号；预试用账号的 25 美元 AI 额度不能用于推理
-  note: 测试额度与短信、语音等其他产品共用；按各模型公布的每百万 token 价格扣费。服务条款写明赠送的额度六个月内未用完可被收回。
+  condition: 试用（Trial）账号；预试用账号的 25 美元 AI 额度按开发者文档不能用于推理
+  note: 测试额度与短信、语音等其他产品共用；按各模型公布的每百万 token 价格扣费。服务条款写明赠送的额度六个月内未用完可被收回。关于预试用账号的 25 美元 AI 额度，官方页面说法不一，开发者文档写预试用账号不能使用推理，帮助中心文章则写该额度可用于 Telnyx Inference；这里按保守的说法填写。帮助中心写明升级后 25 美元 AI 额度被 5 美元通用额度替换，不叠加。
   evidence: https://telnyx.com/agent-signup.md
   quote: A new account starts with $5 in free credit.
+- unit: tokens
+  amount: 1000000
+  period: month
+  scope: account
+  note: 仅见于官网的对比落地页（Together、Fireworks、Baseten 对比页），写明每月 100 万免费 token、无需信用卡；推理价格页和开发者文档的价格页没有提到这项额度，价格页写的是按量付费、需绑定支付方式。官方未说明适用的模型、账号等级和重置时间，实际是否生效以账号内账单为准。
+  evidence: https://telnyx.com/the-best-together-alternative
+  quote: Start with 1M free tokens per month.
 overage: unknown
 onboarding:
   level: L2
@@ -43,6 +50,7 @@ terms:
 tags:
 - 新人赠送
 - 试用
+- 每月赠送
 sources:
 - https://telnyx.com/pricing/inference-api
 - https://developers.telnyx.com/docs/inference/getting-started
@@ -52,16 +60,18 @@ sources:
 - https://developers.telnyx.com/docs/account-setup/account-upgrade.md
 - https://telnyx.com/agent-signup.md
 en:
-  summary: Communications cloud with an OpenAI-compatible inference API (open models such as GLM, Kimi, DeepSeek, Qwen); trial accounts get $5 in testing credit usable for inference, after which paid top-up is needed.
-  signup_notes: Sign-up requires a verified email and passes trust and safety checks (domain, IP reputation, reCAPTCHA, etc.); some sign-ups must verify a mobile number or pass KYC. Pretrial accounts cannot use Inference; moving to Trial requires passing a fraud review (LinkedIn/GitHub verification or AI agent evaluation).
+  summary: "Communications cloud with an OpenAI-compatible inference API (open models such as GLM, Kimi, DeepSeek, Qwen); trial accounts get $5 in testing credit usable for inference, after which paid top-up is needed; Telnyx's comparison pages also state 1M free tokens per month, but the pricing page and docs do not list that allowance."
+  signup_notes: "Sign-up requires a verified email and passes trust and safety checks (domain, IP reputation, reCAPTCHA, etc.); some sign-ups must verify a mobile number or pass KYC. Pretrial accounts cannot use Inference; moving to Trial requires passing a fraud review (LinkedIn/GitHub verification or AI agent evaluation)."
   tags:
   - New-user credits
   - Trial
+  - Monthly credits
   quotas:
-  - condition: Trial accounts; the $25 pretrial AI credit cannot be used for Inference
-    note: The testing credit is shared with SMS, voice and other products; charged at each model's published per-million-token price. The terms say granted credits unused within six months may be withdrawn.
+  - condition: "Trial accounts; per the developer docs the $25 pretrial AI credit cannot be used for Inference"
+    note: "The testing credit is shared with SMS, voice and other products; charged at each model's published per-million-token price. The terms say granted credits unused within six months may be withdrawn. Official pages disagree on the $25 pretrial AI credit. The developer docs say pretrial accounts cannot use Inference, while the help center article says the credit covers Telnyx Inference; the conservative reading is used here. The help center says that after upgrade the $25 AI credit is replaced by a $5 credit for all products, not added to it."
+  - note: "Stated only on Telnyx's comparison landing pages (Together, Fireworks and Baseten comparisons), which say 1M free tokens per month with no credit card; the inference pricing page and the docs pricing page do not mention this allowance, and the pricing page describes pay as you go with a card on file. Telnyx does not say which models or account levels it applies to or when it resets; whether it applies is shown by the account's own billing."
   terms:
-  - Trial accounts may hold only 1 API key at a time; Telnyx may change limits without notice
-  - Every sign-up goes through checks on domain, IP reputation, signup origin and more; failing any one blocks the sign-up
-  - Promotional or usage credits unused within six months may be withdrawn (6.5)
-  - Telnyx may suspend all services if the balance goes negative (4.2)
+  - "Trial accounts may hold only 1 API key at a time; Telnyx may change limits without notice"
+  - "Every sign-up goes through checks on domain, IP reputation, signup origin and more; failing any one blocks the sign-up"
+  - "Promotional or usage credits unused within six months may be withdrawn (6.5)"
+  - "Telnyx may suspend all services if the balance goes negative (4.2)"
