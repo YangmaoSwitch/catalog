@@ -4,17 +4,20 @@ homepage: https://openrouter.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-07'
-summary: 聚合平台，名称以 :free 结尾的模型免费调用；另有标价为 0 的 stealth 测试模型（如 Tinsel Alpha）免费开放。
+last_verified: '2026-12-08'
+summary: 聚合平台，名称以 :free 结尾的模型免费调用；另有标价为 0 的 stealth 测试模型（如 Tinsel Alpha，模型列表标注 2026-12-08 到期）免费开放。
 api:
   protocol:
   - openai
   - anthropic
   base_url: https://openrouter.ai/api/v1
   anthropic_base_url: https://openrouter.ai/api
-  free_model_rule: 模型 ID 以 :free 结尾；另有标价 $0 的 stealth 模型（如 stealth/tinsel-alpha）免费开放
+  free_model_rule: 模型 ID 以 :free 结尾；另有标价 $0 的 stealth 模型（如 stealth/tinsel-alpha，标注 2026-12-08 到期）免费开放
   free_models:
   - stealth/tinsel-alpha
+  - recursive/flint-v1.1:free
+  - ~recursive/flint-latest:free
+  - scaledown/toolcall:free
 signup:
   url: https://openrouter.ai
   requires:
@@ -69,8 +72,8 @@ tags:
 - 永久免费
 - 限时免费
 en:
-  summary: Aggregator; models whose names end in :free can be called for free, and $0-priced stealth test models (such as Tinsel Alpha) are also free to use.
-  free_model_rule: Model ID ends in :free; $0-priced stealth models (such as stealth/tinsel-alpha) are also free
+  summary: Aggregator; models whose names end in :free can be called for free, and $0-priced stealth test models (such as Tinsel Alpha, listed as expiring 2026-12-08) are also free to use.
+  free_model_rule: Model ID ends in :free; $0-priced stealth models (such as stealth/tinsel-alpha, listed as expiring 2026-12-08) are also free
   tags:
   - Aggregator
   - Always free
