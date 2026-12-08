@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: unconfirmed
 last_verified: '2026-12-08'
-summary: 推理平台，新工作区注册后获得一笔测试赠送额度，可用于按 token 计费的 Model APIs；官方未公布金额，没有长期免费档。
+summary: 推理平台，新工作区注册后获得一笔测试赠送额度，可用于按 token 计费的 Model APIs，官方未公布金额，没有长期免费档；初创公司另可申请 Baseten for Startups，通过审核后最高得 2,500 美元 Model APIs 额度。
 api:
   protocol:
   - openai
@@ -28,6 +28,14 @@ quotas:
   note: 官方未公布赠送金额；文档写明没有单独的免费档或永久免费计划，超出赠送额度后按标准价格计费；注册后未看到额度需联系官方。
   evidence: https://docs.baseten.co/organization/billing
   quote: New workspaces receive credits for testing and deployment.
+- unit: usd
+  amount: 2500
+  period: one-time
+  scope: org
+  condition: 初创公司申请 Baseten for Startups 并通过审核
+  note: 2,500 美元为 Model APIs 额度上限，实际金额由官方决定；另有最高 25,000 美元用于 Dedicated Deployments 或 Training。是否录取由 Baseten 决定；官方免责声明页写明额度自发放起 6 个月内未用完即过期，公司域名在申请前 31 天内不得订阅过付费方案，已上市或被收购的公司、教育机构、政府机构、非营利组织、个人博客、外包开发公司、咨询或代理机构、加密货币挖矿公司不在受理范围。
+  evidence: https://www.baseten.co/talk-to-us/startup-program/
+  quote: Up to $25,000 for Dedicated Deployments or Training and up to $2,500 for Model APIs.
 overage: blocked
 expires: null
 onboarding:
@@ -51,7 +59,7 @@ sources:
 - https://docs.baseten.co/quickstart
 - https://www.baseten.co/terms-and-conditions/
 en:
-  summary: Inference platform; new workspaces get one-time trial credits usable on token-billed Model APIs. The amount is not published and there is no perpetual free tier.
+  summary: Inference platform; new workspaces get one-time trial credits usable on token-billed Model APIs. The amount is not published and there is no perpetual free tier. Startups can also apply to Baseten for Startups and, if accepted, get up to $2,500 in Model APIs credits.
   signup_notes: The docs do not say a card is required at sign-up; when credits run out and no payment method is on file, the workspace's models are deactivated. Unverified Basic accounts default to 15 requests and 100,000 tokens per minute per model.
   tags:
   - New-user credits
@@ -59,6 +67,8 @@ en:
   quotas:
   - condition: New workspaces
     note: Amount not published; the docs state there is no separate free tier or perpetual free plan and usage beyond the starting credits is billed at standard prices; contact Baseten if credits are not applied after sign-up.
+  - condition: Startups that apply to Baseten for Startups and are accepted
+    note: $2,500 is the cap for Model APIs credits and the actual amount is decided by Baseten; there is also up to $25,000 for Dedicated Deployments or Training. Acceptance is at Baseten's discretion; the legal disclaimers page says credits expire if not used within 6 months of the grant date, the company domain must not have subscribed to a paid plan within 31 days of applying, and companies that have IPO'd or been acquired, educational institutions, government entities, nonprofits, personal blogs, dev shops, consultancies or agencies, and cryptocurrency mining companies are not accepted.
   terms:
   - Do not make the Services available to anyone other than Authorized Users, or sublicense, resell or time-share them (4.3)
   - The customer is responsible for complying with export control and sanctions laws (3.1)
