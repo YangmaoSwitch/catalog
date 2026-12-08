@@ -5,14 +5,14 @@ homepage: https://api.iamhc.cn
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-07'
-summary: 新疆幻城网安科技运营的 API 中转站（New API 站），用户协议写明每天给注册用户一定免费调用额度，具体数额未公布；另可通过小程序答题领兑换码换余额；2026-12-01 公告 step-5 正式版、2026-12-03 公告 MiniMax M4 限时对免费用户开放；付费 SVIP 有更多模型和更高速率。
+last_verified: '2026-12-08'
+summary: 新疆幻城网安科技运营的 API 中转站（New API 站），用户协议写明每天给注册用户一定免费调用额度，具体数额未公布；新用户注册送余额、钱包页每日签到送随机额度、小程序答题可领兑换码换余额；公告 step-5 正式版（12-01）、MiniMax M4（12-03）限时对免费用户开放，qwen4-35b-a3b（12-07）对免费用户可用；付费 SVIP 有更多模型和更高速率。
 api:
   protocol:
   - openai
   base_url: https://api.hcnsec.cn/v1
   models_access: quota
-  free_model_rule: 2026-12-01 公告：step-5 正式版（原内测模型 HungerG）限时免费；2026-12-03 公告：MiniMax M4 免费用户限时可用，后期将只允许 SVIP 使用；结束时间均未公布，准确模型 ID 以登录后模型广场为准。
+  free_model_rule: 2026-12-01 公告：step-5 正式版（原内测模型 HungerG）限时免费；2026-12-03 公告：MiniMax M4 免费用户限时可用，后期将只允许 SVIP 使用；2026-12-07 公告：qwen4-35b-a3b 上架，免费用户可用；结束时间均未公布，准确模型 ID 以登录后模型广场为准。
 signup:
   url: https://api.hcnsec.cn/sign-in
   requires:
@@ -54,6 +54,31 @@ quotas:
   quote: MiniMax M4模型发布，免费用户限时可用
   condition: 限时对免费用户开放，结束时间未公布
   note: 站内公告（2026-12-03）写明免费用户限时可用、速度较慢、后期将只允许 SVIP 使用；未写明是否 0 元调用或用量上限，准确模型 ID 需登录模型广场查看。
+- unit: requests
+  amount: null
+  period: day
+  scope: account
+  models: qwen4-35b-a3b
+  evidence: https://api.hcnsec.cn/api/status
+  quote: qwen4-35b-a3b模型已经上架免费用户可用，速度极快，欢迎体验
+  condition: 免费用户（default 分组）可用
+  note: 站内公告（2026-12-07）写明免费用户可用；未写明是否 0 元调用、是否扣钱包余额或用量上限。FAQ 提到免费渠道的千问系列部分为量化部署。
+- unit: cny
+  amount: null
+  period: one-time
+  scope: account
+  new_users: true
+  evidence: https://api.hcnsec.cn/api/status
+  quote: 新用户注册赠送的额度正常也够用很久，请合理规划用量，尽量配合 auto 路由和小模型使用。
+  note: 站内 FAQ 写明注册赠送钱包余额、长期有效不过期，但未公布具体数额。FAQ 另写邀请好友双方各得额度（当前各 ¥14599.99，以实际到账为准），需手动转入钱包。
+- unit: cny
+  amount: null
+  period: day
+  scope: account
+  evidence: https://api.hcnsec.cn/api/status
+  quote: 每日签到：在「钱包管理」页点击签到即可获得随机额度（签到入口如临时调整，以钱包页和公告为准）；
+  condition: 每天在钱包管理页手动签到
+  note: 签到额度随机，官方未公布范围。
 overage: blocked
 onboarding:
   level: L2
@@ -71,6 +96,8 @@ terms:
   url: https://api.hcnsec.cn/api/privacy-policy
 tags:
 - 每日赠送
+- 新人赠送
+- 免费模型
 - 限时免费
 sources:
 - https://api.iamhc.cn
@@ -79,11 +106,13 @@ sources:
 - https://api.hcnsec.cn/api/privacy-policy
 - https://api.hcnsec.cn/api/about
 en:
-  summary: An API relay (New API site) run by Xinjiang Huancheng Wang'an Technology. Its user agreement says registered users get a certain free daily call allowance, amount not published; balance can also be earned by redeeming codes from a quiz mini-program. Announcements of 2026-12-01 and 2026-12-03 open the official step-5 model and MiniMax M4 to free users for a limited time. Paid SVIP gets more models and higher speed.
+  summary: An API relay (New API site) run by Xinjiang Huancheng Wang'an Technology. Its user agreement says registered users get a certain free daily call allowance, amount not published; new users get a sign-up balance, a daily check-in on the wallet page gives a random amount, and codes from a quiz mini-program can be redeemed for balance. Announcements open step-5 (12-01) and MiniMax M4 (12-03) to free users for a limited time, and qwen4-35b-a3b (12-07) to free users. Paid SVIP gets more models and higher speed.
   signup_notes: Email sign-up only for gmail.com, 163.com, 126.com, qq.com, icloud.com, yahoo.com, foxmail.com; the user agreement requires real-name verification by phone number. The old domain api.iamhc.cn moved to api.hcnsec.cn and redirects there.
-  free_model_rule: 'Announcement of 2026-12-01: the official step-5 release (formerly the internal test model HungerG) is free for a limited time. Announcement of 2026-12-03: MiniMax M4 is available to free users for a limited time and will later be SVIP-only. No end dates given; check exact model IDs in the model square after logging in.'
+  free_model_rule: 'Announcement of 2026-12-01: the official step-5 release (formerly the internal test model HungerG) is free for a limited time. Announcement of 2026-12-03: MiniMax M4 is available to free users for a limited time and will later be SVIP-only. Announcement of 2026-12-07: qwen4-35b-a3b is available to free users. No end dates given; check exact model IDs in the model square after logging in.'
   tags:
   - Daily credits
+  - Sign-up bonus
+  - Free models
   - Limited-time free
   quotas:
   - note: Amount not published. The site FAQ instead describes a default sign-up balance topped up by tasks or invitations, which does not fully match "daily"; treated as unconfirmed. The agreement says the free allowance may be changed, reduced or cancelled at any time.
@@ -95,6 +124,12 @@ en:
   - models: MiniMax M4
     condition: Open to free users for a limited time; end date not announced
     note: Site announcement (2026-12-03) says free users can use it for a limited time, it is slow, and it will later be SVIP-only; it does not say whether calls cost zero balance or give a usage cap. The exact model ID is only visible in the model square after logging in.
+  - models: qwen4-35b-a3b
+    condition: Available to free users (default group)
+    note: Site announcement (2026-12-07) says free users can use it; it does not say whether calls cost zero, draw on wallet balance, or have a cap. The FAQ notes some free-channel Qwen models are quantised deployments.
+  - note: The site FAQ says new users get a sign-up wallet balance that does not expire, but gives no amount. The FAQ also says inviter and invitee each get credit (currently ¥14599.99 each, subject to actual crediting), which must be moved to the wallet manually.
+  - condition: Check in manually on the wallet page each day
+    note: The check-in amount is random; no range is published.
   terms:
   - No scripts or tools to farm API calls or free allowance
   - API keys must not be transferred, rented, lent, shared or published
