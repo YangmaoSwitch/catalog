@@ -5,8 +5,8 @@ homepage: https://kilo.ai/gateway
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-07'
-summary: 编程智能体 Kilo Code 的模型网关，名称以 :free 结尾的模型、kilo-auto/free 和部分标为免费的模型（如 stealth/tinsel-alpha）免费调用，不登录也能用，按 IP 每小时限 200 次。
+last_verified: '2026-12-08'
+summary: 编程智能体 Kilo Code 的模型网关，名称以 :free 结尾的模型、kilo-auto/free 和模型列表中标为免费的模型免费调用，不登录也能用，按 IP 每小时限 200 次。
 api:
   protocol:
   - openai
@@ -18,7 +18,7 @@ api:
   free_models:
   - kilo-auto/free
   - stealth/tinsel-alpha
-  free_model_rule: 模型 ID 以 :free 结尾，或使用 kilo-auto/free 自动路由；另有少数不带 :free 后缀但价格为 0 的模型（如 stealth/tinsel-alpha），以模型列表中 isFree 为准；免费模型名单随时调整
+  free_model_rule: 模型 ID 以 :free 结尾（如 recursive/flint-v1.1:free、scaledown/toolcall:free），或使用 kilo-auto/free 自动路由；另有少数不带 :free 后缀但价格为 0 的模型（如 stealth/tinsel-alpha，模型列表标注 2026-12-08 下线），以模型列表中 isFree 为准；免费模型名单随时调整
 signup:
   url: https://app.kilo.ai
   requires:
@@ -50,9 +50,9 @@ tags:
 - 免费模型
 - 聚合
 en:
-  summary: Model gateway of the Kilo Code coding agent. Models whose IDs end in :free, kilo-auto/free and some other models marked free (such as stealth/tinsel-alpha) are free, even without signing in, limited to 200 requests per hour per IP.
+  summary: Model gateway of the Kilo Code coding agent. Models whose IDs end in :free, kilo-auto/free and other models marked free in the model list are free, even without signing in, limited to 200 requests per hour per IP.
   signup_notes: Free models can be called without a key; you can also sign in with GitHub, Google and others and copy the API key from the bottom of your profile page
-  free_model_rule: Model ID ends in :free, or use the kilo-auto/free router; a few zero-priced models without the :free suffix (such as stealth/tinsel-alpha) are also free, check isFree in the model list; the list of free models changes over time
+  free_model_rule: Model ID ends in :free (such as recursive/flint-v1.1:free and scaledown/toolcall:free), or use the kilo-auto/free router; a few zero-priced models without the :free suffix (such as stealth/tinsel-alpha, listed as retiring on 2026-12-08) are also free, check isFree in the model list; the list of free models changes over time
   tags:
   - Free model
   - Aggregator
