@@ -4,7 +4,7 @@ homepage: https://www.baseten.co/
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-07'
+last_verified: '2026-12-08'
 summary: 推理平台，新工作区注册后获得一笔测试赠送额度，可用于按 token 计费的 Model APIs；官方未公布金额，没有长期免费档。
 api:
   protocol:
