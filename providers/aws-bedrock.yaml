@@ -6,7 +6,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-08'
-summary: AWS 新客户注册即得 100 美元额度，完成指定活动最多再得 100 美元，可用于 Amazon Bedrock 的模型调用；Free plan 最长 6 个月，额度用完或到期后账号关闭，期间不产生费用。
+summary: AWS 新客户注册即得 100 美元额度，完成指定活动最多再得 100 美元，可用于 Amazon Bedrock 的模型调用；Free plan 最长 6 个月，额度用完或到期后账号关闭，期间不产生费用。符合条件的初创公司另可申请 AWS Activate 额度，需审核且账号须为 Paid plan。
 api:
   protocol:
   - openai
@@ -35,6 +35,22 @@ quotas:
   condition: 在控制台 Explore AWS 中完成指定活动，最多再得 100 美元
   evidence: https://aws.amazon.com/free/
   quote: As you explore key services, you can earn up to $100 more.
+- unit: usd
+  amount: 1000
+  period: one-time
+  scope: account
+  condition: 自筹资金的初创公司直接申请 AWS Activate Founders，需审核；公司成立不超过 10 年、B 轮前，AWS 账号须为 Paid plan
+  note: 起始 1,000 美元，部分申请者最多可获 5,000 美元；Free plan 账号不能领取 Activate 额度；Activate 额度可用于 Amazon Bedrock 上的第三方模型；Paid plan 下超出额度的用量按标准价格计费
+  evidence: https://aws.amazon.com/startups/credits
+  quote: Start with $1,000 USD in Activate Credits
+- unit: usd
+  amount: 100000
+  period: one-time
+  scope: account
+  condition: 有 Activate Provider（加速器、天使投资人、风投机构）提供的 Org ID 的 B 轮前初创公司申请 AWS Activate Portfolio，需审核；AWS 账号须为 Paid plan
+  note: AWS Offers 页写 1,000 至 100,000 美元，Activate 额度页和 startups.aws.com 写最高 200,000 美元，按 100,000 美元填；实际金额取决于 Provider 的方案；Free plan 账号不能领取 Activate 额度；Paid plan 下超出额度的用量按标准价格计费
+  evidence: https://aws.amazon.com/free/offers/
+  quote: $1,000 to $100,000 in AWS credits
 overage: blocked
 onboarding:
   level: L2
@@ -65,7 +81,7 @@ sources:
 - https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-mantle.html
 - https://aws.amazon.com/bedrock/pricing/
 en:
-  summary: New AWS customers get $100 in credits at sign-up and can earn up to $100 more through set activities, usable for model calls on Amazon Bedrock; the Free plan lasts up to 6 months and the account closes when credits run out or the period ends, with no charges during it.
+  summary: New AWS customers get $100 in credits at sign-up and can earn up to $100 more through set activities, usable for model calls on Amazon Bedrock; the Free plan lasts up to 6 months and the account closes when credits run out or the period ends, with no charges during it. Eligible startups can also apply for AWS Activate credits, which need approval and a Paid plan account.
   signup_notes: Most new customers need no payment method to sign up, though one may be requested to verify identity. Only customers who have never had an AWS account qualify. Bedrock API keys are generated under API keys in the Bedrock console (a long-term key creates an IAM user); endpoints are per region.
   tags:
   - New-user credits
@@ -74,6 +90,10 @@ en:
   - condition: New AWS customers (Free plan or Paid plan)
     note: Credits apply across participating AWS services, and Bedrock is available on the Free plan; the FAQ says credits expire after 6 months while the terms say 12 months, read as 6 months; the Free plan ends after 6 months or when credits run out, and the account closes
   - condition: Complete set activities in Explore AWS in the console for up to $100 more
+  - condition: Self-funded startups apply directly for AWS Activate Founders, subject to approval; founded within the last 10 years, pre-Series B, and the AWS account must be on the Paid plan
+    note: Starts at $1,000, and select participants may get up to $5,000; Free plan accounts cannot receive Activate credits; Activate credits can be used for third-party models on Amazon Bedrock; on the Paid plan, usage beyond the credits is billed at standard rates
+  - condition: Pre-Series B startups with an Org ID from an Activate Provider (accelerator, angel investor or venture capital firm) apply for AWS Activate Portfolio, subject to approval; the AWS account must be on the Paid plan
+    note: The AWS Offers page says $1,000 to $100,000, while the Activate credits page and startups.aws.com say up to $200,000, listed as $100,000; the actual amount depends on the provider's offer; Free plan accounts cannot receive Activate credits; on the Paid plan, usage beyond the credits is billed at standard rates
   terms:
   - Free Tier credits cannot be received for more than one account; people who have or had an AWS account are not eligible
   - Free plan accounts are for evaluation and should not process sensitive data
