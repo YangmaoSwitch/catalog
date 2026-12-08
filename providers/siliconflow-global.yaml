@@ -27,7 +27,7 @@ quotas:
   scope: account
   evidence: https://www.siliconflow.com/pricing
   quote: No, there are no minimum commitments. You only pay for what you use, and you can start with $1 in free credits.
-  note: 定价页常见问题写明的起步免费额度；领取条件和有效期官方未公布。
+  note: 定价页常见问题写明的起步免费额度；领取条件官方未公布。更新公告（2026.03.26）写明赠送余额已改为优惠券形式并设有有效期，具体期限在账户总览查看。另有一页未列入文档目录、以人民币计价的价格说明（docs.siliconflow.com/en/faqs/billing-rules）仍写“新用户注册即得 14 元免费额度”，与定价页不一致，这里按定价页的 1 美元填写。
   new_users: true
 overage: unknown
 onboarding:
@@ -55,7 +55,7 @@ en:
   tags:
   - New users
   quotas:
-  - note: Starting free credit stated in the pricing FAQ; eligibility and expiry are not published.
+  - note: Starting free credit stated in the pricing FAQ; eligibility is not published. The release notes (2026.03.26) say bonus balance is now issued as coupons with an expiration date, shown in the Account Overview. A separate pricing page priced in RMB and not listed in the docs index (docs.siliconflow.com/en/faqs/billing-rules) still says new users get 14 yuan of free credit, which conflicts with the pricing page; the $1 from the pricing page is used here.
   terms:
   - Not available to users in mainland China; they should use siliconflow.cn
   - You may not make the platform available to others, or rent, resell or distribute it (3.4 e, f)
