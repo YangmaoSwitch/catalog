@@ -5,19 +5,27 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-08'
-summary: 聚合平台，名称以 :free 结尾的模型免费调用；另有标价为 0 的 stealth 测试模型（如 Tinsel Alpha，模型列表标注 2026-12-08 到期）免费开放。
+summary: 聚合平台，名称以 :free 结尾的模型免费调用（如 2026-12-08 上线的 Meta Muse Ember 1.1），每分钟 20 次、每天 50 次，累计充值满 10 美元后每天 1000 次；此前免费的 stealth 测试模型 Tinsel Alpha 官方标注 2026-12-08 停用，已不在模型列表中。
 api:
   protocol:
   - openai
   - anthropic
   base_url: https://openrouter.ai/api/v1
   anthropic_base_url: https://openrouter.ai/api
-  free_model_rule: 模型 ID 以 :free 结尾；另有标价 $0 的 stealth 模型（如 stealth/tinsel-alpha，标注 2026-12-08 到期）免费开放
+  free_model_rule: 模型 ID 以 :free 结尾；也可将 model 设为 openrouter/free，由平台路由到一个免费模型。stealth 测试模型在测试期内标价 $0，目前没有在线的（stealth/tinsel-alpha 标注 2026-12-08 停用）
   free_models:
-  - stealth/tinsel-alpha
+  - meta/muse-ember-1.1:free
   - recursive/flint-v1.1:free
   - ~recursive/flint-latest:free
   - scaledown/toolcall:free
+  - liquid/lfm-3-1.7b:free
+  - particle-ai/particle-1:free
+  - nvidia/nemotron-3.5-super-vl:free
+  - nvidia/nemotron-3.5-lightning:free
+  - nvidia/nemotron-3-ultra-550b-a55b:free
+  - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+  - google/gemma-4-26b-a4b-it:free
+  - google/gemma-4-31b-it:free
 signup:
   url: https://openrouter.ai
   requires:
@@ -70,14 +78,12 @@ terms:
 tags:
 - 聚合
 - 永久免费
-- 限时免费
 en:
-  summary: Aggregator; models whose names end in :free can be called for free, and $0-priced stealth test models (such as Tinsel Alpha, listed as expiring 2026-12-08) are also free to use.
-  free_model_rule: Model ID ends in :free; $0-priced stealth models (such as stealth/tinsel-alpha, listed as expiring 2026-12-08) are also free
+  summary: Aggregator; models whose names end in :free can be called for free (such as Meta Muse Ember 1.1, added 2026-12-08), at 20 requests per minute and 50 per day, or 1,000 per day after $10 in total top-ups. The previously free stealth test model Tinsel Alpha is marked as retiring 2026-12-08 and is no longer in the model list.
+  free_model_rule: Model ID ends in :free; you can also set model to openrouter/free and the platform routes the request to a free model. Stealth test models are priced at $0 during their test period; none is live now (stealth/tinsel-alpha is marked as retiring 2026-12-08)
   tags:
   - Aggregator
   - Always free
-  - Limited-time free
   quotas:
   - models: :free models
   - models: :free models
