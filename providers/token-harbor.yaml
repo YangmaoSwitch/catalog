@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-08'
-summary: 新加坡公司运营的聚合网关，名称以 :free 结尾的模型免费调用，按滚动 7 天发放免费额度，无需信用卡；新用户注册 14 天内首次充值按 100% 匹配赠送（最多 100 美元，需消费解锁）；不对中国大陆和香港开放。
+summary: 新加坡公司运营的聚合网关，名称以 :free 结尾的模型免费调用，按滚动 7 天发放免费额度，无需信用卡；新用户注册 14 天内首次充值按 100% 匹配赠送（最多 100 美元，需消费解锁）；2026-12-25 前邀请好友首次购买 Pass，双方各得 1 个月免费 Pass；不对中国大陆和香港开放。
 api:
   protocol:
   - openai
@@ -51,7 +51,7 @@ quotas:
   period: minute
   scope: account
   condition: 免费账户（未充值、无 Pass）
-  note: 另限每小时 1800 次；按 IP 每分钟 100 次、每小时 3000 次；单次请求最大 4 MB
+  note: 另限每小时 1800 次；按 IP 每分钟 100 次、每小时 3000 次；图片生成每分钟 10 次、每小时 150 次；单次请求最大 4 MB
   evidence: https://tokenharbor.ai/docs/api/rate-limits
   quote: 60 requests/minute and 1,800 requests/hour per account
 - unit: usd
@@ -60,9 +60,17 @@ quotas:
   scope: account
   new_users: true
   condition: 注册后 14 天内首次充值，按充值金额 100% 匹配，最多 100 美元
-  note: 赠金为促销额度，可用于任何模型，不可提现；到账时为锁定状态，每消费 1 美元自有充值余额解锁 1 美元；退款或拒付时先扣回锁定部分；所有奖励与促销额度合计每账户终身上限 500 美元
+  note: 赠金为促销额度，可用于任何模型，不可提现；到账时为锁定状态，每消费 1 美元自有充值余额解锁 1 美元；退款或拒付时先扣回锁定部分；另有累计消费里程碑奖励（不限新用户，各领一次），累计消费满 10、50、200 美元分别送 2、10、50 美元，需验证邮箱后在控制台领取；所有奖励与促销额度合计每账户终身上限 500 美元
   evidence: https://tokenharbor.ai/docs/billing/cashback
   quote: 'Your first wallet top-up is matched 100%, up to $100:'
+- unit: usd
+  amount: null
+  period: one-time
+  scope: account
+  condition: 假日邀请活动，2026-12-25 23:59 UTC 截止；好友通过你的邀请链接注册，并在活动期内完成符合条件的首次 Pass 购买（价格页写明需用卡支付）
+  note: 邀请人和好友各得 1 个月免费 Pass，邀请人累计最多 10 个月；免费月对应哪一档 Pass、哪些购买符合条件、何时发放，以控制台 Invites 页的活动条款为准，官方文档未写明，故金额未填；活动之外邀请好友不送余额
+  evidence: https://tokenharbor.ai/docs/billing/referrals
+  quote: When a friend registers through your invite link and completes a qualifying first Pass purchase during the promotion, you each get one free month of a Pass.
 overage: blocked
 expires: null
 onboarding:
@@ -92,9 +100,9 @@ sources:
 - https://tokenharbor.ai/faq
 - https://tokenharbor.ai/terms
 en:
-  summary: Aggregator gateway run by a Singapore company. Models whose IDs end in :free are free, with an allowance on a rolling 7-day period, no credit card needed; new users get their first top-up within 14 days of sign-up matched 100% (up to $100, unlocked by spending); not available in mainland China or Hong Kong.
-  signup_notes: Free sign-up with no credit card; the wallet starts at $0 with no sign-up credit. Region is judged by the country your connection exits from, and a paid plan does not bypass the restriction.
-  free_model_rule: Model ID ends in :free; see the Free tab on the models page. Free models must first be enabled in the dashboard, and the list changes over time; there are also limited-time campaign free routes with an end date, metered separately or against the free-tier allowance, shown on the dashboard; Crimea, Donetsk and Luhansk are also unavailable
+  summary: Aggregator gateway run by a Singapore company. Models whose IDs end in :free are free, with an allowance on a rolling 7-day period, no credit card needed; new users get their first top-up within 14 days of sign-up matched 100% (up to $100, unlocked by spending); until 2026-12-25, inviting a friend who makes a first Pass purchase gives both of you one free Pass month; not available in mainland China or Hong Kong.
+  signup_notes: Free sign-up with no credit card; the wallet starts at $0 with no sign-up credit. Region is judged by the country your connection exits from, and a paid plan does not bypass the restriction; Crimea, Donetsk and Luhansk are also unavailable.
+  free_model_rule: Model ID ends in :free; see the Free tab on the models page. Free models must first be enabled in the dashboard, and the list changes over time; there are also limited-time campaign free routes with an end date, metered separately or against the free-tier allowance, shown on the dashboard
   tags:
   - Aggregator
   - Free model
@@ -103,9 +111,11 @@ en:
   - models: All :free models combined
     note: A personal rolling 7×24-hour period starts with your first free request; the allowance is measured by list-price value and shown only as a 0–100% bar; no amount is published
   - condition: Free accounts (no top-up, no Pass)
-    note: Also 1,800 per hour; per IP 100 per minute and 3,000 per hour; 4 MB maximum request size
+    note: Also 1,800 per hour; per IP 100 per minute and 3,000 per hour; image generation 10 per minute and 150 per hour; 4 MB maximum request size
   - condition: First top-up within 14 days of registering, matched 100% up to $100
-    note: Promotional credit usable on any model, not withdrawable; credited locked, and every $1 spent from your own paid balance unlocks $1; locked part is taken back first on refund or chargeback; all rewards and promotional credits share a $500 lifetime cap per account
+    note: Promotional credit usable on any model, not withdrawable; credited locked, and every $1 spent from your own paid balance unlocks $1; locked part is taken back first on refund or chargeback; there are also spend milestones (not limited to new users, each claimed once) giving $2, $10 and $50 at $10, $50 and $200 of lifetime spend, claimed on the dashboard with a verified email; all rewards and promotional credits share a $500 lifetime cap per account
+  - condition: Holiday Referral Promotion, ends 2026-12-25 23:59 UTC; a friend registers through your invite link and completes a qualifying first Pass purchase during the promotion (the pricing page says paid by card)
+    note: Inviter and friend each get one free Pass month, up to 10 free months for the inviter; which Pass the free month is for, which purchases qualify and when it is granted are set by the promotion terms on the dashboard Invites page and are not stated in the docs, so no amount is given; outside the promotion an invite adds no credit
   terms:
   - Once free models are enabled, free-route prompts and responses may be kept and analyzed, staff may read them, and providers serving free models may train on them (7.2, 7.3)
   - Using outputs to train, fine-tune or distill models is prohibited (section 3)
