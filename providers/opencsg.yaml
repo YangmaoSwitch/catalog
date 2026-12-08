@@ -1,0 +1,63 @@
+id: opencsg
+name: OpenCSG
+name_zh: 传神社区
+homepage: https://opencsg.com
+region: cn
+api_usable: true
+status: unconfirmed
+last_verified: '2026-12-08'
+summary: 模型社区兼模型 API 网关（OpenAI 兼容），按量付费；官方更新说明写有新用户自主注册赠送 50 额度，但未说明单位、有效期及是否可用于 API 调用。
+api:
+  protocol:
+  - openai
+  base_url: https://opencsg.com/aigateway/v1
+  models_url: https://opencsg.com/aigateway/v1/models
+signup:
+  url: https://opencsg.com/signup
+  requires:
+  - phone
+  - email
+  notes: 注册需填写手机号和邮箱，协议写明不支持虚拟号码和一次性邮箱；部分功能可能要求实名认证。
+quotas:
+- unit: credits
+  amount: 50
+  period: one-time
+  scope: account
+  new_users: true
+  condition: 自主注册的新用户
+  evidence: https://www.opencsg.com/docs/releasenote/agentichub_v0.6.3
+  quote: 新用户注册赠送：新增自主注册赠送 50 额度，新用户更低门槛体验平台能力。
+  note: 出自 AgenticHub v0.6.3 更新说明（历史版本）；“额度”的单位和有效期官方未写明，是否可用于网关 API Key 调用、目前是否仍在发放，官方页面未说明。社区文档写“免费额度和收费条件以该模型页面为准”，模型 API 市场页面只列出价格。
+overage: blocked
+onboarding:
+  level: L2
+  key_page: https://opencsg.com/settings/api-keys
+  key_pattern: ^gw-sk-
+terms:
+- point: 不得滥用 API、批量注册账号或恶意消耗资源
+  url: https://opencsg.com/policy
+- point: 不得未经授权转售服务，不得不当共享或泄露 API Key
+  url: https://opencsg.com/policy
+- point: 账户余额低于 0 元时不能使用产品和服务
+  url: https://opencsg.com/policy
+tags:
+- 新人赠送
+sources:
+- https://www.opencsg.com/docs/releasenote/agentichub_v0.6.3
+- https://www.opencsg.com/docs/getting_started
+- https://www.opencsg.com/docs/inferencefinetune/model_api_quickstart
+- https://www.opencsg.com/docs/billing/
+- https://opencsg.com/policy
+- https://opencsg.com/aigateway/v1/models
+en:
+  summary: Model hub with an OpenAI-compatible model API gateway, billed by usage. An official release note says self-service sign-up grants new users 50 quota credits, but the unit, validity and whether it covers API calls are not stated.
+  signup_notes: Sign-up asks for a mobile number and an email address; the agreement says virtual numbers and disposable email addresses are not supported. Some functions may require real-name verification.
+  tags:
+  - Sign-up bonus
+  quotas:
+  - condition: New users who register by themselves
+    note: From the AgenticHub v0.6.3 release note (an older version). The unit and validity of the credits are not stated, and the official pages do not say whether they can be spent through a gateway API key or whether the grant is still given. The community docs say free quota and charges follow each model page; the API market page only lists prices.
+  terms:
+  - No API abuse, bulk account registration or malicious resource consumption
+  - No unauthorized resale of the service; no improper sharing or leaking of API keys
+  - Products and services cannot be used when the account balance is below RMB 0
