@@ -5,8 +5,8 @@ homepage: https://opencsg.com
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-08'
-summary: 模型社区兼模型 API 网关（OpenAI 兼容），按量付费；官方更新说明写有新用户自主注册赠送 50 额度，但未说明单位、有效期及是否可用于 API 调用。
+last_verified: '2026-12-09'
+summary: 模型社区兼模型 API 网关（OpenAI 兼容），按量付费；官方更新说明写有新用户自主注册赠送 50 额度，但未说明单位、有效期及是否可用于 API 调用；站内横幅另写盐城站黑客松报名送 20 Token券（报名截至 2027-01-08），券的额度和有效期以官方发放页面为准。
 api:
   protocol:
   - openai
@@ -28,6 +28,14 @@ quotas:
   evidence: https://www.opencsg.com/docs/releasenote/agentichub_v0.6.3
   quote: 新用户注册赠送：新增自主注册赠送 50 额度，新用户更低门槛体验平台能力。
   note: 出自 AgenticHub v0.6.3 更新说明（历史版本）；“额度”的单位和有效期官方未写明，是否可用于网关 API Key 调用、目前是否仍在发放，官方页面未说明。社区文档写“免费额度和收费条件以该模型页面为准”，模型 API 市场页面只列出价格。
+- unit: credits
+  amount: 20
+  period: one-time
+  scope: account
+  condition: 报名参加“开放引力 OPC 创新巡回大赛·盐城站”黑客松：注册或登录 OpenCSG、完成账号验证、绑定项目主账号，提交负责人及成员信息和 300—500 字项目简述，并通过赛事运营核验
+  evidence: https://opencsg.com/campaigns
+  quote: 报名送20 Token券，邀请好友报名更有好礼送
+  note: 出自站内活动横幅；“20 Token券”的单位官方未写明。活动页（https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a）写“Token及软件授权名额、额度、有效期以官方发放页面为准，不承诺无限Token”，发券有名额并按材料补齐时间排序。报名截止日期为 2027-01-08（活动页顶部写 1/8 05:00，规则正文写 2027年1月8日18:00 北京时间，两处时间不一致）。账单文档写模型券按有效期、剩余额度及适用模型抵扣模型 API 调用。
 overage: blocked
 onboarding:
   level: L2
@@ -50,13 +58,15 @@ sources:
 - https://opencsg.com/policy
 - https://opencsg.com/aigateway/v1/models
 en:
-  summary: Model hub with an OpenAI-compatible model API gateway, billed by usage. An official release note says self-service sign-up grants new users 50 quota credits, but the unit, validity and whether it covers API calls are not stated.
+  summary: Model hub with an OpenAI-compatible model API gateway, billed by usage. An official release note says self-service sign-up grants new users 50 quota credits, but the unit, validity and whether it covers API calls are not stated. A site banner also says signing up for the Yancheng hackathon gives a "20 Token" voucher (sign-up closes 2027-01-08); voucher amount and validity follow the official issuing page.
   signup_notes: Sign-up asks for a mobile number and an email address; the agreement says virtual numbers and disposable email addresses are not supported. Some functions may require real-name verification.
   tags:
   - Sign-up bonus
   quotas:
   - condition: New users who register by themselves
     note: From the AgenticHub v0.6.3 release note (an older version). The unit and validity of the credits are not stated, and the official pages do not say whether they can be spent through a gateway API key or whether the grant is still given. The community docs say free quota and charges follow each model page; the API market page only lists prices.
+  - condition: 'Sign up for the OpenCSG "Open Gravity" OPC hackathon, Yancheng stop: register or log in to OpenCSG, verify the account, bind the project main account, submit leader and member details plus a 300-500 character project brief, and pass the organiser''s check'
+    note: From the site-wide event banner; the unit of the "20 Token" voucher is not stated. The event page (https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a) says voucher slots, amounts and validity follow the official issuing page and that unlimited tokens are not promised; vouchers are limited and ordered by when the materials are completed. Sign-up closes on 2027-01-08 (the page header says 1/8 05:00, the rules say 18:00 Beijing time on 8 January 2027; the two times differ). The billing docs say model vouchers offset model API calls according to their validity, remaining amount and applicable models.
   terms:
   - No API abuse, bulk account registration or malicious resource consumption
   - No unauthorized resale of the service; no improper sharing or leaking of API keys
