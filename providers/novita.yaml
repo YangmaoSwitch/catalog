@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: unconfirmed
 last_verified: '2026-12-09'
-summary: 开源模型推理与 GPU 云平台，注册账号发放代金券（金额未公布）；通过邀请链接注册可得 $10 LLM API 额度。
+summary: 开源模型推理与 GPU 云平台，注册账号发放代金券（金额未公布）；绑定银行卡可领 $1 模型 API 代金券；通过邀请链接注册可得 $10 LLM API 额度。
 api:
   protocol:
   - openai
@@ -38,6 +38,14 @@ quotas:
   evidence: https://novita.ai/referral
   note: 邀请计划页面标题写明双方各得 $10 LLM API 额度；详细规则（累计上限、有效期）抓取时未显示，以官方页面为准
   quote: Give $10, Earn $10 In LLM API credits
+- unit: usd
+  amount: 1
+  period: one-time
+  scope: account
+  condition: 在账号中绑定银行卡后领取的模型 API 代金券
+  evidence: https://novita.ai/models
+  note: 模型页顶部横幅写明绑卡可得 $1 模型 API 代金券；有效期、适用人群以及是否与注册代金券为同一项，官方页面未说明
+  quote: Get $1 Model API Voucher
 overage: blocked
 expires: null
 onboarding:
@@ -56,7 +64,7 @@ sources:
 - https://docs.novita.ai/guides/faq
 - https://docs.novita.ai/guides/llm-rate-limits
 en:
-  summary: Open-model inference and GPU cloud platform; new accounts get a sign-up voucher (amount not published), and signing up through a referral link gives $10 in LLM API credits.
+  summary: Open-model inference and GPU cloud platform; new accounts get a sign-up voucher (amount not published), binding a card gives a $1 Model API voucher, and signing up through a referral link gives $10 in LLM API credits.
   signup_notes: Sign up with email or a Google or GitHub account; some models may require identity verification.
   tags:
   - New users
@@ -66,5 +74,7 @@ en:
     note: The docs only mention a sign-up voucher, without the amount or validity
   - condition: New users who sign up through someone's referral link (the referrer also gets $10)
     note: The referral page title says both sides get $10 in LLM API credits; the detailed rules (cap, validity) did not show when fetched, so check the official page
+  - condition: Model API voucher given after binding a card to the account
+    note: The banner at the top of the models page says binding a card gives a $1 Model API voucher; the validity, who is eligible, and whether it is the same as the sign-up voucher are not stated on the official pages
   terms:
   - Sign-up vouchers are revoked automatically when suspicious registration is detected, such as malicious sign-ups or several accounts from the same device
