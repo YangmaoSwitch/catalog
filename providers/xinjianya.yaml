@@ -1,0 +1,71 @@
+id: xinjianya
+name: 星见雅 API
+name_zh: 星见雅 API
+homepage: https://new.xinjianya.top
+region: cn
+api_usable: true
+status: unconfirmed
+last_verified: '2026-12-09'
+summary: 个人运营的公益 API 中转站（New API 站），官方 FAQ 写明调用免费，但需在个人资料页签到获取额度，签到额度数值未公布；站方自述不稳定、随时可能中断，并曾因服务器更新丢失数据要求重新注册。
+api:
+  protocol:
+  - openai
+  base_url: https://new.xinjianya.top/v1
+  models_access: quota
+  free_model_rule: 2026-12-09 公开价格接口列出 34 个模型，default 分组倍率为 0、模型广场显示单价 0.0000；FAQ 则写明需通过签到获取额度才能调用，两处说法并存，按“需要签到额度”处理。模型广场中部分模型成功率为 0%，可用模型以站内模型广场和排行榜为准。站方未说明各模型的上游来源，联系页写明接受用户贡献渠道。
+signup:
+  url: https://new.xinjianya.top/register
+  requires:
+  - email
+  notes: 邮箱注册需验证码；站点状态接口显示另开启 GitHub、LinuxDO（信任等级 1 以上）等第三方登录。签到入口在个人资料页，签到需通过人机验证。文档另列出 2 站 https://星见雅.cn/v1。
+quotas:
+- unit: credits
+  amount: null
+  period: day
+  scope: account
+  condition: 需登录后在个人资料页手动签到
+  evidence: https://docs.xinjianya.top/faq.html
+  quote: 是的，需通过签到获取额度。
+  note: 官方未公布每次签到的额度数值，也未写明签到周期，此处按每日签到填写，待确认。站内额度以自定义货币显示（公告称 1 刀:10 银狮）。公开价格接口同时显示 default 分组倍率为 0。
+overage: unknown
+expires: null
+onboarding:
+  level: L2
+  key_page: https://new.xinjianya.top/console
+terms:
+- point: 不要注册多个账号并同时使用，查到直接封禁
+  url: https://new.xinjianya.top/api/notice
+- point: 禁止在 LM Speed 共享自己的密钥，发现即封禁
+  url: https://new.xinjianya.top/api/notice
+- point: 单人多账号请求、多 IP 单账号请求、分发账号会被封禁；单个 IP 调用多个账号的 Key 也会被封禁
+  url: https://new.xinjianya.top/api/status
+- point: 须使用 https://new.xinjianya.top/v1 调用，用错地址可能导致 IP 被封禁；站点有自动封禁规则，可能误封
+  url: https://new.xinjianya.top/api/status
+- point: 禁止付费中转站分发本站点
+  url: https://new.xinjianya.top/user-agreement
+tags:
+- 每日赠送
+sources:
+- https://docs.xinjianya.top
+- https://docs.xinjianya.top/faq.html
+- https://docs.xinjianya.top/api-guide.html
+- https://docs.xinjianya.top/contact.html
+- https://new.xinjianya.top/api/status
+- https://new.xinjianya.top/api/pricing
+- https://new.xinjianya.top/api/notice
+- https://new.xinjianya.top/user-agreement
+en:
+  summary: A personally run non-profit API relay (New API site). Its FAQ says calls are free but need quota obtained by checking in on the profile page; the check-in amount is not published. The operator describes the service as unstable and liable to stop at any time, and once asked users to re-register after a server update lost data.
+  signup_notes: Email sign-up needs a verification code; the site status endpoint also shows GitHub and LinuxDO (trust level 1 or above) sign-in enabled. Check-in is on the profile page and needs a captcha. The docs also list a second station at https://星见雅.cn/v1.
+  free_model_rule: On 2026-12-09 the public pricing endpoint listed 34 models with a group ratio of 0 for the default group and the model page showed a price of 0.0000, while the FAQ says calls need quota from check-in; both are stated, and this entry assumes check-in quota is needed. Some models show a 0% success rate; check the site's model page and rankings for what works. The site does not say where its upstream model access comes from; the contact page says it accepts channels contributed by users.
+  tags:
+  - Daily credits
+  quotas:
+  - condition: Check in manually on the profile page after logging in
+    note: The amount per check-in is not published and the check-in interval is not stated; entered here as daily, to be confirmed. Quota is shown in a custom currency (an announcement gives 1 USD to 10 units). The public pricing endpoint also shows a group ratio of 0 for the default group.
+  terms:
+  - Do not register several accounts and use them at the same time; accounts found doing so are banned
+  - Sharing your key on LM Speed is prohibited and leads to a ban
+  - One person using several accounts, one account used from several IPs, and handing out accounts lead to bans; one IP calling keys of several accounts is banned too
+  - Calls must use https://new.xinjianya.top/v1; a wrong address may get your IP banned, and the automatic ban rules may hit by mistake
+  - Paid relay sites may not redistribute this site
