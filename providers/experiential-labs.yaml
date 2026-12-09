@@ -4,8 +4,8 @@ homepage: https://www.experientiallabs.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-08'
-summary: 开源 AI 网关的托管服务，免费计划每天可用 100 万 token 调用 GPT-6 Luna 和 DeepSeek V4.1 Flash（含 1017 快照），UTC 零点重置，需先做信用卡验证；过去一年订阅过 Helicone 的用户注册后另有 100 美元额度和一个月 Pro。
+last_verified: '2026-12-09'
+summary: 开源 AI 网关的托管服务，免费计划每天可用 100 万 token 调用 GPT-6 Luna 和 DeepSeek V4.1 Flash（含 1017 快照），UTC 零点重置，需先做信用卡验证；过去一年订阅过 Helicone 的用户注册后另有 100 美元额度和一个月 Pro；首次购买（充值或首张套餐账单）按 100% 加赠，最多 2,500 积分（25 美元），90 天有效。
 api:
   protocol:
   - openai
@@ -57,6 +57,15 @@ quotas:
   note: 同时赠送一个月 Pro 计划；官方未公布截止日期和额度有效期。文章一处写自动发放，问答部分写需预约通话或回复官方邮件领取
   evidence: https://www.experientiallabs.ai/blog/observability-and-helicone
   quote: Users who have had a Helicone subscription in the last year also receive $100 in credits and a month of Pro upon making an account on Experiential.
+- unit: credits
+  amount: 2500
+  period: one-time
+  scope: org
+  condition: 组织首次购买（充值或首张套餐账单），按购买金额 100% 加赠，仅一次
+  expires_days: 90
+  note: 上限 2,500 积分（1 积分 = 0.01 美元，即 25 美元）；1 美元验卡和自动充值不算首次购买；加赠积分发放后 90 天过期，退款或拒付会收回；与其他加赠不叠加，只取最高的一项
+  evidence: https://docs.experientiallabs.ai/kb/credits-and-billing
+  quote: Your organization's first purchase, a top-up or the first plan invoice, is matched 100% up to 2,500 credits ($25), once.
 overage: blocked
 expires: null
 onboarding:
@@ -82,7 +91,7 @@ sources:
 - https://docs.experientiallabs.ai/
 - https://www.experientiallabs.ai/terms
 en:
-  summary: Hosted service of an open-source AI gateway; the free plan allows 1M tokens a day on GPT-6 Luna and DeepSeek V4.1 Flash (including the 1017 snapshot), reset at 00:00 UTC, after card verification; users who had a Helicone subscription in the last year also get $100 in credits and a month of Pro after signing up.
+  summary: Hosted service of an open-source AI gateway; the free plan allows 1M tokens a day on GPT-6 Luna and DeepSeek V4.1 Flash (including the 1017 snapshot), reset at 00:00 UTC, after card verification; users who had a Helicone subscription in the last year also get $100 in credits and a month of Pro after signing up; the first purchase (a top-up or the first plan invoice) is matched 100% up to 2,500 credits ($25), valid for 90 days.
   signup_notes: Free models require card verification with a temporary $1 charge that is refunded and not added to the balance; the free plan has no general monthly credits
   tags:
   - Daily credits
@@ -97,6 +106,8 @@ en:
     note: The pricing page says the three core models share 250K tokens a minute; the platform llms.txt says 250K input tokens per model; the shared figure is used here
   - condition: Had a Helicone subscription in the last year and makes an Experiential account
     note: Also includes one month of the Pro plan; no end date or credit expiry is published. The post says it is automatic in one place, and its FAQ says to book a call or reply to the provider's email to claim it
+  - condition: The organization's first purchase (a top-up or the first plan invoice) is matched 100% in bonus credits, once
+    note: Capped at 2,500 credits (1 credit = $0.01, so $25); the $1 card verification and auto-recharge do not count as a first purchase; match credits expire 90 days after they are granted and are taken back on a refund or dispute; bonuses do not stack, only the largest one applies
   terms:
   - On the free plan all requests and outputs of the account join the Data Licensing Program and may be sold to third parties for model training after de-identification; this cannot be turned off on the free plan (7.4, 7.5)
   - Request and response content is stored by default on the free plan (1.7)
