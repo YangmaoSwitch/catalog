@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: unconfirmed
 last_verified: '2026-12-09'
-summary: '多模型聚合网关，模型页把 deepseek/deepseek-v4.1-flash-1017-free 和 nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free 标为免费（输入输出 $0），官方未公布调用次数上限；首页另有“Top up 8, get 2 free”充值赠送活动，细则未公布；其余模型按量付费。'
+summary: 多模型聚合网关，模型页把 deepseek/deepseek-v4.1-flash-1017-free 和 nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free 标为免费（输入输出 $0），官方未公布调用次数上限；首页另有“Top up 8, get 2 free”充值赠送活动，细则未公布；其余模型按量付费。
 api:
   protocol:
   - openai
@@ -13,7 +13,7 @@ api:
   models_access: paid
   free_models:
   - deepseek/deepseek-v4.1-flash-1017-free
-  - 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free'
+  - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
 signup:
   url: https://tokenrouter.com
   requires:
@@ -27,7 +27,7 @@ quotas:
   models: deepseek/deepseek-v4.1-flash-1017-free
   note: '模型列表页标价输入、输出均为 $0.0000，标注 Free Self-hosted Inference；首页横幅写“Self-Hosted Inference Models: Free Tier & 70% Off”，并带 LIMITED OFFER 字样，官方未公布截止日期，也未公布次数或 token 上限。并发上限按账户实时余额分档，表中最低档为余额大于 $0，余额为 0 的账号能否调用官方未说明。'
   evidence: https://www.tokenrouter.com/models?free=true
-  quote: 'Input Price:$0.0000 Output Price:$0.0000'
+  quote: Input Price:$0.0000 Output Price:$0.0000
 - unit: requests
   amount: null
   period: one-time
@@ -49,10 +49,10 @@ quotas:
   amount: null
   period: day
   scope: account
-  models: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free'
+  models: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
   note: 模型列表页（搜索 free）标价输入、输出均为 $0.0000 / 1M Tokens，未标 Self-hosted Inference，另带 Eligible for Top up 8 Get 2 标签；官方未公布次数或 token 上限，也未公布截止日期。并发上限按账户实时余额分档，余额为 0 的账号能否调用官方未说明。
   evidence: https://www.tokenrouter.com/models?search=free
-  quote: 'Input Price:$0.0000 / 1M Tokens Output Price:$0.0000 / 1M Tokens'
+  quote: Input Price:$0.0000 / 1M Tokens Output Price:$0.0000 / 1M Tokens
 overage: unknown
 onboarding:
   level: L2
@@ -71,7 +71,7 @@ sources:
 - https://www.tokenrouter.com/docs/rate-limits-concurrency
 - https://www.tokenrouter.com/blog/tokenrouter-announces-day-0-availability-of-self-hosted-glm-5-3
 en:
-  summary: 'Multi-model aggregator gateway; the model page lists deepseek/deepseek-v4.1-flash-1017-free and nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free as free ($0 input and output), with no published request limit; the homepage also advertises a "Top up 8, get 2 free" top-up gift without published details; other models are pay-as-you-go.'
+  summary: Multi-model aggregator gateway; the model page lists deepseek/deepseek-v4.1-flash-1017-free and nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free as free ($0 input and output), with no published request limit; the homepage also advertises a "Top up 8, get 2 free" top-up gift without published details; other models are pay-as-you-go.
   signup_notes: Sign up with email and create an API key in the console; usage is deducted from a prepaid balance.
   tags:
   - Aggregator
@@ -83,7 +83,7 @@ en:
     note: GLM 5.3 was free for all accounts during its first week (through September 4); the promotion has ended and standard pricing applies.
   - condition: Requires a top-up first; bonus credit is granted in proportion to the top-up
     note: The homepage banner says "Top up 8, get 2 free (20% off)" under a LIMITED OFFER label; the units, any cap and the end date are not published. Some models in the list are tagged Eligible for Top up 8 Get 2; whether the bonus is limited to those models is not stated.
-  - models: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free'
+  - models: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
     note: The model list (search "free") prices input and output at $0.0000 / 1M Tokens; it is not labelled Self-hosted Inference and also carries the Eligible for Top up 8 Get 2 tag. No request or token limit and no end date are published. Concurrency is tiered by real-time balance; whether zero-balance accounts can call it is not stated.
   terms:
   - Maximum concurrent requests per account are tiered by real-time balance; over $0 up to $10 allows 5; excess requests may be queued, throttled or rejected
