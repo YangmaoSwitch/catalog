@@ -4,43 +4,46 @@ homepage: https://gizmoplatforms.com/developers
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-08'
-summary: 模型聚合 API，免费账号无需信用卡，可调用标价 $0 的少数模型，按月有免费模型请求额度，具体次数官方未公布；其余模型按量付费。
+last_verified: '2026-12-09'
+summary: 模型聚合 API，免费方案无需信用卡：标价 $0 的免费模型每月可调用 1,000 次，API 每分钟 20 次请求，另每周含 1 美元用量可用于符合条件的收费模型；服务条款仍写使用服务需要付费月度计划，按待确认处理。
 api:
   protocol:
   - openai
   base_url: https://api.gizmoplatforms.com/api/v1
   models_access: paid
-  free_model_rule: 模型列表中价格为 $0 / $0 的模型免费，多数名称带 (free)：目前有 Nemotron 3.5 Lightning (free)、Nemotron 3 Ultra (free)（2026-12-08 重新出现在 NVIDIA 模型页，与收费版并列）、Flint 1.1 (free)、LFM3-1.7B (free)、Particle-1 (free)（与收费版 Particle-1 并列），另有名称不带 (free) 的 Stealth 模型 Tinsel Alpha（2026-12-05 起出现，标 $0 / $0）；Toolcall (free) 已不在模型列表中；ERNIE-5.5-Flash-Preview (free) 已不再列出，同名模型现为收费。准确的模型 ID 需用 Key 调用 /api/v1/models 查看。
+  free_model_rule: 模型列表中价格为 $0 / $0 的模型免费，调用计入每月免费模型请求额度，多数名称带 (free)：目前有 Nemotron 3.5 Lightning (free)、Nemotron 3 Ultra (free)（2026-12-08 重新出现在 NVIDIA 模型页，与收费版并列）、Flint 1.1 (free)、LFM3-1.7B (free)、Particle-1 (free)（与收费版 Particle-1 并列）、Muse Ember 1.1 (free)（2026-12-08 起出现在 Meta 模型页，与收费版 Muse Ember 并列）；名称不带 (free) 的 Stealth 模型 Tinsel Alpha（2026-12-05 起出现）自 2026-12-08 起已不在模型列表中；Toolcall (free) 已不在模型列表中；ERNIE-5.5-Flash-Preview (free) 已不再列出，同名模型现为收费。准确的模型 ID 需用 Key 调用 /api/v1/models 查看。
 signup:
   url: https://gizmoplatforms.com/signup
   requires: []
   notes: 注册页写明免费开始、无需信用卡；付费模型需要绑卡并充值。
 quotas:
 - unit: requests
-  amount: null
+  amount: 1000
   period: month
   scope: account
   models: 标为 free 的模型合计
-  note: 文档提到每月免费模型额度，但未公布具体次数。服务条款写的是使用服务需要付费月度计划，与价格页和注册页的免费开始说法不一致，按保守处理为未确认。
-  evidence: https://gizmoplatforms.com/developers
-  quote: each admitted free-model backend pass counts against the monthly free-model quota.
+  condition: 免费方案
+  note: 官网首页的方案表和常见问题写明，免费账号每个自然月最多 1,000 次免费模型 API 请求，并受速率限制约束；付费方案为每月 1 万至 10 万次。服务条款写的是使用服务需要付费月度计划，与首页、价格页和注册页的免费说法不一致，按保守处理为未确认。
+  evidence: https://gizmoplatforms.com/
+  quote: Free accounts can also make up to 1,000 free-model API requests per calendar month, subject to rate limits.
 - unit: requests
-  amount: null
-  period: month
+  amount: 20
+  period: minute
   scope: account
-  models: Recursive Flint 1.1 (free)
-  note: 模型页标价 $0 / $0，写明在计划限制内免费，限制数值未公布；2026-12-03 起模型名由 Flint (free) 改为 Flint 1.1 (free)。
-  evidence: https://gizmoplatforms.com/models/recursive
-  quote: 1 Recursive model on Gizmo, all open-weight, 1 free within plan limits, up to 262k tokens of context.
-- unit: requests
-  amount: null
-  period: month
+  models: 全部 API 请求
+  condition: 免费方案
+  note: 首页方案表列出的免费方案 API 速率限制；Playground 另限每分钟 6 次。
+  evidence: https://gizmoplatforms.com/
+  quote: 20 API requests / minute
+- unit: usd
+  amount: 1
+  period: week
   scope: account
-  models: Stealth Tinsel Alpha
-  note: 2026-12-05 新出现的 Stealth 模型，1.05M 上下文，模型页标价 $0 / $0，写明在计划限制内免费，限制数值未公布；名称不带 (free)，未公布截止日期。
-  evidence: https://gizmoplatforms.com/models/stealth
-  quote: 1 Stealth model on Gizmo, 1 free within plan limits, up to 1.05M tokens of context.
+  models: 符合条件的收费模型
+  condition: 免费方案
+  note: 首页写免费方案每周包含 1 美元用量，每周重置，按上游成本加 5% 平台费计算；标价为 0 的文本模型不消耗这 1 美元。哪些模型符合条件官方未列出，价格页写图像和视频生成属于 Starter 及以上方案。
+  evidence: https://gizmoplatforms.com/
+  quote: The Free plan needs no card and includes $1 of usage each week for eligible models.
 overage: blocked
 expires: null
 onboarding:
@@ -57,28 +60,33 @@ tags:
 - 免费模型
 - 每月赠送
 sources:
+- https://gizmoplatforms.com/
 - https://gizmoplatforms.com/developers
 - https://gizmoplatforms.com/pricing
 - https://gizmoplatforms.com/models
 - https://gizmoplatforms.com/models/recursive
 - https://gizmoplatforms.com/models/nvidia
+- https://gizmoplatforms.com/models/meta
 - https://gizmoplatforms.com/signup
 - https://gizmoplatforms.com/terms
 en:
-  summary: Model aggregator API; free accounts need no credit card and can call a few models priced $0, with a monthly free-model request quota whose size is not published; other models are pay as you go.
+  summary: Model aggregator API; the Free plan needs no card and allows up to 1,000 API requests a month to models priced $0, 20 API requests a minute, plus $1 of usage each week for eligible paid models. The Terms of Service still say access requires a paid monthly plan, so this is kept as unconfirmed.
   signup_notes: The sign-up page says it is free to start with no card needed; paid models require a card and credits.
-  free_model_rule: Models priced $0 / $0 are free, most with names ending in (free); currently Nemotron 3.5 Lightning (free), Nemotron 3 Ultra (free) (listed again on the NVIDIA model page as of 2026-12-08, alongside the paid version), Flint 1.1 (free), LFM3-1.7B (free) and Particle-1 (free) (listed alongside the paid Particle-1), plus the Stealth model Tinsel Alpha (no (free) suffix, listed at $0 / $0 as of 2026-12-05); Toolcall (free) is no longer in the model list, and ERNIE-5.5-Flash-Preview (free) is no longer listed (the model of the same name is now paid). Exact model IDs are listed by /api/v1/models with a key.
+  free_model_rule: Models priced $0 / $0 are free and count against the monthly free-model request quota, most with names ending in (free); currently Nemotron 3.5 Lightning (free), Nemotron 3 Ultra (free) (listed again on the NVIDIA model page as of 2026-12-08, alongside the paid version), Flint 1.1 (free), LFM3-1.7B (free), Particle-1 (free) (listed alongside the paid Particle-1) and Muse Ember 1.1 (free) (on the Meta model page as of 2026-12-08, alongside the paid Muse Ember); the Stealth model Tinsel Alpha (no (free) suffix, first listed 2026-12-05) is no longer in the model list as of 2026-12-08; Toolcall (free) is no longer in the model list, and ERNIE-5.5-Flash-Preview (free) is no longer listed (the model of the same name is now paid). Exact model IDs are listed by /api/v1/models with a key.
   tags:
   - Aggregator
   - Free model
   - Monthly credit
   quotas:
   - models: All models marked free combined
-    note: The docs mention a monthly free-model quota but do not publish the number. The Terms of Service say access requires a paid monthly plan, which conflicts with the free start on the pricing and sign-up pages, so this is kept as unconfirmed.
-  - models: Recursive Flint 1.1 (free)
-    note: The model page lists $0 / $0 and says it is free within plan limits; the limit is not published. Renamed from Flint (free) to Flint 1.1 (free) as of 2026-12-03.
-  - models: Stealth Tinsel Alpha
-    note: New Stealth model seen on 2026-12-05 with 1.05M context; the model page lists $0 / $0 and says it is free within plan limits; the limit is not published. Its name has no (free) suffix and no end date is announced.
+    condition: Free plan
+    note: The plan table and FAQ on the home page say free accounts can make up to 1,000 free-model API requests per calendar month, subject to rate limits; paid plans get 10,000 to 100,000 a month. The Terms of Service say access requires a paid monthly plan, which conflicts with the free plan on the home, pricing and sign-up pages, so this is kept as unconfirmed.
+  - models: All API requests
+    condition: Free plan
+    note: API rate limit of the Free plan in the plan table on the home page; the playground is limited to 6 requests a minute separately.
+  - models: Eligible paid models
+    condition: Free plan
+    note: The home page says the Free plan includes $1 of usage each week, reset weekly and charged at provider cost plus a 5% platform fee; zero-cost text models do not consume it. Which models are eligible is not listed, and the pricing page says image and video generation are part of Starter and above.
   terms:
   - The Terms of Service (updated 2026-08-24) say access requires a paid monthly plan, which conflicts with the free plan on the pricing page.
   - Paid plans include weekly usage; usage beyond it draws from prepaid credits, with optional auto-refill.

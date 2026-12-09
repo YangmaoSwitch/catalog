@@ -4,7 +4,7 @@ homepage: https://www.meganova.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-08'
+last_verified: '2026-12-09'
 summary: 以角色扮演模型见长的推理平台，免费注册的 Tier 1 账号每天可免费调用 Manta Mini、Manta Flash、Mistral Small 等 8 个文本模型各 50 次，UTC 零点重置，无需信用卡；充值 1 美元升到 Tier 2 后额度提高。
 api:
   protocol:
@@ -45,7 +45,7 @@ quotas:
   scope: model
   models: Manta Mini、Manta Flash、Stheno、Violet-Lotus 各 500 次；Mistral Small、Nevoria、Euryale、Sapphira 各 300 次；Manta Pro 和 GLM-4.7-Flash 各 50 次
   condition: Tier 2（充值 1 美元解锁）
-  note: Tier 2 页面另列 DeepSeek-V3-0324-Economic 每天 50 次，免费额度总表未列出
+  note: Tier 2 页面另列 DeepSeek-V3-0324-Economic 每天 50 次，免费额度总表未列出；官网价格页写 Tier 2 免费额度每天合计 1,600 次，免费额度总表的合计是 4,650 次，两处不一致
   evidence: https://docs.meganova.ai/free-model-quota.md
   quote: Free quota is granted per account, not per request
 - unit: requests
@@ -61,7 +61,7 @@ quotas:
   scope: model
   models: Artemis-31B-v1.2、Skyfall-31B-v4.2 各 50 次（Tier 3 及以上各 100 次）
   condition: Tier 2 及以上（充值 1 美元解锁），限时免费预览
-  note: 预览期至 2026-12-02（UTC），之后恢复按量付费；两个模型均为 64K 上下文
+  note: 官方博客写预览期至 2026-12-02（UTC），之后未见延期公告；但到 2026-12-09，官网价格页仍把这两个模型的价格标为 Free Quota，控制台模型页也标 Free Quota、Creator Tier（即 Tier 2）及以上可用，而免费额度文档的表格没有列出它们，官方也未公布预览期之后的每日次数和价格。官方页面说法不一致，这里按保守口径仍标为已结束；两个模型均为 64K 上下文
   evidence: https://blog.meganova.ai/a-thanksgiving-writing-prompt-for-free-artemis-and-skyfall-models/
   quote: Tier 2 accounts get 50 free requests a day during the preview.
   ended: '2026-12-03'
@@ -108,11 +108,11 @@ en:
     note: Counted per account and per model; usage stops once used up unless you turn on "Allow paid usage after free quota", which then charges your balance
   - models: 500 each for Manta Mini, Manta Flash, Stheno and Violet-Lotus; 300 each for Mistral Small, Nevoria, Euryale and Sapphira; 50 each for Manta Pro and GLM-4.7-Flash
     condition: Tier 2 (unlocked by a $1 deposit)
-    note: The Tier 2 page also lists DeepSeek-V3-0324-Economic at 50 per day, which the free quota table does not include
+    note: The Tier 2 page also lists DeepSeek-V3-0324-Economic at 50 per day, which the free quota table does not include; the pricing page gives Tier 2 a free daily total of 1,600, while the free quota table totals 4,650, so the two pages disagree
   - condition: Tier 1, also 200K tokens per minute
   - models: 50 each for Artemis-31B-v1.2 and Skyfall-31B-v4.2 (100 each on Tier 3 and above)
     condition: Tier 2 and above (unlocked by a $1 deposit), limited-time free preview
-    note: Preview runs until 2026-12-02 (UTC), after which normal paid pricing applies; both models have a 64K context window
+    note: The official blog says the preview ran through 2026-12-02 (UTC), and no extension has been announced since; but as of 2026-12-09 the pricing page still shows Free Quota as the price of both models and the console model pages also show Free Quota, available for Creator Tier (Tier 2) and above, while the free quota table in the docs does not list them and no daily number or price for after the preview has been published. The official pages disagree, so this stays marked as ended, the conservative reading; both models have a 64K context window
   terms:
   - Free modules are for evaluation and interactive use only, not production or unattended batch work; high-throughput use leads to suspension
   - Submitted content is licensed broadly to the platform, and characters and generated chats may be used, sold and licensed by it

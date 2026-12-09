@@ -4,7 +4,7 @@ homepage: https://www.aionlabs.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-08'
+last_verified: '2026-12-09'
 summary: 注册后默认进入免费档，每天可用 2 万 token；API Key 需先验证一张支付卡才能启用（不扣费）。
 api:
   protocol:
@@ -18,7 +18,7 @@ signup:
   - email
   - card
   min_age: 18
-  notes: 可用邮箱注册或第三方身份登录；免费档的 API Key 要在控制台账单页通过 Stripe 验证一张支付卡后才能启用，验证不扣费，一张卡只能启用一个免费账号；未验证时 API 返回 403（网页聊天不受影响）。改规则前注册的老账号不受影响。任意一次充值也会启用 Key 并升到付费档位。
+  notes: 可用邮箱注册或第三方身份登录；免费档的 API Key 要在控制台账单页通过 Stripe 验证一张支付卡后才能启用，验证不扣费，一张卡只能启用一个免费账号；未验证时 API 返回 403，网页聊天也显示同样的提示。改规则前注册的老账号不受影响。任意一次充值也会启用 Key 并升到付费档位。
 quotas:
 - unit: tokens
   amount: 20000
@@ -66,7 +66,7 @@ sources:
 - https://www.aionlabs.ai/terms/
 en:
   summary: New accounts start on the free tier with 20K tokens per day; API keys work only after a payment card is verified (never charged).
-  signup_notes: Sign up with email or a supported identity provider. Free-tier API keys are activated by verifying a payment card through Stripe on the Billing page; it is never charged and one card activates one free account. Until then API calls return 403 (browser chat works). Accounts created before the rule keep working without a card. Any top-up also activates the keys and moves you to a paid tier.
+  signup_notes: Sign up with email or a supported identity provider. Free-tier API keys are activated by verifying a payment card through Stripe on the Billing page; it is never charged and one card activates one free account. Until then API calls return 403 and the browser chat shows the same notice. Accounts created before the rule keep working without a card. Any top-up also activates the keys and moves you to a paid tier.
   tags:
   - Always free
   - Daily credits

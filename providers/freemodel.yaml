@@ -4,15 +4,15 @@ homepage: https://freemodel.online
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-08'
+last_verified: '2026-12-09'
 summary: 聚合网关，优先把请求路由到有免费额度的模型；免费档 fm-v1-lite 无需订阅，每月 800 轮、每天 30 轮，不会转为付费。
 api:
   protocol:
   - openai
   - anthropic
-  base_url: https://freemodel.online/v1
+  base_url: https://alli.website/v1
   anthropic_base_url: https://freemodel.online/api/gateway
-  models_url: https://freemodel.online/v1/models
+  models_url: https://alli.website/v1/models
   models_access: paid
   free_models:
   - fm-v1-lite
@@ -21,7 +21,7 @@ signup:
   url: https://alli.website/
   requires:
   - email
-  notes: 控制台 alli.website 支持邮箱注册，也可用 Google 或 GitHub 登录；开始使用不需要信用卡。
+  notes: 控制台 alli.website 支持邮箱注册，也可用 Google 或 GitHub 登录；开始使用不需要信用卡。控制台写明 Base URL 为 https://alli.website/v1，并把 https://freemodel.online/v1 标为旧地址，截止 2027-01-31；freemodel.online 的文档和 FAQ 仍写旧地址。Anthropic 兼容地址在文档里仍是 https://freemodel.online/api/gateway，控制台公开页面没有给出新地址。
 quotas:
 - unit: requests
   amount: 800
@@ -63,9 +63,11 @@ sources:
 - https://freemodel.online/faq/
 - https://freemodel.online/legal/terms/
 - https://freemodel.online/about/
+- https://freemodel.online/docs/
+- https://alli.website/
 en:
   summary: Aggregator gateway that routes requests to models with free quota first; the free tier fm-v1-lite needs no subscription, allows 800 rounds a month and 30 a day, and never turns into paid usage.
-  signup_notes: The console at alli.website supports email signup as well as Google or GitHub login; no credit card is needed to start.
+  signup_notes: The console at alli.website supports email signup as well as Google or GitHub login; no credit card is needed to start. The console gives https://alli.website/v1 as the base URL and marks https://freemodel.online/v1 as the legacy address until 2027-01-31; the docs and FAQ on freemodel.online still show the old address. The Anthropic-compatible address in those docs is still https://freemodel.online/api/gateway; the console's public page gives no new one.
   tags:
   - Aggregator
   - Free model

@@ -5,7 +5,7 @@ homepage: https://opentyphoon.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-08'
+last_verified: '2026-12-09'
 summary: 泰国 SCB 10X 的泰语大模型 API，作为研究展示免费使用，每个模型限每秒 5 次、每分钟 200 次请求。
 api:
   protocol:
@@ -18,14 +18,15 @@ api:
 signup:
   url: https://playground.opentyphoon.ai/api-key
   requires:
-  - email
-  notes: 在 Typhoon Playground 注册账号后创建免费 API Key；不需要信用卡。15 岁以下需监护人同意。
+  - google
+  notes: 用 Google 账号登录 Typhoon Playground 后创建免费 API Key，登录页只提供 Google 登录；不需要信用卡。15 岁以下需监护人同意。
 quotas:
 - unit: requests
   amount: 200
   period: minute
   scope: model
   models: typhoon-v2.5-30b-a3b-instruct、typhoon-v2.1-12b-instruct（各自计算）
+  note: 官方模型列表（/v1/models，2026-12-09）里的文本模型只有 typhoon-v2.5-30b-a3b-instruct，没有 typhoon-v2.1-12b-instruct；文档的限速表仍列出后者。
   evidence: https://docs.opentyphoon.ai/en/rate-limits/
   quote: typhoon-v2.5-30b-a3b-instruct5200
 - unit: requests
@@ -33,6 +34,7 @@ quotas:
   period: second
   scope: model
   models: typhoon-v2.5-30b-a3b-instruct、typhoon-v2.1-12b-instruct（各自计算）
+  note: 官方模型列表（/v1/models，2026-12-09）里的文本模型只有 typhoon-v2.5-30b-a3b-instruct，没有 typhoon-v2.1-12b-instruct；文档的限速表仍列出后者。
   evidence: https://docs.opentyphoon.ai/en/rate-limits/
   quote: typhoon-v2.1-12b-instruct5200
 overage: blocked
@@ -41,7 +43,7 @@ onboarding:
   level: L2
   key_page: https://playground.opentyphoon.ai/api-key
 terms:
-- point: 官方 API 是研究展示，免费使用，处于测试阶段，不提供正式支持；生产使用建议走 Together AI
+- point: 官方 API 是研究展示，免费使用，处于测试阶段，不提供正式支持
   url: https://docs.opentyphoon.ai/en/faq/
 - point: 官方可将输入用于开发和训练其模型，也会收集使用数据改进模型；输入中不得包含个人数据（第 2、4 条）
   url: https://opentyphoon.ai/tac
@@ -62,15 +64,17 @@ sources:
 - https://opentyphoon.ai/tac
 en:
   summary: Thai-language LLM API from SCB 10X, free to use as a research showcase, limited to 5 requests per second and 200 per minute per model.
-  signup_notes: Create an account on Typhoon Playground and generate a free API key; no credit card needed. Users under 15 need a guardian's consent.
+  signup_notes: Sign in to Typhoon Playground with a Google account (the sign-in page offers Google only) and generate a free API key; no credit card needed. Users under 15 need a guardian's consent.
   tags:
   - Always free
   - Free model
   quotas:
   - models: typhoon-v2.5-30b-a3b-instruct and typhoon-v2.1-12b-instruct (counted separately)
+    note: The official model list (/v1/models, 2026-12-09) has only one text model, typhoon-v2.5-30b-a3b-instruct, and no typhoon-v2.1-12b-instruct; the rate-limits table in the docs still lists the latter.
   - models: typhoon-v2.5-30b-a3b-instruct and typhoon-v2.1-12b-instruct (counted separately)
+    note: The official model list (/v1/models, 2026-12-09) has only one text model, typhoon-v2.5-30b-a3b-instruct, and no typhoon-v2.1-12b-instruct; the rate-limits table in the docs still lists the latter.
   terms:
-  - The official API is a free research showcase in beta with no formal support; Together AI is recommended for production
+  - The official API is a free research showcase in beta with no formal support
   - Inputs may be used to develop and train their models and usage data is collected to improve them; inputs must not contain personal data (sections 2, 4)
   - Bots, crawlers and scraping are prohibited, as is circumventing rate limits (section 2)
   - The service or its outputs may not be used to train or fine-tune other models, and competitive benchmarking is prohibited (section 2)

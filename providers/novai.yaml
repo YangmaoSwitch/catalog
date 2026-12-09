@@ -55,7 +55,7 @@ terms:
   url: https://aiapi-pro.com/terms.html
 - point: 未经书面许可不得转售服务（第 4 条）
   url: https://aiapi-pro.com/terms.html
-- point: 不保存请求和回复内容，也不用于训练（第 7 条）
+- point: 请求和回复内容不用于训练模型；为试用安全审核、诊断或客服支持，可能保留少量内容（第 7 条）
   url: https://aiapi-pro.com/terms.html
 tags:
 - 免费模型
@@ -83,4 +83,4 @@ en:
   - One person, one account; automated, scripted, bulk or repeat registration is prohibited (4.1)
   - Accounts created to farm promotional credits are suspended without notice and the bonus reclaimed; the IPs involved may be banned (4.1)
   - Reselling the service without written permission is prohibited (section 4)
-  - Request and response content is not stored or used for training (section 7)
+  - Request and response content is not used to train models; limited content may be retained for trial security review, diagnostics or support (section 7)

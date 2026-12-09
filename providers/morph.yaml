@@ -4,8 +4,8 @@ homepage: https://www.morphllm.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-08'
-summary: 面向编程智能体的推理平台，按量付费；免费档每月 200 次请求，可用于 Fast Apply、WarpGrep 和 Compact 三类接口，对话模型不在其内。
+last_verified: '2026-12-09'
+summary: 面向编程智能体的推理平台，按量付费；免费档每月 200 次请求，可用于 Fast Apply、WarpGrep 和 Compact 三类接口，对话模型不在其内；首页的 Markdown 版另写 WarpGrep 每月有 10 美元免费算力，价格页未提及。
 api:
   protocol:
   - openai
@@ -13,6 +13,11 @@ api:
   base_url: https://api.morphllm.com/v1
   anthropic_base_url: https://api.morphllm.com
   models_access: paid
+  quota_models:
+  - morph-v3-fast
+  - morph-v3-large
+  - morph-warp-grep-v2.1
+  - morph-compactor
 signup:
   url: https://www.morphllm.com/sign-up
   requires:
@@ -27,35 +32,49 @@ quotas:
   note: 价格页 FAQ 写明对 Fast Apply、WarpGrep、Compact 的每次 API 调用计 1 次，用完后按 token 单价或订阅额度计费；订阅表另列 Free 计划每月 25 万 credits（1 credit 约 0.00001 美元），两者关系未写明。价格页网页版常对程序返回 429，证据改用同一页的 Markdown 版。
   evidence: https://www.morphllm.com/pricing.md
   quote: Each API call to Fast Apply, WarpGrep, or Compact counts as one request against the free-tier 200/mo cap.
+- unit: usd
+  amount: 10
+  period: month
+  scope: account
+  models: WarpGrep（morph-warp-grep-v2.1）
+  note: 首页的 Markdown 版写 WarpGrep 每月有 10 美元免费算力，WarpGrep 产品页的 Markdown 版表格也列出“Free tier | $10/mo in compute”。价格页没有这一项，只写 WarpGrep 的调用计入每月 200 次免费请求；模型页把 WarpGrep 的价格写成“$0/100k · $1/1M req”，几处说法不一致。这 10 美元如何发放、与 200 次请求如何叠加，官方未说明。程序读到的首页网页版没有这句话，首页 Markdown 版简介提到的 Qwen 3.5 397B、MiniMax M2.7 也不在价格页的价格表中，该页可能未及时更新，以账号内实际显示为准。
+  evidence: https://www.morphllm.com/index.md
+  quote: $10/month in free compute for WarpGrep.
 overage: auto_paid
 onboarding:
   level: L2
   key_page: https://www.morphllm.com/dashboard/api-keys
 terms:
 - point: 不会用输入和输出训练模型；免费和付费层的内容最多保留 30 天
-  url: https://www.morphllm.com/privacy/tos
+  url: https://www.morphllm.com/privacy/tos.md
 - point: 速率限制可随时调整，无需单独通知
-  url: https://www.morphllm.com/privacy/tos
+  url: https://www.morphllm.com/privacy/tos.md
 - point: 订阅计划（如 Ultra）不得在账号或组织外共享 Key、转售或用于服务自己产品的用户
-  url: https://www.morphllm.com/privacy/tos
+  url: https://www.morphllm.com/privacy/tos.md
 tags:
 - 每月赠送
 sources:
 - https://www.morphllm.com/pricing
 - https://www.morphllm.com/pricing.md
+- https://www.morphllm.com/index.md
+- https://www.morphllm.com/products/warpgrep.md
+- https://www.morphllm.com/models.md
 - https://docs.morphllm.com
 - https://docs.morphllm.com/llms.txt
 - https://docs.morphllm.com/general-inference
 - https://docs.morphllm.com/ultra-plan
 - https://www.morphllm.com/privacy/tos
+- https://www.morphllm.com/privacy/tos.md
 en:
-  summary: Inference platform for coding agents, pay as you go. The free tier gives 200 requests a month for the Fast Apply, WarpGrep and Compact endpoints; chat models are not included.
+  summary: Inference platform for coding agents, pay as you go. The free tier gives 200 requests a month for the Fast Apply, WarpGrep and Compact endpoints; chat models are not included. The Markdown version of the home page also states $10 a month of free compute for WarpGrep, which the pricing page does not mention.
   signup_notes: Sign up with email or phone on the sign-in page; pay-as-you-go top-ups start at $10, and the first top-up adds $5 (requires paying first, so not a free allowance).
   tags:
   - Monthly credits
   quotas:
   - models: Fast Apply, WarpGrep, Compact
     note: The pricing FAQ says each API call to Fast Apply, WarpGrep or Compact counts as one request; after that, per-token or plan-credit pricing applies. The plan table also lists a Free plan with 250K credits a month (1 credit is about $0.00001); how the two relate is not stated. The HTML pricing page often answers 429 to programs, so the evidence is the Markdown version of the same page.
+  - models: WarpGrep (morph-warp-grep-v2.1)
+    note: The Markdown version of the home page says WarpGrep gets $10 a month in free compute, and the table on the Markdown version of the WarpGrep product page lists "Free tier | $10/mo in compute". The pricing page does not mention it and only says WarpGrep calls count against the 200 free requests a month; the models page prices WarpGrep at "$0/100k · $1/1M req", so the pages disagree. How the $10 is granted and how it combines with the 200 requests is not stated. The HTML home page as read by programs does not carry this sentence, and the description on the Markdown home page names Qwen 3.5 397B and MiniMax M2.7, which are not in the price table on the pricing page, so that page may be partly out of date; check what your account actually shows.
   terms:
   - Inputs and outputs are not used to train models; content on free and paid tiers is kept at most 30 days
   - Rate limits can be changed at any time without individual notice
