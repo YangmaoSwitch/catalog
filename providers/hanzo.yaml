@@ -4,8 +4,8 @@ homepage: https://hanzo.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-08'
-summary: 美国 Hanzo AI 的模型平台，免费计划无需信用卡，每天有一份免费额度，可用于 Enso Free、Zen Free 免费模型（官方示例模型 ID 为 zen-free）和 Kai 决策接口；官方不公布具体次数。
+last_verified: '2026-12-09'
+summary: 美国 Hanzo AI 的模型平台，免费计划无需信用卡；官方文档写个人免费计划每天 50 次对话请求和 50 次 Kai 决策，可用默认路由 enso-auto 以及 zen-free、hanzo/zen、zen-vl 等免费模型，免费调用来自所有免费用户共用的池。
 api:
   protocol:
   - openai
@@ -16,6 +16,10 @@ api:
   models_access: paid
   free_models:
   - zen-free
+  - hanzo/zen
+  - zen-vl
+  quota_models:
+  - enso-auto
 signup:
   url: https://platform.hanzo.ai/signup
   requires:
@@ -27,9 +31,9 @@ quotas:
   amount: 50
   period: day
   scope: account
-  models: Enso Free、Zen Free（官方 /agents 页示例模型 ID 为 zen-free）
+  models: Enso Free、Zen Free（官方 /agents 页示例模型 ID 为 zen-free）、hanzo/zen、zen-vl，以及默认路由 enso-auto
   condition: 个人账号的免费计划
-  note: 次数出自官方文档（免费计划每天 50 次，文档写经 enso-auto）；hanzo.ai/agents 页只写有每日额度、未写次数。用完返回 429（free_plan_cap），到窗口重置为止；GET /v1/billing/tier 可查剩余。2026-12-03 起官方示例由 enso-auto 改为 zen-free，模型列表中 enso-auto 已标为非免费；价格页结构化数据写的是 Enso Free 和 Zen Free。
+  note: 次数出自官方文档（免费计划每天 50 次，文档写经 enso-auto）；hanzo.ai/agents 页只写有每日额度、未写次数。用完返回 429（free_plan_cap），到窗口重置为止；GET /v1/billing/tier 和 GET /v1/allowance 可查剩余。hanzo.ai/agents 的示例模型是 zen-free；2026-12-09 公开模型列表查不到 zen-free，标为免费的是 hanzo/zen 和 zen-vl，enso-auto 标为非免费，但其说明写无人付费时走不收费的线路。额度接口文档另写：免费用户的窗口可以是小时、5 小时会话或天，免费调用来自所有免费用户共用的池，池忙或用尽时可能暂时不可用。
   evidence: https://docs.hanzo.ai/docs/agents.md
   quote: 50 requests a day through
 - unit: requests
@@ -64,6 +68,7 @@ terms:
 tags:
 - 永久免费
 - 每日赠送
+- 免费模型
 sources:
 - https://docs.hanzo.ai/docs/agents.md
 - https://hanzo.ai/pricing
@@ -74,15 +79,16 @@ sources:
 - https://api.hanzo.ai/v1/billing/plans
 - https://hanzo.ai/terms
 en:
-  summary: Model platform from Hanzo AI in the US. The free plan needs no card and gives a daily allowance for the Enso Free and Zen Free models (the official example model ID is zen-free) and the Kai decision endpoint; no number is published.
+  summary: Model platform from Hanzo AI in the US. The free plan needs no card; the official docs give a person on the Free plan 50 chat requests a day and 50 Kai decisions a day, usable through the default router enso-auto and free models such as zen-free, hanzo/zen and zen-vl. Free calls are served from one pool shared by all free users.
   signup_notes: Sign in with an email code, Google or GitHub, or register by signing with a wallet; neither sign-up nor creating a key needs a card.
   tags:
   - Always free
   - Daily credits
+  - Free models
   quotas:
-  - models: Enso Free, Zen Free (the official /agents page uses model ID zen-free)
+  - models: Enso Free, Zen Free (the official /agents page uses model ID zen-free), hanzo/zen, zen-vl, and the default router enso-auto
     condition: Free plan of a personal account
-    note: The number comes from the official docs (50 a day on the Free plan; the docs say through enso-auto); the hanzo.ai/agents page only says there is a daily allowance. Past the allowance you get 429 (free_plan_cap) until the window resets; GET /v1/billing/tier shows what is left. As of 2026-12-03 the official example uses zen-free instead of enso-auto, and the model list marks enso-auto as not free; the pricing page's structured data names Enso Free and Zen Free.
+    note: The number comes from the official docs (50 a day on the Free plan; the docs say through enso-auto); the hanzo.ai/agents page only says there is a daily allowance. Past the allowance you get 429 (free_plan_cap) until the window resets; GET /v1/billing/tier and GET /v1/allowance show what is left. The example model on hanzo.ai/agents is zen-free; on 2026-12-09 the public model list does not return zen-free, marks hanzo/zen and zen-vl as free, and marks enso-auto as not free, though its description says it answers at no charge when nothing pays for a tier. The allowance API doc also says a free user's window can be an hour, a five-hour session or a day, and that free calls come from one pool shared by all free users, which can be busy or exhausted for a while.
   - models: kai (the /v1/decisions endpoint, not chat)
     condition: Free plan of a personal account
     note: The number comes from the official docs; the pricing page only says Daily allowance across free models and Kai.
