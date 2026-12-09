@@ -1,0 +1,104 @@
+id: mosi
+name: MOSS API
+name_zh: 模思智能
+homepage: https://mosi.cn
+region: cn
+api_usable: true
+status: verified
+last_verified: '2026-12-09'
+summary: 模思智能的 MOSS API 平台，图片与视频理解模型 moss-vl-1.0 限时免费（扣 0 积分），同一用户每分钟 70 次、每天 30,000 次请求；对话模型 nex-n2.6 按量收费，限免截止日期官方未公布。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://api.mosi.cn/v1
+  anthropic_base_url: https://api.mosi.cn
+  models_access: paid
+  free_models:
+  - moss-vl-1.0
+  free_model_rule: moss-vl-1.0 只支持 POST /v1/responses，每次请求须同时带文本指令和 1～5 张图片或 1 个视频，不支持 /v1/chat/completions。moss-vl-realtime-1.0 和 moss-live-1.1 也标为限时免费，但只能通过 WebSocket /v1/realtime 调用。
+  models:
+  - nex-n2.6
+  - moss-vl-1.0
+signup:
+  url: https://platform.moss.cn/login
+  requires:
+  - email
+  notes: 用手机号或邮箱登录，未注册的手机号或邮箱会自动创建账号。官方页面未写明注册赠送积分，也未写明余额为 0 时能否调用限免模型。
+quotas:
+- unit: tokens
+  amount: null
+  period: one-time
+  scope: account
+  models: moss-vl-1.0
+  note: 官方只写限时免费、扣 0 积分，未公布用量上限和限免截止日期；另受下面两条请求频率限制
+  evidence: https://platform.moss.cn/docs/models/moss-vl-1.0
+  quote: 限时免费。
+- unit: requests
+  amount: 70
+  period: minute
+  scope: account
+  models: moss-vl-1.0
+  note: 同一用户调用除 MOSS-Live-1.0 和 Nex-N2.6 外的所有模型接口时共享；该模型并发上限 4 个
+  evidence: https://platform.moss.cn/docs/models/moss-vl-1.0
+  quote: 每分钟请求数（RPM）70 次
+- unit: requests
+  amount: 30000
+  period: day
+  scope: account
+  models: moss-vl-1.0
+  note: 同一用户调用除 MOSS-Live-1.0 和 Nex-N2.6 外的所有模型接口时共享；重置时间未写明
+  evidence: https://platform.moss.cn/docs/models/moss-vl-1.0
+  quote: 每日请求数（RPD）30,000 次
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://platform.moss.cn/app/api-keys/
+terms:
+- point: 不得恶意注册账号，包括频繁注册、批量注册（3.2）
+  url: https://create.moss.cn/service-agreement
+- point: 不得将账号或访问凭证转让、出借、出租或提供给他人使用（3.2、3.4）
+  url: https://create.moss.cn/service-agreement
+- point: 默认只授予非商业使用权，商用须另行签署协议（2.7）
+  url: https://create.moss.cn/service-agreement
+- point: 不得转售服务、滥用优惠或恶意调用（4.3）
+  url: https://create.moss.cn/service-agreement
+- point: 输入、输出内容经去标识化或匿名化处理后可能用于模型优化，可联系官方撤销授权（5.5）
+  url: https://create.moss.cn/service-agreement
+- point: 平台可调整免费额度、模型价格和并发限制（7.2）
+  url: https://create.moss.cn/service-agreement
+tags:
+- 限时免费
+- 免费模型
+sources:
+- https://mosi.cn
+- https://platform.moss.cn/pricing
+- https://platform.moss.cn/docs/models
+- https://platform.moss.cn/docs/models/moss-vl-1.0
+- https://platform.moss.cn/docs/models/nex-n2.6
+- https://platform.moss.cn/docs/reference
+- https://platform.moss.cn/docs/reference/responses
+- https://platform.moss.cn/docs/errors-and-limits/limits
+- https://create.moss.cn/service-agreement
+en:
+  summary: MOSS API platform by MOSI Intelligence; the image and video understanding model moss-vl-1.0 is free for a limited time (0 credits deducted), with 70 requests per minute and 30,000 requests per day per user. The chat model nex-n2.6 is billed by usage, and no end date for the free period is published.
+  signup_notes: Log in with a phone number or email; an account is created automatically for an unregistered phone number or email. The official pages state no sign-up credits and do not say whether the free models can be called with a zero balance.
+  free_model_rule: moss-vl-1.0 only supports POST /v1/responses; every request must include a text instruction plus 1-5 images or 1 video, and /v1/chat/completions is not supported. moss-vl-realtime-1.0 and moss-live-1.1 are also marked free for a limited time but can only be called over WebSocket /v1/realtime.
+  tags:
+  - Limited-time free
+  - Free model
+  quotas:
+  - models: moss-vl-1.0
+    note: The official page only says free for a limited time with 0 credits deducted; no usage cap or end date is published. The two request limits below also apply
+  - models: moss-vl-1.0
+    note: Shared across all model endpoints except MOSS-Live-1.0 and Nex-N2.6 for the same user; concurrency on this model is capped at 4
+  - models: moss-vl-1.0
+    note: Shared across all model endpoints except MOSS-Live-1.0 and Nex-N2.6 for the same user; reset time not stated
+  terms:
+  - Malicious registration, including frequent or bulk registration, is prohibited (3.2)
+  - Accounts and access credentials may not be transferred, lent, rented or given to others (3.2, 3.4)
+  - Only a non-commercial licence is granted by default; commercial use needs a separate agreement (2.7)
+  - Reselling the service, abusing offers and malicious calling are prohibited (4.3)
+  - Inputs and outputs may be used for model improvement after de-identification or anonymisation; you can contact the provider to withdraw this (5.5)
+  - The platform may adjust free quotas, model prices and concurrency limits (7.2)
