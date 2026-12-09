@@ -3,9 +3,9 @@ name: Runcrate
 homepage: https://www.runcrate.ai
 region: global
 api_usable: true
-status: verified
-last_verified: '2026-12-08'
-summary: GPU 云和推理平台，用 GitHub 登录即可每周免费调用 5 个开源模型，额度每周一重置；用完即停，在控制台开启 Extra usage 后才从余额扣费。
+status: unconfirmed
+last_verified: '2026-12-09'
+summary: GPU 云和推理平台。原先用 GitHub 登录每周可免费调用几个开源模型；2026-12-09 官方的免费说明页已撤下并跳转到价格页，价格页不再提免费额度，只有接口文档的报错说明仍写着免费额度用完、恢复时间和 Extra usage，是否还向新账号发放无法确认，按待确认处理。
 api:
   protocol:
   - openai
@@ -14,29 +14,23 @@ api:
   anthropic_base_url: https://api.runcrate.ai
   models_url: https://api.runcrate.ai/v1/models
   models_access: paid
-  free_models:
-  - deepseek-ai/DeepSeek-V4.1-Flash
-  - deepseek-ai/DeepSeek-V4.1-Flash-1017
-  - zai-org/GLM-5.3-Flash
-  - zai-org/GLM-5.3
-  - openai/gpt-oss-120b
-  - Qwen/Qwen3.8-Flash
+  free_model_rule: 现行页面不再列出哪些模型免费。已撤下的免费说明页（2026-12-08 前）列出的是 DeepSeek V4.1 Flash（含 1017 更新版）、GLM 5.3 Flash、GLM 5.3、gpt-oss 120B 和 Qwen3.8 Flash；模型列表接口里这些模型现在都有标价。
 signup:
   url: https://www.runcrate.ai/auth/signup
   requires:
   - github
   min_age: 18
-  notes: 用注册满 30 天的 GitHub 账号登录无需信用卡，每个 GitHub 账号一份免费额度；用 Google 注册须绑定信用卡或借记卡（不收预付卡），每张卡一份免费额度
+  notes: 接口文档的报错说明写：用 Google 注册的账号要先绑卡才能用免费额度（free_tier_card_required），另有要求关联 GitHub 的报错（github_link_required）。已撤下的免费说明页原先写的是：注册满 30 天的 GitHub 账号登录无需信用卡，每个 GitHub 账号一份免费额度；用 Google 注册须绑定信用卡或借记卡（不收预付卡），每张卡一份
 quotas:
 - unit: tokens
   amount: null
   period: week
-  reset: 每周一（时区未写明）
+  reset: 已撤下的说明页写每周一重置；现行文档只写报错里带恢复时间（free_tier.resets_at）
   scope: org
-  models: 5 个免费模型合计（DeepSeek V4.1 Flash 含 1017 更新版 deepseek-ai/DeepSeek-V4.1-Flash-1017）
-  note: 官方未公布具体数值，用量与重置时间在 API Key 页面显示；提示词、缓存 token 和回复都计入，工作区内所有 Key 和成员共用
-  evidence: https://www.runcrate.ai/inference/free
-  quote: Free usage is counted by the week, which resets every Monday.
+  models: 免费模型合计（现行页面不再列出具体模型）
+  note: 2026-12-09 官方撤下了免费说明页（/inference/free 永久跳转到价格页），价格页、站点总览和计费常见问题都不再提免费额度；接口文档的报错说明仍写有免费额度用完（free_allowance_used）、暂停（free_tier_paused）和恢复时间。额度数值一直未公布，是否仍向新账号发放无法确认。撤下前的写法：用量与重置时间在 API Key 页面显示，提示词、缓存 token 和回复都计入，工作区内所有 Key 和成员共用
+  evidence: https://www.runcrate.ai/docs/models/anthropic-messages
+  quote: A key that is refused on the free allowance more than 20 times in a minute
 overage: blocked
 expires: null
 onboarding:
@@ -44,31 +38,32 @@ onboarding:
   key_page: https://www.runcrate.ai/dashboard/api-keys
   key_pattern: ^rc_live_
 terms:
-- point: 免费额度用完后请求停止到重置（错误码 free_allowance_used）；在控制台开启 Extra usage 后改从余额扣费，共享算力按标价一半，繁忙时按标价
-  url: https://www.runcrate.ai/inference/free
-- point: 免费算力繁忙时返回过载错误（overloaded）并带较短的 Retry-After
-  url: https://www.runcrate.ai/inference/free
-- point: 免费请求由第三方模型提供方处理，提示词和输出受其条款约束
-  url: https://www.runcrate.ai/inference/free
+- point: 免费额度用完后请求被拒（错误码 free_allowance_used）；账户有余额也不会自动接着扣费，要由所有者或管理员在控制台 RunPass 页开启 Extra usage，之后的请求才从余额支付
+  url: https://www.runcrate.ai/docs/models/anthropic-messages
+- point: 免费算力繁忙时返回过载错误（529 overloaded）并带较短的 Retry-After
+  url: https://www.runcrate.ai/docs/models/anthropic-messages
 - point: 禁止在受美国全面制裁的国家和地区使用（古巴、伊朗、朝鲜、叙利亚、俄罗斯、白俄罗斯及乌克兰部分地区）（第 9 条）
   url: https://www.runcrate.ai/terms
 tags:
 - 免费模型
 sources:
-- https://www.runcrate.ai/inference/free
+- https://www.runcrate.ai/inference/pricing
+- https://www.runcrate.ai/docs/models/anthropic-messages
+- https://www.runcrate.ai/docs/models/responses
+- https://www.runcrate.ai/pricing.md
 - https://www.runcrate.ai/llms.txt
 - https://runcrate.ai/agents.md?model=deepseek-ai%2FDeepSeek-V4.1-Flash&intent=agent
 - https://www.runcrate.ai/terms
 en:
-  summary: GPU cloud and inference platform; signing in with GitHub gives a weekly free allowance on 5 open models, reset every Monday; requests stop when it is used up, and only switch to your balance if you turn on Extra usage.
-  signup_notes: Signing in with a GitHub account at least 30 days old needs no credit card, one allowance per GitHub account; Google sign-ups need a credit or debit card on file (no prepaid cards), one allowance per card
+  summary: GPU cloud and inference platform. Signing in with GitHub used to give a weekly free allowance on a few open models; on 2026-12-09 the page describing it was taken down and now redirects to the pricing page, which no longer mentions a free allowance. Only the error reference in the API docs still describes the allowance running out, when it comes back and Extra usage, so whether new accounts still get it cannot be confirmed and this is kept as unconfirmed.
+  signup_notes: The error reference in the API docs says a Google sign-up needs a card on file before it can use the free allowance (free_tier_card_required), and there is an error that asks for a linked GitHub account (github_link_required). The page that was taken down said that signing in with a GitHub account at least 30 days old needs no credit card, one allowance per GitHub account, and that Google sign-ups need a credit or debit card on file (no prepaid cards), one allowance per card
+  free_model_rule: Current pages no longer list which models are free. The page that was taken down (before 2026-12-08) listed DeepSeek V4.1 Flash (including the 1017 update), GLM 5.3 Flash, GLM 5.3, gpt-oss 120B and Qwen3.8 Flash; in the model list API these models all carry a price now.
   tags:
   - Free model
   quotas:
-  - models: The 5 free models combined (DeepSeek V4.1 Flash includes the 1017 update, deepseek-ai/DeepSeek-V4.1-Flash-1017)
-    note: The amount is not published; usage and reset time are shown on the API keys page. Prompt, cached tokens and reply all count, shared by every key and member of the workspace
+  - models: The free models combined (current pages no longer list them)
+    note: On 2026-12-09 Runcrate took down the page describing free usage (/inference/free now redirects permanently to the pricing page); the pricing page, the site overview and the billing FAQ no longer mention a free allowance, while the error reference in the API docs still covers the allowance being used up (free_allowance_used), paused (free_tier_paused) and when it comes back. The amount was never published, and whether new accounts still get it cannot be confirmed. Before the page was taken down it said usage and reset time are shown on the API keys page, that prompt, cached tokens and reply all count, and that the allowance is shared by every key and member of the workspace
   terms:
-  - Past the free allowance, requests stop until it resets (free_allowance_used); turning on Extra usage in the dashboard bills your balance instead, at half the list price on shared capacity and the list price when it is busy
-  - When free capacity is busy, the answer is an overload error (overloaded) with a short Retry-After
-  - Free requests are served by third-party model providers whose terms apply to prompts and outputs
+  - Past the free allowance, requests are refused (free_allowance_used); credit in the balance does not carry on by itself, an owner or admin has to turn on Extra usage on the RunPass page of the dashboard, after which requests are paid from the balance
+  - When free capacity is busy, the answer is an overload error (529 overloaded) with a short Retry-After
   - Use from countries and regions under comprehensive US sanctions (Cuba, Iran, North Korea, Syria, Russia, Belarus and parts of Ukraine) is prohibited (section 9)
