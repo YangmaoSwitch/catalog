@@ -6,7 +6,7 @@ region: cn
 api_usable: true
 status: verified
 last_verified: '2026-12-09'
-summary: 星火 Lite 轻量模型支持免费使用，可通过兼容 OpenAI 的 HTTP 接口调用；星辰 MaaS 平台上 Spark-X2.5-1.7B 免费、Spark-X2.6-4B 限时免费，并向注册用户发放 10 亿 Spark-X2.6 tokens 免费额度；企业可申请 AI 加速计划，报名领取含 15 亿 token 额度的启动包。
+summary: 星火 Lite 轻量模型支持免费使用，可通过兼容 OpenAI 的 HTTP 接口调用；星辰 MaaS 平台上 Spark-X2.5-1.7B 免费、Spark-X2.6-4B 限时免费，并向注册用户发放 10 亿 Spark-X2.6 tokens 免费额度；模型广场另有 PaddleOCR-VL-1.6、DeepSeek-OCR、HunyuanOCR、Qwen3-Embedding-8B、Qwen3-Reranker-8B 标注限时免费（OCR、向量和重排序模型，非对话模型）；企业可申请 AI 加速计划，报名领取含 15 亿 token 额度的启动包。
 api:
   protocol:
   - openai
@@ -61,6 +61,14 @@ quotas:
   evidence: https://maas.xfyun.cn/astron-maas-form/forms/ai-accelerator
   quote: 价值 3万元 AI 能力启动包（内含 15亿token 额度的多模型、多模态AI资源）
   note: 讯飞 AI 加速计划申请页写明报名即领价值 3 万元的 AI 能力启动包，内含 15 亿 token 额度的多模型、多模态资源，无需事先充值；页面同时写明将根据项目阶段和需求匹配权益，申请后 8 小时内联系，实际发放内容、适用模型和有效期页面未写明
+- unit: tokens
+  amount: null
+  period: day
+  scope: account
+  models: PaddleOCR-VL-1.6, DeepSeek-OCR, HunyuanOCR, Qwen3-Embedding-8B, Qwen3-Reranker-8B
+  evidence: https://maas.xfyun.cn/modelSquare
+  quote: 0 元/百万tokens
+  note: 星辰 MaaS 模型广场把这 5 个模型标注为限时免费、价格 0 元/百万tokens；前三个是图像理解（OCR）模型，后两个是向量和重排序模型，均不是对话模型；在星辰 MaaS 平台调用而非 spark-api-open 地址；截止日期和用量上限页面未写明
 overage: blocked
 onboarding:
   level: L1
@@ -74,7 +82,7 @@ sources:
 - https://maas.xfyun.cn/overview
 - https://www.xfyun.cn/activities/promotion
 en:
-  summary: The lightweight Spark Lite model can be used for free through the OpenAI-compatible HTTP API; on the Astron MaaS platform Spark-X2.5-1.7B is free and Spark-X2.6-4B is free for a limited time, and registered users get a free 1B-token Spark-X2.6 allowance; companies can apply to the AI Accelerator programme for a starter pack that includes a 1.5B-token allowance.
+  summary: The lightweight Spark Lite model can be used for free through the OpenAI-compatible HTTP API; on the Astron MaaS platform Spark-X2.5-1.7B is free and Spark-X2.6-4B is free for a limited time, and registered users get a free 1B-token Spark-X2.6 allowance; the model square also marks PaddleOCR-VL-1.6, DeepSeek-OCR, HunyuanOCR, Qwen3-Embedding-8B and Qwen3-Reranker-8B as free for a limited time (OCR, embedding and reranker models, not chat models); companies can apply to the AI Accelerator programme for a starter pack that includes a 1.5B-token allowance.
   signup_notes: Claim the free allowance on the product page, then get the APIPassword for that model version in the console; the Spark-X2.6 sign-up gift is claimed on the MaaS platform
   tags:
   - Free model
@@ -87,3 +95,4 @@ en:
   - note: The product page lists Spark-X2.5-1.7B as free, used through the Astron MaaS platform rather than the spark-api-open endpoint; usage limits not stated
   - condition: A company submits the AI Accelerator application form (registered company name, industry, business scenario and contact phone required); the first batch is 1,000 places
     note: The iFlytek AI Accelerator application page states that applicants receive an AI starter pack worth CNY 30,000 that includes a 1.5B-token allowance across multiple models and modalities, with no top-up required beforehand; the page also says benefits are matched to the project's stage and needs and that applicants are contacted within 8 hours; the actual grant, covered models and validity are not stated
+  - note: The Astron MaaS model square marks these five models as free for a limited time at CNY 0 per million tokens; the first three are image-understanding (OCR) models and the last two are embedding and reranker models, none of them chat models; used through the Astron MaaS platform rather than the spark-api-open endpoint; end date and usage limits not stated
