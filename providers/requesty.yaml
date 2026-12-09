@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-09'
-summary: 聚合网关，免费计划可调用官方列出的免费模型，每个组织每天 200 次请求，无需信用卡。
+summary: 聚合网关，免费计划可调用官方列出的免费模型，每个组织每天 200 次请求，无需信用卡；免费模型清单随上游增减。
 api:
   protocol:
   - openai
@@ -16,18 +16,9 @@ api:
   models_access: paid
   free_models:
   - nvidia/nemotron-3-ultra-550b-a55b
-  - nvidia/nemotron-3-super-120b-a12b
-  - nvidia/nemotron-3-nano-30b-a3b
   - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
-  - poolside/laguna-xs.2
-  - poolside/laguna-m.1
-  - google/gemma-4-31b-it
-  - mistral/leanstral-1-5
-  - nvidia/nemotron-3.5-content-safety
   - nvidia/nemotron-3.5-lightning-30b-a3b
-  - nvidia/muse-glimmer-30b
-  - novita/ling-3.1-flash
-  - novita/inclusionai/ling-3.0-tiny
+  - google/gemma-4-31b-it
 signup:
   url: https://app.requesty.ai/sign-up
   requires:
@@ -41,6 +32,7 @@ quotas:
   scope: org
   models: 全部免费模型合计
   condition: 新组织（未付费）
+  note: 文档页列出 13 个免费模型 ID，官网实时模型目录（requesty.ai/models/free）当前只标出 4 个免费模型；本条目的免费模型按两处都确认的 4 个填写。
   evidence: https://docs.requesty.ai/features/free-models
   quote: New organizations20020
 - unit: requests
@@ -84,7 +76,7 @@ sources:
 - https://docs.requesty.ai/quickstart
 - https://www.requesty.ai/terms
 en:
-  summary: Aggregator gateway; the free plan can call the listed free models, 200 requests per organization per day, no credit card needed.
+  summary: Aggregator gateway; the free plan can call the listed free models, 200 requests per organization per day, no credit card needed; the free model list changes as upstream providers add and remove models.
   signup_notes: Free models need no credit card; the platform may ask for email, phone or identity verification to prevent abuse.
   tags:
   - Aggregator
@@ -92,6 +84,7 @@ en:
   quotas:
   - models: All free models combined
     condition: New (unpaid) organizations
+    note: The docs page lists 13 free model IDs, while the live model catalog (requesty.ai/models/free) currently marks only 4 models as free; the free models in this entry are the 4 confirmed on both.
   - models: All free models combined
     condition: New (unpaid) organizations
   - models: All free models combined
