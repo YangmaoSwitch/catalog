@@ -37,6 +37,9 @@ quotas:
   note: 关于页常见问题写“注册送 100 万 token 免费额度，无需信用卡”，与免费路由页的 10 元说法不一致，以实际到账为准
   evidence: https://www.dxnt.com/about
   quote: 注册即送 1M Tokens 免费额度，支持 GPT-3.5 和 Claude Haiku 等基础模型。
+  ended: '2026-12-09'
+  ended_quote: 注册即送 10 元体验金，可用于指定的体验金模型（清单见免费 TOKEN 页）；会员每日另有免费路由额度。
+  ended_evidence: https://www.dxnt.com/about
 overage: manual
 expires: null
 onboarding:
