@@ -5,7 +5,7 @@ homepage: https://www.ctyun.cn/products/maas
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-08'
+last_verified: '2026-12-09'
 summary: 天翼云星辰TokenHub 为部分模型提供免费量包（原“免费体验”），每个模型限领一次、额度因模型而异、有效期 14 天；官网另有“50万Tokens免费领取”活动。完成实名认证后可用 OpenAI 兼容接口调用；未开通按量计费的用户量包用完即停，已开通的默认转按量计费。
 api:
   protocol:
