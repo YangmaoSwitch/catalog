@@ -1,0 +1,92 @@
+id: bf16
+name: BF16
+homepage: https://bf16.ai/
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-09'
+summary: 提供去除拒答的开源权重模型（DeepSeek、GLM、Kimi、Qwen）的 API 平台，新账号验证邮箱后获赠 0.20 美元额度，30 天内有效，无需绑卡。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://api.bf16.ai/v1
+  anthropic_base_url: https://api.bf16.ai
+  models_url: https://api.bf16.ai/v1/models
+  models_access: quota
+signup:
+  url: https://bf16.ai/auth/register
+  requires:
+  - email
+  min_age: 18
+  notes: 邮箱加密码注册，也可用 Google 登录；赠送额度在邮箱验证后发放，无需绑卡。使用转发邮箱或一次性邮箱的账号可能拿不到赠送额度。
+quotas:
+- unit: usd
+  amount: 0.2
+  period: one-time
+  scope: account
+  new_users: true
+  expires_days: 30
+  condition: 符合条件的新账号，完成邮箱验证后发放
+  note: 每人限一次；按各模型的按量价格扣减，全部模型可用；赠送额度不可退款。
+  evidence: https://bf16.ai/
+  quote: Eligible new accounts get $0.20 free credit once their email is verified, valid for 30 days, with no card required.
+- unit: requests
+  amount: 180
+  period: minute
+  scope: account
+  condition: Free 档（未充值）
+  note: 同一账号下所有 Key 和模型合计；同时并发请求上限 3 个；赠送额度不计入升档所需的充值总额。
+  evidence: https://bf16.ai/docs
+  quote: FreeNo payment3180Full context
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_pattern: ^sk-bf16-v1-
+  quota_api: https://api.bf16.ai/v1/me
+  quota_headers:
+  - x-ratelimit-limit-requests
+  - x-ratelimit-remaining-requests
+  - x-ratelimit-reset-requests
+terms:
+- point: 新人赠送额度每人限一次；脚本或批量注册的账号、使用转发或一次性邮箱的账号、重复账号，赠送额度可被扣发或收回（第 3 条）
+  url: https://bf16.ai/legal/terms
+- point: 禁止用多个账号滥用促销额度（Tier 3）
+  url: https://bf16.ai/legal/aup
+- point: 须年满 18 岁，且不得位于受联合国、美国 OFAC 或欧盟制裁的地区（第 1 条）
+  url: https://bf16.ai/legal/terms
+- point: 禁止色情及成人内容等类别，网关对输入和输出做自动筛查，违规可吊销 Key 或封号（Tier 1、Tier 2、第 5 条）
+  url: https://bf16.ai/legal/aup
+- point: 官方称不保存提示词和生成内容，也不用于模型训练，只记录计费和运行元数据
+  url: https://bf16.ai/privacy
+- point: 余额为预付费，充值需手动发起，没有订阅，也不会自动扣款（第 3 条）
+  url: https://bf16.ai/legal/terms
+tags:
+- 新人赠送
+sources:
+- https://bf16.ai/
+- https://bf16.ai/pricing
+- https://bf16.ai/docs
+- https://bf16.ai/legal/terms
+- https://bf16.ai/legal/aup
+- https://bf16.ai/legal/refunds
+- https://bf16.ai/privacy
+- https://api.bf16.ai/v1/models
+en:
+  summary: API platform serving open-weight models with refusals removed (DeepSeek, GLM, Kimi, Qwen); new accounts get $0.20 in credit after verifying their email, valid for 30 days, no card needed.
+  signup_notes: Sign up with email and password, or sign in with Google; the credit is granted after email verification and no card is needed. Accounts using relay or disposable email addresses may not receive the credit.
+  tags:
+  - Signup credits
+  quotas:
+  - condition: Eligible new accounts, granted once the email address is verified
+    note: One per person; spent at each model's pay-as-you-go rate and usable on all models; the free credit is not refundable.
+  - condition: Free plan (no top-up)
+    note: Shared by all keys and models of the account; at most 3 concurrent requests; promotional credit does not count toward the top-up total that raises the tier.
+  terms:
+  - The welcome credit is limited to one per person; it may be withheld or revoked for accounts created by scripts or in bulk, accounts using relay or disposable email addresses, and duplicate accounts (section 3)
+  - Using multiple accounts to abuse promotional credit is prohibited (Tier 3)
+  - You must be at least 18 and not located in a jurisdiction under UN, US OFAC or EU sanctions (section 1)
+  - Sexually explicit and adult content and similar categories are prohibited; the gateway screens inputs and outputs automatically, and violations can lead to key revocation or account termination (Tier 1, Tier 2, section 5)
+  - The provider states that prompts and completions are not stored or used for model training; only billing and operational metadata is recorded
+  - The balance is prepaid; top-ups are started by the user, with no subscription and no automatic charges (section 3)
