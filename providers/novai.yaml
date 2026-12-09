@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-09'
-summary: 香港运营的国产模型聚合网关，智谱 GLM Flash 系列等 5 个模型免费调用，每天 10 次，另送 2 美元新人额度（14 天有效），无需信用卡和手机号。
+summary: 香港运营的国产模型聚合网关，智谱 GLM Flash 系列等 5 个模型免费调用，每天 10 次，另送 2 美元新人额度（14 天有效），无需信用卡和手机号；首次充值加赠 25%。
 api:
   protocol:
   - openai
@@ -43,6 +43,14 @@ quotas:
   note: 官方 llms.txt 写明 14 天有效；官方未写明适用模型限制
   evidence: https://aiapi-pro.com/llms.txt
   quote: 'Free tier: $2 credit valid 14 days (no card), 5 free-to-call models, 10 free-model calls/day, 5 requests/min.'
+- unit: usd
+  amount: null
+  period: one-time
+  scope: account
+  condition: 首次充值（需付费）
+  note: 首次充值加赠 25%，赠送金额随充值金额而定；银行卡 1 美元起充，USDT / 支付宝 5 美元起充
+  evidence: https://aiapi-pro.com/free/index.html
+  quote: the first top-up carries a 25% bonus
 overage: blocked
 expires: null
 onboarding:
@@ -67,7 +75,7 @@ sources:
 - https://aiapi-pro.com/free/index.html
 - https://aiapi-pro.com/terms.html
 en:
-  summary: Hong Kong-based gateway to Chinese models. Five models including Zhipu's GLM Flash series are free, 10 calls a day, plus $2 of credit for new users (valid 14 days); no credit card or phone number needed.
+  summary: Hong Kong-based gateway to Chinese models. Five models including Zhipu's GLM Flash series are free, 10 calls a day, plus $2 of credit for new users (valid 14 days); no credit card or phone number needed. The first top-up carries a 25% bonus.
   signup_notes: Email only; no credit card, deposit or phone number. Every registration goes through automated anti-abuse review, and high-risk sign-ups may be rejected or frozen.
   tags:
   - Free model
@@ -79,6 +87,8 @@ en:
     note: Also 5 requests per minute; cogvideox-flash videos capped at 5 a day; any top-up removes the daily cap and rate limit (after a top-up, free video 30/day and free image 50/day)
   - condition: Newly registered accounts
     note: Official llms.txt states 14-day validity; eligible models are not stated
+  - condition: First top-up (payment required)
+    note: The first top-up gets a 25% bonus, so the amount depends on how much is topped up; card from $1, USDT / Alipay from $5
   terms:
   - One person, one account; automated, scripted, bulk or repeat registration is prohibited (4.1)
   - Accounts created to farm promotional credits are suspended without notice and the bonus reclaimed; the IPs involved may be banned (4.1)
