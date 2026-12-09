@@ -18,7 +18,6 @@ api:
   free_models:
   - GLM-4.7-Flash
   - GLM-4-Flash-250414
-  - GLM-Z1-Flash
   - GLM-4.6V-Flash
   - GLM-4V-Flash
   - GLM-4.1V-Thinking-Flash
@@ -37,7 +36,7 @@ quotas:
   evidence: https://docs.bigmodel.cn/cn/guide/start/pricing.md
   quote: '| GLM-4-Flash-250414 | 128K | 免费 | 免费 | 限时免费 | 不支持 |'
   models: Flash 免费模型
-  note: 免费模型不计费，按模型限速
+  note: 免费模型不计费，按模型限速。GLM-Z1-Flash 的模型页写明 GLM-Z1 系列模型已下线，已从免费模型列表移除；价格页仍保留其历史价格行
 - unit: tokens
   amount: 20000000
   period: one-time
@@ -86,7 +85,7 @@ en:
   - New-user gift
   quotas:
   - models: Free Flash models
-    note: Free models are not billed; rate-limited per model
+    note: Free models are not billed; rate-limited per model. The GLM-Z1-Flash model page says the GLM-Z1 series has been taken offline, so it was removed from the free model list; the pricing page still keeps its historical price row
   - note: New-user sign-up pack shown on the homepage; applicable models, validity period and real-name requirements are not stated
   - models: Image and video generation models
     note: New-user sign-up pack shown on the homepage; exact applicable models and validity period are not stated
