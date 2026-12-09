@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-09'
-summary: 面向角色扮演的 OpenAI 兼容 API。自家模型 Synth 免费不限量，限每账号每分钟 5 次；另有部分免费模型，每天合计 80 次请求，部分模型每次调用按多次计。
+summary: 面向角色扮演的 OpenAI 兼容 API。自家模型 Synth 免费不限量，限每账号每分钟 5 次；另有部分免费模型共用每日额度（基础数量官方未公布），部分模型每次调用按多次计，在控制台看广告每天最多可再加 300 次。
 api:
   protocol:
   - openai
@@ -18,20 +18,21 @@ api:
   free_models:
   - lucidityai/synth-2.5-flash
   free_pattern: :free$
-  free_model_rule: 模型 ID 以 :free 结尾的为免费模型，共用每日 80 次额度；Synth（lucidityai/synth-2.5-flash）免费且不计入每日额度。
+  free_model_rule: 模型 ID 以 :free 结尾的为免费模型，共用每日额度（基础数量官方未公布）；Synth（lucidityai/synth-2.5-flash）免费且不计入每日额度。
 signup:
   url: https://composite.lucidity.sh
   requires: []
   notes: 需注册免费账号后在 Keys 页面创建 Key，Key 只显示一次。官方页面未写明注册所需信息。
 quotas:
 - unit: requests
-  amount: 80
+  amount: null
   period: day
+  reset: 00:00 UTC
   scope: account
-  models: 全部 :free 免费模型合计
-  note: 模型列表页注明部分免费模型每次调用按多次计（如 DeepSeek V4 Flash 0731 每次计 14 次，DeepSeek V4.1 Flash 每次计 34 次，Amazon Nova Micro 每次计 12 次，Baidu ERNIE-5.5-Flash-Preview 每次计 80 次，即一次调用用完当日额度），倍数会调整，实际可用调用次数会更少。关联账号的 Discord 服务器标签、图片评分和邀请可增加每日额度（数量官方未公布）。重置时间官方未公布。
-  evidence: https://composite.lucidity.sh/models/deepseek/deepseek-v4-flash-0731:free
-  quote: Free - 80 requests/day shared across free models; each call counts as 14
+  models: '全部 :free 免费模型合计'
+  note: 每日基础额度的具体数量官方未公布，需在控制台 Earn free RPD 查看（此前页面写过每天 80 次，现已不再写明）。模型列表页注明部分免费模型每次调用按多次计（如 GLM 5.3 Flash 每次计 10 次，DeepSeek V4 Flash 0731 每次计 14 次，DeepSeek V4.1 Flash 每次计 17 次，Amazon Nova Micro 每次计 12 次，Baidu ERNIE-5.5-Flash-Preview 每次计 80 次），倍数会调整，实际可用调用次数会更少。关联 Discord 后给图片评分每次加 10 次、每天最多加 40 次，当天 00:00 UTC 失效；Discord 服务器标签和邀请也可增加每日额度（数量官方未公布）。免费模型名单会变动。
+  evidence: https://composite.lucidity.sh/docs/features.html
+  quote: Selected free models share a daily allowance that resets at midnight UTC.
 - unit: requests
   amount: 5
   period: minute
@@ -40,6 +41,16 @@ quotas:
   note: Synth 不设每日上限；免费请求和自带 Key 请求共用每分钟 5 次的限制。
   evidence: https://composite.lucidity.sh/
   quote: Synth, LuciditySH's creative model, has no daily cap and is free for everyone, with a limit of 5 requests per minute per account.
+- unit: requests
+  amount: 300
+  period: day
+  reset: 00:00 UTC
+  scope: account
+  models: '全部 :free 免费模型合计'
+  condition: 需在控制台观看广告
+  note: 看广告获得的次数加到免费模型共用的每日额度上，最多 300 次，当天 00:00 UTC 失效。
+  evidence: https://composite.lucidity.sh/blog/best-janitorai-proxies.html
+  quote: Watch an ad on your dashboard to add up to 300 requests to your shared free-model allowance until midnight UTC.
 overage: blocked
 expires: null
 onboarding:
@@ -64,17 +75,20 @@ sources:
 - https://composite.lucidity.sh/models/lucidityai/synth-2.5-flash
 - https://lucidity.sh/terms.html
 en:
-  summary: Roleplay-focused OpenAI-compatible API. Its own model Synth is free with no daily cap, limited to 5 requests per minute per account; some other free models share 80 requests a day, and some of them count each call as several requests.
+  summary: Roleplay-focused OpenAI-compatible API. Its own model Synth is free with no daily cap, limited to 5 requests per minute per account; some other free models share a daily allowance (base amount not published), some of them count each call as several requests, and watching an ad on the dashboard adds up to 300 requests a day.
   signup_notes: Create a free account, then make a key on the Keys page; the key is shown once. The official pages do not state what sign-up requires.
-  free_model_rule: Model IDs ending in :free are free and share the daily 80-request allowance; Synth (lucidityai/synth-2.5-flash) is free and not counted against it.
+  free_model_rule: Model IDs ending in :free are free and share a daily allowance (base amount not published); Synth (lucidityai/synth-2.5-flash) is free and not counted against it.
   tags:
   - Free model
   - Daily allowance
   quotas:
-  - models: All :free models combined
-    note: The model list says some free models count each call as several requests (e.g. DeepSeek V4 Flash 0731 counts as 14, DeepSeek V4.1 Flash as 34, Amazon Nova Micro as 12, Baidu ERNIE-5.5-Flash-Preview as 80, so one call uses the whole daily allowance); the multipliers get adjusted, so fewer actual calls are possible. The Discord server tag, image ratings and invites add to a linked account's daily allowance (amount not published). Reset time not published.
+  - models: 'All :free models combined'
+    note: The base daily amount is not published; check Earn free RPD in the dashboard (the pages used to say 80 requests a day and no longer state it). The model list says some free models count each call as several requests (e.g. GLM 5.3 Flash counts as 10, DeepSeek V4 Flash 0731 as 14, DeepSeek V4.1 Flash as 17, Amazon Nova Micro as 12, Baidu ERNIE-5.5-Flash-Preview as 80); the multipliers get adjusted, so fewer actual calls are possible. With a linked Discord account, each image rating adds 10 requests, up to 40 a day, expiring at 00:00 UTC; the Discord server tag and invites also add to the daily allowance (amount not published). The free model list changes.
   - models: Synth (lucidityai/synth-2.5-flash)
     note: Synth has no daily cap; free and BYOK requests share the 5-per-minute limit.
+  - models: 'All :free models combined'
+    condition: Watch an ad on the dashboard
+    note: Requests earned from ads are added to the shared daily free-model allowance, up to 300, and expire at 00:00 UTC.
   terms:
   - Using Composite with code editors, IDEs or coding agents is prohibited; requests that define tools are rejected and repeated attempts can lead to suspension
   - Circumventing rate limits or other technical protections is prohibited
