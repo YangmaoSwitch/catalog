@@ -4,8 +4,8 @@ homepage: https://vercel.com/ai-gateway
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-08'
-summary: 聚合网关，每个 Vercel 团队免费档每月含 5 美元额度，只能调用标为 Free Tier 的模型；另有部分模型标价为 0（如 stealth/tinsel-alpha、subquadratic/subq-savant-1.4、recursive/flint-v1.1、reflection/beam-contributor、stealth/glyph-cluster、nvidia/nemotron-3.5-lightning-free、scaledown/toolcall）。
+last_verified: '2026-12-09'
+summary: 聚合网关，每个 Vercel 团队免费档每月含 5 美元额度，只能调用标为 Free Tier 的模型；另有部分模型标价为 0（如限时免费至 2026-12-15 的 meta/muse-ember-1.1，以及 subquadratic/subq-savant-1.4、recursive/flint-v1.1、reflection/beam-contributor、stealth/glyph-cluster、nvidia/nemotron-3.5-lightning-free、scaledown/toolcall）。
 api:
   protocol:
   - openai
@@ -13,16 +13,16 @@ api:
   models_url: https://ai-gateway.vercel.sh/v1/models
   models_access: paid
   free_models:
-  - stealth/tinsel-alpha
+  - meta/muse-ember-1.1
   - subquadratic/subq-savant-1.4
   - recursive/flint-v1.1
   - reflection/beam-contributor
   - stealth/glyph-cluster
   - nvidia/nemotron-3.5-lightning-free
   - scaledown/toolcall
-  free_pattern: -free$
-  free_model_rule: 月度免费额度只能用于官网模型列表中标为 Free Tier 的模型子集；另有部分模型标价为 0（目前官网模型页显示 stealth/tinsel-alpha、subquadratic/subq-savant-1.4、recursive/flint-v1.1、reflection/beam-contributor、stealth/glyph-cluster、nvidia/nemotron-3.5-lightning-free、scaledown/toolcall 为 Free；stealth/tinsel-alpha 于 2026-12-04 免费上线，是面向高并发低成本任务的匿名小模型，1M 上下文，提示词和输出可能被提供方保留；subquadratic/subq-savant-1.4 于 2026-12-02 上线并标为免费，是 Subquadratic 的长上下文推理模型，上下文约 4.2M tokens，支持工具调用、结构化输出和图片/PDF 输入，使用须遵守 Subquadratic 的条款和隐私政策（同系列 subq-snap-1.2 收费）；recursive/flint-v1.1 于 2026-12-02 免费上线，使用须遵守 Recursive 的条款和隐私政策；其中 reflection/beam-contributor 按贡献者条款免费，Reflection 可能用提示词和输出改进其模型；nvidia/nemotron-3.5-lightning-free 的提示词和输出可能被提供方保留用于改进模型；scaledown/toolcall 是工具选择专用模型，只返回一个工具调用、不返回文本、不支持流式），未公布截止日期；另有 Fish Audio 语音模型（s3-pro、s3-pro-free、transcribe-2-pro）标为免费，但不是对话模型；recursive/flint-v1.0 已不在模型列表（模型接口返回 404）；原 reflection/beam-free 已从模型列表下架，付费版 reflection/beam 为输入 0.13 美元、输出 0.40 美元/百万 tokens；humansand/ampersand-v0.1 已恢复收费（输入 1 美元/百万 tokens、输出 5.20 美元/百万
-    tokens）
+  free_pattern: '-free$'
+  free_model_rule: >-
+    月度免费额度只能用于官网模型列表中标为 Free Tier 的模型子集；另有部分模型标价为 0（目前官网模型页显示 meta/muse-ember-1.1、subquadratic/subq-savant-1.4、recursive/flint-v1.1、reflection/beam-contributor、stealth/glyph-cluster、nvidia/nemotron-3.5-lightning-free、scaledown/toolcall 为 Free；meta/muse-ember-1.1 于 2026-12-08 上线，即此前以 stealth/tinsel-alpha 匿名提供的 Meta 小模型，官方公告限时免费至 2026-12-15，之后自动按标准价计费，1M 上下文，支持工具调用、结构化输出和图片/PDF 输入，免费期内也支持零数据保留和不用于训练，联网搜索另收 2.50 美元/千次，使用须遵守 Meta 的条款和隐私政策；subquadratic/subq-savant-1.4 于 2026-12-02 上线并标为免费，是 Subquadratic 的长上下文推理模型，上下文约 4.2M tokens，支持工具调用、结构化输出和图片/PDF 输入，使用须遵守 Subquadratic 的条款和隐私政策（同系列 subq-snap-1.2 收费）；recursive/flint-v1.1 于 2026-12-02 免费上线，使用须遵守 Recursive 的条款和隐私政策；其中 reflection/beam-contributor 按贡献者条款免费，Reflection 可能用提示词和输出改进其模型；nvidia/nemotron-3.5-lightning-free 的提示词和输出可能被提供方保留用于改进模型；scaledown/toolcall 是工具选择专用模型，只返回一个工具调用、不返回文本、不支持流式），除 meta/muse-ember-1.1 外未公布截止日期；另有 Fish Audio 语音模型（s3-pro、s3-pro-free、transcribe-2-pro）标为免费，但不是对话模型；stealth/tinsel-alpha 已不在模型列表（模型接口返回 404），由 meta/muse-ember-1.1 接替；recursive/flint-v1.0 已不在模型列表（模型接口返回 404）；原 reflection/beam-free 已从模型列表下架，付费版 reflection/beam 为输入 0.13 美元、输出 0.40 美元/百万 tokens；humansand/ampersand-v0.1 已恢复收费（输入 1 美元/百万 tokens、输出 5.20 美元/百万 tokens）
 signup:
   url: https://vercel.com/signup
   requires:
@@ -63,6 +63,7 @@ tags:
 - 聚合
 - 每月赠送
 - 免费模型
+- 限时免费
 sources:
 - https://vercel.com/docs/ai-gateway/pricing
 - https://vercel.com/docs/ai-gateway/faq
@@ -72,14 +73,16 @@ sources:
 - https://vercel.com/ai-gateway/models/beam-free
 - https://vercel.com/ai-gateway/models/glyph-cluster
 en:
-  summary: Aggregator gateway; every Vercel team's free tier includes $5 of credit per month, usable only on models marked Free Tier; some models are also priced at $0 (e.g. stealth/tinsel-alpha, subquadratic/subq-savant-1.4, recursive/flint-v1.1, reflection/beam-contributor, stealth/glyph-cluster, nvidia/nemotron-3.5-lightning-free, scaledown/toolcall).
+  summary: >-
+    Aggregator gateway; every Vercel team's free tier includes $5 of credit per month, usable only on models marked Free Tier; some models are also priced at $0 (e.g. meta/muse-ember-1.1, free for a limited time through 2026-12-15, plus subquadratic/subq-savant-1.4, recursive/flint-v1.1, reflection/beam-contributor, stealth/glyph-cluster, nvidia/nemotron-3.5-lightning-free, scaledown/toolcall).
   signup_notes: The team must add a valid payment method before free credits can be used; BYOK is not available on the free tier; buying AI Gateway credits moves the team to the paid tier and the monthly free credit no longer applies.
-  free_model_rule: The monthly free credit only covers the subset marked Free Tier in the model list; some models are also priced at $0 (currently stealth/tinsel-alpha, subquadratic/subq-savant-1.4, recursive/flint-v1.1, reflection/beam-contributor, stealth/glyph-cluster, nvidia/nemotron-3.5-lightning-free and scaledown/toolcall are shown as Free on the official model pages; stealth/tinsel-alpha launched free on 2026-12-04 as an anonymous small model for high-volume, cost-sensitive tasks with a 1M context, and prompts and outputs may be retained by the provider; subquadratic/subq-savant-1.4 was released on 2026-12-02 and is shown as Free; it is Subquadratic's long-context reasoning model with a ~4.2M-token context, tool calling, structured outputs and image/PDF input, and use is subject to Subquadratic's terms and privacy policy (the sibling subq-snap-1.2 is paid); recursive/flint-v1.1 launched free on 2026-12-02, with use subject to Recursive's terms and privacy policy; reflection/beam-contributor
-    is free under contributor terms, and Reflection may use prompts and outputs to improve its models; prompts and responses of nvidia/nemotron-3.5-lightning-free may be retained by the provider for model improvement; scaledown/toolcall is a tool-selection model that returns exactly one tool call, never text, and does not support streaming), with no end date announced; Fish Audio speech models (s3-pro, s3-pro-free, transcribe-2-pro) are also shown as free but are not chat models; recursive/flint-v1.0 is no longer in the model list (the model endpoint returns 404); the former reflection/beam-free has been removed from the model list, and paid reflection/beam costs $0.13 input / $0.40 output per 1M tokens; humansand/ampersand-v0.1 is paid again ($1 input / $5.20 output per 1M tokens)
+  free_model_rule: >-
+    The monthly free credit only covers the subset marked Free Tier in the model list; some models are also priced at $0 (currently meta/muse-ember-1.1, subquadratic/subq-savant-1.4, recursive/flint-v1.1, reflection/beam-contributor, stealth/glyph-cluster, nvidia/nemotron-3.5-lightning-free and scaledown/toolcall are shown as Free on the official model pages; meta/muse-ember-1.1 was released on 2026-12-08 and is the Meta small model previously offered anonymously as stealth/tinsel-alpha; the official announcement says it is free through 2026-12-15, after which standard billing begins automatically; it has a 1M context, tool calling, structured outputs and image/PDF input, supports zero data retention and no prompt training including during the free period, web search is charged separately at $2.50 per 1K searches, and use is subject to Meta's terms and privacy policy; subquadratic/subq-savant-1.4 was released on 2026-12-02 and is shown as Free; it is Subquadratic's long-context reasoning model with a ~4.2M-token context, tool calling, structured outputs and image/PDF input, and use is subject to Subquadratic's terms and privacy policy (the sibling subq-snap-1.2 is paid); recursive/flint-v1.1 launched free on 2026-12-02, with use subject to Recursive's terms and privacy policy; reflection/beam-contributor is free under contributor terms, and Reflection may use prompts and outputs to improve its models; prompts and responses of nvidia/nemotron-3.5-lightning-free may be retained by the provider for model improvement; scaledown/toolcall is a tool-selection model that returns exactly one tool call, never text, and does not support streaming), with no end date announced except for meta/muse-ember-1.1; Fish Audio speech models (s3-pro, s3-pro-free, transcribe-2-pro) are also shown as free but are not chat models; stealth/tinsel-alpha is no longer in the model list (the model endpoint returns 404) and has been succeeded by meta/muse-ember-1.1; recursive/flint-v1.0 is no longer in the model list (the model endpoint returns 404); the former reflection/beam-free has been removed from the model list, and paid reflection/beam costs $0.13 input / $0.40 output per 1M tokens; humansand/ampersand-v0.1 is paid again ($1 input / $5.20 output per 1M tokens)
   tags:
   - Aggregator
   - Monthly credits
   - Free models
+  - Limited-time free
   quotas:
   - condition: The team has never bought AI Gateway credits
     note: The credit starts with the first request and is not an expiring trial; Free Tier models only
