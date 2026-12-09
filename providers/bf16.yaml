@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-09'
-summary: 提供去除拒答的开源权重模型（DeepSeek、GLM、Kimi、Qwen）的 API 平台，新账号验证邮箱后获赠 0.20 美元额度，30 天内有效，无需绑卡。
+summary: 提供去除拒答的开源权重模型（DeepSeek、GLM、Kimi、Qwen）的 API 平台，新账号验证邮箱后获赠 0.20 美元额度，30 天内有效，无需绑卡；开源项目维护者可另行申请 50 美元 API 额度。
 api:
   protocol:
   - openai
@@ -39,6 +39,14 @@ quotas:
   note: 同一账号下所有 Key 和模型合计；同时并发请求上限 3 个；赠送额度不计入升档所需的充值总额。
   evidence: https://bf16.ai/docs
   quote: FreeNo payment3180Full context
+- unit: usd
+  amount: 50
+  period: one-time
+  scope: account
+  condition: '仅限开源项目维护者申请：公开仓库采用 OSI 认可的许可证且近期有提交或发布，有独立的项目主页或文档站（活跃的开发者工具也可凭 100 个以上 GitHub star），发邮件到 hello@bf16.ai 申请并通过审核'
+  note: '非现金 API 额度，只能用于 API 调用，不可提现，不过期；需在项目文档或主页以及 README 中加上“Inference supported by bf16.ai”署名链接；额度仅限项目开发、CI 和演示使用；持续维护的仓库用完后可申请续期。'
+  evidence: https://bf16.ai/open-source
+  quote: We sponsor maintainers with $50 in non-cash bf16.ai API inference credits to run CI evals, long-context tests, and live demos on uncensored 1M-context models with strict Zero Data Retention.
 overage: blocked
 expires: null
 onboarding:
@@ -74,7 +82,7 @@ sources:
 - https://bf16.ai/privacy
 - https://api.bf16.ai/v1/models
 en:
-  summary: API platform serving open-weight models with refusals removed (DeepSeek, GLM, Kimi, Qwen); new accounts get $0.20 in credit after verifying their email, valid for 30 days, no card needed.
+  summary: API platform serving open-weight models with refusals removed (DeepSeek, GLM, Kimi, Qwen); new accounts get $0.20 in credit after verifying their email, valid for 30 days, no card needed; maintainers of open-source projects can separately apply for $50 in API credits.
   signup_notes: Sign up with email and password, or sign in with Google; the credit is granted after email verification and no card is needed. Accounts using relay or disposable email addresses may not receive the credit.
   tags:
   - Signup credits
@@ -83,6 +91,8 @@ en:
     note: One per person; spent at each model's pay-as-you-go rate and usable on all models; the free credit is not refundable.
   - condition: Free plan (no top-up)
     note: Shared by all keys and models of the account; at most 3 concurrent requests; promotional credit does not count toward the top-up total that raises the tier.
+  - condition: 'Open-source maintainers only, by application: a public repository under an OSI-approved license with recent commits or releases, plus a standalone project homepage or docs site (or 100+ GitHub stars for active developer tools); apply by email to hello@bf16.ai and pass review'
+    note: 'Non-cash API credits, usable for API calls only, not withdrawable, never expire; an "Inference supported by bf16.ai" attribution link is required on the project docs or homepage and in the README; credits are only for project development, CI and demos; actively maintained repositories can apply for renewal once the credits are spent.'
   terms:
   - The welcome credit is limited to one per person; it may be withheld or revoked for accounts created by scripts or in bulk, accounts using relay or disposable email addresses, and duplicate accounts (section 3)
   - Using multiple accounts to abuse promotional credit is prohibited (Tier 3)
