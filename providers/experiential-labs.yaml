@@ -89,7 +89,7 @@ quotas:
   period: hour
   scope: account
   models: qwen4-35b-a3b-uncensored:free
-  note: 模型上线免费促销（Qwen4 35B Uncensored free launch），官方未公布截止日期；用 :free 写法调用只走免费额度，用完返回 429 free_limit_reached，不会扣费。具体额度官方只在登录后的模型页显示；官方免费目录接口写约 2.18 亿 token/小时（由金额折算），未说明是否按账号计，这里不填数字。文档写免费和促销模型需验卡，免费目录对该促销未列条件
+  note: 模型上线免费促销（Qwen4 35B Uncensored free launch），官方未公布截止日期；用 :free 写法调用只走免费额度，用完返回 429 free_limit_reached，不会扣费。具体额度官方只在登录后的模型页显示；官方免费目录接口写约 1.09 亿 token/小时（由金额折算），未说明是否按账号计，这里不填数字。文档写免费和促销模型需验卡，免费目录对该促销未列条件
   evidence: https://platform.experientiallabs.ai/models/qwen4-35b-a3b-uncensored
   quote: Free as qwen4-35b-a3b-uncensored:free
 overage: blocked
@@ -139,7 +139,7 @@ en:
   - condition: A startup applies on the Experiential for Startups page and the application is approved
     note: Up to $10,000 in credits; the actual amount is granted after review and no expiry is published; the page also says GPT-5.6-Luna, DeepSeek V4 Flash and Qwen 3.8 27B are free to use on the deal and OpenAI spend is matched up to $10k
   - models: qwen4-35b-a3b-uncensored:free
-    note: Launch promotion for the model (Qwen4 35B Uncensored free launch) with no end date published; the :free spelling uses only the free allowance and returns 429 free_limit_reached when it is spent, never charged. The exact allowance is shown only on the model page after login; the provider's free directory endpoint lists about 218M tokens an hour (converted from a money amount) without saying whether it is per account, so no number is filled in. The docs say free and promotional models need a verified card, while the free directory lists no condition for this promotion
+    note: Launch promotion for the model (Qwen4 35B Uncensored free launch) with no end date published; the :free spelling uses only the free allowance and returns 429 free_limit_reached when it is spent, never charged. The exact allowance is shown only on the model page after login; the provider's free directory endpoint lists about 109M tokens an hour (converted from a money amount) without saying whether it is per account, so no number is filled in. The docs say free and promotional models need a verified card, while the free directory lists no condition for this promotion
   terms:
   - On the free plan all requests and outputs of the account join the Data Licensing Program and may be sold to third parties for model training after de-identification; this cannot be turned off on the free plan (7.4, 7.5)
   - Request and response content is stored by default on the free plan (1.7)
