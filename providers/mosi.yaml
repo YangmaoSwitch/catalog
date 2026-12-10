@@ -5,7 +5,7 @@ homepage: https://mosi.cn
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-09'
+last_verified: '2026-12-10'
 summary: 模思智能的 MOSS API 平台，图片与视频理解模型 moss-vl-1.0 限时免费（扣 0 积分），同一用户每分钟 70 次、每天 30,000 次请求；对话模型 nex-n2.6 按量收费，限免截止日期官方未公布。
 api:
   protocol:
