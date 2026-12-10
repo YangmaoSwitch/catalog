@@ -4,7 +4,7 @@ homepage: https://www.merkium.nl
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-09'
+last_verified: '2026-12-10'
 summary: 葡萄牙个人运营的独立 AI 实验室，自研模型当前全部通过 API 免费，每个 Key 每分钟 30 次请求，无需信用卡。
 api:
   protocol:
