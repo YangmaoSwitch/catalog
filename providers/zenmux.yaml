@@ -4,7 +4,7 @@ homepage: https://zenmux.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-09'
+last_verified: '2026-12-10'
 summary: 模型聚合网关，模型列表中标为 Free 的几个模型（以及单价同为 0 的 LingSante-3.1-air-VL）输入输出单价为 0 美元，可用按量付费 API Key 调用；官方未公布这些模型的用量上限，账户余额不能为负。
 api:
   protocol:
@@ -76,7 +76,8 @@ en:
   - Free model
   quotas:
   - models: Models marked Free in the model list
-    note: No request or token limit is published for the free models; the GLM 4.7 Flash (Free) page carries a Rate Limit badge without numbers. The error code docs say that to prevent abuse all models (including free tiers) require a non-negative balance, and some models require a positive balance (reject_no_credit); whether a top-up is required before using free models is not stated explicitly. The Free filter now also lists meta/muse-ember-1.1 (published 2026-12-08, Meta's lightweight execution model with a 1.05M context), priced at $0 per million input and output tokens; its model page shows $0.07 (input) and $0.35 (output) next to the $0 prices, which looks like the list price, no end date is announced for the free period and it may become paid again at any time. The Free filter also lists inclusionai/lingdt-decision-fast-1.0 (published 2026-11-30, Ant Group's decision model for choice, judgment and scoring), priced at $0 per million input and output tokens. inclusionai/lingsante-3.1-air-vl (published 2026-11-20, a healthcare-focused multimodal model) is also priced at $0 per million input and output tokens on its model page but has no Free badge and may be repriced at any time; inclusionai/ling-3.2-flash, previously at $0, is now priced at $0.3 input and $0.9 output per million tokens
+    note: No request or token limit is published for the free models; the GLM 4.7 Flash (Free) page carries a Rate Limit badge without numbers. The error code docs say that to prevent abuse all models (including free tiers) require a non-negative balance, and some models require a positive balance (reject_no_credit); whether a top-up is required before using free models is not stated explicitly. The Free filter now also lists meta/muse-ember-1.1 (published 2026-12-08, Meta's lightweight execution model with a 1.05M context), priced at $0 per million input and output tokens; its model page shows $0.07 (input) and $0.35 (output) next to the $0 prices, which looks like the list price, no end date is announced for the free period and it may become paid again at any time. The Free filter also lists inclusionai/lingdt-decision-fast-1.0 (published 2026-11-30, Ant Group's decision model for choice, judgment and scoring), priced at $0 per million input and output tokens. inclusionai/lingsante-3.1-air-vl
+      (published 2026-11-20, a healthcare-focused multimodal model) is also priced at $0 per million input and output tokens on its model page but has no Free badge and may be repriced at any time; inclusionai/ling-3.2-flash, previously at $0, is now priced at $0.3 input and $0.9 output per million tokens
   terms:
   - No frequent or bulk account registration (3.3)
   - Accounts may not be lent, leased, transferred or used by others without consent (3.3)
