@@ -5,7 +5,7 @@ homepage: https://minekuai.cn
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-09'
+last_verified: '2026-12-10'
 summary: 麦块云本地部署的 DeepSeek V4.1 Flash 1017 在公开模型列表中标价为 0；注册即为 Lite 免费档，调用消耗免费额度，额度来自每日签到鱼币兑换及邀请、新手任务，用尽后调用被拒绝。原不限量通道已取消，具体额度官方未公布。
 api:
   protocol:
@@ -19,8 +19,9 @@ api:
 signup:
   url: https://minekuai.cn
   requires:
-  - qq
-  notes: 创建 API Key 前须用 QQ 号加入官方群并验证，一个 QQ 号限一个账号
+  - phone_cn
+  min_age: 18
+  notes: 用中国大陆手机号和短信验证码注册或登录，未注册的手机号验证通过后自动创建账号；登录页写明手机号同时用于实名登记。姓名加身份证号的实名认证是购买云产品前的要求，隐私政策写明不认证不影响文本模型的使用。
 quotas:
 - unit: requests
   amount: null
@@ -59,12 +60,18 @@ terms:
   url: https://minekuai.cn/llm
 - point: 不得用多个账号、多把密钥规避限速和额度，不得刷量或持续高频调用占用共享算力
   url: https://minekuai.cn/llm
+- point: 仅面向中国大陆提供服务，不对海外（含港澳台）提供；来自中国大陆以外网络的 API 请求会被拒绝（返回 403 unsupported_country_region_territory），请勿通过境外服务器或代理调用
+  url: https://minekuai.cn/llm
+- point: 一人只能注册、使用一个账号，不得注册或使用多个账号
+  url: https://minekuai.cn/llm
+- point: 不得把 API 密钥接入 new-api、one-api 等中转站、聚合平台或代理服务，不得对外转售、分销、出租本平台的模型调用，或以本平台为上游向他人提供 API
+  url: https://minekuai.cn/llm
 tags:
 - 免费模型
 - 每日赠送
 en:
   summary: Minekuai's self-hosted DeepSeek V4.1 Flash 1017 is listed at zero price in the public model list. Registering gives the free Lite tier, where calls spend a free allowance from daily check-in coins, invites and newbie tasks, and are refused once it runs out. The former unlimited lane is gone; allowance amounts are not published.
-  signup_notes: Creating an API key requires joining the official QQ group with a QQ number; one QQ number per account
+  signup_notes: Sign up or log in with a mainland China phone number and an SMS code; an unregistered number gets an account once it is verified. The login page says the phone number also serves as the real-name registration. Identity verification with name and ID number is required before buying cloud products; the privacy policy says skipping it does not affect use of the text models.
   free_model_rule: Marked by the platform as a temporary test deployment that may change; zero-priced models are shown as free in the model list
   tags:
   - Free model
@@ -81,3 +88,6 @@ en:
   terms:
   - Mass-registering accounts to collect free allowance, check-in or invite rewards is prohibited; banned users may not continue on new accounts
   - Using multiple accounts or keys to get around rate limits and allowances, inflating usage, or sustained high-frequency calls that tie up shared capacity are prohibited
+  - The service is offered only in mainland China, not overseas (Hong Kong, Macao and Taiwan included); API requests from networks outside mainland China are refused (403 unsupported_country_region_territory), and calling through overseas servers or proxies is not allowed
+  - One person may register and use only one account; registering or using more than one account is prohibited
+  - Connecting API keys to relay sites such as new-api and one-api, aggregator platforms or proxy services is prohibited, as is reselling, distributing or renting out the platform's model calls, or offering an API to others with this platform as the upstream

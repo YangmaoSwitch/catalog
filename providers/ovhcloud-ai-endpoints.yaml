@@ -4,8 +4,8 @@ homepage: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-09'
-summary: 法国云厂商 OVHcloud 的模型服务，不带 Key 匿名调用全部模型免费，按 IP、按模型每分钟限 2 次；自研 Olala 系列 3 个模型在官方目录中标价为 0，带 Key 调用每分钟限 400 次。
+last_verified: '2026-12-10'
+summary: 法国云厂商 OVHcloud 的模型服务，不带 Key 匿名调用全部模型免费，按 IP、按模型每分钟限 2 次；自研 Olala 系列 3 个模型在官方目录中标价为 0，带 Key 调用每分钟限 400 次；首次创建 Public Cloud 项目另有 200 美元试用额度，一个月内有效，需先添加支付方式，用完或到期后自动扣费。
 api:
   protocol:
   - openai
@@ -41,19 +41,31 @@ quotas:
   evidence: https://catalog.endpoints.ai.ovh.net/rest/v1/models_v2?id=eq.olala-v1-0-mini-7a1b
   note: 官方目录接口中这 3 个模型的输入、输出标价均为 0（2026-11-18 上线），同一接口写明带 Key 限速 400 req/m；官方未公布免费期限，页面没有使用“免费”字样。Olala-v1.0-translate 只做翻译，请求需带 source_language 和 target_language 字段。超出返回 429
   quote: '"price_unit":"million_input_tokens","price_usd":0,"price_xof":0}'
+- unit: usd
+  amount: 200
+  period: one-time
+  scope: account
+  new_users: true
+  expires_days: 30
+  condition: 需先在 OVHcloud 账号中添加有效支付方式；首次创建 Public Cloud 项目时激活（此前从未创建过项目，已有账号的客户也可）；额度用完或到期后的用量自动从该支付方式扣费
+  evidence: https://www.ovhcloud.com/en/public-cloud/free-trial/
+  note: Public Cloud 免费试用代金券，自首个项目创建起一个月内有效，只能用于这一个项目，自动抵扣该项目账单；每个自然人或法人限用一张，有多个账号也一样。额度用完后，后续用量自动从账号的默认支付方式扣费，试用到期后继续使用也一样。试用页写代金券适用于 Public Cloud 产品，正文没有点名 AI Endpoints；AI Endpoints 文档写带 Key 的用量计入 Public Cloud 项目账单，其产品页也有这项 200 美元额度的入口。金额不含税，按账号所属市场的币种标示，国际站 200 美元，英国站 175 英镑。同页“How does it work”一节写试用结束后继续使用才需添加支付方式，与 FAQ 和条款不一致，这里按需先添加支付方式填写
+  quote: We are offering you US$ 200[1] credits, so you can try our solution and explore its possibilities!
 overage: blocked
 onboarding:
   level: L1
 tags:
 - 永久免费
 - 免费模型
+- 试用
 en:
-  summary: Model service of the French cloud provider OVHcloud. Anonymous calls without a key are free for every model, limited to 2 requests per minute per IP and per model; three OVHcloud Olala models are listed at price 0 in the official catalog and allow 400 requests per minute with a key.
+  summary: Model service of the French cloud provider OVHcloud. Anonymous calls without a key are free for every model, limited to 2 requests per minute per IP and per model; three OVHcloud Olala models are listed at price 0 in the official catalog and allow 400 requests per minute with a key. A first Public Cloud project also gets a US$ 200 trial credit valid for one month; a payment method must be added first, and usage after the credit is used up or expires is charged automatically.
   signup_notes: Anonymous calls need no signup; creating an API key requires an OVHcloud account and a Public Cloud project with a payment method, and calls with a key are billed per use
   free_model_rule: Anonymous calls (no key) are free for every model; with a key only the models listed at price 0 in the official catalog cost nothing (currently the three Olala models), the others are billed per use
   tags:
   - Always free
   - Free models
+  - Trial
   quotas:
   - models: Counted separately for each model
     condition: Anonymous calls without an API key
@@ -61,3 +73,5 @@ en:
   - models: Olala-v1.0-mini-7A1B, Olala-v1.0-summarise, Olala-v1.0-translate, counted separately for each model
     condition: Calls with an API key; the key needs a Public Cloud project with a payment method
     note: The official catalog API lists input and output price 0 for these three models (published 2026-11-18) and a keyed rate limit of 400 req/m; no end date is published and the pages do not use the word "free". Olala-v1.0-translate is translation-only and needs the source_language and target_language fields. 429 when exceeded
+  - condition: A valid payment method must be added to the OVHcloud account first; activated when you create your first Public Cloud project (you must never have created one before; existing customers also qualify); usage after the credit is used up or expires is charged automatically to that payment method
+    note: Public Cloud free trial voucher, valid for one month from the creation of the first project, used only on that project and deducted automatically from its bills; one voucher per natural or legal person, even with several accounts. After the credit is used up, further usage is billed automatically to the account's default payment method, as is usage after the trial ends. The trial page covers Public Cloud products and does not name AI Endpoints in its text; the AI Endpoints docs say usage with a key is billed to the Public Cloud project, and the AI Endpoints product page also offers this US$ 200 credit. The amount excludes taxes and is stated in the currency of the account's market (US$ 200 on the international site, £175 on the UK site). The "How does it work" section says a payment method is only needed to keep using the project after the trial, unlike the FAQ and the terms; recorded as required first

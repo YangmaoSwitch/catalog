@@ -4,7 +4,7 @@ homepage: https://aihorde.net
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-09'
+last_verified: '2026-12-10'
 summary: 志愿者贡献显卡的开源社区服务，OpenAI 兼容接口免费调用在线 worker 提供的文本模型，不注册可用匿名 Key 0000000000，但排队优先级最低。
 api:
   protocol:
@@ -22,7 +22,7 @@ quotas:
   amount: 90
   period: minute
   scope: ip
-  note: 每个地址另限每秒 2 次；同一来源同时进行的请求最多 5 个；没有 kudos 时每次请求的免费输出上限随排队情况在 512 到 4096 token 之间变化，更长的输出需要 kudos
+  note: 每个地址另限每秒 2 次；同一来源同时进行的请求最多 5 个；没有 kudos 时每次请求的免费输出上限随排队情况在 512 到 4096 token 之间变化，免费输入（提示词）上限同样随排队情况在 4096 到 16384 token 之间变化，超出任一上限都需要 kudos
   evidence: https://haidra-org.github.io/AI-Horde/reference/service_limits/
   quote: An idle fleet can serve instruction and reasoning replies longer than the former 512-token allowance
 overage: blocked
@@ -55,7 +55,7 @@ en:
   tags:
   - Always free
   quotas:
-  - note: Each address is also limited to 2 per second; at most 5 open requests per source; without kudos the free output cap per request is 512 to 4,096 tokens depending on the queue, and longer replies need kudos
+  - note: Each address is also limited to 2 per second; at most 5 open requests per source; without kudos the free output cap per request is 512 to 4,096 tokens and the free input (prompt) cap is 4,096 to 16,384 tokens, both depending on the queue, and anything above either cap needs kudos
   terms:
   - Requests are served by volunteer-run workers; available models, queue and latency change over time
   - Kudos are not a currency and must not be exchanged for real money; amounts may be adjusted

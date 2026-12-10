@@ -5,8 +5,8 @@ homepage: https://www.scnet.cn/home/subject/maas/index.html
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-09'
-summary: 国家超算互联网（曙光智算运营）的模型服务，活动期间新注册用户可在 MaaS 特惠专场免费领 1000 万 GLM-5.3-Flash Tokens，另可在 11.11 年终钜惠页通过客户端领 1 亿 Tokens，均到账后 30 天有效、每个账号限领 1 次、库存有限；赠送额度用完后自动扣现金余额。
+last_verified: '2026-12-10'
+summary: 国家超算互联网（曙光智算运营）的模型服务，活动期间新注册用户可在 MaaS 特惠专场免费领 1000 万 GLM-5.3-Flash Tokens，另可在 11.11 年终钜惠页通过客户端领 1 亿 Tokens，均到账后 30 天有效、每个账号限领 1 次、库存有限；赠送额度用完后自动扣现金余额；活动中心另写明每日登录智能体客户端可领 3000 万 Tokens（至 2026-12-31），但未说明适用模型、有效期及能否用 API Key 调用。
 api:
   protocol:
   - openai
@@ -42,6 +42,15 @@ quotas:
   note: 11.11 年终钜惠的新人礼 02；领取后实时到账，到账后 30 天有效；赠送 Tokens 优先使用，用完后自动扣减现金余额
   evidence: https://www.scnet.cn/home/subject/double11/index.html
   quote: 1亿 Tokens 免费领
+- unit: tokens
+  amount: 30000000
+  period: day
+  scope: account
+  models: 官方未公布适用模型
+  condition: 活动期间（至 2026-12-31）每日登录超算互联网智能体客户端领取
+  note: 活动中心的「超算互联网智能体客户端」活动只写明每日登录即领 3000 万 Tokens 和活动时间（即日起-2026.12.31），「了解更多」链接到客户端下载页；适用模型、有效期和领取规则均未公布，客户端下载页和客户端文档也未提及这项活动；官方未说明这些 Tokens 能否在客户端之外用 API Key 调用
+  evidence: https://www.scnet.cn/home/subject/center/index.html
+  quote: 每日登录即领3000万Tokens
 overage: auto_paid
 expires: 30 天
 ends: '2026-12-31'
@@ -51,7 +60,7 @@ onboarding:
 terms:
 - point: 同一自然人的多个账号均不视为新人账号，重复领取会被取消资格、收回福利，并可能被限制或注销账号
   url: https://www.scnet.cn/home/subject/maas/index.html
-- point: 禁止使用虚拟号码、短信代收平台、模拟器、多开工具或脚本自动化参与活动
+- point: 禁止使用虚拟号码、短信代收平台、模拟器、多账号工具或脚本自动化参与活动
   url: https://www.scnet.cn/home/subject/maas/index.html
 - point: 赠送 token 用完后自动扣减现金余额，不想扣费需在用完前停止使用
   url: https://www.scnet.cn/home/subject/maas/index.html
@@ -66,7 +75,7 @@ sources:
 - https://www.scnet.cn/help/docs/mainsite/maas/api/chat.html
 - https://www.scnet.cn/help/docs/mainsite/maas/api/modulequery.html
 en:
-  summary: Model service of China's national SCNet supercomputing network (run by Sugon). During the promotion, newly registered users can claim 10 million GLM-5.3-Flash tokens for free on the MaaS promotion page, plus 100 million tokens through the desktop client on the 11.11 year-end page; both are valid 30 days after they arrive, once per account and while stock lasts; after the gift runs out, usage is charged to the cash balance.
+  summary: Model service of China's national SCNet supercomputing network (run by Sugon). During the promotion, newly registered users can claim 10 million GLM-5.3-Flash tokens for free on the MaaS promotion page, plus 100 million tokens through the desktop client on the 11.11 year-end page; both are valid 30 days after they arrive, once per account and while stock lasts; after the gift runs out, usage is charged to the cash balance. The activity centre also lists 30 million tokens a day for logging in to the SCNet agent client (until 2026-12-31), without stating the applicable models, the validity or whether they can be used with an API key.
   signup_notes: Only users who first register on SCNet during the promotion (2026-08-13 to 2026-12-31); the platform matches phone number, ID number, payment account, email, device and IP, and several accounts of one person do not count as new
   tags:
   - New-user credits
@@ -78,6 +87,9 @@ en:
   - models: GLM-5.3-Flash (granted by default in the first batch; the model may change with supply, and what the platform shows on arrival applies)
     condition: New users registered during the promotion (2026-11-06 to 2026-12-31) download and log in to the desktop client and claim it from the New User entry, once per new account; limited daily stock
     note: New-user gift 02 of the 11.11 year-end promotion; credited immediately and valid for 30 days; the gift is used first, then usage is deducted from the cash balance
+  - models: Applicable models not stated by the provider
+    condition: Log in to the SCNet agent client every day to claim, during the promotion (until 2026-12-31)
+    note: The activity centre's SCNet agent client promotion only says 30 million tokens can be claimed by logging in each day and gives the period (from now until 2026-12-31), and its "learn more" link goes to the client download page; the applicable models, validity and claim rules are not published, and neither the client download page nor the client docs mention the offer; the provider does not state whether these tokens can be used with an API key outside the client
   terms:
   - Several accounts of the same person do not count as new users; duplicate claims lose eligibility and the gift, and the account may be restricted or closed
   - Virtual numbers, SMS-receiving services, emulators, multi-account tools and scripts are not allowed
