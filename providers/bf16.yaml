@@ -4,7 +4,7 @@ homepage: https://bf16.ai/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-09'
+last_verified: '2026-12-10'
 summary: 提供去除拒答的开源权重模型（DeepSeek、GLM、Kimi、Qwen）的 API 平台，新账号验证邮箱后获赠 0.20 美元额度，30 天内有效，无需绑卡；开源项目维护者可另行申请 50 美元 API 额度。
 api:
   protocol:
@@ -43,8 +43,8 @@ quotas:
   amount: 50
   period: one-time
   scope: account
-  condition: '仅限开源项目维护者申请：公开仓库采用 OSI 认可的许可证且近期有提交或发布，有独立的项目主页或文档站（活跃的开发者工具也可凭 100 个以上 GitHub star），发邮件到 hello@bf16.ai 申请并通过审核'
-  note: '非现金 API 额度，只能用于 API 调用，不可提现，不过期；需在项目文档或主页以及 README 中加上“Inference supported by bf16.ai”署名链接；额度仅限项目开发、CI 和演示使用；持续维护的仓库用完后可申请续期。'
+  condition: 仅限开源项目维护者申请：公开仓库采用 OSI 认可的许可证且近期有提交或发布，有独立的项目主页或文档站（活跃的开发者工具也可凭 100 个以上 GitHub star），发邮件到 hello@bf16.ai 申请并通过审核
+  note: 非现金 API 额度，只能用于 API 调用，不可提现，不过期；需在项目文档或主页以及 README 中加上“Inference supported by bf16.ai”署名链接；额度仅限项目开发、CI 和演示使用；持续维护的仓库用完后可申请续期。
   evidence: https://bf16.ai/open-source
   quote: We sponsor maintainers with $50 in non-cash bf16.ai API inference credits to run CI evals, long-context tests, and live demos on uncensored 1M-context models with strict Zero Data Retention.
 overage: blocked
@@ -92,7 +92,7 @@ en:
   - condition: Free plan (no top-up)
     note: Shared by all keys and models of the account; at most 3 concurrent requests; promotional credit does not count toward the top-up total that raises the tier.
   - condition: 'Open-source maintainers only, by application: a public repository under an OSI-approved license with recent commits or releases, plus a standalone project homepage or docs site (or 100+ GitHub stars for active developer tools); apply by email to hello@bf16.ai and pass review'
-    note: 'Non-cash API credits, usable for API calls only, not withdrawable, never expire; an "Inference supported by bf16.ai" attribution link is required on the project docs or homepage and in the README; credits are only for project development, CI and demos; actively maintained repositories can apply for renewal once the credits are spent.'
+    note: Non-cash API credits, usable for API calls only, not withdrawable, never expire; an "Inference supported by bf16.ai" attribution link is required on the project docs or homepage and in the README; credits are only for project development, CI and demos; actively maintained repositories can apply for renewal once the credits are spent.
   terms:
   - The welcome credit is limited to one per person; it may be withheld or revoked for accounts created by scripts or in bulk, accounts using relay or disposable email addresses, and duplicate accounts (section 3)
   - Using multiple accounts to abuse promotional credit is prohibited (Tier 3)
