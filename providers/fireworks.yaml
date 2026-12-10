@@ -4,8 +4,8 @@ homepage: https://fireworks.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-09'
-summary: 美国开源模型推理平台，新账号带 1 美元起步额度，用完后未绑定支付方式的账号会被暂停；另有 Inkling 2 Small 和 GLM 5.3 Flash 的 Serverless 训练（微调）限时免费到 1 月 7 日，推理照常计费。
+last_verified: '2026-12-10'
+summary: 美国开源模型推理平台，新账号带 1 美元起步额度，用完后未绑定支付方式的账号会被暂停；另有 Inkling 2 Small 和 GLM 5.3 Flash 的 Serverless 训练（微调）限时免费到 1 月 7 日，推理照常计费；12 月 14 至 20 日的 Ultra-fast Buildathon 报名者可得 7 天 Nexus Pro，已有 Nexus 账号的改为 40 美元额度。
 api:
   protocol:
   - openai
@@ -44,6 +44,25 @@ quotas:
   evidence: https://fireworks.ai/pricing
   note: 官方未设金额或 token 上限；每个账号每个模型同时只能有 1 个免费训练任务，排在付费任务之后调度；训练 token 和训练会话内对自己检查点的采样免费，训练后的部署与普通推理按正常价格计费；官方写明无需信用卡；截止日按 2026-12-07 的公告推算为 2027-01-07
   quote: Train Inkling 2 Small and GLM-5.3-Flash for free
+- unit: tokens
+  amount: null
+  period: one-time
+  scope: account
+  models: Fireworks Nexus（Nexus Pro 套餐，经 Nexus Auto 调用）
+  condition: 限时活动：报名 Fireworks Ultra-fast Buildathon（2026-12-14 至 12-20，线上）且此前没有 Nexus 账号
+  expires_days: 7
+  evidence: https://ultra-fast-buildathon.fireworks.ai/
+  note: 赠送 7 天 Nexus Pro，套餐内含用量的具体数值官方未公布；Nexus 账号、Key 和计费与 Fireworks 平台账号分开，需在 nexus.fireworks.ai 另行注册，平台 Key 不带 Nexus 套餐；Nexus 访问权限 12 月 14 日发放；官方未写报名截止日，也未说明是否需要绑卡、到期后是否自动续费
+  quote: Everyone who registers gets 7 days of Nexus Pro free, or $40 in credits if you already have a Nexus account.
+- unit: usd
+  amount: 40
+  period: one-time
+  scope: account
+  models: Fireworks Nexus
+  condition: 限时活动：报名 Fireworks Ultra-fast Buildathon（2026-12-14 至 12-20，线上）且已有 Nexus 账号
+  evidence: https://ultra-fast-buildathon.fireworks.ai/
+  note: 已有 Nexus 账号的报名者不送 7 天 Pro，改为 40 美元额度；额度的适用范围和有效期官方未说明；Nexus 账号与 Fireworks 平台账号分开
+  quote: Everyone who registers gets 7 days of Nexus Pro free, or $40 in credits if you already have a Nexus account.
 overage: blocked
 expires: null
 onboarding:
@@ -55,6 +74,7 @@ terms:
 tags:
 - 新人
 - 试用
+- 限时免费
 sources:
 - https://fireworks.ai/pricing
 - https://docs.fireworks.ai/serverless/pricing
@@ -62,11 +82,12 @@ sources:
 - https://docs.fireworks.ai/guides/quotas_usage/account-quotas
 - https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit
 en:
-  summary: US open-model inference platform. New accounts come with a $1 starter credit; accounts without a payment method are suspended once it is used up. Serverless training (fine-tuning) of Inkling 2 Small and GLM 5.3 Flash is also free for a limited time through January 7; inference is billed as usual.
+  summary: US open-model inference platform. New accounts come with a $1 starter credit; accounts without a payment method are suspended once it is used up. Serverless training (fine-tuning) of Inkling 2 Small and GLM 5.3 Flash is also free for a limited time through January 7; inference is billed as usual. Registrants of the Ultra-fast Buildathon (December 14 to 20) get 7 days of Nexus Pro, or $40 in credits if they already have a Nexus account.
   signup_notes: Sign in with email or a Google, GitHub or LinkedIn account; with no payment method or no credits the account is limited to 10 requests per minute.
   tags:
   - New users
   - Trial
+  - Limited-time free
   quotas:
   - condition: Starter credit for new accounts
     note: Accounts without a payment method are suspended once it is used up; add a payment method and credits to continue
@@ -74,5 +95,11 @@ en:
   - models: Inkling 2 Small, GLM 5.3 Flash (Serverless Training only)
     condition: Limited-time promotion, free through January 7; covers model training (fine-tuning) only, not free inference
     note: No dollar or token cap is stated; one active free run per model per account, scheduled behind paid work; trainer tokens and sampling from your own run's checkpoints are free, while deployments and regular inference are billed at normal rates; the provider says no credit card is required; the end date is taken as 2027-01-07 based on the 2026-12-07 announcement
+  - models: Fireworks Nexus (Nexus Pro plan, used through Nexus Auto)
+    condition: 'Limited-time event: register for the Fireworks Ultra-fast Buildathon (2026-12-14 to 12-20, online) without an existing Nexus account'
+    note: Gives 7 days of Nexus Pro; the amount of included usage is not published; Nexus accounts, keys and billing are separate from the Fireworks platform account, so you sign up separately at nexus.fireworks.ai and a platform key does not carry a Nexus plan; Nexus access goes out on December 14; no registration deadline is stated, nor whether a card is needed or whether the plan renews into a paid one
+  - models: Fireworks Nexus
+    condition: 'Limited-time event: register for the Fireworks Ultra-fast Buildathon (2026-12-14 to 12-20, online) with an existing Nexus account'
+    note: Registrants who already have a Nexus account get $40 in credits instead of the 7-day Pro pass; what the credits can be spent on and how long they last is not stated; Nexus accounts are separate from the Fireworks platform account
   terms:
   - Prepaid billing; usage pauses when the balance runs out unless Auto Reload is turned on, which the user must enable
