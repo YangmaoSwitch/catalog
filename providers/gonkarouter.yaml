@@ -4,7 +4,7 @@ homepage: https://gonkarouter.io
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-09'
+last_verified: '2026-12-10'
 summary: 基于去中心化算力网络 Gonka 的模型网关，新账号赠送 100 万 token，无需信用卡；充值另赠 20% 额度。
 api:
   protocol:
