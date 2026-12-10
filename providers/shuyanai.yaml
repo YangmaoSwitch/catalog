@@ -5,7 +5,7 @@ homepage: https://www.shuyanai.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-09'
+last_verified: '2026-12-10'
 summary: 国内大模型 API 聚合平台，注册并绑定手机号可领取 50 万 Tokens 一次性免费额度，用完后需充值按量付费。
 api:
   protocol:
@@ -24,7 +24,7 @@ quotas:
   scope: account
   condition: 注册并绑定手机号
   new_users: true
-  note: 定价页写 50 万 Tokens，首页写“新用户赠送 5M 词元”，两处不一致，按较少的 50 万填写；适用模型和有效期官方未写明。邀请用户可再获得 50 万 Tokens。
+  note: 定价页写 50 万 Tokens，首页也写“新用户赠送 50万 词元”，两处一致；适用模型和有效期官方未写明。邀请用户可再获得 50 万 Tokens。
   evidence: https://www.shuyanai.com/price
   quote: 注册并绑定手机号可免费领取 50 万 Tokens，邀请用户可再次获得 50 万 Tokens！
 overage: unknown
@@ -57,7 +57,7 @@ en:
   - New-user credits
   quotas:
   - condition: Sign up and bind a phone number
-    note: The pricing page says 500,000 tokens while the homepage says new users get 5M tokens; the smaller figure is used. Eligible models and expiry are not stated. Inviting a user gives another 500,000 tokens.
+    note: The pricing page says 500,000 tokens and the homepage also says new users get 500,000 tokens, so the two agree. Eligible models and expiry are not stated. Inviting a user gives another 500,000 tokens.
   terms:
   - No malicious registration, including frequent or bulk sign-ups
   - Accounts, membership benefits and API keys may not be rented, lent, transferred, sold or shared
