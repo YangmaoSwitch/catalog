@@ -5,8 +5,8 @@ homepage: https://maas.unisound.com
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-09'
-summary: 云知声 MaaS 平台的 U Plan 订阅设有可免费领取的 Free 档，套餐内文本模型（U2-Flash、U2-Med）的额度和周期官方页面未公布；Free 档另赠 U2-RadiMed 47.5 万 Token 等模型权益资源包；按量计费的模型需付费。
+last_verified: '2026-12-10'
+summary: 云知声 MaaS 平台的 U Plan 订阅设有可免费领取的 Free 档，每周 2500 积分、5 小时动态窗口 500 积分，用于 U2-Flash、U2-Med；Free 档另赠 U2-RadiMed 47.5 万 Token 等模型权益资源包；按量计费中 U2-Decision 标注限时免费（仅 SystemOne 接口，不生成文本），其余按量计费模型需付费。
 api:
   protocol:
   - openai
@@ -25,24 +25,33 @@ signup:
   - real_name
   notes: 手机验证码登录，首次登录自动注册；需完成个人或企业开发者实名认证。U Plan 使用套餐专属 Key（tp- 开头），与按量计费 Key 不通用，仅在套餐有效期内可用。
 quotas:
-- unit: requests
-  amount: null
-  period: month
+- unit: points
+  amount: 2500
+  period: week
   scope: account
-  models: U Plan 套餐内模型（公告提到 U2-Flash、U2-Med）
-  condition: 领取 U Plan Free 档
-  note: 官方未公布 Free 档套餐内文本模型的具体额度、计量单位和周期；周期按 U Plan 付费档按月计价暂填，待核实。Free 档随套餐赠送的模型权益资源包见下一条。
-  evidence: https://maas.unisound.com/docs/guide/quickstart
-  quote: U Plan 正式上线！Free 档免费领，套餐升级限时7折，低至41.3元/月！
+  models: U2-Flash、U2-Med（按积分抵扣）
+  condition: 领取 U Plan Free 档（需在订阅页点击“立即领取”，不自动发放）
+  note: U Plan 订阅概要“套餐权益”表 Free 列为每周积分 2500、5 小时动态窗口积分 500。周积分自套餐下单时起以 7 天为一个周期刷新，5 小时积分在请求消耗 5 小时后刷新，未用完的额度不累积、不结转。积分数 =（输入 Token × 输入系数 + 缓存命中 Token × 缓存系数 + 输出 Token × 输出系数）/ 10000，U2-Flash 系数为 1 / 0.2 / 2，U2-Med 为 2 / 0.5 / 7。官方估算 Free 档 U2-Flash 在缓存命中率 90% 以上时约 6068.47 万 Token/周。页面称忙时积分消耗为 2 倍，当前限时免除。Free 档的有效期和是否可重复领取页面未写明。
+  evidence: https://maas.unisound.com/docs/token-plan/overview
+  quote: 每周积分250010,00060,000
 - unit: tokens
   amount: 475000
   period: one-time
   scope: account
   models: U2-RadiMed（医学影像识别，模型 ID u2-radimed）
   condition: 领取 U Plan Free 档，随套餐赠送的资源包
-  note: U Plan 页面“赠送资源包”表的 Free 列为 U2-RadiMed 47.5 万 Token；同表 Free 列还有 U2-OCR 737.5 万 Token、U2-OCR-Med 737.5 万 Token、U2-ASR 8 小时、U2-TTS 4 万字（非对话模型，未单列）。页面未写明资源包的周期和有效期，也未说明是否通过套餐专属 Key 调用；周期按一次性暂填，待核实。
+  note: U Plan 页面“赠送资源包”表的 Free 列为 U2-RadiMed 47.5 万 Token；同表 Free 列还有 U2-OCR 737.5 万 Token、U2-OCR-Med 737.5 万 Token、U2-ASR 8 小时、U2-TTS 4 万字（非对话模型，未单列）。U Plan 订阅概要写明赠送的额度不受 5 小时窗口和周额度限制，在当前套餐周期内用完即止；Free 档套餐周期的长度页面未写明，周期按一次性填写。
   evidence: https://maas.unisound.com/tokenplan
   quote: 医学影像识别47.5万 Token190万 Token855万 Token
+- unit: tokens
+  amount: null
+  period: one-time
+  scope: account
+  models: U2-Decision（企业级决策模型，模型 ID u2-decision）
+  condition: 按量计费，使用按量计费 API Key
+  note: 模型价格页 U2-Decision 标注“限时免费”，输入、缓存命中、输出价格均为 0 元/百万 tokens；官方未公布免费截止日期和用量上限，也未说明是否需要先充值。该模型不生成文本，只通过 SystemOne 接口（POST /v1/systemone）返回结构化判定，不能用 chat/completions 调用，因此未列入免费模型列表。
+  evidence: https://maas.unisound.com/docs/price/overview
+  quote: 限时免费
 overage: blocked
 onboarding:
   level: L2
@@ -54,6 +63,7 @@ terms:
   url: https://maas.unisound.com/docs/api/rate-limits
 tags:
 - 试用
+- 限时免费
 sources:
 - https://maas.unisound.com/docs
 - https://maas.unisound.com/docs/guide/quickstart
@@ -61,17 +71,21 @@ sources:
 - https://maas.unisound.com/docs/api/rate-limits
 - https://maas.unisound.com/docs/toolAI/codex
 en:
-  summary: Unisound MaaS offers a Free tier of its U Plan subscription that can be claimed at no cost; the quota and period for the plan's text models (U2-Flash, U2-Med) are not published on the official pages. The Free tier also comes with gift resource packs, including 475,000 tokens of U2-RadiMed. Pay-as-you-go models are paid.
+  summary: Unisound MaaS offers a Free tier of its U Plan subscription that can be claimed at no cost, with 2,500 points per week and 500 points per 5-hour dynamic window for U2-Flash and U2-Med. The Free tier also comes with gift resource packs, including 475,000 tokens of U2-RadiMed. Under pay-as-you-go, U2-Decision is marked free for a limited time (SystemOne endpoint only, it does not generate text); the other pay-as-you-go models are paid.
   signup_notes: Sign in with an SMS code (first sign-in creates the account); individual or company developer real-name verification is required. U Plan uses a dedicated plan key (tp- prefix) that is not interchangeable with pay-as-you-go keys and only works while the plan is valid.
   tags:
   - Trial
+  - Limited-time free
   quotas:
-  - models: Models in the U Plan (the notice mentions U2-Flash and U2-Med)
-    condition: Claim the U Plan Free tier
-    note: The official pages do not state the Free tier's amount, unit or period for the plan's text models; the monthly period is a placeholder based on the paid U Plan tiers being priced per month, pending confirmation. The gift resource packs that come with the Free tier are in the next item.
+  - models: U2-Flash and U2-Med (deducted in points)
+    condition: Claim the U Plan Free tier (click "立即领取" on the subscription page; it is not granted automatically)
+    note: The "plan benefits" table in the U Plan overview lists 2,500 weekly points and 500 points per 5-hour dynamic window in the Free column. Weekly points refresh every 7 days from the time the plan is ordered; 5-hour points refresh 5 hours after a request consumes them; unused quota does not accumulate or carry over. Points = (input tokens × input coefficient + cached tokens × cached coefficient + output tokens × output coefficient) / 10000; the coefficients are 1 / 0.2 / 2 for U2-Flash and 2 / 0.5 / 7 for U2-Med. The provider estimates about 60,684,700 U2-Flash tokens per week on the Free tier at a cache hit rate above 90%. The page says busy-hour usage costs double points, and that this is currently waived for a limited time. The page does not state how long the Free tier is valid or whether it can be claimed again.
   - models: U2-RadiMed (medical image recognition, model ID u2-radimed)
     condition: Claim the U Plan Free tier; resource pack given with the plan
-    note: The "gift resource packs" table on the U Plan page lists 475,000 tokens of U2-RadiMed in the Free column; the same column also lists 7,375,000 tokens of U2-OCR, 7,375,000 tokens of U2-OCR-Med, 8 hours of U2-ASR and 40,000 characters of U2-TTS (not chat models, not listed separately). The page does not state the packs' period or validity, nor whether they are used with the dedicated plan key; one-time is a placeholder, pending confirmation.
+    note: The "gift resource packs" table on the U Plan page lists 475,000 tokens of U2-RadiMed in the Free column; the same column also lists 7,375,000 tokens of U2-OCR, 7,375,000 tokens of U2-OCR-Med, 8 hours of U2-ASR and 40,000 characters of U2-TTS (not chat models, not listed separately). The U Plan overview states that gift quota is not subject to the 5-hour window or the weekly limit and is used up within the current plan cycle; the length of the Free tier's plan cycle is not stated, so the period is entered as one-time.
+  - models: U2-Decision (enterprise decision model, model ID u2-decision)
+    condition: Pay-as-you-go, using a pay-as-you-go API key
+    note: The pricing page marks U2-Decision as "限时免费" (free for a limited time), with input, cached and output prices all at 0 yuan per million tokens; no end date or usage cap is published, and the page does not say whether a top-up is needed first. The model does not generate text; it only returns structured decisions through the SystemOne endpoint (POST /v1/systemone) and cannot be called with chat/completions, so it is not in the free model list.
   terms:
   - One dedicated U Plan key per account, only for plan quota, unusable after the plan expires
   - Rate limits apply, e.g. u2-flash at 100 requests and 10,000,000 tokens per minute
