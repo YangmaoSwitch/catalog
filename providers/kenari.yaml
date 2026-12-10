@@ -4,7 +4,7 @@ homepage: https://kenari.id
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-09'
+last_verified: '2026-12-10'
 summary: 印尼的模型聚合网关，ID 以 :free 结尾的模型不收费，未充值账号每天 50 次、每分钟 5 次，余额为零也能调用。
 api:
   protocol:
@@ -15,7 +15,7 @@ api:
   models_url: https://kenari.id/v1/models
   models_access: paid
   free_pattern: :free$
-  free_model_rule: 模型 ID 以 :free 结尾的免费；也可用内置路由 kenari-free 随机选一个免费模型。免费模型会随时间变化，以 /v1/models 中 pricing.free 为准。
+  free_model_rule: 模型 ID 以 :free 结尾的免费；也可用内置路由 kenari-free 随机选一个免费模型。免费模型会随时间变化，以 /v1/models 中 pricing.free 为准。部分 :free 模型只限时提供，下线时间见 /v1/models 的 sunset_at 和 kenari.id/models/changes。
 signup:
   url: https://kenari.id/login
   requires:
@@ -50,6 +50,16 @@ quotas:
   note: 赠送码得到的余额不计入充值门槛
   evidence: https://kenari.id
   quote: 'Sudah top up Rp 10.000: 1.000 request per hari, 10 request per menit.'
+- unit: requests
+  amount: null
+  period: day
+  reset: 00:00 UTC
+  scope: account
+  models: muse-ember-1-1:free
+  condition: 限时免费，官方标注提供到 2026-12-16
+  note: 官方未公布这个模型单独的限额，默认计入账号的 :free 模型每日和每分钟限额；2026-12-10 加入目录，变更接口的 sunset_at 为 1797407999（2026-12-16 07:59 UTC）
+  evidence: https://kenari.id/models/changes
+  quote: Tersedia hingga 16 Des
 overage: blocked
 expires: null
 onboarding:
@@ -69,6 +79,7 @@ tags:
 - 聚合
 - 免费模型
 - 每日赠送
+- 限时免费
 sources:
 - https://kenari.id
 - https://kenari.id/en/docs/free-models
@@ -80,11 +91,12 @@ sources:
 en:
   summary: Indonesian model gateway; models whose id ends in :free cost nothing, 50 requests a day and 5 a minute for accounts that have not topped up, usable with a zero balance.
   signup_notes: Sign up with email or Google; free models need no top up. Paid models are billed in Rupiah and topped up via Indonesian QRIS or crypto.
-  free_model_rule: Model ids ending in :free are free; the built-in kenari-free route picks a free model at random. The free models change over time; check pricing.free in /v1/models.
+  free_model_rule: Model ids ending in :free are free; the built-in kenari-free route picks a free model at random. The free models change over time; check pricing.free in /v1/models. Some :free models are offered for a limited time only; see sunset_at in /v1/models and kenari.id/models/changes for the retirement time.
   tags:
   - Aggregator
   - Free model
   - Daily credits
+  - Limited-time free
   quotas:
   - models: All :free models combined
     condition: Accounts that have not topped up
@@ -94,6 +106,9 @@ en:
   - models: All :free models combined
     condition: After top ups totalling Rp 10,000 (also 10 per minute)
     note: Bonus balance from codes does not count toward the threshold
+  - models: muse-ember-1-1:free
+    condition: Free for a limited time; listed as available until 2026-12-16
+    note: No separate limit is published for this model, so by default it counts against the account's daily and per-minute :free limits; added to the catalog on 2026-12-10, and the changes feed gives sunset_at 1797407999 (2026-12-16 07:59 UTC)
   terms:
   - Reselling access in breach of the terms without a written agreement is prohibited (section 3)
   - Model providers' usage policies must be followed; breaches of section 3 can lead to immediate suspension
