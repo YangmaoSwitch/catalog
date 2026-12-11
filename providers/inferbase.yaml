@@ -4,15 +4,15 @@ homepage: https://inferbase.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-09'
-summary: 印度班加罗尔的模型网关，免费计划每月 5000 次请求，托管模型中输出价不超过每百万 token 2 美元的对话、嵌入和重排模型每天免费 50 次、合计 0.5 美元以内，无需信用卡。
+last_verified: '2026-12-11'
+summary: 印度班加罗尔的模型网关，免费计划每月最多 5000 次请求、无需信用卡；托管模型中输出价不超过每百万 token 2 美元的对话、嵌入和重排模型每天免费 50 次、合计 0.5 美元以内，仅限组织创建后前 10 天，充值一次 10 美元及以上后长期保留。
 api:
   protocol:
   - openai
   base_url: https://api.inferbase.ai/v1
   models_url: https://api.inferbase.ai/v1/models
   models_access: paid
-  free_model_rule: 免费计划下，托管模型中输出价不超过每百万 token 2 美元的对话、嵌入和重排模型在每日额度内免费；图片、语音、转写、视频和更贵的模型需充值（10 美元起）
+  free_model_rule: 免费计划下，托管模型中输出价不超过每百万 token 2 美元的对话、嵌入和重排模型在每日额度内免费，仅限组织创建后前 10 天，充值一次 10 美元及以上后长期保留；图片、语音、转写、视频和更贵的模型需充值（10 美元起）
 signup:
   url: https://inferbase.ai/register
   requires:
@@ -26,25 +26,31 @@ quotas:
   reset: 00:00 UTC
   scope: org
   models: 所有模型和所有 Key 合计（含自带供应商 Key 的请求）
-  note: 按自然月（UTC）计算，用完后暂停到下月 1 日
+  note: 按自然月（UTC）计算，用完后暂停到下月 1 日；这是请求数上限，托管模型的免费用量另受每日额度和 10 天试用期限制，试用期过后未充值的组织只能用自带供应商 Key 的请求（没有时间限制）
   evidence: https://inferbase.ai/pricing
-  quote: 5,000 requests a month, on any model and any key
+  quote: It includes up to 5,000 requests a month on any model and any key.
 - unit: requests
   amount: 50
   period: day
   scope: org
   models: 符合条件的托管模型
-  note: 此前为每天 100 次，2026-12-06 晚复查时官方页面已改为 50 次（当天上午仍是 100 次，官方未公布生效日期）；每次托管请求最多 8192 个输入 token、1024 个输出 token；官方未写明每日重置时区；组织买过余额时，超出每日额度的请求默认由余额按价付费，可在设置中关闭，没有余额则拒绝
+  condition: 组织创建后前 10 天；一次性购买 10 美元及以上余额后长期保留
+  expires_days: 10
+  new_users: true
+  note: 2026-12-11 复查时官方页面已把每日免费额度改为 10 天试用（从组织创建起算，官方未公布生效日期），试用结束日期在控制台 Billing 页显示；此前为每天 100 次，2026-12-06 晚复查时已改为 50 次；每次托管请求最多 8192 个输入 token、1024 个输出 token；官方未写明每日重置时区；组织买过余额时，超出每日额度的请求默认由余额按价付费，可在设置中关闭，没有余额则拒绝
   evidence: https://inferbase.ai/pricing
-  quote: 50 managed requests and $0.50 of model usage a day, free
+  quote: 50 requests, $0.50, for 10 days or after one credit top-up
 - unit: usd
   amount: 0.5
   period: day
   scope: org
   models: 符合条件的托管模型
-  note: 每日免费的模型用量上限，与每天 50 次同时生效
+  condition: 组织创建后前 10 天；一次性购买 10 美元及以上余额后长期保留
+  expires_days: 10
+  new_users: true
+  note: 每日免费的模型用量上限，与每天 50 次同时生效，同样受 10 天试用期限制
   evidence: https://inferbase.ai/pricing
-  quote: 50 managed requests and $0.50 of model usage a day, free
+  quote: 50 requests, $0.50, for 10 days or after one credit top-up
 - unit: requests
   amount: 60
   period: minute
@@ -56,6 +62,7 @@ quotas:
   period: minute
   scope: org
   models: 托管模型
+  note: 针对托管模型的免费请求，只在每日免费额度有效期间适用
   evidence: https://inferbase.ai/pricing
   quote: On Free, a key allows 60 requests per minute, and managed inference allows 10 free requests a minute per organization; more are paid from credit if the organization allows it.
 overage: blocked
@@ -75,7 +82,7 @@ terms:
 - point: 不出售内容、不用于训练模型；请求内容默认保存 30 天，可按账号、组织或 Key 关闭（4.2、4.3）
   url: https://inferbase.ai/terms
 tags:
-- 永久免费
+- 试用
 - 每日赠送
 - 每月赠送
 - 聚合
@@ -86,23 +93,26 @@ sources:
 - https://inferbase.ai/terms
 - https://inferbase.ai/acceptable-use
 en:
-  summary: Model gateway based in Bengaluru, India. The free plan includes 5,000 requests a month, and managed chat, embedding and rerank models priced up to $2 per million output tokens are free for 50 requests and $0.50 of usage a day, no card required.
+  summary: Model gateway based in Bengaluru, India. The free plan includes up to 5,000 requests a month with no card required; managed chat, embedding and rerank models priced up to $2 per million output tokens are free for 50 requests and $0.50 of usage a day, but only for an organization's first 10 days unless it buys $10 or more of credit once.
   signup_notes: The free plan needs no payment method, and every new organization starts on it; you can also connect your own provider keys, whose requests count toward the monthly allowance.
-  free_model_rule: On the free plan, managed chat, embedding and rerank models priced up to $2 per million output tokens are free within the daily limits; images, speech, transcription, video and pricier models need credit (from $10)
+  free_model_rule: On the free plan, managed chat, embedding and rerank models priced up to $2 per million output tokens are free within the daily limits, only for an organization's first 10 days unless it buys $10 or more of credit once; images, speech, transcription, video and pricier models need credit (from $10)
   tags:
-  - Always free
+  - Trial
   - Daily credits
   - Monthly credits
   - Aggregator
   quotas:
   - models: All models and keys combined (including requests on your own provider keys)
-    note: Counted per calendar month (UTC); paused until the 1st once used up
+    note: Counted per calendar month (UTC); paused until the 1st once used up; this is a cap on requests, and free usage of managed models is also limited by the daily allowance and the 10-day trial, so after the trial an organization that has not bought credit can only use requests on its own provider keys (no time limit)
   - models: Eligible managed models
-    note: Previously 100 a day; on the evening of 2026-12-06 the official page said 50 (it still said 100 that morning; no effective date was announced); each managed request is capped at 8,192 input and 1,024 output tokens; the daily reset time zone is not stated; if the organization has bought credit, requests past the daily limits are paid from it at the listed price unless that is turned off, and refused without credit
+    condition: An organization's first 10 days; kept with no time limit after one purchase of $10 or more of credit
+    note: On 2026-12-11 the official page had turned the daily free allowance into a 10-day trial (counted from when the organization is created; no effective date was announced), and the day the trial ends is shown under Billing in the dashboard; it was previously 100 a day and the page said 50 from the evening of 2026-12-06; each managed request is capped at 8,192 input and 1,024 output tokens; the daily reset time zone is not stated; if the organization has bought credit, requests past the daily limits are paid from it at the listed price unless that is turned off, and refused without credit
   - models: Eligible managed models
-    note: Daily cap on free model usage, applied together with the 50 requests a day
+    condition: An organization's first 10 days; kept with no time limit after one purchase of $10 or more of credit
+    note: Daily cap on free model usage, applied together with the 50 requests a day and limited by the same 10-day trial
   - {}
   - models: Managed models
+    note: Applies to free requests on managed models, so only while the daily free allowance is available
   terms:
   - Creating multiple accounts or organizations to multiply free usage, or circumventing quotas, rate limits or billing, is prohibited (3.3)
   - Reselling or relaying free-plan access, or offering the managed inference as your own service, is prohibited (3.4)
