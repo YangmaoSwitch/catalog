@@ -5,7 +5,7 @@ homepage: https://siliconflow.cn
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-10'
+last_verified: '2026-12-11'
 summary: 部分模型长期免费（按模型限速），Xing4.1-Preview 限时免费；实名认证送 16 元代金券，邀请好友实名双方各得 16 元（活动至 2026-12-31）。
 api:
   protocol:
@@ -39,7 +39,7 @@ quotas:
   scope: model
   evidence: https://www.siliconflow.cn/pricing
   models: 定价页标“免费”的模型
-  note: 按模型限速，部分模型已改为随负载自动调整的动态限流（2026-11-16 起）；XingChenAGI/Xing4.0-29B 已于 2026-12-04 下线；XingChenAGI/Xing4.1-Preview 为限时免费（2026-12-01 上线公告，未公布截止日期）；XingChenASR-V3.2、XingChenGSR-V1.0、XingChenASR-V3.2-Ultra、XingChenASR-Diarize-V3.0 四款语音识别模型免费至 2026-12-13，自 2026-12-14 00:00（北京时间）起按 ¥0.000168/秒计费（2026-12-07 更新公告），已从免费模型列表移除
+  note: 按模型限速，部分模型已改为随负载自动调整的动态限流（2026-11-16 起）；XingChenAGI/Xing4.0-29B 已于 2026-12-04 下线；XingChenAGI/Xing4.1-Preview 为限时免费（2026-12-01 上线公告，未公布截止日期）；XingChenASR-V3.2、XingChenASR-V3.2-Ultra、XingChenASR-Diarize-V3.0 三款语音识别模型免费至 2026-12-13，自 2026-12-14 00:00（北京时间）起按 ¥0.000168/秒计费（2026-12-07 更新公告）；XingChenGSR-V1.0 不在该计费公告内，定价页仍标免费，但将于 2026-12-25 下线（2026-12-11 更新公告）；以上四款均未列入免费模型列表
   quote: 生成图片每图片免费
 - unit: cny
   amount: 16
@@ -79,7 +79,7 @@ en:
   - New users
   quotas:
   - models: Models marked “free” on the pricing page
-    note: Rate-limited per model; some models use dynamic rate limits that follow load (since 2026-11-16); XingChenAGI/Xing4.0-29B went offline on 2026-12-04; XingChenAGI/Xing4.1-Preview is free for a limited time (launch announced 2026-12-01, no end date published); the four XingChen speech-recognition models (ASR-V3.2, GSR-V1.0, ASR-V3.2-Ultra, ASR-Diarize-V3.0) are free until 2026-12-13 and billed at ¥0.000168/second from 2026-12-14 00:00 Beijing time (changelog of 2026-12-07), so they were removed from the free model list
+    note: Rate-limited per model; some models use dynamic rate limits that follow load (since 2026-11-16); XingChenAGI/Xing4.0-29B went offline on 2026-12-04; XingChenAGI/Xing4.1-Preview is free for a limited time (launch announced 2026-12-01, no end date published); three XingChen speech-recognition models (ASR-V3.2, ASR-V3.2-Ultra, ASR-Diarize-V3.0) are free until 2026-12-13 and billed at ¥0.000168/second from 2026-12-14 00:00 Beijing time (changelog of 2026-12-07); XingChenGSR-V1.0 is not in that billing notice and is still marked free on the pricing page, but goes offline on 2026-12-25 (changelog of 2026-12-11); none of these four is in the free model list
   - condition: Real-name verification
     note: Offer ends 2026-12-31; voucher valid 180 days from receipt, usable platform-wide (including Pro models)
   - condition: Invite a friend who signs up and completes real-name verification (per invitee)
