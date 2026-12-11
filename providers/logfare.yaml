@@ -4,8 +4,8 @@ homepage: https://logfare.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-10'
-summary: 免费 LLM 推理网关，注册账号即可用 API Key 调用标准档模型，普通账号每天 2,500 次请求；所有请求都会被记录，用于内部评测数据集。
+last_verified: '2026-12-11'
+summary: 免费 LLM 推理网关，注册账号即可用 API Key 调用标准档模型，普通账号每天 2,500 次请求；所有请求都会被记录，用于内部评测数据集。官方公告将于 2026-12-17 停止服务，届时网站和 API 停用。
 api:
   protocol:
   - openai
@@ -54,6 +54,7 @@ quotas:
   quote: 5,000 requests per day
 overage: blocked
 expires: null
+ends: '2026-12-17'
 onboarding:
   level: L2
 terms:
@@ -70,7 +71,6 @@ terms:
 - point: 官方不承诺在线时间，服务和具体模型可随时变更或停止
   url: https://logfare.ai/tos
 tags:
-- 永久免费
 - 免费模型
 - 每日赠送
 sources:
@@ -80,11 +80,10 @@ sources:
 - https://logfare.ai/tos
 - https://logfare.ai/privacy
 en:
-  summary: Free LLM inference gateway; a registered account gets an API key for the standard-tier models, 2,500 requests per day on a regular account; every request is logged and used for internal evaluation datasets.
+  summary: Free LLM inference gateway; a registered account gets an API key for the standard-tier models, 2,500 requests per day on a regular account; every request is logged and used for internal evaluation datasets. The operator has announced the service shuts down on 2026-12-17, when the site and the API stop working.
   signup_notes: Sign up with a username and password, no email needed; Discord verification is required and the Discord account must stay in the Logfare server; one Logfare account per Discord account.
   free_model_rule: All three tiers are free. Standard (tier 1) models work after sign-up; Premium needs opting in to model training at /consent; Pro also needs opting in to data sale. logfare/auto routes automatically. Chat-only models cannot be used through the API.
   tags:
-  - Free forever
   - Free model
   - Daily credits
   quotas:
