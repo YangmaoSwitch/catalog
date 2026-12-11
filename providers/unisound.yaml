@@ -5,7 +5,7 @@ homepage: https://maas.unisound.com
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-10'
+last_verified: '2026-12-11'
 summary: 云知声 MaaS 平台的 U Plan 订阅设有可免费领取的 Free 档，每周 2500 积分、5 小时动态窗口 500 积分，用于 U2-Flash、U2-Med；Free 档另赠 U2-RadiMed 47.5 万 Token 等模型权益资源包；按量计费中 U2-Decision 标注限时免费（仅 SystemOne 接口，不生成文本），其余按量计费模型需付费。
 api:
   protocol:
