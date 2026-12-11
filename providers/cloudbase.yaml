@@ -4,9 +4,9 @@ name_zh: 腾讯云开发 CloudBase
 homepage: https://cloudbase.net
 region: cn
 api_usable: true
-status: verified
+status: unconfirmed
 last_verified: '2026-12-11'
-summary: 腾讯云的后端开发平台，每个账号可建 1 个免费体验版环境，每月 3,000 资源点（1000 点约 1 元），可抵扣部分内置大模型（混元等）的 Token 用量，与数据库、存储等其他资源共用。
+summary: 腾讯云的后端开发平台，每个账号可建 1 个免费体验版环境，每月 3,000 资源点（1000 点约 1 元），与数据库、存储等其他资源共用。官方套餐表（页面最近更新于 2026-12-07）把免费体验版的“CloudBase 内置模型调用”一栏标为“-”，个人版为“部分支持”，并注明体验版可开通的模型范围可能随活动调整、以控制台为准；免费体验版现在能否调用内置大模型（混元等）未能确认。
 api:
   protocol:
   - openai
@@ -22,13 +22,13 @@ signup:
   url: https://tcb.cloud.tencent.com/dev
   requires:
   - cloud_account
-  notes: 需要腾讯云账号并创建云开发环境；Base URL 中的 your-env-id 要换成自己的环境 ID，API Key 在控制台“环境配置 → API Key”创建，模型需在“AI → 生文模型”中开启。免费体验版只能开通部分模型（混元等），范围以控制台为准。
+  notes: 需要腾讯云账号并创建云开发环境；Base URL 中的 your-env-id 要换成自己的环境 ID，API Key 在控制台“环境配置 → API Key”创建，模型需在“AI → 生文模型”中开启。官方套餐表把免费体验版的“CloudBase 内置模型调用”标为“-”，备注写体验版、个人版可开通的模型范围可能随活动调整，以控制台展示为准，已开启的模型不受影响；免费体验版当前能开通哪些模型，需登录控制台查看。
 quotas:
 - unit: points
   amount: 3000
   period: month
   scope: project
-  models: 免费体验版可开通的内置模型（混元等，以控制台为准）
+  models: 内置模型（混元等）；官方套餐表对免费体验版标为“-”，可开通范围可能随活动调整，以控制台为准
   condition: 每个账号 1 个免费体验版环境，需用兑换码创建；每次手动续期 6 个月
   note: 资源点为整个环境共用，数据库、存储、云函数等也会消耗；1000 点约等于 1 元；各模型每 Token 消耗的资源点未在文档公布，以控制台为准；免费环境不支持资源包和按量付费；小程序发布后环境在上线第 15 天到期。
   evidence: https://cloud.tencent.com/document/product/876/127357
@@ -58,13 +58,13 @@ sources:
 - https://docs.cloudbase.net/ai/model/overview.md
 - https://docs.cloudbase.net/ai/ai-inspire-plan-guide.md
 en:
-  summary: Tencent Cloud's backend platform. Each account can create one free trial environment with 3,000 resource points per month (1,000 points ≈ ¥1), usable for tokens of some built-in models (Hunyuan etc.) and shared with database, storage and other resources.
-  signup_notes: Needs a Tencent Cloud account and a CloudBase environment; replace your-env-id in the Base URL with your own environment ID. Create the API key under Environment settings → API Key and enable models under AI → Text models. The free trial edition can enable only some models (Hunyuan etc.), as shown in the console.
+  summary: Tencent Cloud's backend platform. Each account can create one free trial environment with 3,000 resource points per month (1,000 points ≈ ¥1), shared with database, storage and other resources. The official plan table (page last updated 2026-12-07) shows “-” for built-in model calls on the free trial edition and “partly supported” on the personal edition, and only notes that the models the trial edition can enable may change with promotions and are shown in the console; whether the free trial edition can call built-in models (Hunyuan etc.) today could not be confirmed.
+  signup_notes: Needs a Tencent Cloud account and a CloudBase environment; replace your-env-id in the Base URL with your own environment ID. Create the API key under Environment settings → API Key and enable models under AI → Text models. The official plan table shows “-” for built-in model calls on the free trial edition; its remark says the models the trial and personal editions can enable may change with promotions, are shown in the console, and that models already enabled are not affected. Which models the free trial edition can enable today has to be checked in the console.
   tags:
   - Monthly credits
   - Trial
   quotas:
-  - models: Built-in models available to the free trial edition (Hunyuan etc., see console)
+  - models: Built-in models (Hunyuan etc.); the official plan table shows “-” for the free trial edition, the range may change with promotions, see console
     condition: One free trial environment per account, created with a one-time code; renewed manually 6 months at a time
     note: Points are shared by the whole environment, including database, storage and functions; 1,000 points ≈ ¥1; points per token are not published in the docs (see console); the free environment cannot buy packs or use pay-as-you-go; after a mini program is published the environment expires on day 15 after launch.
   terms:

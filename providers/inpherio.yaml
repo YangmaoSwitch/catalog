@@ -4,8 +4,8 @@ homepage: https://inpherio.co.uk/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-10'
-summary: 英国开源模型算力市场（主机由独立个人提供），邮箱验证后可免费调用标有 Free* 的模型，所有免费模型合计每天最多 100 次，每个模型每小时最多 50 次，无需信用卡。
+last_verified: '2026-12-11'
+summary: 英国开源模型算力市场（主机由独立个人提供），邮箱验证后可免费调用标有 Free* 的模型，所有免费模型合计每天最多 25 次，每个模型每小时最多 20 次，无需信用卡。
 api:
   protocol:
   - openai
@@ -23,22 +23,22 @@ signup:
   notes: 需验证邮箱，不需要信用卡；注册时浏览器须通过设备检测，屏蔽脚本或反指纹设置会导致无法开户。
 quotas:
 - unit: requests
-  amount: 100
+  amount: 25
   period: day
   scope: account
   models: 全部 Free* 模型合计
   condition: 已验证邮箱的账号
-  note: 另有每日免费 token 额度（官方未公布数值）；同一时间只能运行一个免费请求；重置时间未写明。免费请求让位于付费流量，无服务等级承诺，可随时更改或取消。
+  note: 此前为每天 100 次，2026-12-11 复查时官方已降为 25 次；另有每日免费 token 额度（官方未公布数值）；同一时间只能运行一个免费请求；重置时间未写明。免费请求让位于付费流量，无服务等级承诺，可随时更改或取消。
   evidence: https://inpherio.co.uk/free-models
-  quote: 'Per day: up to 100 free calls a day across all free models, plus a daily token allowance; one free request at a time.'
+  quote: 'Per day: up to 25 free calls a day across all free models, plus a daily token allowance; one free request at a time.'
 - unit: requests
-  amount: 50
+  amount: 20
   period: hour
   scope: account
   models: 每个 Free* 模型单独计算
-  note: 这是上限，各模型实际的每小时次数、最长回复和最大提示长度在模型卡片上标出。
+  note: 这是上限，此前为每小时 50 次，2026-12-11 复查时官方已降为 20 次；各模型实际的每小时次数、最长回复和最大提示长度在模型卡片上标出。
   evidence: https://inpherio.co.uk/free-models
-  quote: Each free model has its own hourly limit (up to 50 calls an hour, shown next to it) and 100 free calls a day across all free models, one free request at a time, with prompt and reply caps on text models.
+  quote: Each free model has its own hourly limit (up to 20 calls an hour, shown next to it) and 25 free calls a day across all free models, one free request at a time, with prompt and reply caps on text models.
 overage: auto_paid
 expires: null
 onboarding:
@@ -68,7 +68,7 @@ sources:
 - https://inpherio.co.uk/terms
 - https://inpherio.co.uk/privacy
 en:
-  summary: UK marketplace for open models served by independent hosts; after email verification, models marked Free* can be called free, up to 100 calls a day across all free models and up to 50 calls an hour per model, no card needed.
+  summary: UK marketplace for open models served by independent hosts; after email verification, models marked Free* can be called free, up to 25 calls a day across all free models and up to 20 calls an hour per model, no card needed.
   signup_notes: Email verification required, no card; sign-up needs the browser to pass a device check, so blocked scripts or anti-fingerprinting settings prevent opening an account.
   free_model_rule: Models marked Free* on the marketplace are free and the set can change; the official pages give no fixed list of free model IDs.
   tags:
@@ -78,9 +78,9 @@ en:
   quotas:
   - models: All Free* models combined
     condition: Accounts with a verified email
-    note: There is also a daily free token allowance (amount not published); one free request at a time; reset time not stated. Free requests give way to paid traffic, have no service level, and can change or end at any time.
+    note: Previously 100 calls a day; lowered to 25 by the 2026-12-11 re-check. There is also a daily free token allowance (amount not published); one free request at a time; reset time not stated. Free requests give way to paid traffic, have no service level, and can change or end at any time.
   - models: Counted separately for each Free* model
-    note: This is the ceiling; each model's actual hourly calls, longest reply and largest prompt are shown on its card.
+    note: This is the ceiling, previously 50 calls an hour and lowered to 20 by the 2026-12-11 re-check; each model's actual hourly calls, longest reply and largest prompt are shown on its card.
   terms:
   - One consumer account per person or business; multiple accounts to multiply free usage are not allowed, and a device check is used to spot duplicates
   - Sharing or reselling free access, or using it to run a service for others, is not allowed

@@ -4,7 +4,7 @@ homepage: https://llm.kiwi
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-10'
+last_verified: '2026-12-11'
 summary: 免费的 OpenAI 兼容接口，提供自动路由模型 auto 和克罗地亚语模型 hrllm，无需信用卡，受限速和合理使用限制。
 api:
   protocol:
@@ -16,8 +16,10 @@ api:
   - hrllm
 signup:
   url: https://llm.kiwi/login
-  requires: []
-  notes: 官方页面未写明登录方式；无需信用卡。免费计划最多 3 个有效 API Key
+  requires:
+  - google
+  - github
+  notes: 用 Google 或 GitHub 账号登录（任选其一），首次登录即自动创建账号，不设密码，没有单独的注册步骤；无需信用卡。免费计划最多 3 个有效 API Key
 quotas:
 - unit: requests
   amount: null
@@ -47,10 +49,12 @@ sources:
 - https://docs.llm.kiwi/limits.md
 - https://docs.llm.kiwi/models
 - https://docs.llm.kiwi/faq.md
+- https://docs.llm.kiwi/quickstart.md
+- https://llm.kiwi/login
 - https://llm.kiwi/terms-of-service
 en:
   summary: Free OpenAI-compatible API with the auto router model and the Croatian-focused hrllm model, no credit card, subject to rate limits and fair use.
-  signup_notes: Sign-in methods are not stated on the official pages; no credit card needed. Up to 3 active API keys on the free plan
+  signup_notes: Sign in with Google or GitHub (either one); the account is created automatically on first sign-in, with no password and no separate registration; no credit card needed. Up to 3 active API keys on the free plan
   tags:
   - Always free
   quotas:

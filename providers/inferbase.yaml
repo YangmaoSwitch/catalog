@@ -18,7 +18,7 @@ signup:
   requires:
   - email
   min_age: 16
-  notes: 免费计划不需要绑定支付方式，每个新组织默认进入免费计划；也可接入自己的供应商 Key，按次计入每月请求数。
+  notes: 免费计划不需要绑定支付方式，每个新组织默认进入免费计划；托管模型的每日免费额度只在组织创建后前 10 天内有效，充值一次 10 美元及以上可长期保留；也可接入自己的供应商 Key，按次计入每月请求数，不受试用期限制。
 quotas:
 - unit: requests
   amount: 5000
@@ -37,7 +37,8 @@ quotas:
   condition: 组织创建后前 10 天；一次性购买 10 美元及以上余额后长期保留
   expires_days: 10
   new_users: true
-  note: 2026-12-11 复查时官方页面已把每日免费额度改为 10 天试用（从组织创建起算，官方未公布生效日期），试用结束日期在控制台 Billing 页显示；此前为每天 100 次，2026-12-06 晚复查时已改为 50 次；每次托管请求最多 8192 个输入 token、1024 个输出 token；官方未写明每日重置时区；组织买过余额时，超出每日额度的请求默认由余额按价付费，可在设置中关闭，没有余额则拒绝
+  reset: 00:00 UTC
+  note: 2026-12-11 复查时官方页面已把每日免费额度改为 10 天试用：从组织创建起算，试用规则推出前已创建的组织从规则开始之日起算（官方未公布这一天），试用结束日期在控制台 Billing 页显示；此前为每天 100 次，2026-12-06 晚复查时已改为 50 次；每次托管请求最多 8192 个输入 token、1024 个输出 token；每日额度按组织、按 UTC 自然日计算（官方计费文档）；组织买过余额时，超出每日额度的请求默认由余额按价付费，可在设置中关闭，没有余额则拒绝
   evidence: https://inferbase.ai/pricing
   quote: 50 requests, $0.50, for 10 days or after one credit top-up
 - unit: usd
@@ -48,7 +49,8 @@ quotas:
   condition: 组织创建后前 10 天；一次性购买 10 美元及以上余额后长期保留
   expires_days: 10
   new_users: true
-  note: 每日免费的模型用量上限，与每天 50 次同时生效，同样受 10 天试用期限制
+  reset: 00:00 UTC
+  note: 每日免费的模型用量上限，按供应商价格计算，与每天 50 次同时生效，同样受 10 天试用期限制
   evidence: https://inferbase.ai/pricing
   quote: 50 requests, $0.50, for 10 days or after one credit top-up
 - unit: requests
@@ -71,16 +73,20 @@ onboarding:
   level: L2
   key_pattern: ^inf_
 terms:
-- point: 不得注册多个账号或组织来叠加免费用量，不得绕过额度、速率限制和计费（3.3）
+- point: 不得注册多个账号或组织来叠加免费用量，不得绕过额度、速率限制和计费（第 3 节）
   url: https://inferbase.ai/acceptable-use
-- point: 不得转售或转接免费计划，不得把托管推理当作自己的服务对外提供（3.4）
+- point: 不得转售或转接免费计划，不得把托管推理当作自己的服务对外提供（第 3 节）
   url: https://inferbase.ai/acceptable-use
-- point: 不得在组织外共享 API Key（3.5）
+- point: 不得在组织外共享 API Key（第 3 节）
+  url: https://inferbase.ai/acceptable-use
+- point: 免费计划的托管推理是对所有组织相同的试用，官方可以调整，现行数字以定价页为准；自带供应商 Key 和云账号的请求不算在试用内（第 4 节）
   url: https://inferbase.ai/acceptable-use
 - point: 达到计划额度后请求被拒绝，直到额度重置或升级（7.3）
   url: https://inferbase.ai/terms
-- point: 不出售内容、不用于训练模型；请求内容默认保存 30 天，可按账号、组织或 Key 关闭（4.2、4.3）
+- point: 不出售内容、不用于训练模型（服务条款 4.2）
   url: https://inferbase.ai/terms
+- point: 请求内容目前默认保存 30 天，可随时关闭或删除；自 2026-12-21 起最长保存 90 天，只有“成熟账号”（所有者邮箱已验证、使用满 90 天、没有未结的滥用审查，或经申请提前获批）才能按组织或 Key 关闭保存，12-21 之前已关闭的保持关闭（隐私政策 2.4）
+  url: https://inferbase.ai/privacy
 tags:
 - 试用
 - 每日赠送
@@ -92,9 +98,11 @@ sources:
 - https://inferbase.ai/docs
 - https://inferbase.ai/terms
 - https://inferbase.ai/acceptable-use
+- https://inferbase.ai/privacy
+- https://inferbase.ai/docs/organization-and-account/billing
 en:
   summary: Model gateway based in Bengaluru, India. The free plan includes up to 5,000 requests a month with no card required; managed chat, embedding and rerank models priced up to $2 per million output tokens are free for 50 requests and $0.50 of usage a day, but only for an organization's first 10 days unless it buys $10 or more of credit once.
-  signup_notes: The free plan needs no payment method, and every new organization starts on it; you can also connect your own provider keys, whose requests count toward the monthly allowance.
+  signup_notes: The free plan needs no payment method, and every new organization starts on it; the daily free allowance on managed models only lasts for an organization's first 10 days unless it buys $10 or more of credit once; you can also connect your own provider keys, whose requests count toward the monthly allowance and are not limited by the trial.
   free_model_rule: On the free plan, managed chat, embedding and rerank models priced up to $2 per million output tokens are free within the daily limits, only for an organization's first 10 days unless it buys $10 or more of credit once; images, speech, transcription, video and pricier models need credit (from $10)
   tags:
   - Trial
@@ -106,16 +114,18 @@ en:
     note: Counted per calendar month (UTC); paused until the 1st once used up; this is a cap on requests, and free usage of managed models is also limited by the daily allowance and the 10-day trial, so after the trial an organization that has not bought credit can only use requests on its own provider keys (no time limit)
   - models: Eligible managed models
     condition: An organization's first 10 days; kept with no time limit after one purchase of $10 or more of credit
-    note: On 2026-12-11 the official page had turned the daily free allowance into a 10-day trial (counted from when the organization is created; no effective date was announced), and the day the trial ends is shown under Billing in the dashboard; it was previously 100 a day and the page said 50 from the evening of 2026-12-06; each managed request is capped at 8,192 input and 1,024 output tokens; the daily reset time zone is not stated; if the organization has bought credit, requests past the daily limits are paid from it at the listed price unless that is turned off, and refused without credit
+    note: On 2026-12-11 the official page had turned the daily free allowance into a 10-day trial, counted from when the organization is created, or for an organization created before the trial started from the day it started (that day is not published), and the day the trial ends is shown under Billing in the dashboard; it was previously 100 a day and the page said 50 from the evening of 2026-12-06; each managed request is capped at 8,192 input and 1,024 output tokens; the daily limits are counted per organization and UTC day (official billing doc); if the organization has bought credit, requests past the daily limits are paid from it at the listed price unless that is turned off, and refused without credit
   - models: Eligible managed models
     condition: An organization's first 10 days; kept with no time limit after one purchase of $10 or more of credit
-    note: Daily cap on free model usage, applied together with the 50 requests a day and limited by the same 10-day trial
+    note: Daily cap on free model usage at the provider's price, applied together with the 50 requests a day and limited by the same 10-day trial
   - {}
   - models: Managed models
     note: Applies to free requests on managed models, so only while the daily free allowance is available
   terms:
-  - Creating multiple accounts or organizations to multiply free usage, or circumventing quotas, rate limits or billing, is prohibited (3.3)
-  - Reselling or relaying free-plan access, or offering the managed inference as your own service, is prohibited (3.4)
-  - API keys must not be shared outside your organization (3.5)
+  - Creating multiple accounts or organizations to multiply free usage, or circumventing quotas, rate limits or billing, is prohibited (section 3)
+  - Reselling or relaying free-plan access, or offering the managed inference as your own service, is prohibited (section 3)
+  - API keys must not be shared outside your organization (section 3)
+  - Managed inference on the free plan is a trial that is the same for every organization and may be changed, with the current figures on the pricing page; requests on your own provider keys and cloud accounts are not part of the trial (section 4)
   - Requests are refused once a plan limit is reached, until it resets or you upgrade (7.3)
-  - Content is not sold or used to train models; request content is stored for 30 days by default and can be turned off per account, organization or key (4.2, 4.3)
+  - Content is not sold or used to train models (Terms 4.2)
+  - Request content is currently stored for 30 days by default and can be turned off or deleted at any time; from 2026-12-21 it is kept up to 90 days, and storage can only be turned off, per organization or key, by an Established Account (owner email verified, in use for at least 90 days, no unresolved abuse review, or approved earlier on request); storage turned off before 2026-12-21 stays off (Privacy Policy 2.4)
