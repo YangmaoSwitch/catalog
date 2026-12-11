@@ -5,13 +5,13 @@ region: global
 api_usable: true
 status: unconfirmed
 last_verified: '2026-12-11'
-summary: 模型聚合 API，免费方案无需信用卡：标价 $0 的免费模型每月可调用 1,000 次，API 每分钟 20 次请求，另每周含 1 美元用量可用于符合条件的收费模型；服务条款仍写使用服务需要付费月度计划，按待确认处理。
+summary: 模型聚合 API，免费方案无需信用卡：标价 $0 的免费模型每月可调用 1,000 次，API 每分钟 20 次请求，另每周含 1 美元用量可用于符合条件的收费模型；付费方案（每月 $20 起）另含 25 美元赠送额度；服务条款仍写使用服务需要付费月度计划，按待确认处理。
 api:
   protocol:
   - openai
   base_url: https://api.gizmoplatforms.com/api/v1
   models_access: paid
-  free_model_rule: 模型列表中价格为 $0 / $0 的模型免费，调用计入每月免费模型请求额度，名称带 (free)：目前有 Nemotron 3.5 Lightning (free)、Nemotron 3 Ultra (free)（与收费版并列）、Flint 1.1 (free)、LFM3-1.7B (free)（与收费版并列，首页示例使用的 ID 为 liquid/lfm-3-1.7b:free）、Muse Ember 1.1 (free)（与收费版 Muse Ember 并列）、Toolcall (free)（Scaledown，2026-12-11 复查时重新出现在模型列表中，此前一度不在列表）；Particle-1 (free) 自 2026-12-10 起已不在 Particle AI 模型页，只剩收费版 Particle-1；Stealth 模型 Tinsel Alpha 自 2026-12-08 起已不在模型列表中；ERNIE-5.5-Flash-Preview (free) 已不再列出，同名模型现为收费。准确的模型 ID 需用 Key 调用 /api/v1/models 查看。
+  free_model_rule: 模型列表中价格为 $0 / $0 的模型免费，调用计入每月免费模型请求额度，名称带 (free)：目前有 Nemotron 3.5 Lightning (free)、Nemotron 3 Ultra (free)（与收费版并列）、Flint 1.1 (free)、LFM3-1.7B (free)（与收费版并列，首页示例使用的 ID 为 liquid/lfm-3-1.7b:free）、Muse Ember 1.1 (free)（与收费版 Muse Ember 并列）；Toolcall (free)（Scaledown）在 2026-12-11 再次复查时已不在模型列表中（创作者列表里没有 Scaledown），该模型时有时无；Particle-1 (free) 自 2026-12-10 起已不在 Particle AI 模型页，只剩收费版 Particle-1；Stealth 模型 Tinsel Alpha 自 2026-12-08 起已不在模型列表中；ERNIE-5.5-Flash-Preview (free) 已不再列出，同名模型现为收费。准确的模型 ID 需用 Key 调用 /api/v1/models 查看。
 signup:
   url: https://gizmoplatforms.com/signup
   requires: []
@@ -44,6 +44,15 @@ quotas:
   note: 首页写免费方案每周包含 1 美元用量，每周重置，按上游成本加 5% 平台费计算；标价为 0 的文本模型不消耗这 1 美元。哪些模型符合条件官方未列出，价格页写图像和视频生成属于 Starter 及以上方案。
   evidence: https://gizmoplatforms.com/
   quote: The Free plan needs no card and includes $1 of usage each week for eligible models.
+- unit: usd
+  amount: 25
+  period: one-time
+  scope: account
+  models: 收费模型
+  condition: 订阅付费方案（Starter 每月 $20 起，需绑卡）
+  note: 价格页和注册页写付费方案含 25 美元赠送额度；是一次性发放还是每月发放、有效期多长官方未说明，这里按一次性保守填写。免费方案没有这项赠送。
+  evidence: https://gizmoplatforms.com/pricing
+  quote: 'Start free with no card, or pick a paid plan: $25 in bonus credits included.'
 overage: blocked
 expires: null
 onboarding:
@@ -70,9 +79,9 @@ sources:
 - https://gizmoplatforms.com/signup
 - https://gizmoplatforms.com/terms
 en:
-  summary: Model aggregator API; the Free plan needs no card and allows up to 1,000 API requests a month to models priced $0, 20 API requests a minute, plus $1 of usage each week for eligible paid models. The Terms of Service still say access requires a paid monthly plan, so this is kept as unconfirmed.
+  summary: Model aggregator API; the Free plan needs no card and allows up to 1,000 API requests a month to models priced $0, 20 API requests a minute, plus $1 of usage each week for eligible paid models. Paid plans (from $20 a month) also include $25 in bonus credits. The Terms of Service still say access requires a paid monthly plan, so this is kept as unconfirmed.
   signup_notes: The sign-up page says it is free to start with no card needed; paid models require a card and credits.
-  free_model_rule: Models priced $0 / $0 are free and count against the monthly free-model request quota, with names ending in (free); currently Nemotron 3.5 Lightning (free), Nemotron 3 Ultra (free) (listed alongside the paid version), Flint 1.1 (free), LFM3-1.7B (free) (listed alongside the paid version; the home page example uses the ID liquid/lfm-3-1.7b:free), Muse Ember 1.1 (free) (listed alongside the paid Muse Ember) and Toolcall (free) (by Scaledown; back in the model list at the 2026-12-11 re-check after being absent for a while); Particle-1 (free) is no longer on the Particle AI model page as of 2026-12-10, only the paid Particle-1 remains; the Stealth model Tinsel Alpha is no longer in the model list as of 2026-12-08; ERNIE-5.5-Flash-Preview (free) is no longer listed (the model of the same name is now paid). Exact model IDs are listed by /api/v1/models with a key.
+  free_model_rule: Models priced $0 / $0 are free and count against the monthly free-model request quota, with names ending in (free); currently Nemotron 3.5 Lightning (free), Nemotron 3 Ultra (free) (listed alongside the paid version), Flint 1.1 (free), LFM3-1.7B (free) (listed alongside the paid version; the home page example uses the ID liquid/lfm-3-1.7b:free) and Muse Ember 1.1 (free) (listed alongside the paid Muse Ember); Toolcall (free) (by Scaledown) is no longer in the model list at a further re-check on 2026-12-11 (Scaledown is not among the listed creators), and this model comes and goes; Particle-1 (free) is no longer on the Particle AI model page as of 2026-12-10, only the paid Particle-1 remains; the Stealth model Tinsel Alpha is no longer in the model list as of 2026-12-08; ERNIE-5.5-Flash-Preview (free) is no longer listed (the model of the same name is now paid). Exact model IDs are listed by /api/v1/models with a key.
   tags:
   - Aggregator
   - Free model
@@ -87,6 +96,9 @@ en:
   - models: Eligible paid models
     condition: Free plan
     note: The home page says the Free plan includes $1 of usage each week, reset weekly and charged at provider cost plus a 5% platform fee; zero-cost text models do not consume it. Which models are eligible is not listed, and the pricing page says image and video generation are part of Starter and above.
+  - models: Paid models
+    condition: Subscribing to a paid plan (Starter from $20 a month, card required)
+    note: The pricing and sign-up pages say paid plans include $25 in bonus credits; whether it is granted once or every month and how long it lasts is not stated, so it is entered as one-time to be conservative. The Free plan does not get this bonus.
   terms:
   - The Terms of Service (updated 2026-08-24) say access requires a paid monthly plan, which conflicts with the free plan on the pricing page.
   - Paid plans include weekly usage; usage beyond it draws from prepaid credits, with optional auto-refill.
