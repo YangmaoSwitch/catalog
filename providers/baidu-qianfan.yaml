@@ -6,7 +6,7 @@ region: cn
 api_usable: true
 status: verified
 last_verified: '2026-12-11'
-summary: 新用户注册并完成实名认证后送 20 元代金券，全平台可用，有效期一个月；首次开通千帆时另为 17 个指定预置模型各送 100 万 tokens，有效期 3 个月，仅抵扣在线推理；没有长期免费模型，其余按量付费。
+summary: 新用户注册并完成实名认证后送 20 元代金券，全平台可用，有效期一个月；首次开通千帆时另为 17 个指定预置模型各送 100 万 tokens，有效期 3 个月，仅抵扣在线推理，其中部分模型已退役；新用户首次成功部署 OpenClaw 另送 200 元千帆通用代金券，数量有限；没有长期免费模型，其余按量付费。
 api:
   protocol:
   - openai
@@ -39,7 +39,16 @@ quotas:
   condition: 首次开通千帆大模型平台（阅读并同意用户协议后自动发放）
   expires_days: 90
   new_users: true
-  note: 每个指定模型各 100 万 tokens，有效期 3 个月，额度按模型分别计算；仅抵扣预置模型服务在线推理，不抵扣批量推理；部分列出的模型可能已退役，剩余额度以控制台模型详情页为准
+  note: 每个指定模型各 100 万 tokens，有效期 3 个月，额度按模型分别计算；仅抵扣预置模型服务在线推理，不抵扣批量推理；官方退役记录显示 ERNIE-4.5-Turbo-128K、ERNIE-4.5-Turbo-32K、ERNIE-4.5-Turbo-VL 的退役日期为 2026-10-29，ERNIE-X1-Turbo-32K、Qianfan-Sug-8K 已于 2026-07-28 停服，2026-12-08 更新的模型列表页只列出其中的 bge-large-zh、bge-large-en；剩余额度以控制台模型详情页为准
+- unit: cny
+  amount: 200
+  period: one-time
+  scope: account
+  evidence: https://cloud.baidu.com/doc/qianfan/s/tmlhtdwyj
+  quote: 新用户首次部署 OpenClaw 成功即可获得 200 元千帆通用代金券，模型及工具资源轻松畅享。
+  condition: 新用户在千帆控制台首次成功部署 OpenClaw
+  new_users: true
+  note: 千帆通用代金券，可用于模型及工具资源；官方写明活动数量有限、领完即止，未公布代金券有效期和活动截止日期；OpenClaw 体验实例默认在创建成功 24 小时后自动释放
 overage: unknown
 onboarding:
   level: L1
@@ -56,7 +65,7 @@ sources:
 - https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya
 - https://cloud.baidu.com/doc/qianfan-api/s/ym9chdsy5
 en:
-  summary: New users who sign up and pass real-name verification get a CNY 20 voucher usable across the platform for one month; on first activation of Qianfan, 17 specified preset models also get 1M free tokens each, valid for 3 months and for online inference only; there are no ongoing free models and other usage is pay-as-you-go.
+  summary: New users who sign up and pass real-name verification get a CNY 20 voucher usable across the platform for one month; on first activation of Qianfan, 17 specified preset models also get 1M free tokens each, valid for 3 months and for online inference only, and some of those models have been retired; new users who deploy OpenClaw successfully for the first time also get a CNY 200 Qianfan general voucher while the limited supply lasts; there are no ongoing free models and other usage is pay-as-you-go.
   signup_notes: Requires a Baidu AI Cloud account with real-name verification
   tags:
   - New-user credits
@@ -65,6 +74,8 @@ en:
     note: Given as a voucher valid for one month per the official page; after it runs out, usage is billed pay-as-you-go
   - models: ERNIE-4.5-Turbo-128K, ERNIE-4.5-Turbo-32K, ERNIE-4.5-Turbo-VL, ERNIE-X1-Turbo-32K, DeepSeek-R1, DeepSeek-R1-250528, DeepSeek-V3-250324, DeepSeek-V3.1-250821, DeepSeek-V3.1-Think-250821, Kimi-K2-Instruct, Qwen3-235B-A22B-Instruct-2507, Qwen3-30B-A3B-Instruct-2507, Qwen3-Coder-30B-A3B-Instruct, Qwen3-Coder-480B-A35B-Instruct, bge-large-en, bge-large-zh, qianfan-sug-8k
     condition: First activation of the Qianfan platform (granted automatically after accepting the user agreement)
-    note: 1M tokens per listed model, valid for 3 months, counted separately per model; covers online inference of preset models only, not batch inference; some listed models may have been retired, check the remaining amount on the model detail page in the console
+    note: 1M tokens per listed model, valid for 3 months, counted separately per model; covers online inference of preset models only, not batch inference; the official retirement record gives 2026-10-29 as the retirement date of ERNIE-4.5-Turbo-128K, ERNIE-4.5-Turbo-32K and ERNIE-4.5-Turbo-VL, and ERNIE-X1-Turbo-32K and Qianfan-Sug-8K were shut down on 2026-07-28; the model list page updated on 2026-12-08 only lists bge-large-zh and bge-large-en from this set; check the remaining amount on the model detail page in the console
+  - condition: New users who deploy OpenClaw successfully for the first time in the Qianfan console
+    note: A Qianfan general voucher usable for model and tool resources; the official page says the supply is limited and ends when it runs out, and gives no voucher validity or end date; the OpenClaw trial instance is released automatically 24 hours after it is created by default
   terms:
   - Model API calls use an API Key created in the console, sent as a Bearer token
