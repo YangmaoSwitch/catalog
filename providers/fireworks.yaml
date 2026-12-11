@@ -4,7 +4,7 @@ homepage: https://fireworks.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-10'
+last_verified: '2026-12-11'
 summary: 美国开源模型推理平台，新账号带 1 美元起步额度，用完后未绑定支付方式的账号会被暂停；另有 Inkling 2 Small 和 GLM 5.3 Flash 的 Serverless 训练（微调）限时免费到 1 月 7 日，推理照常计费；12 月 14 至 20 日的 Ultra-fast Buildathon 报名者可得 7 天 Nexus Pro，已有 Nexus 账号的改为 40 美元额度；经已有用户邀请并领取邀请的 Nexus 新用户可得 1 周 Nexus Pro。
 api:
   protocol:
