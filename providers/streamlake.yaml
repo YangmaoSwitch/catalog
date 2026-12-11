@@ -45,7 +45,7 @@ quotas:
   quote: 首次充值等额赠送，最高赠送 ¥5,000
 overage: unknown
 onboarding:
-  level: L3
+  level: L2
   key_page: https://console.streamlake.com/wanqing/inference/list
 terms:
 - point: 同一实名认证身份视为同一账号，每个账号仅可领取 1 次；批量注册或虚假认证会被取消资格并收回已发放的权益

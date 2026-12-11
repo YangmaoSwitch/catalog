@@ -38,7 +38,7 @@ quotas:
   note: 原“免费体验”现改为“免费量包”（官方称同一权益）；在在线推理页点击“领取免费量包”并支付 0 元领取，同一模型限领一次；各模型额度官方未统一公布；主/子用户共享，各模型量包互不通用；仅抵扣在线实时推理，不适用于编程 Token Plan、Token Plan 企业版；未开通按量计费的用户耗尽或到期后服务自动关闭，已开通按量计费且未开启自动关闭的转为按量付费；2026-11-03 前已领取的免费体验额度仍可继续使用
 overage: auto_paid
 onboarding:
-  level: L3
+  level: L2
   key_page: https://ctxirang.ctyun.cn/maas/service/serviceGroup
 terms:
 - point: 免费体验额度由主账号和子账号共用，不支持主账号向子账号分配额度
