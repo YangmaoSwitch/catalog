@@ -4,7 +4,7 @@ homepage: https://gonkabroker.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-10'
+last_verified: '2026-12-11'
 summary: 去中心化算力网络 Gonka 的美元计费网关，验证手机号后每月赠送至少 100 万 token 免费额度，可用于全部模型，无需信用卡。
 api:
   protocol:
@@ -31,6 +31,16 @@ quotas:
   note: 按最贵模型计算至少 100 万 token，便宜模型折算更多；每个自然月初重新发放，未用完的不累积，官方未写明重置时区；只用免费额度时另有较低的每分钟请求上限，可用 /test-auth 查看 maxRpm
   evidence: https://docs.gonkabroker.com/guides/billing-and-deposits/
   quote: The grant is issued right after your phone is verified and renewed at the
+- unit: usd
+  amount: 100
+  period: one-time
+  scope: account
+  models: 全部模型
+  condition: 通过他人的邀请链接注册，并完成首次充值
+  new_users: true
+  note: 不是免费额度，需要先付费：首次充值按相同价格等额赠送 token（充多少送多少），赠送部分最高相当于 100 美元，每个账号一次；免费额度和优惠码不算充值；条款写明邀请计划有效期为 2026-08-01 至 2027-07-31，可能续期，也可能调整或取消
+  evidence: https://app.gonkabroker.com/terms-of-service
+  quote: 'up to a maximum of $100. The bonus is granted once per account, at the time the first qualifying payment is'
 overage: blocked
 expires: null
 onboarding:
@@ -68,6 +78,9 @@ en:
   - models: All models
     condition: Verified phone number
     note: Sized as at least 1M tokens of the most expensive model, more on cheaper ones; granted again at the start of each calendar month with no rollover, reset time zone not stated; free-only accounts also have a lower per-minute request cap, shown as maxRpm by /test-auth
+  - models: All models
+    condition: Signed up through someone else's referral link and made a first top-up
+    note: Not a free grant, a payment is required first. The first top-up is matched 100% in bonus tokens at the same rate, with the bonus capped at the equivalent of $100, once per account; free-tier grants and promo codes do not count as a top-up. The terms state the referral program runs from 2026-08-01 through 2027-07-31; it may be renewed, changed or discontinued
   terms:
   - Free credits are granted at their discretion and may be changed, withdrawn or revoked for abuse at any time
   - When the balance (including free tokens) runs out, keys are blocked with 429; nothing is charged automatically unless you set up auto top-up
