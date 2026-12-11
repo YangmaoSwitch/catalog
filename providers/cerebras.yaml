@@ -13,6 +13,7 @@ api:
   models:
   - gpt-oss-120b
   - qwen-3.8-27b
+  - inkling-2-small
   models_access: quota
 signup:
   url: https://cloud.cerebras.ai
@@ -48,6 +49,15 @@ quotas:
   note: 无每小时、每天 token 上限，限速与付费档相同
   evidence: https://inference-docs.cerebras.ai/support/rate-limits
   quote: No hourly or daily token caps apply to Qwen 3.8 27B on either tier.
+- unit: tokens
+  amount: 1000000
+  period: day
+  reset: rolling
+  scope: org
+  models: inkling-2-small
+  note: 限量预览模型，2026-12-09 起可在试用档使用，消耗试用额度；试用期间另限每小时 100 万 token；官方价格页写明该模型在 Cerebras 上可评估至 2027-01-13
+  evidence: https://inference-docs.cerebras.ai/models/inkling-2-small
+  quote: Free Trial has separate caps of 1M tokens per hour and 1M tokens per day.
 overage: blocked
 expires: null
 onboarding:
@@ -80,6 +90,8 @@ en:
     note: The trial also limits it to 5 requests per minute and 1M tokens per hour
   - models: qwen-3.8-27b
     note: No hourly or daily token caps; same rate limits as the paid tier
+  - models: inkling-2-small
+    note: Limited preview model, usable on the Free Trial tier since 2026-12-09 and paid from the trial credit; the trial also limits it to 1M tokens per hour; the pricing page says it is available for evaluation on Cerebras until 2027-01-13
   terms:
   - Trial credits are non-transferable, have no cash value, and may be withheld or revoked for fraud, abuse or duplicate accounts
   - There is no permanent free tier; API access pauses when credits run out or expire until you buy credits
