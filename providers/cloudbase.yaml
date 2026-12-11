@@ -47,7 +47,7 @@ quotas:
   models: 个人版可开通的内置模型；官方写二期的个人版环境支持 deepseek-v4-flash、glm-5.2、kimi-k3、minimax-m3 等模型，可开通范围以控制台为准
   condition: 报名小程序成长计划二期（2026-07-01 至 2026-12-31），须有微信小程序账号，一个小程序账号只能参与一次；报名时没有微信云开发环境（已有开发阶段免费体验环境的，报名后自动升级为个人版）
   expires_days: 180
-  note: 个人版每月 40,000 资源点出自官方计费页，成长计划页面的配额详情指向该页；资源点为整个环境共用，数据库、存储、云函数等也会消耗；1000 点约等于 1 元；各模型每 Token 消耗的资源点未在文档公布，以控制台为准；超出套餐资源点后，要手动开启超限按量或购买资源包才能继续使用。按官方治理公告，直接 HTTP 调用、Web 端 SDK、第三方 API 和 AI 工具里的调用从套餐资源点扣除；成长计划另送的 10 亿 Token 和 10 万张生图资源包只能由小程序基础库、小程序调用的云函数或云托管、云开发控制台使用。报名时选择非开发阶段免费体验环境的不送个人版环境，改领一张 120 元的云开发代金券（通过教育平台报名不发代金券）。个人版环境 6 个月有效，到期后怎么处理官方页面没有写。
+  note: 个人版每月 40,000 资源点出自官方计费页，成长计划页面的配额详情指向该页；资源点为整个环境共用，数据库、存储、云函数等也会消耗；1000 点约等于 1 元；各模型每 Token 消耗的资源点未在文档公布，以控制台为准；超出套餐资源点后，要手动开启超限按量或购买资源包才能继续使用。按官方治理公告，直接 HTTP 调用、Web 端 SDK、第三方 API 和 AI 工具里的调用从套餐资源点扣除；成长计划另送的 10 亿 Token 和 10 万张生图资源包只能由小程序基础库、小程序调用的云函数或云托管、云开发控制台使用。报名时选择非开发阶段免费体验环境的不送个人版环境，改领一张 120 元的云开发代金券（通过教育平台报名不发代金券）。成长计划页面的概述写“免费获得”，同页“云开发个人版资源”一节另注“限时优惠价”。个人版环境 6 个月有效，到期后怎么处理官方页面没有写。
   evidence: https://docs.cloudbase.net/ai/ai-inspire-plan.md
   quote: 报名时没有微信云开发环境，可以免费获得一个 6 个月有效的个人版环境并获得“AI 资源包”。
 overage: manual
@@ -94,7 +94,7 @@ en:
   - models: Built-in models the personal edition can enable; the official page says the phase 2 personal-edition environment supports deepseek-v4-flash, glm-5.2, kimi-k3, minimax-m3 and others, with the range shown in the console
     condition: Sign up for the Mini Program Growth Plan phase 2 (2026-07-01 to 2026-12-31); needs a WeChat mini program account, one sign-up per mini program account; no WeChat CloudBase environment at sign-up (an existing development-stage free trial environment is upgraded to the personal edition after sign-up)
     note: The 40,000 points a month of the personal edition come from the official billing page, which the Growth Plan page points to for quota details; points are shared by the whole environment, including database, storage and functions; 1,000 points ≈ ¥1; points per token are not published in the docs (see console); past the plan's points, use only continues after pay-as-you-go overage is turned on by hand or a resource pack is bought. According to the official governance notice, direct HTTP calls, the Web SDK, third-party APIs and calls from AI tools are deducted from the plan's points; the Growth Plan's separate packs of 1 billion tokens and 100,000 images can only be used from the mini program base library, cloud functions or cloud hosting called by a mini program, and the CloudBase console. An applicant who chooses a free trial environment that is not in the development stage gets no personal-edition environment and receives a ¥120 CloudBase voucher instead (no voucher when signing
-      up through the education platform). The personal-edition environment is valid for 6 months; the official pages do not say what happens afterwards.
+      up through the education platform). The overview of the Growth Plan page says the environment is obtained free; its section on personal-edition resources adds “limited-time promotional price” (限时优惠价). The personal-edition environment is valid for 6 months; the official pages do not say what happens afterwards.
   terms:
   - One free trial environment per account; a new one only after the old one is converted to paid or destroyed
   - The platform may restrict environments with abnormal resource use or violations
