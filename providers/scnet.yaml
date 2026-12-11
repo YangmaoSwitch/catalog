@@ -5,7 +5,7 @@ homepage: https://www.scnet.cn/home/subject/maas/index.html
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-10'
+last_verified: '2026-12-11'
 summary: 国家超算互联网（曙光智算运营）的模型服务，活动期间新注册用户可在 MaaS 特惠专场免费领 1000 万 GLM-5.3-Flash Tokens，另可在 11.11 年终钜惠页通过客户端领 1 亿 Tokens，均到账后 30 天有效、每个账号限领 1 次、库存有限；赠送额度用完后自动扣现金余额；活动中心另写明每日登录智能体客户端可领 3000 万 Tokens（至 2026-12-31），但未说明适用模型、有效期及能否用 API Key 调用。
 api:
   protocol:
