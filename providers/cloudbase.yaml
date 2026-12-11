@@ -54,7 +54,7 @@ overage: manual
 expires: null
 ends: '2026-12-31'
 onboarding:
-  level: L3
+  level: L2
   key_page: https://tcb.cloud.tencent.com/dev#/env/apikey
 terms:
 - point: 每个账号只能有 1 个免费体验环境，原环境到期转付费或销毁后才能再建
