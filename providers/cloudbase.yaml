@@ -5,7 +5,7 @@ homepage: https://cloudbase.net
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-10'
+last_verified: '2026-12-11'
 summary: 腾讯云的后端开发平台，每个账号可建 1 个免费体验版环境，每月 3,000 资源点（1000 点约 1 元），可抵扣部分内置大模型（混元等）的 Token 用量，与数据库、存储等其他资源共用。
 api:
   protocol:
