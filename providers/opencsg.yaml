@@ -5,7 +5,7 @@ homepage: https://opencsg.com
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-10'
+last_verified: '2026-12-11'
 summary: 模型社区兼模型 API 网关（OpenAI 兼容），按量付费；官方更新说明写有新用户自主注册赠送 50 额度，但未说明单位、有效期及是否可用于 API 调用；站内横幅另写盐城站黑客松报名送 20 Token券（报名截至 2027-01-08），券的额度和有效期以官方发放页面为准。
 api:
   protocol:
