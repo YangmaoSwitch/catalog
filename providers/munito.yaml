@@ -4,7 +4,7 @@ homepage: https://munito.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-10'
+last_verified: '2026-12-11'
 summary: 面向欧洲的开放模型推理平台，验证手机号后可使用免费档：每个组织对每个对话模型每天可用 200 万或 400 万 token，运行在空闲算力上，优先级低于付费流量。
 api:
   protocol:
