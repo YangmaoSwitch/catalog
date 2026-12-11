@@ -4,7 +4,7 @@ homepage: https://aiapi-pro.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-10'
+last_verified: '2026-12-11'
 summary: 香港运营的国产模型聚合网关，智谱 GLM Flash 系列等 5 个模型免费调用，每天 10 次，另送 2 美元新人额度（14 天有效），无需信用卡和手机号；首次充值加赠 25%。
 api:
   protocol:
