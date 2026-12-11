@@ -1,0 +1,92 @@
+id: vaaya
+name: Vaaya
+homepage: https://vaaya.ai
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-11'
+summary: 面向 AI 代理的预付费钱包和模型聚合接口；4 个开放权重模型免费，每个账号每天 20 万 token、每分钟 30 次请求，无需信用卡，需绑定注册满 90 天的 GitHub 账号。
+api:
+  protocol:
+  - openai
+  base_url: https://vaaya.ai/api/llm/v1
+  models_url: https://vaaya.ai/api/llm/v1/models
+  models_access: paid
+  free_models:
+  - vaaya/free
+  - openai/gpt-oss-120b:free
+  - deepseek/deepseek-v4-flash:free
+  - google/gemma-4-26b-a4b-it:free
+  - openai/gpt-oss-20b:free
+  free_model_rule: 官方列出的 4 个 ID 以 :free 结尾的模型免费；vaaya/free 是别名，指向默认的 GPT-OSS 120B。其余模型按 token 计费，需先充值。
+signup:
+  url: https://vaaya.ai/free-llm-api/key
+  requires:
+  - github
+  notes: 可用 GitHub、Google 或邮箱登录链接注册；领取免费 Key 需绑定注册满 90 天的 GitHub 账号，无需信用卡。价格页另写个人账号有 1 美元欢迎额度（受注册审核影响），但官方博客写付费模型需先充值，欢迎额度能否用于付费模型官方未写明，本条目不计入额度。
+quotas:
+- unit: tokens
+  amount: 200000
+  period: day
+  reset: 00:00 Asia/Kolkata
+  scope: account
+  models: 4 个免费模型，按账号计
+  condition: 需绑定注册满 90 天的 GitHub 账号，每个 GitHub 账号一个免费 Key
+  note: 官方原文为 midnight IST（印度标准时间）重置；用完后免费调用返回 HTTP 429，直到重置。官方写明“在负担得起期间免费”，限额变动会先发邮件通知。
+  evidence: https://vaaya.ai/free-llm-api
+  quote: 200,000 tokens a day and 30 requests a minute. The count resets at midnight IST.
+- unit: requests
+  amount: 30
+  period: minute
+  scope: account
+  models: 4 个免费模型，按账号计
+  condition: 需绑定注册满 90 天的 GitHub 账号，每个 GitHub 账号一个免费 Key
+  evidence: https://vaaya.ai/free-llm-api
+  quote: 200,000 tokens a day and 30 requests a minute. The count resets at midnight IST.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://vaaya.ai/free-llm-api/key
+  key_pattern: ^vaaya_sk_
+terms:
+- point: 每个 GitHub 账号只能领一个免费 Key，GitHub 账号需注册满 90 天
+  url: https://vaaya.ai/free-llm-api
+- point: 提示词不用于训练模型，运行免费模型的上游公司不保留；Vaaya 保留每次请求的简短指纹和 token 数，用于防滥用和计量
+  url: https://vaaya.ai/free-llm-api
+- point: 免费模型不承诺可用性；官方称适合原型、内部工具和小型应用，生产环境建议充值后用付费模型
+  url: https://vaaya.ai/free-llm-api
+- point: 在负担得起期间免费，限额变动会先发邮件通知
+  url: https://vaaya.ai/free-llm-api
+- point: 模型路由请求正文不存储，保留每次调用的元数据（模型、token 数、系统提示词哈希、首条用户消息去除个人信息后的简短开头）；被标记为滥用的账号会被记录完整请求，7 天后删除
+  url: https://vaaya.ai/privacy
+tags:
+- 聚合
+- 免费模型
+sources:
+- https://vaaya.ai/free-llm-api
+- https://vaaya.ai/pricing
+- https://vaaya.ai/llms.txt
+- https://vaaya.ai/api/llm/v1/models
+- https://vaaya.ai/blog/free-llm-api
+- https://vaaya.ai/privacy
+- https://vaaya.ai/terms
+en:
+  summary: Prepaid wallet for AI agents with an aggregated model endpoint; 4 open-weight models are free, 200,000 tokens a day and 30 requests a minute per account, no card needed; requires connecting a GitHub account at least 90 days old.
+  signup_notes: Sign up with GitHub, Google or an email sign-in link; the free key requires connecting a GitHub account at least 90 days old, no card needed. The pricing page also mentions a $1 welcome credit for personal accounts (subject to signup checks), but the official blog says paid models need a recharge, and whether the welcome credit covers paid models is not stated, so it is not counted as a quota here.
+  free_model_rule: The 4 listed models whose IDs end in :free are free; vaaya/free is an alias for the default, GPT-OSS 120B. Other models are billed per token and need a recharge first.
+  tags:
+  - Aggregator
+  - Free model
+  quotas:
+  - models: The 4 free models, counted per account
+    condition: Requires connecting a GitHub account at least 90 days old; one free key per GitHub account
+    note: The page says the count resets at midnight IST (India Standard Time); at the limit free calls return HTTP 429 until the reset. The provider says it is "free while we can afford it" and will email before limits change.
+  - models: The 4 free models, counted per account
+    condition: Requires connecting a GitHub account at least 90 days old; one free key per GitHub account
+  terms:
+  - One free key per GitHub account; the GitHub account must be at least 90 days old
+  - Prompts are not used to train models and the company running the free models does not keep them; Vaaya keeps a short fingerprint of each request and its token count for abuse prevention and metering
+  - No uptime promise on the free models; described as suitable for prototypes, internal tools and small apps, with paid models recommended for production
+  - Free while the provider can afford it; an email is sent before limits change
+  - LLM router request bodies are not stored; per-call metadata is kept (model, token counts, a hash of the system prompt, a short PII-scrubbed prefix of the first user message); accounts flagged for abuse have full request bodies captured and deleted after 7 days
