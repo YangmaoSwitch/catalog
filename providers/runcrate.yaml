@@ -5,7 +5,10 @@ region: global
 api_usable: true
 status: unconfirmed
 last_verified: '2026-12-11'
-summary: GPU 云和推理平台。原先用 GitHub 登录每周可免费调用几个开源模型；2026-12-09 官方的免费说明页已撤下并跳转到价格页，价格页不再提免费额度；2026-12-11 复查时快速开始页写明第一次调用（示例用的是原免费模型之一 DeepSeek V4.1 Flash）按 token 从余额扣费，要先充值。只有接口文档的报错说明仍写着免费额度用完、恢复时间和 Extra usage，是否还向新账号发放无法确认，按待确认处理。
+ended: '2026-12-09'
+ended_quote: The call in Step 3 is billed per token from your balance, so add credit under Dashboard → Billing first.
+ended_evidence: https://www.runcrate.ai/docs/getting-started/quickstart
+summary: GPU 云和推理平台。原先用 GitHub 登录每周可免费调用几个开源模型；2026-12-09 官方的免费说明页已撤下并跳转到价格页，价格页不再提免费额度；2026-12-11 复查时快速开始页写明第一次调用（示例用的是原免费模型之一 DeepSeek V4.1 Flash）按 token 从余额扣费，要先充值。官方没有任何页面写新账号还能拿到免费额度，按已下线处理，下线日期记为免费说明页撤下的 2026-12-09。接口文档的报错说明里还留着免费额度用完、恢复时间和 Extra usage 的描述，标下线时已考虑在内。
 api:
   protocol:
   - openai
@@ -59,7 +62,7 @@ sources:
 - https://www.runcrate.ai/docs/getting-started/quickstart
 - https://www.runcrate.ai/docs/faq/billing
 en:
-  summary: GPU cloud and inference platform. Signing in with GitHub used to give a weekly free allowance on a few open models; on 2026-12-09 the page describing it was taken down and now redirects to the pricing page, which no longer mentions a free allowance; at the 2026-12-11 re-check the Quickstart says the first call (its example uses DeepSeek V4.1 Flash, one of the formerly free models) is billed per token from the balance, so credit has to be added first. Only the error reference in the API docs still describes the allowance running out, when it comes back and Extra usage, so whether new accounts still get it cannot be confirmed and this is kept as unconfirmed.
+  summary: GPU cloud and inference platform. Signing in with GitHub used to give a weekly free allowance on a few open models; on 2026-12-09 the page describing it was taken down and now redirects to the pricing page, which no longer mentions a free allowance; at the 2026-12-11 re-check the Quickstart says the first call (its example uses DeepSeek V4.1 Flash, one of the formerly free models) is billed per token from the balance, so credit has to be added first. No official page says a new account still gets a free allowance, so the offer is treated as ended, dated 2026-12-09, the day the page describing it was taken down. The error reference in the API docs still describes the allowance running out, when it comes back and Extra usage; that was taken into account when it was marked ended.
   signup_notes: Sign up with GitHub, Google or Discord, or with an email and password (any one); the Quickstart says to add credit under Dashboard → Billing before calling (minimum top-up $10). On the free allowance, the error reference in the API docs says a Google sign-up needs a card on file before it can use the free allowance (free_tier_card_required), and there is an error that asks for a linked GitHub account (github_link_required). The page that was taken down said that signing in with a GitHub account at least 30 days old needs no credit card, one allowance per GitHub account, and that Google sign-ups need a credit or debit card on file (no prepaid cards), one allowance per card
   free_model_rule: Current pages no longer list which models are free. The page that was taken down (before 2026-12-08) listed DeepSeek V4.1 Flash (including the 1017 update), GLM 5.3 Flash, GLM 5.3, gpt-oss 120B and Qwen3.8 Flash; in the model list API these models all carry a price now.
   tags:
