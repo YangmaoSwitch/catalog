@@ -4,8 +4,8 @@ homepage: https://tokenharbor.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-10'
-summary: 新加坡公司运营的聚合网关，名称以 :free 结尾的模型免费调用，按滚动 7 天发放免费额度，无需信用卡；新用户注册 14 天内首次充值按 100% 匹配赠送（最多 100 美元，需消费解锁）；2026-12-25 前邀请好友首次购买 Pass，双方各得 1 个月免费 Pass；不对中国大陆和香港开放。
+last_verified: '2026-12-11'
+summary: 新加坡公司运营的聚合网关，名称以 :free 结尾的模型免费调用，按滚动 7 天发放免费额度，无需信用卡；模型页 Free 分类另列出 muse-ember-1.1（标价 0 美元，不带 :free 后缀，是否限时官方未写明）；新用户注册 14 天内首次充值按 100% 匹配赠送（最多 100 美元，需消费解锁）；2026-12-25 前邀请好友首次购买 Pass，双方各得 1 个月免费 Pass；不对中国大陆和香港开放。
 api:
   protocol:
   - openai
@@ -16,7 +16,8 @@ api:
   free_models:
   - mimo-v2.6-flash:free
   - deepseek-v4.1-flash:free
-  free_model_rule: 模型 ID 以 :free 结尾，当前名单见官网模型页 Free 分类；需先在控制台开启免费模型，名单随时调整；另有限时活动（campaign）免费线路，有截止日期，单独计额度或与免费档共用额度，在控制台显示
+  - muse-ember-1.1
+  free_model_rule: 模型 ID 以 :free 结尾，当前名单见官网模型页 Free 分类；需先在控制台开启免费模型，名单随时调整；另有限时活动（campaign）免费线路，有截止日期，单独计额度或与免费档共用额度，在控制台显示；2026-12-11 模型页 Free 分类还列出 muse-ember-1.1，其模型页标价每百万 token 输入、输出均为 0 美元，ID 不带 :free 后缀，价格页 Free 档名单未列出它，是否限时、是否计入免费额度、零余额账户能否调用，官方均未写明
 signup:
   url: https://tokenharbor.ai/login?mode=signup
   requires:
@@ -43,7 +44,7 @@ quotas:
   reset: rolling
   scope: account
   models: 全部 :free 模型合计
-  note: 第一次免费请求起算个人滚动 7×24 小时周期；额度按标价折算的用量计，控制台只显示 0–100% 进度，官方未公布具体数额
+  note: 第一次免费请求起算个人滚动 7×24 小时周期；额度按标价折算的用量计，控制台只显示 0–100% 进度，官方未公布具体数额；muse-ember-1.1（不带 :free 后缀）是否计入此额度官方未写明
   evidence: https://tokenharbor.ai/docs/billing/cashback
   quote: The dashboard shows a 0–100% progress bar.
 - unit: requests
@@ -100,16 +101,16 @@ sources:
 - https://tokenharbor.ai/faq
 - https://tokenharbor.ai/terms
 en:
-  summary: Aggregator gateway run by a Singapore company. Models whose IDs end in :free are free, with an allowance on a rolling 7-day period, no credit card needed; new users get their first top-up within 14 days of sign-up matched 100% (up to $100, unlocked by spending); until 2026-12-25, inviting a friend who makes a first Pass purchase gives both of you one free Pass month; not available in mainland China or Hong Kong.
+  summary: Aggregator gateway run by a Singapore company. Models whose IDs end in :free are free, with an allowance on a rolling 7-day period, no credit card needed; the Free tab on the models page also lists muse-ember-1.1 (priced at $0, no :free suffix, not stated whether it is limited-time); new users get their first top-up within 14 days of sign-up matched 100% (up to $100, unlocked by spending); until 2026-12-25, inviting a friend who makes a first Pass purchase gives both of you one free Pass month; not available in mainland China or Hong Kong.
   signup_notes: Free sign-up with no credit card; the wallet starts at $0 with no sign-up credit. Region is judged by the country your connection exits from, and a paid plan does not bypass the restriction; Crimea, Donetsk and Luhansk are also unavailable.
-  free_model_rule: Model ID ends in :free; see the Free tab on the models page. Free models must first be enabled in the dashboard, and the list changes over time; there are also limited-time campaign free routes with an end date, metered separately or against the free-tier allowance, shown on the dashboard
+  free_model_rule: Model ID ends in :free; see the Free tab on the models page. Free models must first be enabled in the dashboard, and the list changes over time; there are also limited-time campaign free routes with an end date, metered separately or against the free-tier allowance, shown on the dashboard; on 2026-12-11 the Free tab also lists muse-ember-1.1, whose model page prices input and output at $0 per 1M tokens; its ID has no :free suffix, the Free plan list on the pricing page does not name it, and the provider does not state whether it is limited-time, whether it counts against the free allowance, or whether an account with a $0 wallet can call it
   tags:
   - Aggregator
   - Free model
   - New-user gift
   quotas:
   - models: All :free models combined
-    note: A personal rolling 7×24-hour period starts with your first free request; the allowance is measured by list-price value and shown only as a 0–100% bar; no amount is published
+    note: A personal rolling 7×24-hour period starts with your first free request; the allowance is measured by list-price value and shown only as a 0–100% bar; no amount is published; whether muse-ember-1.1 (no :free suffix) counts against this allowance is not stated
   - condition: Free accounts (no top-up, no Pass)
     note: Also 1,800 per hour; per IP 100 per minute and 3,000 per hour; image generation 10 per minute and 150 per hour; 4 MB maximum request size
   - condition: First top-up within 14 days of registering, matched 100% up to $100
