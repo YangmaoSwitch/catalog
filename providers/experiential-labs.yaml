@@ -4,7 +4,7 @@ homepage: https://www.experientiallabs.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-10'
+last_verified: '2026-12-11'
 summary: 开源 AI 网关的托管服务，免费计划每天可用 100 万 token 调用 GPT-6 Luna 和 DeepSeek V4.1 Flash（含 1017 快照），UTC 零点重置，需先做信用卡验证；新上线的 Qwen4 35B A3B Uncensored 可用 :free 写法免费调用，未公布截止日期；过去一年订阅过 Helicone 的用户注册后另有 100 美元额度和一个月 Pro；首次购买（充值或首张套餐账单）按 100% 加赠，最多 2,500 积分（25 美元），90 天有效；通过推荐链接注册并支付首张 Pro 账单的新账号另得 1,000 积分；创业公司可申请最高 1 万美元额度。
 api:
   protocol:
