@@ -5,7 +5,7 @@ homepage: https://www.teleai.com.cn
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-10'
+last_verified: '2026-12-11'
 summary: 中国电信天翼AI的星辰MaaS平台，提供自研星辰大模型（Xing4.1-Preview 等）的 OpenAI 兼容接口。2026.11.27–12.15 活动期间每个主账号可领一张 Xing4.1-Preview 10亿 Tokens 资源包券，领券后 10 日内在开通管理用券 0 元购买资源包；其余模型按量付费。
 ends: '2026-12-15'
 api:
