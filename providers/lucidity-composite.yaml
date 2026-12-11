@@ -30,7 +30,7 @@ quotas:
   reset: 00:00 UTC
   scope: account
   models: 全部 :free 免费模型合计
-  note: 每日基础额度的具体数量官方未公布，需在控制台 Earn free RPD 查看（此前页面写过每天 80 次，现已不再写明）。模型列表页注明部分免费模型每次调用按多次计（如 GLM 5.3 Flash 每次计 9 次，DeepSeek V4 Flash 0731 每次计 14 次，DeepSeek V4.1 Flash 每次计 17 次，Amazon Nova Micro 每次计 12 次，Baidu ERNIE-5.5-Flash-Preview 每次计 80 次；NVIDIA Nemotron 3 Ultra 未标注倍数），倍数会调整，实际可用调用次数会更少。关联 Discord 后给图片评分每次加 10 次、每天最多加 40 次，当天 00:00 UTC 失效；Discord 服务器标签和邀请也可增加每日额度（数量官方未公布）。免费模型名单会变动。
+  note: 每日基础额度的具体数量官方未公布，需在控制台 Earn free RPD 查看（此前页面写过每天 80 次，现已不再写明）。模型页注明部分免费模型每次调用按多次计（如 GLM 5.3 Flash 每次计 9 次，DeepSeek V4 Flash 0731 每次计 14 次，DeepSeek V4.1 Flash 每次计 33 次，Amazon Nova Micro 每次计 12 次，Baidu ERNIE-5.5-Flash-Preview 每次计 80 次，Mistral Nemo 模型页写每次计 4 次、官方博客写按 1 次计；NVIDIA Nemotron 3 Ultra 未标注倍数），倍数会调整，实际可用调用次数会更少。关联 Discord 后给图片评分每次加 10 次、每天最多加 40 次，当天 00:00 UTC 失效；Discord 服务器标签和邀请也可增加每日额度（数量官方未公布）。免费模型名单会变动。
   evidence: https://composite.lucidity.sh/docs/features.html
   quote: Selected free models share a daily allowance that resets at midnight UTC.
 - unit: requests
@@ -83,7 +83,7 @@ en:
   - Daily allowance
   quotas:
   - models: All :free models combined
-    note: The base daily amount is not published; check Earn free RPD in the dashboard (the pages used to say 80 requests a day and no longer state it). The model list says some free models count each call as several requests (e.g. GLM 5.3 Flash counts as 9, DeepSeek V4 Flash 0731 as 14, DeepSeek V4.1 Flash as 17, Amazon Nova Micro as 12, Baidu ERNIE-5.5-Flash-Preview as 80; NVIDIA Nemotron 3 Ultra is listed without a multiplier); the multipliers get adjusted, so fewer actual calls are possible. With a linked Discord account, each image rating adds 10 requests, up to 40 a day, expiring at 00:00 UTC; the Discord server tag and invites also add to the daily allowance (amount not published). The free model list changes.
+    note: The base daily amount is not published; check Earn free RPD in the dashboard (the pages used to say 80 requests a day and no longer state it). The model pages say some free models count each call as several requests (e.g. GLM 5.3 Flash counts as 9, DeepSeek V4 Flash 0731 as 14, DeepSeek V4.1 Flash as 33, Amazon Nova Micro as 12, Baidu ERNIE-5.5-Flash-Preview as 80; Mistral Nemo is listed as 4 on its model page while the official blog says 1; NVIDIA Nemotron 3 Ultra is listed without a multiplier); the multipliers get adjusted, so fewer actual calls are possible. With a linked Discord account, each image rating adds 10 requests, up to 40 a day, expiring at 00:00 UTC; the Discord server tag and invites also add to the daily allowance (amount not published). The free model list changes.
   - models: Synth (lucidityai/synth-2.5-flash)
     note: Synth has no daily cap; free and BYOK requests share the 5-per-minute limit.
   - models: All :free models combined
