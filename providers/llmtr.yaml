@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-11'
-summary: 土耳其的模型聚合网关，目录中标为免费的模型（如 Nemotron 3 Ultra、Qwen3.8 27B Free、Inkling 2 Mini Free、OpenRouter Auto Router，以及限时免费的 Kimi K3.1 Pro Free 和 DeepSeek V4.1 Flash Free 到 2026-12-14、Bienenelfe 1.1 到 2026-12-15 03:00、Muse Ember 1.1 Free 到 2026-12-16 10:00、Sage-S2.1-Flash 到 2026-12-31）调用不扣余额，按每日配额限量，邮箱验证码注册即可使用。
+summary: 土耳其的模型聚合网关，目录中标为免费的模型（如 Nemotron 3 Ultra、Qwen3.8 27B Free、Inkling 2 Mini Free、OpenRouter Auto Router，以及限时免费的 Bilge-9B-Base 到 2026-12-12 12:00、Kimi K3.1 Pro Free 和 DeepSeek V4.1 Flash Free 到 2026-12-14、Bienenelfe 1.1 到 2026-12-15 03:00、Muse Ember 1.1 Free 到 2026-12-16 10:00、Sage-S2.1-Flash 到 2026-12-31）调用不扣余额，按每日配额限量，邮箱验证码注册即可使用。
 api:
   protocol:
   - openai
@@ -25,9 +25,10 @@ api:
   - sandbase/deepseek-v4.1-flash-sandbase-free
   - aleph-alpha/bienenelfe-1.1
   - meta/muse-ember-1.1-free
+  - llmtr/bilge-9b-base
   - openrouter/auto
   - openrouter/auto-code
-  free_model_rule: 目录中标为免费、价格为 0 的模型；EVREN 系列价格为 0 是因为要自带 EVREN Key，不算免费；部分免费模型有截止日期（如 moonshot/kimi-k3.1-pro-free 和 sandbase/deepseek-v4.1-flash-sandbase-free 到 2026-12-14 23:59、aleph-alpha/bienenelfe-1.1 到 2026-12-15 03:00、meta/muse-ember-1.1-free 到 2026-12-16 10:00、liquid/lfm3-1.7b-free 到 2026-12-30、internlm/sage-s2.1-flash-free 到 2026-12-31 24:00、parallel/parallel-free 到 2027-01-04，土耳其时间），saanora/mark-1x-27b-free 已于 2026-12-07 结束；parallel/search-free 也免费到 2027-01-04，但只能通过 Search API 调用，不是对话模型，未列入名单；openrouter/auto 和 openrouter/auto-code 是路由，请求不扣余额；名单随时调整
+  free_model_rule: 目录中标为免费、价格为 0 的模型；EVREN 系列价格为 0 是因为要自带 EVREN Key，不算免费；部分免费模型有截止日期（如 llmtr/bilge-9b-base 到 2026-12-12 12:00、moonshot/kimi-k3.1-pro-free 和 sandbase/deepseek-v4.1-flash-sandbase-free 到 2026-12-14 23:59、aleph-alpha/bienenelfe-1.1 到 2026-12-15 03:00、meta/muse-ember-1.1-free 到 2026-12-16 10:00、liquid/lfm3-1.7b-free 到 2026-12-30、internlm/sage-s2.1-flash-free 到 2026-12-31 24:00、parallel/parallel-free 到 2027-01-04，土耳其时间），saanora/mark-1x-27b-free 已于 2026-12-07 结束；llmtr/bilge-9b-base 是只续写文本的基础模型，从未充值的账号只有一段试用用量，用完需充值一次才能继续；parallel/search-free 也免费到 2027-01-04，但只能通过 Search API 调用，不是对话模型，未列入名单；openrouter/auto 和 openrouter/auto-code 是路由，请求不扣余额；名单随时调整
 signup:
   url: https://llmtr.com
   requires:
@@ -101,6 +102,14 @@ quotas:
   note: 限时免费到 2026-12-14 23:59（土耳其时间），若免费提前结束会提前下线；目录写明 2026-12-15 起请求返回 410 model_retired；官方未公布具体限额和重置周期，这里的周期只是占位；繁忙时可能返回 503，需稍后重试
   evidence: https://llmtr.com/models/sandbase/deepseek-v4.1-flash-sandbase-free
   quote: DeepSeek V4.1 Flash'ın 14 Aralık 2026 23:59'a (TSİ) kadar ücretsiz sürümüdür
+- unit: tokens
+  amount: null
+  period: day
+  scope: account
+  models: llmtr/bilge-9b-base（Bilge-9B-Base，TÜBİTAK BİLGEM 的基础模型）
+  note: 限时免费到 2026-12-12 12:00（土耳其时间），之后请求返回 410 model_retired；是基础模型，只续写给出的文本，不对话，不支持工具调用和 JSON 输出；从未充值的账号只有一段试用用量，用完后请求返回 402，需充值一次才能继续，模型本身仍不扣余额；官方未公布试用用量、具体限额和重置周期，这里的周期只是占位
+  evidence: https://llmtr.com/docs/gateway/llmtr-bilge-9b-base/
+  quote: 12 Aralık 2026 saat 12.00'ye (TSİ) kadar ücretsizdir; ardından emekli edilir.
 overage: blocked
 expires: null
 onboarding:
@@ -127,9 +136,9 @@ sources:
 - https://llmtr.com/docs/faq/
 - https://llmtr.com/terms
 en:
-  summary: Turkish model aggregator gateway. Models marked free in the catalog, such as Nemotron 3 Ultra, Qwen3.8 27B Free, Inkling 2 Mini Free and the OpenRouter Auto Router, plus limited-time free Kimi K3.1 Pro Free and DeepSeek V4.1 Flash Free (until 2026-12-14), Bienenelfe 1.1 (until 2026-12-15 03:00), Muse Ember 1.1 Free (until 2026-12-16 10:00) and Sage-S2.1-Flash (until 2026-12-31), cost nothing within a daily quota; sign up with an email one-time code.
+  summary: Turkish model aggregator gateway. Models marked free in the catalog, such as Nemotron 3 Ultra, Qwen3.8 27B Free, Inkling 2 Mini Free and the OpenRouter Auto Router, plus limited-time free Bilge-9B-Base (until 2026-12-12 12:00), Kimi K3.1 Pro Free and DeepSeek V4.1 Flash Free (until 2026-12-14), Bienenelfe 1.1 (until 2026-12-15 03:00), Muse Ember 1.1 Free (until 2026-12-16 10:00) and Sage-S2.1-Flash (until 2026-12-31), cost nothing within a daily quota; sign up with an email one-time code.
   signup_notes: Sign up with email and a one-time code; free models need no top-up. Paid models need a top-up from $5 or $10, with an 8% platform fee added at top-up.
-  free_model_rule: Models marked free with a price of 0 in the catalog. EVREN models show 0 because they need your own EVREN key and are not free. Some free models have end dates (moonshot/kimi-k3.1-pro-free and sandbase/deepseek-v4.1-flash-sandbase-free until 2026-12-14 23:59, aleph-alpha/bienenelfe-1.1 until 2026-12-15 03:00, meta/muse-ember-1.1-free until 2026-12-16 10:00, liquid/lfm3-1.7b-free until 2026-12-30, internlm/sage-s2.1-flash-free until 2026-12-31 24:00, parallel/parallel-free until 2027-01-04, Turkey time); saanora/mark-1x-27b-free ended on 2026-12-07. parallel/search-free is also free until 2027-01-04 but works only through the Search API, is not a chat model and is not in the list. openrouter/auto and openrouter/auto-code are routers whose requests do not reduce the balance. The list changes over time
+  free_model_rule: Models marked free with a price of 0 in the catalog. EVREN models show 0 because they need your own EVREN key and are not free. Some free models have end dates (llmtr/bilge-9b-base until 2026-12-12 12:00, moonshot/kimi-k3.1-pro-free and sandbase/deepseek-v4.1-flash-sandbase-free until 2026-12-14 23:59, aleph-alpha/bienenelfe-1.1 until 2026-12-15 03:00, meta/muse-ember-1.1-free until 2026-12-16 10:00, liquid/lfm3-1.7b-free until 2026-12-30, internlm/sage-s2.1-flash-free until 2026-12-31 24:00, parallel/parallel-free until 2027-01-04, Turkey time); saanora/mark-1x-27b-free ended on 2026-12-07. llmtr/bilge-9b-base is a base model that only continues text, and accounts that have never topped up get only a trial allowance, after which one top-up is needed to continue. parallel/search-free is also free until 2027-01-04 but works only through the Search API, is not a chat model and is not in the list. openrouter/auto and openrouter/auto-code are routers whose requests do not reduce the balance. The list changes over time
   tags:
   - Free model
   - Limited-time free
@@ -151,6 +160,8 @@ en:
     note: Free for a limited time until 2026-12-16 10:00 Turkey time, or earlier if the free offer ends sooner; afterwards requests return 410 model_retired. Exact limits and the reset period are not published; the period here is a placeholder. Requests may be rejected at busy times and need a retry
   - models: sandbase/deepseek-v4.1-flash-sandbase-free (DeepSeek V4.1 Flash free version, served by SandBase)
     note: Free for a limited time until 2026-12-14 23:59 Turkey time, or earlier if the free offer ends sooner; the catalog says requests return 410 model_retired from 2026-12-15. Exact limits and the reset period are not published; the period here is a placeholder. Requests may get 503 at busy times and need a retry
+  - models: llmtr/bilge-9b-base (Bilge-9B-Base, a base model from TÜBİTAK BİLGEM)
+    note: Free for a limited time until 2026-12-12 12:00 Turkey time; afterwards requests return 410 model_retired. It is a base model that only continues the given text; it does not chat and has no tool calling or JSON output. Accounts that have never topped up get only a trial allowance; once it is used up requests return 402 and one top-up is needed to continue, while the model itself still does not reduce the balance. The trial allowance, exact limits and the reset period are not published; the period here is a placeholder
   terms:
   - Using fake identities, automation or deceptive techniques to exceed service limits is prohibited (section 6)
   - Reselling the platform or using it to build a competing service is prohibited (section 6)
