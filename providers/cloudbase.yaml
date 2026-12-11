@@ -4,9 +4,9 @@ name_zh: 腾讯云开发 CloudBase
 homepage: https://cloudbase.net
 region: cn
 api_usable: true
-status: unconfirmed
+status: verified
 last_verified: '2026-12-11'
-summary: 腾讯云的后端开发平台，每个账号可建 1 个免费体验版环境，每月 3,000 资源点（1000 点约 1 元），与数据库、存储等其他资源共用。官方套餐表（页面最近更新于 2026-12-07）把免费体验版的“CloudBase 内置模型调用”一栏标为“-”，个人版为“部分支持”，并注明体验版可开通的模型范围可能随活动调整、以控制台为准；免费体验版现在能否调用内置大模型（混元等）未能确认。
+summary: 腾讯云的后端开发平台。小程序成长计划二期（报名至 2026-12-31，须有微信小程序账号）报名时没有微信云开发环境的，可免费获得一个 6 个月有效的个人版环境，每月 40,000 资源点（1000 点约 1 元），可抵扣内置大模型的 Token 用量，与数据库、存储等其他资源共用。免费体验版（每月 3,000 资源点）按官方套餐表已不含内置模型调用，这条额度记为 2026-12-07 下线。
 api:
   protocol:
   - openai
@@ -18,23 +18,41 @@ api:
   - hy4-flash
   - hy4
   - deepseek-v4.1-flash
+  - deepseek-v4.1-flash-1017
+  - glm-5.2
+  - kimi-k3
+  - minimax-m3
 signup:
   url: https://tcb.cloud.tencent.com/dev
   requires:
   - cloud_account
-  notes: 需要腾讯云账号并创建云开发环境；Base URL 中的 your-env-id 要换成自己的环境 ID，API Key 在控制台“环境配置 → API Key”创建，模型需在“AI → 生文模型”中开启。官方套餐表把免费体验版的“CloudBase 内置模型调用”标为“-”，备注写体验版、个人版可开通的模型范围可能随活动调整，以控制台展示为准，已开启的模型不受影响；免费体验版当前能开通哪些模型，需登录控制台查看。
+  notes: 成长计划在微信公众平台报名（行业能力 → 小程序成长计划），一个小程序账号只能参与一次；小程序没有绑定腾讯云账号的，报名时会用小程序账号新建一个腾讯云账号。云开发控制台用微信公众平台账号登录并选择报名的小程序；Base URL 中的 your-env-id 要换成自己的环境 ID，API Key 在控制台“环境配置 → API Key”创建，模型需在“AI → 生文模型”中开启。按官方套餐表，个人版对内置模型为“部分支持”，可开通的模型范围可能随活动调整，以控制台展示为准；免费体验版不含内置模型调用。
 quotas:
 - unit: points
   amount: 3000
   period: month
   scope: project
-  models: 内置模型（混元等）；官方套餐表对免费体验版标为“-”，可开通范围可能随活动调整，以控制台为准
+  models: 按官方套餐表，免费体验版已不含内置模型调用；此前可开通部分内置模型（混元等）
   condition: 每个账号 1 个免费体验版环境，需用兑换码创建；每次手动续期 6 个月
-  note: 资源点为整个环境共用，数据库、存储、云函数等也会消耗；1000 点约等于 1 元；各模型每 Token 消耗的资源点未在文档公布，以控制台为准；免费环境不支持资源包和按量付费；小程序发布后环境在上线第 15 天到期。
+  note: 官方计费页（最近更新 2026-12-07）的套餐对比表里，“CloudBase 内置模型调用”一行依次是免费体验版“-”、个人版“部分支持”、标准版及以上“✓”；2026-12-06 复查时免费体验版一栏还是“部分支持（混元等）”。官方备注写体验版、个人版可开通的模型范围可能随活动调整，以控制台展示为准，已开启的模型不受影响。每月 3,000 资源点仍然提供，官方写“供功能体验”；1000 点约等于 1 元；免费环境不支持资源包和按量付费；小程序发布后环境在上线第 15 天到期。
   evidence: https://cloud.tencent.com/document/product/876/127357
   quote: 额度：免费环境每月提供 3,000 点资源点，供功能体验。
-overage: blocked
+  ended: '2026-12-07'
+  ended_quote: CloudBase 内置模型调用 - 部分支持 ✓ ✓ ✓
+  ended_evidence: https://cloud.tencent.com/document/product/876/127357
+- unit: points
+  amount: 40000
+  period: month
+  scope: project
+  models: 个人版可开通的内置模型；官方写二期的个人版环境支持 deepseek-v4-flash、glm-5.2、kimi-k3、minimax-m3 等模型，可开通范围以控制台为准
+  condition: 报名小程序成长计划二期（2026-07-01 至 2026-12-31），须有微信小程序账号，一个小程序账号只能参与一次；报名时没有微信云开发环境（已有开发阶段免费体验环境的，报名后自动升级为个人版）
+  expires_days: 180
+  note: 个人版每月 40,000 资源点出自官方计费页，成长计划页面的配额详情指向该页；资源点为整个环境共用，数据库、存储、云函数等也会消耗；1000 点约等于 1 元；各模型每 Token 消耗的资源点未在文档公布，以控制台为准；超出套餐资源点后，要手动开启超限按量或购买资源包才能继续使用。按官方治理公告，直接 HTTP 调用、Web 端 SDK、第三方 API 和 AI 工具里的调用从套餐资源点扣除；成长计划另送的 10 亿 Token 和 10 万张生图资源包只能由小程序基础库、小程序调用的云函数或云托管、云开发控制台使用。报名时选择非开发阶段免费体验环境的不送个人版环境，改领一张 120 元的云开发代金券（通过教育平台报名不发代金券）。个人版环境 6 个月有效，到期后怎么处理官方页面没有写。
+  evidence: https://docs.cloudbase.net/ai/ai-inspire-plan.md
+  quote: 报名时没有微信云开发环境，可以免费获得一个 6 个月有效的个人版环境并获得“AI 资源包”。
+overage: manual
 expires: null
+ends: '2026-12-31'
 onboarding:
   level: L3
   key_page: https://tcb.cloud.tencent.com/dev#/env/apikey
@@ -47,6 +65,10 @@ terms:
   url: https://cloud.tencent.com/document/product/876/127357
 - point: 小程序成长计划赠送的 Token 只能由小程序来源调用，Web、脚本或第三方系统直接调用不抵扣
   url: https://docs.cloudbase.net/ai/ai-inspire-plan-guide.md
+- point: 一个小程序账号只能参与一次小程序成长计划；领取资源后不能更换腾讯云账号或云开发环境
+  url: https://docs.cloudbase.net/ai/ai-inspire-plan.md
+- point: 通过多个环境、多个小程序批量获取免费额度，或把额度对外提供服务的账号，平台会暂停其 AI 资源包权限，并核查同一管理员主体名下的其他小程序
+  url: https://docs.cloudbase.net/ai/ai-inspire-plan-usage-governance.md
 tags:
 - 每月赠送
 - 试用
@@ -57,18 +79,26 @@ sources:
 - https://docs.cloudbase.net/ai/model/openai-sdk-access.md
 - https://docs.cloudbase.net/ai/model/overview.md
 - https://docs.cloudbase.net/ai/ai-inspire-plan-guide.md
+- https://docs.cloudbase.net/ai/ai-inspire-plan.md
+- https://docs.cloudbase.net/ai/ai-inspire-plan-usage-governance.md
 en:
-  summary: Tencent Cloud's backend platform. Each account can create one free trial environment with 3,000 resource points per month (1,000 points ≈ ¥1), shared with database, storage and other resources. The official plan table (page last updated 2026-12-07) shows “-” for built-in model calls on the free trial edition and “partly supported” on the personal edition, and only notes that the models the trial edition can enable may change with promotions and are shown in the console; whether the free trial edition can call built-in models (Hunyuan etc.) today could not be confirmed.
-  signup_notes: Needs a Tencent Cloud account and a CloudBase environment; replace your-env-id in the Base URL with your own environment ID. Create the API key under Environment settings → API Key and enable models under AI → Text models. The official plan table shows “-” for built-in model calls on the free trial edition; its remark says the models the trial and personal editions can enable may change with promotions, are shown in the console, and that models already enabled are not affected. Which models the free trial edition can enable today has to be checked in the console.
+  summary: Tencent Cloud's backend platform. Under the Mini Program Growth Plan phase 2 (sign-up until 2026-12-31, a WeChat mini program account is required), an applicant with no WeChat CloudBase environment gets a personal-edition environment free for 6 months, with 40,000 resource points per month (1,000 points ≈ ¥1) that can pay for tokens of built-in models and are shared with database, storage and other resources. The free trial edition (3,000 points per month) no longer includes built-in model calls according to the official plan table; that quota is recorded as ended on 2026-12-07.
+  signup_notes: Sign up for the Growth Plan on the WeChat Official Accounts Platform (行业能力 → 小程序成长计划); one mini program account can join once, and a mini program that is not bound to a Tencent Cloud account gets a new Tencent Cloud account created at sign-up. Sign in to the CloudBase console with the WeChat platform account and choose that mini program; replace your-env-id in the Base URL with your own environment ID, create the API key under Environment settings → API Key and enable models under AI → Text models. According to the official plan table the personal edition supports built-in models “partly”, the models it can enable may change with promotions and are shown in the console; the free trial edition does not include built-in model calls.
   tags:
   - Monthly credits
   - Trial
   quotas:
-  - models: Built-in models (Hunyuan etc.); the official plan table shows “-” for the free trial edition, the range may change with promotions, see console
+  - models: According to the official plan table the free trial edition no longer includes built-in model calls; it could enable some built-in models (Hunyuan etc.) before
     condition: One free trial environment per account, created with a one-time code; renewed manually 6 months at a time
-    note: Points are shared by the whole environment, including database, storage and functions; 1,000 points ≈ ¥1; points per token are not published in the docs (see console); the free environment cannot buy packs or use pay-as-you-go; after a mini program is published the environment expires on day 15 after launch.
+    note: In the plan comparison table of the official billing page (last updated 2026-12-07), the row for CloudBase built-in model calls reads “-” for the free trial edition, “partly supported” for the personal edition and “✓” from the standard edition up; at the 2026-12-06 re-check the free trial edition cell still said “partly supported (Hunyuan etc.)”. The official remark says the models the trial and personal editions can enable may change with promotions, are shown in the console, and that models already enabled are not affected. The 3,000 points a month are still provided, “for trying the features” in the official wording; 1,000 points ≈ ¥1; the free environment cannot buy packs or use pay-as-you-go; after a mini program is published the environment expires on day 15 after launch.
+  - models: Built-in models the personal edition can enable; the official page says the phase 2 personal-edition environment supports deepseek-v4-flash, glm-5.2, kimi-k3, minimax-m3 and others, with the range shown in the console
+    condition: Sign up for the Mini Program Growth Plan phase 2 (2026-07-01 to 2026-12-31); needs a WeChat mini program account, one sign-up per mini program account; no WeChat CloudBase environment at sign-up (an existing development-stage free trial environment is upgraded to the personal edition after sign-up)
+    note: The 40,000 points a month of the personal edition come from the official billing page, which the Growth Plan page points to for quota details; points are shared by the whole environment, including database, storage and functions; 1,000 points ≈ ¥1; points per token are not published in the docs (see console); past the plan's points, use only continues after pay-as-you-go overage is turned on by hand or a resource pack is bought. According to the official governance notice, direct HTTP calls, the Web SDK, third-party APIs and calls from AI tools are deducted from the plan's points; the Growth Plan's separate packs of 1 billion tokens and 100,000 images can only be used from the mini program base library, cloud functions or cloud hosting called by a mini program, and the CloudBase console. An applicant who chooses a free trial environment that is not in the development stage gets no personal-edition environment and receives a ¥120 CloudBase voucher instead (no voucher when signing
+      up through the education platform). The personal-edition environment is valid for 6 months; the official pages do not say what happens afterwards.
   terms:
   - One free trial environment per account; a new one only after the old one is converted to paid or destroyed
   - The platform may restrict environments with abnormal resource use or violations
   - Token use caused by leaked API keys or unauthenticated calls is still deducted from points
   - Mini Program Growth Plan tokens only apply to calls from mini programs, not from web pages, scripts or third-party systems
+  - One mini program account can join the Mini Program Growth Plan only once; after the resources are claimed, the Tencent Cloud account and the CloudBase environment cannot be changed
+  - Accounts that collect free quota in bulk through many environments or mini programs, or that offer the quota to others as a service, have their AI pack suspended, and the other mini programs of the same administrator are reviewed as well
