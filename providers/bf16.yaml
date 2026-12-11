@@ -4,7 +4,7 @@ homepage: https://bf16.ai/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-10'
+last_verified: '2026-12-11'
 summary: 提供去除拒答的开源权重模型（DeepSeek、GLM、Kimi、Qwen）的 API 平台，新账号验证邮箱后获赠 0.20 美元额度，30 天内有效，无需绑卡；开源项目维护者可另行申请 50 美元 API 额度。
 api:
   protocol:
