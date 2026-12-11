@@ -4,8 +4,8 @@ homepage: https://pollinations.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-09'
-summary: 开源社区运营的多模态生成平台，完成官方任务可获得 Quest 余额，用于调用文本、图像等常规模型；另有少数模型（如社区模型 Converse 1.3、Converse 1.4，内容审核模型 Qwen3Guard 8B）标为免费，社区路由模型 FreeLLMAPI 标注免费至 12 月 18 日。
+last_verified: '2026-12-11'
+summary: 开源社区运营的多模态生成平台，完成官方任务可获得 Quest 余额，用于调用文本、图像等常规模型；另有少数模型标为免费（内容审核模型 Qwen3Guard 8B，以及 Converse 1.3、Converse 1.4、Nemotron 3.5 Lightning、Qwen3.5 0.8B 等社区模型），社区路由模型 FreeLLMAPI 标注免费至 12 月 18 日。
 api:
   protocol:
   - openai
@@ -19,6 +19,10 @@ api:
   - community/scriptsnsenses-sys/converse-1.3:free
   - community/scriptsnsenses-sys/converse-1.4:free
   - community/Davizigjojo/FreeLLMAPI
+  - community/CloudCompile/fusion-exp-free
+  - community/Brybod123/bryllm-qwen35-08b
+  - community/YoannDev90/vercel-nemotron-3.5-lightning:free
+  - community/morriszdweck/kestrel-alpha
 signup:
   url: https://enter.pollinations.ai
   requires:
@@ -31,7 +35,7 @@ quotas:
   period: one-time
   scope: account
   condition: 完成"创建第一个 API Key"任务
-  note: 共 26 个任务，合计可得 177.5 美元 Quest 余额（2026-12-09 复查时；12-02 为 27 个、197.5 美元）；任务处于测试阶段，可用性和金额可能调整；模型目录里还有其他社区模型标为 Free，但多数在 2026-12-09 复查时状态为 Down 或 Degraded，未逐一列出
+  note: 共 26 个任务，合计可得 177.5 美元 Quest 余额（2026-12-11 复查时，与 12-09 相同；12-02 为 27 个、197.5 美元）；任务处于测试阶段，可用性和金额可能调整；模型目录里还有其他社区模型标为 Free，但其余的在 2026-12-11 复查时状态多为 Down 或 Degraded，未逐一列出
   evidence: https://enter.pollinations.ai/quests
   quote: Create your first API key
 - unit: usd
@@ -58,7 +62,7 @@ quotas:
   period: minute
   scope: account
   models: community/scriptsnsenses-sys/converse-1.3:free
-  note: 社区模型 Converse 1.3 (FREE)，发布方为 dgAI；模型目录标为 Free（免费使用），每个用户限每分钟 50 次请求，上下文 32,768 tokens；标注为 Alpha 模型，属实验性质，可能不稳定；官方提示社区模型的请求由独立提供方及其配置的备用渠道按各自的政策处理，应避免提交敏感数据（发布方在模型简介中写有“Zero Data Retention Policy”）；官方未公布截止日期；2026-12-09 复查时状态为 Healthy
+  note: 社区模型 Converse 1.3 (FREE)，发布方为 dgAI；模型目录标为 Free（免费使用），每个用户限每分钟 50 次请求，上下文 32,768 tokens；标注为 Alpha 模型，属实验性质，可能不稳定；官方提示社区模型的请求由独立提供方及其配置的备用渠道按各自的政策处理，应避免提交敏感数据（发布方在模型简介中写有“Zero Data Retention Policy”）；官方未公布截止日期；2026-12-11 复查时状态为 Degraded（最近 50 次请求成功率 94%），12-09 为 Healthy
   evidence: https://enter.pollinations.ai/models?q=source:community+converse-1.3
   quote: 50 requests per minute
 - unit: requests
@@ -66,7 +70,7 @@ quotas:
   period: minute
   scope: account
   models: community/scriptsnsenses-sys/converse-1.4:free
-  note: 社区模型 Converse 1.4 (FREE)，发布方为 dgAI，是 Converse 1.3 的后续版本；模型目录标为 Free（免费使用），每个用户限每分钟 60 次请求，仅文本输入，页面未写上下文长度；标注为 Alpha 模型，属实验性质，可能不稳定；官方提示社区模型的请求由独立提供方及其配置的备用渠道按各自的政策处理，应避免提交敏感数据（发布方在模型简介中称采用零数据保留、不用数据训练）；官方未公布截止日期；2026-12-09 复查时状态为 Healthy
+  note: 社区模型 Converse 1.4 (FREE)，发布方为 dgAI，是 Converse 1.3 的后续版本；模型目录标为 Free（免费使用），每个用户限每分钟 60 次请求，仅文本输入，页面未写上下文长度；标注为 Alpha 模型，属实验性质，可能不稳定；官方提示社区模型的请求由独立提供方及其配置的备用渠道按各自的政策处理，应避免提交敏感数据（发布方在模型简介中称采用零数据保留、不用数据训练）；官方未公布截止日期；2026-12-11 复查时状态为 Healthy
   evidence: https://enter.pollinations.ai/models?q=source:community+converse-1.4
   quote: 60 requests per minute
 - unit: requests
@@ -74,9 +78,41 @@ quotas:
   period: minute
   scope: account
   models: community/Davizigjojo/FreeLLMAPI
-  note: 社区路由模型 FREELLMAPI，发布方为 BlazerChat，简介为智能模型路由；模型名称标注“Free until December 18th”（免费至 12 月 18 日，页面未写年份，按 2026 年理解），模型目录标为 Free（免费使用），每个用户限每分钟 3 次请求，支持文本和图像输入；标注为 Alpha 模型，属实验性质，可能不稳定；官方提示社区模型的请求由独立提供方及其配置的备用渠道按各自的政策处理，应避免提交敏感数据；同一发布方的 FreeLLMAPI - Fusion 不免费，按 Quest 余额计费；2026-12-09 复查时状态为 Healthy
+  note: 社区路由模型 FREELLMAPI，发布方为 BlazerChat，简介为智能模型路由；模型名称标注“Free until December 18th”（免费至 12 月 18 日，页面未写年份，按 2026 年理解），模型目录标为 Free（免费使用），每个用户限每分钟 3 次请求，支持文本和图像输入；标注为 Alpha 模型，属实验性质，可能不稳定；官方提示社区模型的请求由独立提供方及其配置的备用渠道按各自的政策处理，应避免提交敏感数据；同一发布方的 FreeLLMAPI - Fusion 不免费，按 Quest 余额计费；2026-12-11 复查时状态为 Healthy
   evidence: https://enter.pollinations.ai/models?q=source:community+FreeLLMAPI
   quote: Free until December 18th
+- unit: requests
+  amount: 10
+  period: minute
+  scope: account
+  models: community/CloudCompile/fusion-exp-free
+  note: 社区模型，目录名称为“Fusion--Expirimental, and UNSTABLE(mostly)”，发布方为 CJ Hauser，发布方自己在名称中写明属实验性质、多数时候不稳定；模型目录标为 Free（免费使用），每个用户限每分钟 10 次请求，仅文本输入，页面未写上下文长度；标注为 New 和 Alpha 模型；官方提示社区模型的请求由独立提供方及其配置的备用渠道按各自的政策处理，应避免提交敏感数据；同一发布方的 Fusion (Expirimental)（community/CloudCompile/fusion-exp）不免费，按 Quest 余额计费；官方未公布截止日期；2026-12-11 复查时状态为 Healthy
+  evidence: https://enter.pollinations.ai/models?q=source:community+fusion-exp
+  quote: 10 requests per minute
+- unit: requests
+  amount: 10
+  period: minute
+  scope: account
+  models: community/Brybod123/bryllm-qwen35-08b
+  note: 社区模型 Qwen3.5 0.8B，发布方为 Bryllm，简介称这是由 Bryllm 本地部署的很小、很快的模型，准确度不如更大的模型；模型目录标为 Free（免费使用），每个用户限每分钟 10 次请求，上下文 65,536 tokens，仅文本输入；标注为 Alpha 模型，属实验性质，可能不稳定；官方提示社区模型的请求由独立提供方及其配置的备用渠道按各自的政策处理，应避免提交敏感数据；同一发布方的其他模型按 Quest 余额计费，且复查时多为 Down；官方未公布截止日期；2026-12-11 复查时状态为 Healthy
+  evidence: https://enter.pollinations.ai/models?q=source:community+bryllm-qwen35-08b
+  quote: 10 requests per minute
+- unit: requests
+  amount: null
+  period: minute
+  scope: account
+  models: community/YoannDev90/vercel-nemotron-3.5-lightning:free
+  note: 社区模型 Nemotron 3.5 Lightning，发布方为 Awesome Free AI API；模型目录标为 Free（免费使用），上下文 1,000,000 tokens，支持工具调用和推理；页面未写每个用户的请求上限，官方未公布具体数字；标注为 Alpha 模型，属实验性质，可能不稳定；官方提示社区模型的请求由独立提供方及其配置的备用渠道按各自的政策处理，应避免提交敏感数据；其他发布方（Catniti、SaaufAI）的同名模型不免费，按 Quest 余额计费；官方未公布截止日期；2026-12-11 复查时状态为 Healthy
+  evidence: https://enter.pollinations.ai/models?q=source:community+vercel-nemotron
+  quote: community/YoannDev90/vercel-nemotron-3.5-lightning:free
+- unit: requests
+  amount: 5
+  period: minute
+  scope: account
+  models: community/morriszdweck/kestrel-alpha
+  note: 社区模型 Kestrel Alpha，发布方为 MincAPI，简介为面向移动端智能体流程和简单智能体任务的小模型；模型目录标为 Free（免费使用），每个用户限每分钟 5 次请求，仅文本输入，支持工具调用和推理，页面未写上下文长度；标注为 New 和 Alpha 模型，属实验性质，可能不稳定；官方提示社区模型的请求由独立提供方及其配置的备用渠道按各自的政策处理，应避免提交敏感数据；官方未公布截止日期；2026-12-11 复查时状态为 Degraded（最近 50 次请求成功率 94%）
+  evidence: https://enter.pollinations.ai/models?q=source:community+kestrel-alpha
+  quote: 5 requests per minute
 overage: blocked
 expires: null
 onboarding:
@@ -107,7 +143,7 @@ sources:
 - https://github.com/pollinations/pollinations/blob/main/APIDOCS.md
 - https://github.com/pollinations/pollinations/blob/main/BRING_YOUR_OWN_POLLEN.md
 en:
-  summary: Community-run open-source generation platform. Completing official quests earns Quest balance that pays for regular text, image and other models; a few models (such as the community models Converse 1.3 and Converse 1.4 and the moderation model Qwen3Guard 8B) are marked free, and the community routing model FreeLLMAPI is labelled free until December 18th.
+  summary: Community-run open-source generation platform. Completing official quests earns Quest balance that pays for regular text, image and other models; a few models are marked free (the moderation model Qwen3Guard 8B and community models such as Converse 1.3, Converse 1.4, Nemotron 3.5 Lightning and Qwen3.5 0.8B), and the community routing model FreeLLMAPI is labelled free until December 18th.
   signup_notes: Signing in with GitHub or Google creates the account. Quest balance only pays for regular models; models marked paid_only (such as all video and 3D models) need a paid balance.
   tags:
   - New user credits
@@ -116,17 +152,25 @@ en:
   - Aggregator
   quotas:
   - condition: Complete the "Create your first API key" quest
-    note: 26 quests worth $177.5 of Quest balance in total at the 2026-12-09 re-check (27 quests, $197.5 on 2026-12-02); quests are in alpha and availability and amounts may change; the model catalog marks other community models Free as well, but most were Down or Degraded at the 2026-12-09 re-check and are not listed one by one
+    note: 26 quests worth $177.5 of Quest balance in total at the 2026-12-11 re-check, unchanged from 2026-12-09 (27 quests, $197.5 on 2026-12-02); quests are in alpha and availability and amounts may change; the model catalog marks other community models Free as well, but the remaining ones were mostly Down or Degraded at the 2026-12-11 re-check and are not listed one by one
   - condition: Complete the "Use a text model" quest (first successful request)
     note: The quest requires one billed, successful request to any text model; cached and free requests do not count
   - models: stealth/glyph-cluster
     note: Marked Free in the model catalog (no balance charged), limited to 8 RPM; alpha stealth model without zero data retention, prompts and replies may be retained and used for training; no end date announced; at the 2026-12-02 re-check it was marked Degraded (about 88.6% success over 24 hours), and the default model catalog hides models marked Down
   - models: community/scriptsnsenses-sys/converse-1.3:free
-    note: Community model Converse 1.3 (FREE), published by dgAI; marked Free in the model catalog (free to use), limited to 50 requests per minute per user, 32,768-token context window; labelled an Alpha model, experimental and may be unstable; Pollinations notes that community model requests are processed by independent providers and configured fallbacks under their own policies and says to avoid sensitive data (the publisher's model description states a Zero Data Retention Policy); no end date announced; marked Healthy at the 2026-12-09 re-check
+    note: Community model Converse 1.3 (FREE), published by dgAI; marked Free in the model catalog (free to use), limited to 50 requests per minute per user, 32,768-token context window; labelled an Alpha model, experimental and may be unstable; Pollinations notes that community model requests are processed by independent providers and configured fallbacks under their own policies and says to avoid sensitive data (the publisher's model description states a Zero Data Retention Policy); no end date announced; marked Degraded at the 2026-12-11 re-check (94% success over the last 50 requests), Healthy on 2026-12-09
   - models: community/scriptsnsenses-sys/converse-1.4:free
-    note: Community model Converse 1.4 (FREE), published by dgAI as the successor of Converse 1.3; marked Free in the model catalog (free to use), limited to 60 requests per minute per user, text input only, context window not stated on the page; labelled an Alpha model, experimental and may be unstable; Pollinations notes that community model requests are processed by independent providers and configured fallbacks under their own policies and says to avoid sensitive data (the publisher's model description claims zero data retention and no training on user data); no end date announced; marked Healthy at the 2026-12-09 re-check
+    note: Community model Converse 1.4 (FREE), published by dgAI as the successor of Converse 1.3; marked Free in the model catalog (free to use), limited to 60 requests per minute per user, text input only, context window not stated on the page; labelled an Alpha model, experimental and may be unstable; Pollinations notes that community model requests are processed by independent providers and configured fallbacks under their own policies and says to avoid sensitive data (the publisher's model description claims zero data retention and no training on user data); no end date announced; marked Healthy at the 2026-12-11 re-check
   - models: community/Davizigjojo/FreeLLMAPI
-    note: Community routing model FREELLMAPI, published by BlazerChat and described as intelligent model routing; the model title says "Free until December 18th" (no year given on the page, read as 2026), marked Free in the model catalog (free to use), limited to 3 requests per minute per user, accepts text and image input; labelled an Alpha model, experimental and may be unstable; Pollinations notes that community model requests are processed by independent providers and configured fallbacks under their own policies and says to avoid sensitive data; FreeLLMAPI - Fusion from the same publisher is not free and is billed to Quest balance; marked Healthy at the 2026-12-09 re-check
+    note: Community routing model FREELLMAPI, published by BlazerChat and described as intelligent model routing; the model title says "Free until December 18th" (no year given on the page, read as 2026), marked Free in the model catalog (free to use), limited to 3 requests per minute per user, accepts text and image input; labelled an Alpha model, experimental and may be unstable; Pollinations notes that community model requests are processed by independent providers and configured fallbacks under their own policies and says to avoid sensitive data; FreeLLMAPI - Fusion from the same publisher is not free and is billed to Quest balance; marked Healthy at the 2026-12-11 re-check
+  - models: community/CloudCompile/fusion-exp-free
+    note: Community model titled "Fusion--Expirimental, and UNSTABLE(mostly)" in the catalog, published by CJ Hauser, whose own title calls it experimental and mostly unstable; marked Free in the model catalog (free to use), limited to 10 requests per minute per user, text input only, context window not stated on the page; labelled New and an Alpha model; Pollinations notes that community model requests are processed by independent providers and configured fallbacks under their own policies and says to avoid sensitive data; Fusion (Expirimental) from the same publisher (community/CloudCompile/fusion-exp) is not free and is billed to Quest balance; no end date announced; marked Healthy at the 2026-12-11 re-check
+  - models: community/Brybod123/bryllm-qwen35-08b
+    note: Community model Qwen3.5 0.8B, published by Bryllm and described as a very small, fast model served locally by Bryllm with limited accuracy compared with larger models; marked Free in the model catalog (free to use), limited to 10 requests per minute per user, 65,536-token context window, text input only; labelled an Alpha model, experimental and may be unstable; Pollinations notes that community model requests are processed by independent providers and configured fallbacks under their own policies and says to avoid sensitive data; the publisher's other models are billed to Quest balance and were mostly Down at the re-check; no end date announced; marked Healthy at the 2026-12-11 re-check
+  - models: community/YoannDev90/vercel-nemotron-3.5-lightning:free
+    note: Community model Nemotron 3.5 Lightning, published by Awesome Free AI API; marked Free in the model catalog (free to use), 1,000,000-token context window, supports tool calling and reasoning; the page states no per-user request limit, so no number is published; labelled an Alpha model, experimental and may be unstable; Pollinations notes that community model requests are processed by independent providers and configured fallbacks under their own policies and says to avoid sensitive data; models of the same name from other publishers (Catniti, SaaufAI) are not free and are billed to Quest balance; no end date announced; marked Healthy at the 2026-12-11 re-check
+  - models: community/morriszdweck/kestrel-alpha
+    note: Community model Kestrel Alpha, published by MincAPI and described as a tiny model for mobile agentic workflows and other simple agentic tasks; marked Free in the model catalog (free to use), limited to 5 requests per minute per user, text input only, supports tool calling and reasoning, context window not stated on the page; labelled New and an Alpha model, experimental and may be unstable; Pollinations notes that community model requests are processed by independent providers and configured fallbacks under their own policies and says to avoid sensitive data; no end date announced; marked Degraded at the 2026-12-11 re-check (94% success over the last 50 requests)
   terms:
   - Quest balance cannot pay for paid_only models; an exhausted balance or key budget returns 402
   - Identical requests may be answered from a shared cache; change the prompt or seed for a new result
