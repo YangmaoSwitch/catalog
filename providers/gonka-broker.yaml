@@ -40,7 +40,7 @@ quotas:
   new_users: true
   note: 不是免费额度，需要先付费：首次充值按相同价格等额赠送 token（充多少送多少），赠送部分最高相当于 100 美元，每个账号一次；免费额度和优惠码不算充值；条款写明邀请计划有效期为 2026-08-01 至 2027-07-31，可能续期，也可能调整或取消
   evidence: https://app.gonkabroker.com/terms-of-service
-  quote: 'up to a maximum of $100. The bonus is granted once per account, at the time the first qualifying payment is'
+  quote: up to a maximum of $100. The bonus is granted once per account, at the time the first qualifying payment is
 overage: blocked
 expires: null
 onboarding:
