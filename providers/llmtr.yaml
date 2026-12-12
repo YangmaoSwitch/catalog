@@ -110,6 +110,9 @@ quotas:
   note: 限时免费到 2026-12-12 12:00（土耳其时间），之后请求返回 410 model_retired；是基础模型，只续写给出的文本，不对话，不支持工具调用和 JSON 输出；从未充值的账号只有一段试用用量，用完后请求返回 402，需充值一次才能继续，模型本身仍不扣余额；官方未公布试用用量、具体限额和重置周期，这里的周期只是占位
   evidence: https://llmtr.com/docs/gateway/llmtr-bilge-9b-base/
   quote: 12 Aralık 2026 saat 12.00'ye (TSİ) kadar ücretsizdir; ardından emekli edilir.
+  ended: '2026-12-12'
+  ended_quote: Model 12 Aralık 2026 saat 12.00'ye (TSİ) kadar ücretsiz sunuldu ve o saatte emekli edildi.
+  ended_evidence: https://llmtr.com/docs/gateway/llmtr-bilge-9b-base/
 overage: blocked
 expires: null
 onboarding:
