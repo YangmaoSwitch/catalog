@@ -4,8 +4,8 @@ homepage: https://www.experientiallabs.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-11'
-summary: 开源 AI 网关的托管服务，免费计划每天可用 100 万 token 调用 GPT-6 Luna 和 DeepSeek V4.1 Flash（含 1017 快照），UTC 零点重置，需先做信用卡验证；新上线的 Qwen4 35B A3B Uncensored 可用 :free 写法免费调用，未公布截止日期；过去一年订阅过 Helicone 的用户注册后另有 100 美元额度和一个月 Pro；首次购买（充值或首张套餐账单）按 100% 加赠，最多 2,500 积分（25 美元），90 天有效；通过推荐链接注册并支付首张 Pro 账单的新账号另得 1,000 积分；创业公司可申请最高 1 万美元额度。
+last_verified: '2026-12-12'
+summary: 开源 AI 网关的托管服务，免费计划每天可用 100 万 token 调用 GPT-6 Luna 和 DeepSeek V4.1 Flash 1017，UTC 零点重置，需先做信用卡验证；新上线的 GPT-6.3 Astra 可用 :free 写法免费调用，需验卡并有过一笔已结算的付款，未公布截止日期；过去一年订阅过 Helicone 的用户注册后另有 100 美元额度和一个月 Pro；首次购买（充值或首张套餐账单）按 100% 加赠，最多 2,500 积分（25 美元），90 天有效；通过推荐链接注册并支付首张 Pro 账单的新账号另得 1,000 积分；创业公司可申请最高 1 万美元额度。
 api:
   protocol:
   - openai
@@ -15,9 +15,8 @@ api:
   models_access: paid
   free_models:
   - gpt-6-luna
-  - deepseek-v4.1-flash
   - deepseek-v4.1-flash-1017
-  - qwen4-35b-a3b-uncensored:free
+  - gpt-6.3-astra:free
 signup:
   url: https://platform.experientiallabs.ai/signin
   requires:
@@ -30,26 +29,26 @@ quotas:
   period: day
   reset: 00:00 UTC
   scope: account
-  models: gpt-6-luna、deepseek-v4.1-flash（含 deepseek-v4.1-flash-1017）和 Clef 决策接口合计
-  note: 输入和输出 token 合计；超出返回 429
+  models: gpt-6-luna、deepseek-v4.1-flash-1017 和 Clef 决策接口合计
+  note: 输入和输出 token 合计；超出返回 429。价格页现在只把 DeepSeek V4.1 Flash 1017 列为免费核心模型，不带 1017 的 DeepSeek V4.1 Flash 在免费计划下按原价（List）计费；官方文档的免费核心一栏仍写“DeepSeek V4.1 Flash”，这里按价格页填写
   evidence: https://www.experientiallabs.ai/pricing
-  quote: Free core models share one pool of 10 RPM, 250K TPM and 1M input and output tokens a day, reset at 00:00 UTC.
+  quote: Free limits 10 RPM and 250K TPM per core model, with 1M tokens/day shared across GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef.
 - unit: requests
   amount: 10
   period: minute
-  scope: account
-  models: 免费核心模型合计
-  note: 价格页写三个核心模型合用每分钟 10 次；platform 的 llms.txt 写每个模型各 10 次，这里按合用填写
+  scope: model
+  models: 每个免费核心模型各自计算
+  note: 价格页和文档现在都写每个核心模型各 10 次/分钟；免费计划另有全局上限，所有模型合计每分钟 240 次请求
   evidence: https://www.experientiallabs.ai/pricing
-  quote: Free core models share one pool of 10 RPM, 250K TPM and 1M input and output tokens a day, reset at 00:00 UTC.
+  quote: Free limits 10 RPM and 250K TPM per core model, with 1M tokens/day shared across GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef.
 - unit: tokens
   amount: 250000
   period: minute
-  scope: account
-  models: 免费核心模型合计
-  note: 价格页写三个核心模型合用每分钟 25 万 token；platform 的 llms.txt 写每个模型各 25 万输入 token，这里按合用填写
+  scope: model
+  models: 每个免费核心模型各自计算
+  note: 价格页写每个核心模型每分钟 25 万 token，文档写的是每分钟 25 万输入 token；免费计划另有全局上限，所有模型合计每分钟 400 万 token
   evidence: https://www.experientiallabs.ai/pricing
-  quote: Free core models share one pool of 10 RPM, 250K TPM and 1M input and output tokens a day, reset at 00:00 UTC.
+  quote: Free limits 10 RPM and 250K TPM per core model, with 1M tokens/day shared across GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef.
 - unit: usd
   amount: 100
   period: one-time
@@ -89,9 +88,21 @@ quotas:
   period: hour
   scope: account
   models: qwen4-35b-a3b-uncensored:free
-  note: 模型上线免费促销（Qwen4 35B Uncensored free launch），官方未公布截止日期；用 :free 写法调用只走免费额度，用完返回 429 free_limit_reached，不会扣费。具体额度官方只在登录后的模型页显示；官方免费目录接口写约 1.09 亿 token/小时（由金额折算），未说明是否按账号计，这里不填数字。文档写免费和促销模型需验卡，免费目录对该促销未列条件
+  note: 这项上线免费促销（Qwen4 35B Uncensored free launch，2026-12-10 上线）已撤下：原证据页（模型页）现在返回 404，官方免费目录和模型列表的促销栏里都不再有这个模型，价格页的折扣表把它在免费计划下列为原价（List）。官方没有发布结束说明；2026-12-11 两次复查时促销都还在，2026-12-12 复查时已不见
   evidence: https://platform.experientiallabs.ai/models/qwen4-35b-a3b-uncensored
   quote: Free as qwen4-35b-a3b-uncensored:free
+  ended: '2026-12-12'
+  ended_quote: Qwen4 35B A3B UncensoredList25% off50% off50% off
+  ended_evidence: https://www.experientiallabs.ai/pricing
+- unit: tokens
+  amount: null
+  period: hour
+  scope: account
+  models: gpt-6.3-astra:free
+  condition: 需验卡并有过一笔已结算的付款（官方免费目录原文：Requires card verification and a settled payment）
+  note: '模型上线免费促销（GPT-6.3 Astra: free launch，模型 2026-12-11 发布），官方未公布截止日期；用 :free 写法调用只走免费额度，用完返回 429 free_limit_reached，不会扣费。具体额度官方只在登录后的模型页显示；官方免费目录接口写约 180 万 token/小时（由金额折算），未说明是否按账号计，这里不填数字。该模型原价为每百万 token 输入 8 美元、输出 40 美元'
+  evidence: https://platform.experientiallabs.ai/models/gpt-6.3-astra
+  quote: Free as gpt-6.3-astra:free
 overage: blocked
 expires: null
 onboarding:
@@ -116,20 +127,21 @@ sources:
 - https://www.experientiallabs.ai/pricing
 - https://docs.experientiallabs.ai/
 - https://www.experientiallabs.ai/terms
+- https://platform.experientiallabs.ai/models
 en:
-  summary: Hosted service of an open-source AI gateway; the free plan allows 1M tokens a day on GPT-6 Luna and DeepSeek V4.1 Flash (including the 1017 snapshot), reset at 00:00 UTC, after card verification; the newly launched Qwen4 35B A3B Uncensored can be called for free with the :free spelling, with no end date published; users who had a Helicone subscription in the last year also get $100 in credits and a month of Pro after signing up; the first purchase (a top-up or the first plan invoice) is matched 100% up to 2,500 credits ($25), valid for 90 days; a new account that signs up through a referral link and pays its first Pro invoice gets another 1,000 credits; startups can apply for up to $10,000 in credits.
+  summary: Hosted service of an open-source AI gateway; the free plan allows 1M tokens a day on GPT-6 Luna and DeepSeek V4.1 Flash 1017, reset at 00:00 UTC, after card verification; the newly launched GPT-6.3 Astra can be called for free with the :free spelling after card verification and a settled payment, with no end date published; users who had a Helicone subscription in the last year also get $100 in credits and a month of Pro after signing up; the first purchase (a top-up or the first plan invoice) is matched 100% up to 2,500 credits ($25), valid for 90 days; a new account that signs up through a referral link and pays its first Pro invoice gets another 1,000 credits; startups can apply for up to $10,000 in credits.
   signup_notes: Free models require card verification with a temporary $1 charge that is refunded and not added to the balance; the free plan has no general monthly credits
   tags:
   - Daily credits
   - Free model
   - Aggregator
   quotas:
-  - models: gpt-6-luna, deepseek-v4.1-flash (including deepseek-v4.1-flash-1017) and the Clef decision endpoint combined
-    note: Input and output tokens combined; 429 when exceeded
-  - models: Free core models combined
-    note: The pricing page says the three core models share 10 requests a minute; the platform llms.txt says 10 per model; the shared figure is used here
-  - models: Free core models combined
-    note: The pricing page says the three core models share 250K tokens a minute; the platform llms.txt says 250K input tokens per model; the shared figure is used here
+  - models: gpt-6-luna, deepseek-v4.1-flash-1017 and the Clef decision endpoint combined
+    note: Input and output tokens combined; 429 when exceeded. The pricing page now names only DeepSeek V4.1 Flash 1017 as a free core model, and DeepSeek V4.1 Flash without 1017 is billed at list price on the free plan; the docs still say “DeepSeek V4.1 Flash” in their free core row; the pricing page is followed here
+  - models: Each free core model separately
+    note: The pricing page and the docs now both say 10 requests a minute per core model; the free plan also has a global limit of 240 requests a minute across all models
+  - models: Each free core model separately
+    note: The pricing page says 250K tokens a minute per core model and the docs say 250,000 input tokens a minute; the free plan also has a global limit of 4M tokens a minute across all models
   - condition: Had a Helicone subscription in the last year and makes an Experiential account
     note: Also includes one month of the Pro plan; no end date or credit expiry is published. The post says it is automatic in one place, and its FAQ says to book a call or reply to the provider's email to claim it
   - condition: The organization's first purchase (a top-up or the first plan invoice) is matched 100% in bonus credits, once
@@ -139,7 +151,10 @@ en:
   - condition: A startup applies on the Experiential for Startups page and the application is approved
     note: Up to $10,000 in credits; the actual amount is granted after review and no expiry is published; the page also says GPT-5.6-Luna, DeepSeek V4 Flash and Qwen 3.8 27B are free to use on the deal and OpenAI spend is matched up to $10k
   - models: qwen4-35b-a3b-uncensored:free
-    note: Launch promotion for the model (Qwen4 35B Uncensored free launch) with no end date published; the :free spelling uses only the free allowance and returns 429 free_limit_reached when it is spent, never charged. The exact allowance is shown only on the model page after login; the provider's free directory endpoint lists about 109M tokens an hour (converted from a money amount) without saying whether it is per account, so no number is filled in. The docs say free and promotional models need a verified card, while the free directory lists no condition for this promotion
+    note: 'This launch promotion (Qwen4 35B Uncensored free launch, started 2026-12-10) has been withdrawn: its evidence page (the model page) now returns 404, the provider''s free directory and the promotional section of its model list no longer include the model, and the discount table on the pricing page lists it at list price on the free plan. No end notice was published; the promotion was still there at both re-checks on 2026-12-11 and gone on 2026-12-12'
+  - models: gpt-6.3-astra:free
+    condition: Requires card verification and a settled payment (the wording of the provider's free directory)
+    note: 'Launch promotion for the model (GPT-6.3 Astra: free launch; the model was released on 2026-12-11) with no end date published; the :free spelling uses only the free allowance and returns 429 free_limit_reached when it is spent, never charged. The exact allowance is shown only on the model page after login; the provider''s free directory endpoint lists about 1.8M tokens an hour (converted from a money amount) without saying whether it is per account, so no number is filled in. The model''s list price is $8 per 1M input tokens and $40 per 1M output tokens'
   terms:
   - On the free plan all requests and outputs of the account join the Data Licensing Program and may be sold to third parties for model training after de-identification; this cannot be turned off on the free plan (7.4, 7.5)
   - Request and response content is stored by default on the free plan (1.7)
