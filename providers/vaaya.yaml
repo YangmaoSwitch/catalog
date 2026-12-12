@@ -4,7 +4,7 @@ homepage: https://vaaya.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-11'
+last_verified: '2026-12-12'
 summary: 面向 AI 代理的预付费钱包和模型聚合接口；4 个开放权重模型免费，每个账号每天 20 万 token、每分钟 30 次请求，无需信用卡，需绑定注册满 90 天的 GitHub 账号。
 api:
   protocol:
