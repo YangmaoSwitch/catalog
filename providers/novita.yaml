@@ -4,7 +4,7 @@ homepage: https://novita.ai
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-11'
+last_verified: '2026-12-12'
 summary: 开源模型推理与 GPU 云平台，注册账号发放代金券（金额未公布）；绑定银行卡可领 $1 模型 API 代金券；通过邀请链接注册可得 $10 LLM API 额度。
 api:
   protocol:
