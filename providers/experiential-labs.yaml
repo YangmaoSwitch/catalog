@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-12'
-summary: 开源 AI 网关的托管服务，免费计划每天可用 100 万 token 调用 GPT-6 Luna 和 DeepSeek V4.1 Flash 1017，UTC 零点重置，需先做信用卡验证；新上线的 GPT-6.3 Astra 可用 :free 写法免费调用，需验卡并有过一笔已结算的付款，未公布截止日期；过去一年订阅过 Helicone 的用户注册后另有 100 美元额度和一个月 Pro；首次购买（充值或首张套餐账单）按 100% 加赠，最多 2,500 积分（25 美元），90 天有效；通过推荐链接注册并支付首张 Pro 账单的新账号另得 1,000 积分；创业公司可申请最高 1 万美元额度。
+summary: 开源 AI 网关的托管服务，免费计划每天可用 100 万 token 调用 GPT-6 Luna 和 DeepSeek V4.1 Flash 1017，UTC 零点重置，需先做信用卡验证；新上线的 GPT-6.3 Astra 可用 :free 写法免费调用，需验卡并有过一笔已结算的付款，未公布截止日期；GPT-6 Luna Decisions（决策接口，不是对话模型）也有同样条件的 :free 免费促销，官方免费目录标注“free until Nov 14”，但模型页目前仍写免费；过去一年订阅过 Helicone 的用户注册后另有 100 美元额度和一个月 Pro；首次购买（充值或首张套餐账单）按 100% 加赠，最多 2,500 积分（25 美元），90 天有效；通过推荐链接注册并支付首张 Pro 账单的新账号另得 1,000 积分；创业公司可申请最高 1 万美元额度。
 api:
   protocol:
   - openai
@@ -103,6 +103,15 @@ quotas:
   note: '模型上线免费促销（GPT-6.3 Astra: free launch，模型 2026-12-11 发布），官方未公布截止日期；用 :free 写法调用只走免费额度，用完返回 429 free_limit_reached，不会扣费。具体额度官方只在登录后的模型页显示；官方免费目录接口写约 180 万 token/小时（由金额折算），未说明是否按账号计，这里不填数字。该模型原价为每百万 token 输入 8 美元、输出 40 美元'
   evidence: https://platform.experientiallabs.ai/models/gpt-6.3-astra
   quote: Free as gpt-6.3-astra:free
+- unit: tokens
+  amount: null
+  period: hour
+  scope: model
+  models: gpt-6-luna-decisions:free
+  condition: 需验卡并有过一笔已结算的付款（官方免费目录原文：Requires card verification and a settled payment）
+  note: 'GPT-6 Luna 决策接口（OpenAI Decisions API）的免费促销。不是对话模型：只能通过 POST /v1/decisions 调用，不支持 Chat Completions、Responses、Messages 和流式输出，只按输入 token 计费（原价每百万输入 token 0.10 美元）。用 :free 写法调用只走免费额度，用完返回 429 free_limit_reached，不会扣费。官方免费目录接口给这项促销的标签是“GPT-6 Decisions API: free until Nov 14”，没有写年份，free_until 字段为空；2026-12-12 复查时模型页仍写 Free as gpt-6-luna-decisions:free，免费通道状态仍为 active。两处说法不一致，促销可能随时撤下。免费目录写的额度为每小时输入 1,999,998、输出 666,666 token，每天输入 5,999,994、输出 1,999,998 token，按模型计；官方称准确额度以模型页为准，未登录时模型页不显示数字，这里不填数字'
+  evidence: https://platform.experientiallabs.ai/models/gpt-6-luna-decisions
+  quote: Free as gpt-6-luna-decisions:free
 overage: blocked
 expires: null
 onboarding:
@@ -129,7 +138,7 @@ sources:
 - https://www.experientiallabs.ai/terms
 - https://platform.experientiallabs.ai/models
 en:
-  summary: Hosted service of an open-source AI gateway; the free plan allows 1M tokens a day on GPT-6 Luna and DeepSeek V4.1 Flash 1017, reset at 00:00 UTC, after card verification; the newly launched GPT-6.3 Astra can be called for free with the :free spelling after card verification and a settled payment, with no end date published; users who had a Helicone subscription in the last year also get $100 in credits and a month of Pro after signing up; the first purchase (a top-up or the first plan invoice) is matched 100% up to 2,500 credits ($25), valid for 90 days; a new account that signs up through a referral link and pays its first Pro invoice gets another 1,000 credits; startups can apply for up to $10,000 in credits.
+  summary: Hosted service of an open-source AI gateway; the free plan allows 1M tokens a day on GPT-6 Luna and DeepSeek V4.1 Flash 1017, reset at 00:00 UTC, after card verification; the newly launched GPT-6.3 Astra can be called for free with the :free spelling after card verification and a settled payment, with no end date published; GPT-6 Luna Decisions (a decision endpoint, not a chat model) has a :free promotion on the same conditions, labelled "free until Nov 14" in the provider's free directory while its model page still says it is free; users who had a Helicone subscription in the last year also get $100 in credits and a month of Pro after signing up; the first purchase (a top-up or the first plan invoice) is matched 100% up to 2,500 credits ($25), valid for 90 days; a new account that signs up through a referral link and pays its first Pro invoice gets another 1,000 credits; startups can apply for up to $10,000 in credits.
   signup_notes: Free models require card verification with a temporary $1 charge that is refunded and not added to the balance; the free plan has no general monthly credits
   tags:
   - Daily credits
@@ -155,6 +164,9 @@ en:
   - models: gpt-6.3-astra:free
     condition: Requires card verification and a settled payment (the wording of the provider's free directory)
     note: 'Launch promotion for the model (GPT-6.3 Astra: free launch; the model was released on 2026-12-11) with no end date published; the :free spelling uses only the free allowance and returns 429 free_limit_reached when it is spent, never charged. The exact allowance is shown only on the model page after login; the provider''s free directory endpoint lists about 1.8M tokens an hour (converted from a money amount) without saying whether it is per account, so no number is filled in. The model''s list price is $8 per 1M input tokens and $40 per 1M output tokens'
+  - models: gpt-6-luna-decisions:free
+    condition: Requires card verification and a settled payment (the wording of the provider's free directory)
+    note: 'Free promotion for the GPT-6 Luna decision endpoint (OpenAI Decisions API). It is not a chat model: it is called only through POST /v1/decisions, has no Chat Completions, Responses, Messages or streaming support, and is billed on input tokens only (list price $0.10 per 1M input tokens). The :free spelling uses only the free allowance and returns 429 free_limit_reached when it is spent, never charged. The provider''s free directory endpoint labels this promotion "GPT-6 Decisions API: free until Nov 14" with no year and an empty free_until field; at the 2026-12-12 re-check the model page still said Free as gpt-6-luna-decisions:free and the free lane was still active. The two statements disagree, so the promotion may be withdrawn at any time. The free directory lists 1,999,998 input and 666,666 output tokens an hour and 5,999,994 input and 1,999,998 output tokens a day, per model; the provider says the exact allowance is the one on the model page, which shows no number without login, so no number is filled in'
   terms:
   - On the free plan all requests and outputs of the account join the Data Licensing Program and may be sold to third parties for model training after de-identification; this cannot be turned off on the free plan (7.4, 7.5)
   - Request and response content is stored by default on the free plan (1.7)
