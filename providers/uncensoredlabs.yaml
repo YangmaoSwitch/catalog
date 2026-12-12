@@ -5,13 +5,16 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-12'
-summary: 托管 DeepSeek、GLM、Kimi、MiniMax 原版及 abliterated（去拒答）版本的预付费 API，新账号一次性赠送 0.10 美元用量额度，用完需用加密货币充值。
+summary: 托管 DeepSeek、GLM、Kimi、MiniMax、Qwen 原版及 abliterated（去拒答）版本的预付费 API，新账号一次性赠送 0.10 美元用量额度；已验证邮箱的账号可限时免费使用 Qwen4 35B A3B Abliterated（10 RPM、2 并发），其余模型用完额度需用加密货币充值。
 api:
   protocol:
   - openai
   base_url: https://uncensoredlabs.dev/v1
   models_url: https://uncensoredlabs.dev/v1/models
   models_access: quota
+  free_models:
+  - qwen4-35b-a3b-abliterated
+  free_model_rule: 模型目录中标有 Free tier 的模型对已验证邮箱的账号限时免费，目前只有 qwen4-35b-a3b-abliterated；免费档限 10 RPM、2 并发、256K 上下文、32K 最大输出。
 signup:
   url: https://uncensoredlabs.dev/signup
   requires: []
@@ -26,6 +29,15 @@ quotas:
   note: 赠送额度不可提现，不算作付费充值；正常模型价格和请求限制照常适用
   evidence: https://uncensoredlabs.dev/terms
   quote: New accounts receive a one-time $0.10 usage credit grant.
+- unit: requests
+  amount: 10
+  period: minute
+  scope: account
+  models: qwen4-35b-a3b-abliterated
+  condition: 账号需完成邮箱验证
+  note: 限时免费，官方未公布截止日期；无每日上限，限 2 并发、256K 上下文、32K 最大输出；充值后可用完整 1M 上下文和更高 RPM
+  evidence: https://uncensoredlabs.dev/pricing
+  quote: 'Limited time: Email-verified accounts can use this model free with no daily cap (10 RPM · 2 concurrent · 256K context · 32K max output).'
 overage: blocked
 expires: null
 onboarding:
@@ -42,6 +54,8 @@ terms:
 tags:
 - 新人赠送
 - 试用
+- 限时免费
+- 免费模型
 sources:
 - https://uncensoredlabs.dev/
 - https://uncensoredlabs.dev/pricing
@@ -50,14 +64,20 @@ sources:
 - https://uncensoredlabs.dev/terms
 - https://uncensoredlabs.dev/acceptable-use
 en:
-  summary: Prepaid API hosting standard and abliterated (refusal-removed) DeepSeek, GLM, Kimi and MiniMax models; new accounts get a one-time $0.10 usage credit, after which crypto top-ups are needed.
+  summary: Prepaid API hosting standard and abliterated (refusal-removed) DeepSeek, GLM, Kimi, MiniMax and Qwen models; new accounts get a one-time $0.10 usage credit, and email-verified accounts can use Qwen4 35B A3B Abliterated free for a limited time (10 RPM, 2 concurrent); other models need crypto top-ups once the credit is used.
   signup_notes: Sign up with email or generate an anonymous 16-digit account key; top-ups are crypto only (via OxaPay).
+  free_model_rule: Models marked "Free tier" in the catalog are free for a limited time for email-verified accounts; currently only qwen4-35b-a3b-abliterated. The free tier is limited to 10 RPM, 2 concurrent requests, 256K context and 32K max output.
   tags:
   - New-user credit
   - Trial
+  - Limited-time free
+  - Free models
   quotas:
   - models: All models, charged at normal prices
     note: Promotional credit has no cash value and does not count as a paid deposit; normal model prices and request limits apply
+  - models: qwen4-35b-a3b-abliterated
+    condition: Account must have a verified email
+    note: Limited-time free with no announced end date; no daily cap, limited to 2 concurrent requests, 256K context and 32K max output; prepaid credits unlock the full 1M context and higher RPM
   terms:
   - Do not bypass account limits or resell access without authorization
   - Lawful use only; accounts may be suspended for abuse or compromised keys
