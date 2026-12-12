@@ -5,7 +5,7 @@ homepage: https://xinghuo.xfyun.cn/sparkapi
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-11'
+last_verified: '2026-12-12'
 summary: 星火 Lite 轻量模型支持免费使用，可通过兼容 OpenAI 的 HTTP 接口调用；星辰 MaaS 平台上 Spark-X2.5-1.7B 免费、Spark-X2.6-4B 限时免费，并向注册用户发放 10 亿 Spark-X2.6 tokens 免费额度；模型广场另有 PaddleOCR-VL-1.6、DeepSeek-OCR、HunyuanOCR、Qwen3-Embedding-8B、Qwen3-Reranker-8B 标注限时免费（OCR、向量和重排序模型，非对话模型）；企业可申请 AI 加速计划，报名领取含 15 亿 token 额度的启动包；创业团队、开发者和社区可申请双子星招募计划，审核通过后获得付费版 API 的免费 tokens。
 api:
   protocol:
@@ -66,7 +66,7 @@ quotas:
   period: day
   scope: account
   models: PaddleOCR-VL-1.6, DeepSeek-OCR, HunyuanOCR, Qwen3-Embedding-8B, Qwen3-Reranker-8B
-  evidence: https://maas.xfyun.cn/modelSquare?sort=latest
+  evidence: https://maas.xfyun.cn/modelSquare
   quote: 限时免费
   note: 星辰 MaaS 模型广场把这 5 个模型标注为限时免费、价格 0 元/百万tokens；前三个是图像理解（OCR）模型，后两个是向量和重排序模型，均不是对话模型；在星辰 MaaS 平台调用而非 spark-api-open 地址；截止日期和用量上限页面未写明
 - unit: tokens
