@@ -4,7 +4,7 @@ homepage: https://tokenharbor.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-11'
+last_verified: '2026-12-12'
 summary: 新加坡公司运营的聚合网关，名称以 :free 结尾的模型免费调用，按滚动 7 天发放免费额度，无需信用卡；模型页 Free 分类另把 muse-ember-1.1:free（使用免费额度）和 muse-ember-1.1（标价 0 美元，不带 :free 后缀）标为限时免费，截止日期未公布；新用户注册 14 天内首次充值按 100% 匹配赠送（最多 100 美元，需消费解锁）；2026-12-25 前邀请好友首次购买 Pass，双方各得 1 个月免费 Pass；不对中国大陆和香港开放。
 api:
   protocol:
