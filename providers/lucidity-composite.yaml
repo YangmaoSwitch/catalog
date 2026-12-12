@@ -4,7 +4,7 @@ homepage: https://composite.lucidity.sh
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-11'
+last_verified: '2026-12-12'
 summary: 面向角色扮演的 OpenAI 兼容 API。自家模型 Synth 免费不限量，限每账号每分钟 5 次；另有部分免费模型共用每日额度（基础数量官方未公布），部分模型每次调用按多次计，在控制台看广告每天最多可再加 300 次。
 api:
   protocol:
