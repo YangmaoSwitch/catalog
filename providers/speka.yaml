@@ -4,7 +4,7 @@ homepage: https://speka.me
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-11'
+last_verified: '2026-12-12'
 summary: OpenAI 兼容的模型网关。新账号绑卡后可试用 Builder 套餐 3 天，期间送 1 美元用量，可调用全部在线模型；试用期内在 Billing 取消不扣费，不取消则自动转为每月 19 美元（含 25 美元用量）。原“无需信用卡、送 1 美元终身额度”的免费档已取消。
 api:
   protocol:
