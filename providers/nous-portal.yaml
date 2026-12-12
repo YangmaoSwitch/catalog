@@ -4,7 +4,7 @@ homepage: https://portal.nousresearch.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-11'
+last_verified: '2026-12-12'
 summary: Nous Research 的模型聚合门户，免费计划可调用模型页"Free"筛选中的免费模型（目前为 upstage/solar-mini-4-5:free），按标准限速。
 api:
   protocol:
