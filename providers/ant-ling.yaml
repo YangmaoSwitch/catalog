@@ -1,0 +1,88 @@
+id: ant-ling
+name: Ant Ling
+name_zh: 蚂蚁百灵
+homepage: https://www.ant-ling.com
+region: cn
+api_usable: true
+status: verified
+last_verified: '2026-12-12'
+summary: 蚂蚁集团百灵大模型的官方 API，按量计费；新用户注册后获得 20 元 Token 消费券，此后每月 1 日向计费账户发放 1 张 10 元 Token 抵扣券（仅当月有效）；创建令牌前需绑定支付宝账号，每秒最多 2 次请求。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://api.ant-ling.com/v1
+  anthropic_base_url: https://api.ant-ling.com/anthropic
+  models_access: quota
+  models:
+  - Ling-3.2-flash
+  - Ling-3.2-air
+  - Ling-3.1-flash
+  - Ling-3.0-flash-VL
+  - Ling-3.0-flash
+signup:
+  url: https://chat.ant-ling.com/
+  requires:
+  - phone
+  - real_name
+  notes: 创建 API 令牌前需在控制台绑定支付宝账号并开通服务，充值目前只支持个人支付宝账户；登录页链接的用户服务协议写明用手机号注册，服务主要面向中国境内用户。
+quotas:
+- unit: cny
+  amount: 20
+  period: one-time
+  scope: account
+  new_users: true
+  note: 同一页面对历史账户升级礼包的 20 元消费券写明“适用于全部模型”“自实际到账之日起 60 天内有效”“不可提现或转让”；新用户这张券的有效期和适用模型未单独写明。
+  evidence: https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/billing-upgrade/
+  quote: 新用户在注册账户后，将立即获得 20 元 Token 消费券。
+- unit: cny
+  amount: 10
+  period: month
+  reset: 每月 1 日发放
+  scope: account
+  note: 抵扣券仅限发放当月使用，月末到期，不结转；当月 1 日之后才开始使用新计费平台的账户当月不补发。此前的每日 50 万 Token 免费额度已不再按日发放，但定价页和 FAQ 页仍留有“次日额度恢复”“当日未使用额度不结转至次日”的旧说法，以计费升级说明为准。
+  evidence: https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/billing-upgrade/
+  quote: 系统在每月 1 日向使用百灵新计费平台的计费账户发放 1 张价值 10 元的 Token 抵扣券。
+- unit: requests
+  amount: 2
+  period: second
+  scope: account
+  note: 全局速率限制，官方未写明按账号还是按令牌计；同步调用另有 90 秒超时。
+  evidence: https://developer.ant-ling.com/zh-CN/docs/api-reference/api-guide/queries-per-second/
+  quote: QPS：每秒钟 2 次请求上限
+overage: auto_paid
+expires: null
+onboarding:
+  level: L2
+  key_page: https://chat.ant-ling.com/platform/api
+terms:
+- point: 余额不足时暂停服务，直至额度到账或充值成功；免费额度到账前产生的费用从账户余额扣除
+  url: https://developer.ant-ling.com/zh-CN/docs/faq/
+- point: 定价页写明：已绑定小程序云并签署代扣协议时，免费额度耗尽后自动切换为按量付费；未绑定则暂停调用
+  url: https://developer.ant-ling.com/zh-CN/docs/models/price/
+- point: Token 消费券只能抵扣模型调用消费，不可提现
+  url: https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/billing-upgrade/
+tags:
+- 新人赠送
+- 每月赠送
+sources:
+- https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/billing-upgrade/
+- https://developer.ant-ling.com/zh-CN/docs/models/price/
+- https://developer.ant-ling.com/zh-CN/docs/faq/
+- https://developer.ant-ling.com/zh-CN/docs/api-reference/api-guide/queries-per-second/
+- https://developer.ant-ling.com/zh-CN/docs/getting-started/quickstart/
+- https://developer.ant-ling.com/zh-CN/docs/api-reference/chat/anthropic/
+en:
+  summary: Official pay-as-you-go API for Ant Group's Ling models; new users get a ¥20 token voucher after registering, and a ¥10 token voucher is issued to each billing account on the 1st of every month (valid for that month only); an Alipay account must be linked before creating a token, and the limit is 2 requests per second.
+  signup_notes: Before creating an API token you must link an Alipay account in the console and activate the service, and top-ups currently accept personal Alipay accounts only; the user agreement linked on the login page says registration uses a mobile number and the service is mainly for users in mainland China.
+  tags:
+  - Sign-up credits
+  - Monthly credits
+  quotas:
+  - note: For the ¥20 upgrade voucher given to existing accounts the same page says it applies to all models, is valid for 60 days from receipt and cannot be withdrawn or transferred; the validity and model coverage of the new-user voucher are not stated separately.
+  - note: The voucher can only be used in the month it is issued, expires at month end and does not roll over; accounts that start using the new billing platform after the 1st get no voucher for that month. The earlier daily 500,000-token free quota is no longer issued daily, but the pricing and FAQ pages still carry old wording about the quota restoring the next day; the billing upgrade guide is taken as current.
+  - note: Global rate limit; the docs do not say whether it is per account or per token. Synchronous calls also time out after 90 seconds.
+  terms:
+  - Service pauses when the balance is insufficient until credit arrives or a top-up succeeds; charges incurred before the free credit arrives are deducted from the account balance
+  - 'The pricing page says: with Mini Program Cloud linked and the auto-debit agreement signed, billing switches to pay-as-you-go automatically once the free quota runs out; otherwise calls are paused'
+  - Token vouchers can only offset model call charges and cannot be withdrawn
