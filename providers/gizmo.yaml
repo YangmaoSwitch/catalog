@@ -4,7 +4,7 @@ homepage: https://gizmoplatforms.com/developers
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-11'
+last_verified: '2026-12-12'
 summary: 模型聚合 API，免费方案无需信用卡：标价 $0 的免费模型每月可调用 1,000 次，API 每分钟 20 次请求，另每周含 1 美元用量可用于符合条件的收费模型；付费方案（每月 $20 起）另含 25 美元赠送额度；服务条款仍写使用服务需要付费月度计划，按待确认处理。
 api:
   protocol:
