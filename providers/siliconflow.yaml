@@ -6,7 +6,7 @@ region: cn
 api_usable: true
 status: verified
 last_verified: '2026-12-12'
-summary: 部分模型长期免费（按模型限速），Xing4.1-Preview 限时免费；实名认证送 16 元代金券，邀请好友实名双方各得 16 元（活动至 2026-12-31）。
+summary: 部分模型长期免费（按模型限速），Xing4.1-Preview 限时免费至 2026-12-15；实名认证送 16 元代金券，邀请好友实名双方各得 16 元（活动至 2026-12-31）。
 api:
   protocol:
   - openai
@@ -17,6 +17,12 @@ api:
   anthropic_base_url: https://api.siliconflow.cn
   free_models:
   - THUDM/GLM-Z1-9B-0414
+  - THUDM/GLM-4-9B-0414
+  - Qwen/Qwen3-8B
+  - Qwen/Qwen2.5-7B-Instruct
+  - Qwen/Qwen3.5-4B
+  - deepseek-ai/DeepSeek-R1-0528-Qwen3-8B
+  - deepseek-ai/DeepSeek-OCR
   - tencent/Hunyuan-MT-7B
   - XingChenAGI/Xing4.1-Preview
   - PaddlePaddle/PaddleOCR-VL-1.5
@@ -39,7 +45,7 @@ quotas:
   scope: model
   evidence: https://www.siliconflow.cn/pricing
   models: 定价页标“免费”的模型
-  note: 按模型限速，部分模型已改为随负载自动调整的动态限流（2026-11-16 起）；XingChenAGI/Xing4.0-29B 已于 2026-12-04 下线；XingChenAGI/Xing4.1-Preview 为限时免费（2026-12-01 上线公告，未公布截止日期）；XingChenASR-V3.2、XingChenASR-V3.2-Ultra、XingChenASR-Diarize-V3.0 三款语音识别模型免费至 2026-12-13，自 2026-12-14 00:00（北京时间）起按 ¥0.000168/秒计费（2026-12-07 更新公告）；XingChenGSR-V1.0 不在该计费公告内，定价页仍标免费，但将于 2026-12-25 下线（2026-12-11 更新公告）；以上四款均未列入免费模型列表
+  note: 按模型限速，部分模型已改为随负载自动调整的动态限流（2026-11-16 起）；定价页默认只展开每家前 6 个模型，Qwen/Qwen3-8B、Qwen/Qwen2.5-7B-Instruct、Qwen/Qwen3.5-4B、deepseek-ai/DeepSeek-R1-0528-Qwen3-8B、deepseek-ai/DeepSeek-OCR、THUDM/GLM-4-9B-0414 六款在各自模型详情页（www.siliconflow.cn/models/模型ID）标价为免费；XingChenAGI/Xing4.0-29B 已于 2026-12-04 下线；XingChenAGI/Xing4.1-Preview 为限时免费，免费至 2026-12-15，12-16 至 12-20 为 2 折（2026-12-01 上线公告，见单列的那条额度）；XingChenASR-V3.2、XingChenASR-V3.2-Ultra、XingChenASR-Diarize-V3.0 三款语音识别模型免费至 2026-12-13，自 2026-12-14 00:00（北京时间）起按 ¥0.000168/秒计费（2026-12-07 更新公告）；XingChenGSR-V1.0 不在该计费公告内，定价页仍标免费，但将于 2026-12-25 下线（2026-12-11 更新公告）；以上四款语音模型均未列入免费模型列表
   quote: 生成图片每图片免费
 - unit: cny
   amount: 16
@@ -59,6 +65,14 @@ quotas:
   expires_days: 180
   note: 邀请人与被邀请人各得 16 元代金券，活动期内邀请人数不设上限；活动截至 2026-12-31
   quote: 邀请好友再获代金券 16 元/人：手动点击获得“推荐官”身份，分享你的专属邀请链接或邀请码给好友，好友完成注册且实名认证后，你和 TA 各得 16 元通用代金券。
+- unit: requests
+  amount: null
+  period: minute
+  scope: model
+  evidence: https://www.siliconflow.cn/news/aa52fbe4-3577-4929-8934-b4f3d4981e91
+  models: XingChenAGI/Xing4.1-Preview
+  note: 限时免费至 2026-12-15，输入、输出、缓存命中均免费；2026-12-16 至 2026-12-20 为限时 2 折，之后的价格官方未公布；限速数值官方未公布
+  quote: 即日起至 12 月 15 日，开发者可在硅基流动平台免费调用 Xing4.1-Preview；12 月 16 日至 12 月 20 日，享限时 2 折优惠。
 overage: auto_paid
 onboarding:
   level: L1
@@ -71,7 +85,7 @@ tags:
 - 限时免费
 - 新人
 en:
-  summary: Some models are free long-term (rate-limited per model), and Xing4.1-Preview is free for a limited time; real-name verification earns a 16 CNY voucher, and inviting a friend who verifies gives both sides 16 CNY (campaign until 2026-12-31).
+  summary: Some models are free long-term (rate-limited per model), and Xing4.1-Preview is free for a limited time until 2026-12-15; real-name verification earns a 16 CNY voucher, and inviting a friend who verifies gives both sides 16 CNY (campaign until 2026-12-31).
   signup_notes: Since 2026-05-15, accounts without real-name verification cannot use the platform (free models included) until they complete it (update notice of 2026-05-07)
   tags:
   - Always free
@@ -79,10 +93,12 @@ en:
   - New users
   quotas:
   - models: Models marked “free” on the pricing page
-    note: Rate-limited per model; some models use dynamic rate limits that follow load (since 2026-11-16); XingChenAGI/Xing4.0-29B went offline on 2026-12-04; XingChenAGI/Xing4.1-Preview is free for a limited time (launch announced 2026-12-01, no end date published); three XingChen speech-recognition models (ASR-V3.2, ASR-V3.2-Ultra, ASR-Diarize-V3.0) are free until 2026-12-13 and billed at ¥0.000168/second from 2026-12-14 00:00 Beijing time (changelog of 2026-12-07); XingChenGSR-V1.0 is not in that billing notice and is still marked free on the pricing page, but goes offline on 2026-12-25 (changelog of 2026-12-11); none of these four is in the free model list
+    note: Rate-limited per model; some models use dynamic rate limits that follow load (since 2026-11-16); the pricing page only expands the first 6 models per vendor, and six more models (Qwen/Qwen3-8B, Qwen/Qwen2.5-7B-Instruct, Qwen/Qwen3.5-4B, deepseek-ai/DeepSeek-R1-0528-Qwen3-8B, deepseek-ai/DeepSeek-OCR, THUDM/GLM-4-9B-0414) are priced as free on their own model detail pages (www.siliconflow.cn/models/MODEL-ID); XingChenAGI/Xing4.0-29B went offline on 2026-12-04; XingChenAGI/Xing4.1-Preview is free for a limited time, until 2026-12-15, then 80% off from 12-16 to 12-20 (launch announced 2026-12-01, see its own quota); three XingChen speech-recognition models (ASR-V3.2, ASR-V3.2-Ultra, ASR-Diarize-V3.0) are free until 2026-12-13 and billed at ¥0.000168/second from 2026-12-14 00:00 Beijing time (changelog of 2026-12-07); XingChenGSR-V1.0 is not in that billing notice and is still marked free on the pricing page, but goes offline on 2026-12-25 (changelog of 2026-12-11); none of these four speech models is in the free model list
   - condition: Real-name verification
     note: Offer ends 2026-12-31; voucher valid 180 days from receipt, usable platform-wide (including Pro models)
   - condition: Invite a friend who signs up and completes real-name verification (per invitee)
     note: Inviter and invitee each get a 16 CNY voucher, no cap on invites during the campaign; ends 2026-12-31
+  - models: XingChenAGI/Xing4.1-Preview
+    note: Free for a limited time until 2026-12-15 (input, output and cache-hit tokens all free); 80% off from 2026-12-16 to 2026-12-20, price after that not published; rate limit numbers not published
   terms:
   - Users may authorize third parties to store access tokens and credentials (1.1.3)
