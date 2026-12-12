@@ -4,8 +4,8 @@ homepage: https://kado.so/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-11'
-summary: 靠广告支撑的 OpenAI 兼容网关，Managed Free 档长期免费（无付费档），每个终端用户每 UTC 日最多 1,000 次请求，超过 200 次后转到 Overflow 模型；新工作区处于 Sandbox 档，每天最多服务 5 个不同终端用户；回复中可能插入赞助商优惠信息。
+last_verified: '2026-12-12'
+summary: 靠广告支撑的 OpenAI 兼容网关，Managed Free 档长期免费（无付费档），每个终端用户每 UTC 日最多 1,000 次请求；新工作区处于 Sandbox 档，每天最多服务 5 个不同终端用户；回复中可能插入赞助商优惠信息。
 api:
   protocol:
   - openai
@@ -15,7 +15,7 @@ api:
   free_models:
   - kado
   - kado-overflow
-  free_model_rule: kado 对应 DeepSeek-V4.1-Flash-1017，kado-overflow 对应 DeepSeek-V4-Flash，均部署在 Microsoft Azure；每个请求必须带 safety_identifier（终端用户匿名 ID）。
+  free_model_rule: kado 对应 DeepSeek-V4.1-Flash-1017，kado-overflow 对应 DeepSeek-V4-Flash，均部署在 Microsoft Azure；每个请求必须带 safety_identifier（终端用户匿名 ID）。新的编程类对话会自动分配到 Overflow 模型，已有对话沿用原先分配的模型。
 signup:
   url: https://kado.so/sign-up
   requires:
@@ -29,7 +29,7 @@ quotas:
   reset: 00:00 UTC
   scope: account
   models: kado、kado-overflow 合计
-  note: 按每个 safety_identifier（终端用户）计算，另有每日 2M 有效 token 上限，先到为准；超出返回 429，到 UTC 零点恢复。工作区层面的每日限制见单独一条。
+  note: 按每个 safety_identifier（终端用户）计算，另有每日 2M 有效 token 上限，先到为准；超出返回 429，到 UTC 零点恢复。用量在所有对话和两个模型间合并计算，缓存命中的提示 token 按 1/10 计入每日 token 额度。官方写明软上限与硬上限目前相同，没有先转 Overflow 的阶段。工作区层面的每日限制见单独一条。
   evidence: https://kado.so/docs/products/llm
   quote: 1,000 requests or 2M effective tokens / UTC day
 - unit: requests
@@ -38,9 +38,12 @@ quotas:
   reset: 00:00 UTC
   scope: account
   models: kado
-  note: 软上限，按每个终端用户计算（或 400k 有效 token）；超过后请求自动转到 kado-overflow，不会停止服务。
+  note: 原软上限（每个终端用户每天 200 次请求或 400k 有效 token，超过后自动转到 kado-overflow）已取消：官方限额表现在把软上限写成与硬上限相同（1,000 次请求或 2M 有效 token），并注明没有先转 Overflow 的阶段。2026-12-11 复查时发现页面已改。
   evidence: https://kado.so/docs/products/llm
   quote: 200 requests or 400k effective tokens / UTC day
+  ended: '2026-12-11'
+  ended_quote: 'The soft and hard daily thresholds currently coincide: reaching either the request or token hard limit returns 429 until UTC midnight.'
+  ended_evidence: https://kado.so/docs/products/llm
 - unit: requests
   amount: 60
   period: minute
@@ -82,8 +85,8 @@ sources:
 - https://kado.so/sign-up
 - https://api.kado.so/v1/models
 en:
-  summary: Ad-supported OpenAI-compatible gateway; the Managed Free tier is permanently free (there is no paid tier), up to 1,000 requests per end user per UTC day, routed to the Overflow model after 200; new workspaces start in the Sandbox tier, which serves at most 5 distinct end users per day; sponsor offers may be injected into replies.
-  free_model_rule: kado maps to DeepSeek-V4.1-Flash-1017 and kado-overflow to DeepSeek-V4-Flash, both hosted on Microsoft Azure; every request must include a safety_identifier (pseudonymous end-user ID).
+  summary: Ad-supported OpenAI-compatible gateway; the Managed Free tier is permanently free (there is no paid tier), up to 1,000 requests per end user per UTC day; new workspaces start in the Sandbox tier, which serves at most 5 distinct end users per day; sponsor offers may be injected into replies.
+  free_model_rule: kado maps to DeepSeek-V4.1-Flash-1017 and kado-overflow to DeepSeek-V4-Flash, both hosted on Microsoft Azure; every request must include a safety_identifier (pseudonymous end-user ID). New coding conversations are automatically assigned to Overflow; an existing conversation continues on its assigned model.
   signup_notes: Email/password sign-up is temporarily disabled; sign in with Google or GitHub, then create a Managed Free key under Dashboard → API Keys.
   tags:
   - Permanently free
@@ -91,9 +94,9 @@ en:
   - Daily credits
   quotas:
   - models: kado and kado-overflow combined
-    note: Counted per safety_identifier (end user), also capped at 2M effective tokens per day, whichever comes first; returns 429 until UTC midnight. Workspace-level daily limits are listed as a separate item.
+    note: Counted per safety_identifier (end user), also capped at 2M effective tokens per day, whichever comes first; returns 429 until UTC midnight. Usage is shared across conversations and both managed models, and cached prompt tokens count at 1/10th weight toward the daily token quota. The soft and hard daily thresholds currently coincide, so there is no overflow phase first. Workspace-level daily limits are listed as a separate item.
   - models: kado
-    note: Soft limit per end user (or 400k effective tokens); beyond it requests are routed to kado-overflow instead of being blocked.
+    note: 'The former soft limit (200 requests or 400k effective tokens per end user per day, after which requests were routed to kado-overflow) has been removed: the limits table now gives the soft limit the same values as the hard cap (1,000 requests or 2M effective tokens) and says there is no overflow phase. The page had changed by the 2026-12-11 re-check.'
   - note: Per end user; also 5 concurrent requests, 429 when exceeded.
   - condition: The account email must be verified before making managed requests
     note: 'Workspace-level limits: distinct end users served per UTC day are 5 on Sandbox, 100 on Build, 1,000 on Launch, and as approved on Scale; new workspaces start in Sandbox (stated to be for development and testing only), all tiers are free, upgrades require review, and users beyond the slots get 429. Each workspace also has a daily managed usage allowance whose request count is not published; once reached, managed requests pause for the whole workspace until the reset time. An account can own 2 workspaces by default.'
