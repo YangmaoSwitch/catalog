@@ -4,8 +4,8 @@ homepage: https://nebius.com/token-factory
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-11'
-summary: Nebius 的开源模型推理平台，提供 OpenAI 兼容接口；免费加入 AI Builder Program 可领取一次性 25 美元 Token Factory 额度，主要用于学习和测试。
+last_verified: '2026-12-12'
+summary: Nebius 的开源模型推理平台，提供 OpenAI 兼容接口；免费加入 AI Builder Program 可领取一次性 25 美元 Token Factory 额度，主要用于学习和测试；官方计费文档写明注册 Token Factory 时必须绑定银行卡，余额为负时会自动从卡上扣款。
 api:
   protocol:
   - openai
@@ -17,8 +17,9 @@ signup:
   - email
   - google
   - github
+  - card
   min_age: 18
-  notes: Token Factory 用 Google 或 GitHub 账号登录；额度需加入 AI Builder Program 并验证邮箱后领取。官方未写明额度有效期。
+  notes: Token Factory 用 Google 或 GitHub 账号登录；额度需加入 AI Builder Program 并验证邮箱后领取。官方计费文档写明注册 Token Factory 时必须建立计费账户，建账户需要银行卡；Builder Program 页面写的“No credit card required”出现在介绍 AI Cloud 额度的一段，没有说 Token Factory 可以免卡。两处说法并存，这里按需要绑卡记录。官方未写明额度有效期。
 quotas:
 - unit: usd
   amount: 25
@@ -29,7 +30,7 @@ quotas:
   note: 官方称该计划主要用于学习、测试和实验；有效期官方未公布；合作方优惠视资格和可用性而定
   evidence: https://dev.nebius.com/builders
   quote: You’ll receive $25 in Nebius AI Cloud credit, $25 in Nebius Token Factory credit, $50 in Toloka credit, and $25 in Tavily credit as well as access to a Nebius Academy certification for $1.
-overage: unknown
+overage: auto_paid
 onboarding:
   level: L2
   key_page: https://tokenfactory.nebius.com/
@@ -40,6 +41,8 @@ terms:
   url: https://docs.nebius.com/legal/agreement
 - point: 限速按 15 分钟窗口动态调整，最高可到基础额度的 4 倍，超出返回 429
   url: https://docs.tokenfactory.nebius.com/ai-models-inference/rate-limits.md
+- point: 绑定银行卡后，月初余额为负或达到设定的计费阈值时，会自动从卡上扣款，金额为把余额补回零
+  url: https://docs.tokenfactory.nebius.com/other-capabilities/billing-new.md
 tags:
 - 新人赠送
 sources:
@@ -48,11 +51,12 @@ sources:
 - https://docs.tokenfactory.nebius.com/quickstart
 - https://docs.tokenfactory.nebius.com/switch.md
 - https://docs.tokenfactory.nebius.com/ai-models-inference/rate-limits.md
+- https://docs.tokenfactory.nebius.com/other-capabilities/billing-new.md
 - https://docs.tokenfactory.nebius.com/legal/terms-of-service.md
 - https://docs.nebius.com/legal/agreement
 en:
-  summary: Nebius's inference platform for open models with an OpenAI-compatible API; joining the free AI Builder Program gives a one-time $25 Token Factory credit, mainly meant for learning and testing.
-  signup_notes: Token Factory sign-in uses a Google or GitHub account; the credit is claimed after joining the AI Builder Program and verifying your email. Credit expiry is not stated.
+  summary: Nebius's inference platform for open models with an OpenAI-compatible API; joining the free AI Builder Program gives a one-time $25 Token Factory credit, mainly meant for learning and testing; the official billing doc says a bank card is mandatory when signing up for Token Factory and is charged automatically when the balance goes negative.
+  signup_notes: Token Factory sign-in uses a Google or GitHub account; the credit is claimed after joining the AI Builder Program and verifying your email. The official billing doc says a billing account is mandatory when signing up for Token Factory and that setting one up requires a bank card; the Builder Program page's “No credit card required” sits in the paragraph about the AI Cloud credit and does not say Token Factory can be used without a card. Both statements stand; this entry records a card as required. Credit expiry is not stated.
   tags:
   - New-user credits
   quotas:
@@ -62,3 +66,4 @@ en:
   - Reselling or transferring the service, exceeding rate limits or overloading the API is prohibited
   - Customers in comprehensively sanctioned regions (Cuba, Iran, North Korea, Crimea, etc.) may not use the service
   - Rate limits adjust dynamically in 15-minute windows, up to 4x the base allocation; going over returns HTTP 429
+  - With a bank card on file, the card is charged automatically at the start of the month if the balance is negative, or when the configured billing threshold is reached; the amount brings the balance back to zero
