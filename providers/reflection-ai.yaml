@@ -3,9 +3,9 @@ name: Reflection AI
 homepage: https://reflection.ai
 region: global
 api_usable: true
-status: unconfirmed
-last_verified: '2026-12-11'
-summary: Reflection 自家 API 提供 Beam-1.0-501B-A23B 模型，官方博客称公开测试期可免费开始使用，具体免费额度未公开，部分组织需先验证信用卡。
+status: verified
+last_verified: '2026-12-12'
+summary: Reflection 自家 API 提供 Beam-1.0-501B-A23B 模型，官方写明公开测试期内免费使用、有每日限额，具体额度数字未公开，用完后当天的请求会被拒绝；部分组织需先验证信用卡。
 api:
   protocol:
   - openai
@@ -27,10 +27,10 @@ quotas:
   scope: org
   models: Beam-1.0-501B-A23B
   condition: 公开测试期（public beta）
-  note: 官方未公布免费额度数字；文档说明套餐可能设每日未缓存输入 token 和输出 token 额度，按组织计算，每天 00:00 UTC 重置，具体数值只在响应头中返回。
-  evidence: http://reflection.ai/blog/beam-is-available
-  quote: It’s free to start.
-overage: unknown
+  note: 官方未公布免费额度数字。测试期定价说明写：测试期内免费、有每日限额，当天没用完的不结转，官方可自行决定额外发放，也可随时调整限额或终止测试。开发文档写套餐可能设每日未缓存输入 token 和输出 token 额度，按组织计算，每天 00:00 UTC 重置，具体数值只在响应头中返回。两处有出入：定价说明写的重置时间是“[12:00 AM Pacific Time]”（方括号是原文，像没填完的模板），并写限额按账号计；这里按开发文档填写
+  evidence: https://reflection.ai/legal/beta-pricing-information
+  quote: During the beta, access is free but subject to daily usage limits, described below.
+overage: blocked
 onboarding:
   level: L2
   key_page: https://platform.reflection.ai/api-keys
@@ -49,25 +49,29 @@ terms:
   url: https://reflection.ai/legal/commercial-terms-of-service
 - point: 须年满 18 岁或所在地成年年龄
   url: https://reflection.ai/legal/commercial-terms-of-service
+- point: 禁止注册多个账号获取额外额度或以其他方式绕过用量限制，违者可能被暂停或终止访问
+  url: https://reflection.ai/legal/beta-pricing-information
 tags:
 - 试用
 sources:
 - http://reflection.ai/blog/beam-is-available
+- https://reflection.ai/legal/beta-pricing-information
 - https://developers.reflection.ai/rate-limits.md
 - https://developers.reflection.ai/authentication.md
 - https://developers.reflection.ai/models.md
 - https://reflection.ai/legal/commercial-terms-of-service
 en:
-  summary: Reflection's own API serves the Beam-1.0-501B-A23B model; the official blog says it is free to start during the public beta, but the free allowance is not published and some organizations must verify a credit card first.
+  summary: Reflection's own API serves the Beam-1.0-501B-A23B model; Reflection states that access is free during the public beta, subject to daily limits; the allowance figure is not published and requests are declined once it is used up for the day; some organizations must verify a credit card first.
   signup_notes: Sign up with email; the docs say some organizations must verify a credit card in Billing before API keys work.
   tags:
   - Trial
   quotas:
   - models: Beam-1.0-501B-A23B
     condition: Public beta
-    note: No free allowance figure is published; the docs say a plan may set daily allowances of uncached input tokens and output tokens per organization, renewing at 00:00 UTC, with values reported only in response headers.
+    note: 'No free allowance figure is published. The beta pricing page says access is free during the beta with daily limits, unused allocation does not carry over, Reflection may grant additional tokens at its discretion, and it may change the limits or discontinue the beta at any time. The developer docs say a plan may set daily allowances of uncached input tokens and output tokens per organization, renewing at 00:00 UTC, with values reported only in response headers. The two differ: the pricing page gives the reset time as “[12:00 AM Pacific Time]” (the brackets are in the original and look like an unfilled template) and says limits apply per account; the developer docs are followed here'
   terms:
   - Limits apply per organization; adding keys or projects does not raise them
   - Do not share login credentials, transfer or resell the account, or try to get around usage limits
   - With free or discounted services (including the Contributor Plan), inputs and outputs may be used to train models
   - Must be at least 18 or the age of majority where you live
+  - Creating multiple accounts to obtain additional allocation, or otherwise circumventing usage limits, is prohibited and may lead to suspension or termination of access
