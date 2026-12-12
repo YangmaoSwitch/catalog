@@ -5,7 +5,7 @@ homepage: https://cloudbase.net
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-11'
+last_verified: '2026-12-12'
 summary: 腾讯云的后端开发平台。小程序成长计划二期（报名至 2026-12-31，须有微信小程序账号）报名时没有微信云开发环境的，可免费获得一个 6 个月有效的个人版环境，每月 40,000 资源点（1000 点约 1 元），可抵扣内置大模型的 Token 用量，与数据库、存储等其他资源共用。免费体验版（每月 3,000 资源点）按官方套餐表已不含内置模型调用，这条额度记为 2026-12-07 下线。
 api:
   protocol:
