@@ -5,7 +5,7 @@ homepage: https://new.xinjianya.top
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-11'
+last_verified: '2026-12-12'
 summary: 个人运营的公益 API 中转站（New API 站），官方 FAQ 写明调用免费，但需在个人资料页签到获取额度，签到额度数值未公布；站方自述不稳定、随时可能中断，并曾因服务器更新丢失数据要求重新注册。
 api:
   protocol:
