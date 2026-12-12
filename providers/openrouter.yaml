@@ -4,7 +4,7 @@ homepage: https://openrouter.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-11'
+last_verified: '2026-12-12'
 summary: 聚合平台，名称以 :free 结尾的模型免费调用（如 2026-12-08 上线的 Meta Muse Ember 1.1），每分钟 20 次、每天 50 次，累计充值满 10 美元后每天 1000 次；此前免费的 stealth 测试模型 Tinsel Alpha 已公布为 Muse Ember 1.1 并下线，Particle-1 的免费版已无可用端点，现仅按量计费。
 api:
   protocol:
