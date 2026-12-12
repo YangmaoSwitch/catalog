@@ -1,0 +1,109 @@
+id: architect-inference
+name: Architect Inference
+homepage: https://architect.co/inference/
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-12'
+summary: 推理竞价平台（聚合多家供应商的报价，原名 Liquid Inference），标价为零的免费模型每个账号每天可调用 50 次，00:00 UTC 重置，无需余额和绑卡；中国、俄罗斯等地区不能注册和使用。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://router.inference.ai.exchange/v1
+  anthropic_base_url: https://router.inference.ai.exchange
+  models_url: https://router.inference.ai.exchange/v1/models
+  models_access: paid
+  free_models:
+  - architect.free
+  free_model_rule: 输入、输出、缓存价格均为零的报价即免费模型，随供应商报价增减，官方没有固定清单；将 model 设为 architect.free 时只路由到免费报价，没有免费模型可用时请求失败且不收费。
+signup:
+  url: https://inference.ai.exchange/sign-up
+  requires: []
+  regions_blocked:
+  - CN
+  - RU
+  - CU
+  - IR
+  - KP
+  - SY
+  notes: 免费模型不需要余额，也不需要绑卡；注册表单要求填写哪些信息，本次未能从页面读到。克里米亚、塞瓦斯托波尔、顿涅茨克、卢甘斯克地区同样不可用。
+quotas:
+- unit: requests
+  amount: 50
+  period: day
+  reset: 00:00 UTC
+  scope: account
+  models: 标价为零的免费模型（含 architect.free 路由）
+  condition: 未订阅月度套餐（Free 或 Pay as you go）
+  note: 组织下的工作区共用组织的额度；超出后指定模型的请求返回 429 free_limit_reached。靠促销变为免费的模型也计入这个额度，且仍需余额覆盖原价。付费月度套餐 Lite / Plus / Pro 的免费模型额度分别为每天 2,000 / 10,000 / 100,000 次。官方另写明首次充值满 10 美元加送 2 美元额度。本次未能从公开接口确认当前具体有哪些模型标价为零，抽查的几个模型页均为付费报价。
+  evidence: https://inference.ai.exchange/pricing.md
+  quote: 'Free models: 50 requests a day.'
+- unit: requests
+  amount: null
+  period: one-time
+  scope: account
+  models: 平台选定的部分对话模型
+  condition: 余额不足以支付对话请求时自动开始，每人一次
+  new_users: true
+  note: 官方未公布试用的请求次数和天数；每次请求有价格上限和输出上限；充值后试用结束；平台可拒绝向某个账号提供试用且不说明原因。
+  evidence: https://inference.ai.exchange/docs/fees.md
+  quote: A person whose balance cannot pay a chat request can get a small number of free chat requests.
+- unit: usd
+  amount: null
+  period: one-time
+  scope: account
+  condition: 新建工作区
+  new_users: true
+  note: 接入指南写明新工作区有起始余额，金额官方未公布，在控制台 Credits 页查看；快速上手页没有提到起始余额，只写免费模型不需要余额。
+  evidence: https://inference.ai.exchange/docs/connect-overview.md
+  quote: A new workspace has a starting balance
+overage: blocked
+onboarding:
+  level: L2
+  key_pattern: ^sk-(architect|liquid)-
+terms:
+- point: 中国、俄罗斯、古巴、伊朗、朝鲜、叙利亚等地区不能开户或使用，受限地区的请求返回 451
+  url: https://inference.ai.exchange/docs/availability.md
+- point: 免费试用每人一次，名下所有工作区共用
+  url: https://inference.ai.exchange/docs/fees.md
+- point: 有余额时，architect.auto 在免费额度用完后会转到下一个模型，可能是付费模型
+  url: https://inference.ai.exchange/docs/fees.md
+- point: 平台不保存请求和回答的文本；供应商是否保留提示词由供应商自行声明，平台不核实
+  url: https://inference.ai.exchange/docs/data-handling.md
+tags:
+- 免费模型
+- 试用
+sources:
+- https://architect.co/inference/pricing/
+- https://inference.ai.exchange/pricing.md
+- https://inference.ai.exchange/docs/fees.md
+- https://inference.ai.exchange/docs/promotions.md
+- https://inference.ai.exchange/docs/quickstart.md
+- https://inference.ai.exchange/docs/connect-overview.md
+- https://inference.ai.exchange/docs/availability.md
+- https://inference.ai.exchange/docs/data-handling.md
+- https://inference.ai.exchange/docs/connect-anthropic-sdk.md
+- https://inference.ai.exchange/models/architect.free.md
+- https://inference.ai.exchange/docs/liquid-inference.md
+en:
+  summary: Auction exchange for inference that aggregates offers from many providers (formerly Liquid Inference). Free models, meaning offers priced at zero, can be called 50 times a day per account, reset at 00:00 UTC, with no balance and no card needed. Accounts cannot be opened or used from China, Russia and some other locations.
+  free_model_rule: A free model is an offer that charges nothing for input, output and cache; the set changes with provider offers and there is no fixed official list. Setting model to architect.free routes only to free offers, and the call fails at no cost when no free model can answer.
+  signup_notes: Free models need no balance and no card; which details the sign-up form asks for could not be read from the page in this check. The Crimea, Sevastopol, Donetsk and Luhansk regions are also unavailable.
+  tags:
+  - Free models
+  - Trial
+  quotas:
+  - models: Free models priced at zero (including the architect.free router)
+    condition: No monthly plan (Free or Pay as you go)
+    note: Workspaces under an organization share the organization's limit; above the limit a request for a named model gets 429 free_limit_reached. A model that a promotion makes free also counts against this limit and still needs a balance that covers the full price. The paid monthly plans Lite / Plus / Pro allow 2,000 / 10,000 / 100,000 free-model requests a day. The docs also state that the first top-up of $10 or more adds $2 of free credit. This check could not confirm from the public endpoints which specific models are priced at zero now; the few model pages sampled all showed paid offers.
+  - models: Some chat models chosen by the platform
+    condition: Starts automatically when the balance cannot pay a chat request; one per person
+    note: The number of trial requests and days is not published; each request has a price limit and an output limit; the trial ends when funds are added; the platform can refuse a trial to an account without giving a reason.
+  - condition: New workspace
+    note: The connection guide states that a new workspace has a starting balance; the amount is not published and is shown on the Credits page of the console. The quickstart page does not mention a starting balance and only says a free model needs no balance.
+  terms:
+  - Accounts cannot be opened or used from China, Russia, Cuba, Iran, North Korea, Syria and some other locations; requests from restricted locations get 451
+  - One free trial per person, shared by all of the person's workspaces
+  - With a balance, architect.auto moves to the next model once the free limit is used up, and that can be a paid model
+  - The exchange does not store the text of requests or answers; whether a provider keeps prompts is the provider's own promise and is not checked by the exchange
