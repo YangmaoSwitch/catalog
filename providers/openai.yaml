@@ -4,7 +4,7 @@ homepage: https://platform.openai.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-11'
+last_verified: '2026-12-12'
 summary: OpenAI API 的两类免费内容：一是数据共享计划，符合资格的组织开启“与 OpenAI 共享流量”后，每天在指定模型上获得免费 Token（00:00 UTC 重置），账户余额须为正，共享的提示词和回复会提供给 OpenAI，超出部分按原价扣费；二是付费 ChatGPT Pro 或 Business 订阅的所有者可把订阅关联到自己的 API 组织，每月领取最多 500 美元 API 额度，当期未用完即作废。
 api:
   protocol:
