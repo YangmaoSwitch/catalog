@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-12'
-summary: 聚合平台提供 82 个以 -free 结尾的免费模型；新账户有 10 次试用调用，一次性充值 1 美元后每日 100 次请求、100 万 token，每日重置。
+summary: 聚合平台，免费模型页列出 82 个以 -free 结尾的模型（部分已退役，官方博客 2026-12-08 核对时 43 个可调用）；新账户有 10 次试用调用，一次性充值 1 美元后每日 100 次请求、100 万 token，每日重置。
 api:
   protocol:
   - openai
@@ -25,7 +25,7 @@ quotas:
   evidence: https://aihubmix.com/call/free_quota_config
   models: 免费模型
   condition: 一次性充值 1 美元及以上后生效
-  note: 部分模型按权重计次（一次调用计为多次请求），如 gpt-4.1-free 每日 20 次、gemini-3-flash-preview-free 每日 33 次。
+  note: 部分模型按权重计次（一次调用计为多次请求），如 coding-glm-5.3-free、coding-glm-5.4-free 每日 50 次、每分钟 5 次。免费模型页仍列出 gpt-4.1-free、gemini-3-flash-preview-free 等已退役的 ID，调用会返回 404 model_retired，以官方退役列表为准。充值门槛官方说法不一：博客（2026-12-08）称银行卡手动充值 1 美元起、低于 15 美元需自付手续费，控制台文档称单次最低 15 美元。
   quote: '"daily_request_limit":100'
 - unit: tokens
   amount: 1000000
@@ -63,7 +63,7 @@ tags:
 - 免费模型
 - 每日赠送
 en:
-  summary: Aggregator with 82 free models (IDs ending in -free); new accounts get 10 trial calls, and a one-time $1 top-up unlocks 100 requests and 1M tokens per day, reset daily.
+  summary: Aggregator whose free models page lists 82 models with IDs ending in -free (some are retired; the official blog counted 43 callable on 2026-12-08); new accounts get 10 trial calls, and a one-time $1 top-up unlocks 100 requests and 1M tokens per day, reset daily.
   tags:
   - Aggregator
   - Always free
@@ -72,7 +72,7 @@ en:
   quotas:
   - models: Free models
     condition: After a one-time top-up of $1 or more
-    note: Some models carry a request weight (one call counts as several requests), e.g. gpt-4.1-free 20/day, gemini-3-flash-preview-free 33/day.
+    note: Some models carry a request weight (one call counts as several requests), e.g. coding-glm-5.3-free and coding-glm-5.4-free get 50/day and 5/min. The free models page still lists retired IDs such as gpt-4.1-free and gemini-3-flash-preview-free, which return 404 model_retired; check the official retirements list. Official pages disagree on the minimum top-up - the blog (2026-12-08) says manual card top-ups start at $1 with the processing fee paid by the user below $15, while the console billing doc says each purchase requires at least $15.
   - models: Free models
     condition: After a one-time top-up of $1 or more
     note: All free models share 1M tokens per day.
