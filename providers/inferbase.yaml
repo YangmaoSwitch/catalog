@@ -4,7 +4,7 @@ homepage: https://inferbase.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-11'
+last_verified: '2026-12-12'
 summary: 印度班加罗尔的模型网关，免费计划每月最多 5000 次请求、无需信用卡；托管模型中输出价不超过每百万 token 2 美元的对话、嵌入和重排模型每天免费 50 次、合计 0.5 美元以内，仅限组织创建后前 10 天，充值一次 10 美元及以上后长期保留。
 api:
   protocol:
