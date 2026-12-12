@@ -5,8 +5,8 @@ homepage: https://ppio.com
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-11'
-summary: 按量付费的模型 API 平台，注册页写明新用户受邀注册可得 ¥5 免费额度，没有长期免费模型；未实名账号限速每分钟 1 次。
+last_verified: '2026-12-12'
+summary: 按量付费的模型 API 平台，注册页写明新用户受邀注册可得 ¥5 免费额度，官方接入教程另写通过专属活动链接注册可得 ¥50 代金券；价格页未列出免费模型，未实名账号限速每分钟 1 次。
 api:
   protocol:
   - openai
@@ -29,6 +29,15 @@ quotas:
   quote: 新用户受邀注册，立得 ¥5 免费额度
   evidence: https://ppio.com/user/register
   note: 注册页写的是“受邀注册”，官方公告称“邀请奖励”活动已于 2025-11-30 下线；文档常见问题只说首次注册用户可领取新用户代金券，未写金额和有效期。直接注册能否获得官方未明确，按保守理解只计受邀注册。
+- unit: cny
+  amount: 50
+  period: one-time
+  scope: account
+  new_users: true
+  condition: 新用户通过官方接入教程里的专属活动链接注册（如 https://ppio.com/activity/open_design）
+  quote: 通过专属链接注册还可以获得 ¥50 代金券
+  evidence: https://ppio.com/docs/third-party/open-design.md
+  note: 2026 年 11 月的多篇官方接入教程（OpenDesign、Kilo Code、Zed、omp）都写通过专属链接注册可得 ¥50 代金券；但这些链接打开后的注册页横幅仍只写“新用户受邀注册，立得 ¥5 免费额度”，两处说法不一致，实际到账金额以账单页显示为准。代金券的有效期、适用范围和活动截止日期官方未公布。
 overage: blocked
 onboarding:
   level: L2
@@ -54,7 +63,7 @@ sources:
 - https://ppio.com/docs/support/identity-verification.md
 - https://ppio.com/docs/announcement/announcement.md
 en:
-  summary: Pay-as-you-go model API platform; the sign-up page says new users who register through an invitation get ¥5 of free credit. There are no permanently free models, and accounts without real-name verification are limited to 1 request per minute.
+  summary: Pay-as-you-go model API platform; the sign-up page says new users who register through an invitation get ¥5 of free credit, and official integration tutorials also say registering through a dedicated campaign link gives a ¥50 voucher. The pricing page lists no free models, and accounts without real-name verification are limited to 1 request per minute.
   signup_notes: Sign up with a phone number (+86 by default), a username or WeChat QR; unverified accounts are limited to 1 API request per minute and cannot top up, so real-name verification is needed in practice.
   tags:
   - New-user credits
@@ -62,6 +71,8 @@ en:
   quotas:
   - condition: New users who register through an invitation
     note: The sign-up page says "invited registration", while an official announcement says the referral reward program ended on 2025-11-30; the docs FAQ only says first-time users can claim a new-user voucher, with no amount or validity. Whether direct sign-ups get it is not stated, so this is conservatively limited to invited sign-ups.
+  - condition: New users who register through a dedicated campaign link from the official integration tutorials (for example https://ppio.com/activity/open_design)
+    note: Several official integration tutorials from November 2026 (OpenDesign, Kilo Code, Zed, omp) say registering through the dedicated link gives a ¥50 voucher; however, the sign-up page these links open still only shows the banner "invited new users get ¥5 of free credit", so the two statements differ and the amount actually credited should be checked on the billing page. The voucher's validity, scope and campaign end date are not published.
   terms:
   - At most 3 accounts per verified individual and 10 per verified company
   - Accounts without real-name verification are limited to 1 API request per minute and cannot top up
