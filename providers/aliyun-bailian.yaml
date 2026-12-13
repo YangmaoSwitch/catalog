@@ -6,7 +6,7 @@ region: cn
 api_usable: true
 status: verified
 last_verified: '2026-12-13'
-summary: 新人部分模型各送 100 万 Token，90 天有效；用完默认自动转付费。通过学生认证的高校学生另可领 300 元优惠券。
+summary: 新人部分模型各送 100 万 Token，90 天有效；用完默认自动转付费。通过学生认证的高校学生另可领 300 元云工开物优惠券，以及可兑换 AI 通用节省计划（含千问、DeepSeek 等模型）的 300 元无门槛优惠券。
 api:
   protocol:
   - openai
@@ -38,6 +38,15 @@ quotas:
   note: 云工开物学生专属优惠券，持有学生认证期间每 12 个月可领一张，每日数量有限；只抵扣部分公共云产品（抵用专区含大模型），范围动态调整，部分商品只可抵扣一次，以下单时为准
   evidence: https://university.aliyun.com/buycenter/
   quote: 通过学生认证的高校学生，可领取300元云工开物学生专属优惠券。
+- unit: cny
+  amount: 300
+  period: one-time
+  scope: account
+  condition: 通过阿里云学生认证的中国高校学生
+  expires_days: 365
+  note: 高校 AI 通行证活动的无门槛优惠券，持有学生认证期间可领一张，限同人账号；可兑换 AI 通用节省计划，覆盖千问、万相、DeepSeek、HappyHorse 等阿里自营/直供模型；订单金额不超过余额时可多次使用直至用完；活动中心页写报名至 2027-03-31，活动页写结束时间以官网通知为准
+  evidence: https://opc.aliyun.com/summer-2026
+  quote: 通过学生认证的高校学生，可领取300元无门槛优惠券。
 overage: auto_paid
 onboarding:
   level: L1
@@ -47,14 +56,18 @@ terms:
   url: https://help.aliyun.com/zh/model-studio/new-free-quota
 tags:
 - 新人
+- 新人赠送
 en:
-  summary: New users get 1M tokens for each of several models, valid for 90 days; billing switches to paid by default when used up. Verified university students can also claim a 300 yuan coupon.
+  summary: New users get 1M tokens for each of several models, valid for 90 days; billing switches to paid by default when used up. Verified university students can also claim a 300 yuan Yungong Kaiwu coupon and a 300 yuan no-minimum coupon that can be redeemed for an AI savings plan covering Qwen, DeepSeek and other models.
   signup_notes: Beijing (North China 2) region only
   tags:
   - New users
+  - New-user gift
   quotas:
   - note: A separate allowance for each model
   - condition: Chinese university students who pass Alibaba Cloud student verification
     note: Yungong Kaiwu student coupon; one coupon every 12 months while student verification is held, limited number per day; covers only some public cloud products (the coupon zone includes large models), the range changes over time, some items can be deducted only once, and the amount shown at checkout applies
+  - condition: Chinese university students who pass Alibaba Cloud student verification
+    note: No-minimum coupon from the campus AI pass event; one per verified student, linked accounts count as one; can be redeemed for the AI general savings plan covering Alibaba-run or directly supplied models such as Qwen, Wanxiang, DeepSeek and HappyHorse; can be used across several orders until the balance is gone; the events page lists sign-up until 2027-03-31, the event page says the end date follows official notice
   terms:
   - “Stop when the free quota runs out” must be turned on manually; it is off by default
