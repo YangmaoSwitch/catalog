@@ -5,7 +5,7 @@ homepage: https://www.ant-ling.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-12'
+last_verified: '2026-12-13'
 summary: 蚂蚁集团百灵大模型的官方 API，按量计费；新用户注册后获得 20 元 Token 消费券，此后每月 1 日向计费账户发放 1 张 10 元 Token 抵扣券（仅当月有效）；创建令牌前需绑定支付宝账号，每秒最多 2 次请求。
 api:
   protocol:
