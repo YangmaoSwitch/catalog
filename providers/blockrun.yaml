@@ -4,8 +4,8 @@ homepage: https://blockrun.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-11'
-summary: 按次付费的模型网关，官方标为免费的 9 个聊天模型无需钱包、无需注册即可调用，按 IP 限速每分钟 30 次、每小时 300 次；其余模型需用 USDC 或账户余额付费。
+last_verified: '2026-12-13'
+summary: 按次付费的模型网关，官方标为免费的 9 个聊天模型无需钱包、无需注册即可调用，按 IP 限速每分钟 10 次、每小时 100 次；其余模型需用 USDC 或账户余额付费。
 api:
   protocol:
   - openai
@@ -30,20 +30,21 @@ signup:
   notes: 免费模型不需要钱包、付款头或注册；付费模型可用 USDC 钱包按次付款，或用 Google 登录 user.blockrun.ai 获取 API Key 并充值。
 quotas:
 - unit: requests
-  amount: 30
+  amount: 10
   period: minute
   scope: ip
   models: 全部免费模型合计
+  note: 同一页面的 429 示例响应头仍写 X-RateLimit-Limit 为 30，但正文、汇总表和错误消息均写每分钟 10 次，按 10 次填写。
   evidence: https://blockrun.ai/docs/api-reference/rate-limits
-  quote: 'Free chat models (the ones GET /v1/models lists with "billing_mode": "free") need no wallet and no payment, so they are the one place BlockRun throttles per source IP: 30 requests per minute (burst) and 300 requests per hour (sustained).'
+  quote: 'Free chat models (the ones GET /v1/models lists with "billing_mode": "free") need no wallet and no payment, so they are the one place BlockRun throttles per source IP: 10 requests per minute (burst) and 100 requests per hour (sustained).'
 - unit: requests
-  amount: 300
+  amount: 100
   period: hour
   scope: ip
   models: 全部免费模型合计
   note: 免费模型池整体容量不足时也会返回 429，与个人额度无关。
   evidence: https://blockrun.ai/docs/api-reference/rate-limits
-  quote: 'Free chat models (the ones GET /v1/models lists with "billing_mode": "free") need no wallet and no payment, so they are the one place BlockRun throttles per source IP: 30 requests per minute (burst) and 300 requests per hour (sustained).'
+  quote: 'Free chat models (the ones GET /v1/models lists with "billing_mode": "free") need no wallet and no payment, so they are the one place BlockRun throttles per source IP: 10 requests per minute (burst) and 100 requests per hour (sustained).'
 overage: blocked
 expires: null
 onboarding:
@@ -70,7 +71,7 @@ sources:
 - https://user.blockrun.ai/dashboard/keys
 - https://blockrun.ai/terms
 en:
-  summary: Pay-per-call model gateway; the 9 chat models marked free can be called with no wallet and no sign-up, rate-limited per IP to 30 requests per minute and 300 per hour; other models are paid in USDC or from an account balance.
+  summary: Pay-per-call model gateway; the 9 chat models marked free can be called with no wallet and no sign-up, rate-limited per IP to 10 requests per minute and 100 per hour; other models are paid in USDC or from an account balance.
   signup_notes: Free models need no wallet, payment header or sign-up; paid models are paid per call from a USDC wallet, or with an API key from user.blockrun.ai (Google sign-in) and a topped-up balance.
   free_model_rule: Models listed in /v1/models with billing_mode free are free and need no payment header.
   tags:
@@ -78,6 +79,7 @@ en:
   - Free model
   quotas:
   - models: All free models combined
+    note: The sample 429 response header on the same page still shows X-RateLimit-Limit 30, but the text, summary table and error message all say 10 per minute; the lower figure is used.
   - models: All free models combined
     note: When the free model pool itself is out of capacity it also returns 429, independent of your quota.
   terms:
