@@ -5,7 +5,7 @@ homepage: https://www.siliconflow.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-12'
+last_verified: '2026-12-13'
 summary: 硅基流动国际站，按量付费的模型 API 平台；官方定价页写明新账号可用 1 美元免费额度起步，模型页显示 Xing4.1-Preview 输入输出标价为 0 美元；不面向中国大陆用户。
 api:
   protocol:
@@ -37,7 +37,7 @@ quotas:
   scope: model
   models: XingChenAGI/Xing4.1-Preview
   evidence: https://www.siliconflow.com/models/xing4-1-preview
-  quote: 'Input Price $ 0.0 / M Tokens'
+  quote: Input Price $ 0.0 / M Tokens
   note: 模型页与模型列表页显示该模型输入、缓存读取、输出价格均为 $0.0 / M Tokens（2026-12-03 上架，状态 Available）；国际站页面未说明免费期限，也未公布该模型的限速数值，限速文档仅写明免费模型的限速为固定值。
 overage: unknown
 onboarding:
