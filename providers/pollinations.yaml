@@ -122,6 +122,9 @@ quotas:
   note: 社区模型 Kestrel Alpha，目录显示的发布方为 Wolkyen（此前显示为 MincAPI），简介为面向移动端智能体流程和简单智能体任务的小模型，并写明运行时段为纽约时间 0 点至 13 点；模型目录标为 Free（免费使用），每个用户限每分钟 5 次请求，仅文本输入，支持工具调用和推理，页面未写上下文长度；标注为 New 和 Alpha 模型，属实验性质，可能不稳定；官方提示社区模型的请求由独立提供方及其配置的备用渠道按各自的政策处理，应避免提交敏感数据；官方未公布截止日期；2026-12-13 复查时状态仍为 Down（最近 50 次请求成功率 0%），当时无法调用，默认模型目录会隐藏 Down 状态的模型
   evidence: https://enter.pollinations.ai/models?q=source:community+kestrel-alpha
   quote: 5 requests per minute
+  ended: '2026-12-13'
+  ended_quote: No community models match “kestrel-alpha”.
+  ended_evidence: https://enter.pollinations.ai/models?q=source:community+kestrel-alpha
 - unit: requests
   amount: 10
   period: minute
