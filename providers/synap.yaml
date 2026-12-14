@@ -4,8 +4,8 @@ homepage: https://synap402.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-13'
-summary: 开源模型 API 平台，用 Google 或邮箱登录后可免费调用 qwen3-coder-30b，前 7 天每天 10 万 token、50 次请求，之后每天 5 万 token、10 次请求，无需信用卡。
+last_verified: '2026-12-14'
+summary: 开源模型 API 平台，用 Google 或邮箱登录后可免费调用 qwen3-coder-30b，前 7 天每天 10 万 token、50 次请求，之后每天 5 万 token、10 次请求，无需信用卡；另外各月付套餐有 3 天免费试用，需绑卡，不取消会自动续订。
 api:
   protocol:
   - openai
@@ -73,6 +73,17 @@ quotas:
   note: 同一网络地址另限每天 150 次请求；账号和网络地址哪个先用完以哪个为准；全体免费用户每日总量也有上限
   evidence: https://synap402.com/api/account/free-tier
   quote: '"perNetworkDailyTokens":300000'
+- unit: credits
+  amount: null
+  period: one-time
+  scope: account
+  models: 套餐内所有可用模型
+  condition: 订阅月付套餐（Start、Pro、Developer、Max）时的 3 天免费试用，需绑卡
+  expires_days: 3
+  new_users: true
+  note: 试用额度官方页面未公布具体数字（结账时按所选套餐显示）；不在试用结束前取消会按月价自动续订；试用额度用完即暂停，不会提前扣费
+  evidence: https://synap402.com/terms.html
+  quote: The 3-day free trial has no trial fee.
 overage: blocked
 expires: null
 onboarding:
@@ -94,17 +105,19 @@ terms:
 tags:
 - 免费模型
 - 每日赠送
+- 试用
 sources:
 - https://synap402.com/
 - https://synap402.com/free.html
 - https://synap402.com/api/account/free-tier
 - https://synap402.com/terms.html
 en:
-  summary: Open-model API platform; after signing in with Google or email you can call qwen3-coder-30b for free, 100K tokens and 50 requests a day for the first 7 days, then 50K tokens and 10 requests a day, no credit card needed.
+  summary: Open-model API platform; after signing in with Google or email you can call qwen3-coder-30b for free, 100K tokens and 50 requests a day for the first 7 days, then 50K tokens and 10 requests a day, no credit card needed. Monthly plans also have a 3-day free trial that needs a card and renews automatically unless cancelled.
   signup_notes: Sign in with a Google account or email, no credit card; create a key on the account page, keys start with sk-pool-
   tags:
   - Free model
   - Daily credits
+  - Trial
   quotas:
   - models: qwen3-coder-30b
     condition: First 7 days after the account starts
@@ -118,6 +131,9 @@ en:
   - models: qwen3-coder-30b
   - models: qwen3-coder-30b
     note: The same network address is also limited to 150 requests a day; whichever of the account or network allowance runs out first applies; total free capacity across all users is also capped daily
+  - models: All available models in the plan
+    condition: 3-day free trial when subscribing to a monthly plan (Start, Pro, Developer, Max); card required
+    note: The trial quota is not published on the official pages (shown at checkout for the chosen plan); renews automatically at the monthly price unless cancelled before the trial ends; usage pauses when trial credits run out, with no early charge
   terms:
   - One person, one account; API keys must not be shared (Accounts)
   - Rate limits and quotas must not be circumvented (Acceptable use)
