@@ -4,8 +4,8 @@ homepage: https://www.tokenrouter.com
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-13'
-summary: 多模型聚合网关，模型页把 deepseek/deepseek-v4.1-flash-1017-free 和 nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free 标为免费（输入输出 $0），官方未公布调用次数上限；首页另有“Top up 8, get 2 free”充值赠送活动，细则未公布；其余模型按量付费。
+last_verified: '2026-12-14'
+summary: 多模型聚合网关，deepseek/deepseek-v4.1-flash-1017-free、z-ai/glm-5.3-flash-free 和 nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free 在官方定价接口里标价为 0（免费），官方未公布调用次数上限；首页另有“Top up 8, get 2 free”充值赠送活动，细则未公布；其余模型按量付费。
 api:
   protocol:
   - openai
@@ -14,6 +14,7 @@ api:
   free_models:
   - deepseek/deepseek-v4.1-flash-1017-free
   - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+  - z-ai/glm-5.3-flash-free
 signup:
   url: https://tokenrouter.com
   requires:
@@ -53,6 +54,14 @@ quotas:
   note: 模型列表页标价输入、输出均为 $0.0000 / 1M Tokens，未标 Self-hosted Inference，另带 Eligible for Top up 8 Get 2 标签；官方定价接口（api.tokenrouter.com/api/pricing）里它的 model_ratio 和 model_price 均为 0。官方未公布次数或 token 上限，也未公布截止日期。并发上限按账户实时余额分档，余额为 0 的账号能否调用官方未说明。
   evidence: https://api.tokenrouter.com/api/pricing
   quote: '"model_name":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","icon":"Nvidia.Color","tags":"Text","vendor_id":17,"quota_type":0,"model_ratio":0,"model_price":0'
+- unit: requests
+  amount: null
+  period: day
+  scope: account
+  models: z-ai/glm-5.3-flash-free
+  note: '官方定价接口（api.tokenrouter.com/api/pricing）里它的 model_ratio 和 model_price 均为 0；首页“Self-Hosted Inference Models: Free Tier & 70% Off”弹窗把 GLM 5.3 Flash Free 标为 FREE，带 LIMITED OFFER 字样。官方未公布次数或 token 上限，也未公布截止日期。并发上限按账户实时余额分档，余额为 0 的账号能否调用官方未说明。'
+  evidence: https://api.tokenrouter.com/api/pricing
+  quote: '"model_name":"z-ai/glm-5.3-flash-free","icon":"ZAI","tags":"Text","vendor_id":32,"quota_type":0,"model_ratio":0,"model_price":0'
 overage: unknown
 onboarding:
   level: L2
@@ -74,7 +83,7 @@ sources:
 - https://www.tokenrouter.com/docs/rate-limits-concurrency
 - https://www.tokenrouter.com/blog/tokenrouter-announces-day-0-availability-of-self-hosted-glm-5-3
 en:
-  summary: Multi-model aggregator gateway; the model page lists deepseek/deepseek-v4.1-flash-1017-free and nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free as free ($0 input and output), with no published request limit; the homepage also advertises a "Top up 8, get 2 free" top-up gift without published details; other models are pay-as-you-go.
+  summary: Multi-model aggregator gateway; deepseek/deepseek-v4.1-flash-1017-free, z-ai/glm-5.3-flash-free and nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free are priced at 0 (free) in the official pricing endpoint, with no published request limit; the homepage also advertises a "Top up 8, get 2 free" top-up gift without published details; other models are pay-as-you-go.
   signup_notes: Sign up with email and create an API key in the console; usage is deducted from a prepaid balance.
   tags:
   - Aggregator
@@ -88,6 +97,8 @@ en:
     note: The homepage banner says "Top up 8, get 2 free (20% off)" under a LIMITED OFFER label; the units, any cap and the end date are not published. Some models in the list are tagged Eligible for Top up 8 Get 2; whether the bonus is limited to those models is not stated.
   - models: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
     note: The model list prices input and output at $0.0000 / 1M Tokens; it is not labelled Self-hosted Inference and also carries the Eligible for Top up 8 Get 2 tag. The official pricing endpoint (api.tokenrouter.com/api/pricing) gives it a model_ratio and model_price of 0. No request or token limit and no end date are published. Concurrency is tiered by real-time balance; whether zero-balance accounts can call it is not stated.
+  - models: z-ai/glm-5.3-flash-free
+    note: 'The official pricing endpoint (api.tokenrouter.com/api/pricing) gives it a model_ratio and model_price of 0; the homepage "Self-Hosted Inference Models: Free Tier & 70% Off" pop-up marks GLM 5.3 Flash Free as FREE under a LIMITED OFFER label. No request or token limit and no end date are published. Concurrency is tiered by real-time balance; whether zero-balance accounts can call it is not stated.'
   terms:
   - Maximum concurrent requests per account are tiered by real-time balance; over $0 up to $10 allows 5; excess requests may be queued, throttled or rejected
   - When requests go to third-party model providers, their terms govern data handling; the platform says it does not store prompts or completions
