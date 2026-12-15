@@ -4,8 +4,8 @@ homepage: https://synap402.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-14'
-summary: 开源模型 API 平台，用 Google 或邮箱登录后可免费调用 qwen3-coder-30b，前 7 天每天 10 万 token、50 次请求，之后每天 5 万 token、10 次请求，无需信用卡；另外各月付套餐有 3 天免费试用，需绑卡，不取消会自动续订。
+last_verified: '2026-12-15'
+summary: 开源模型 API 平台，用 Google 或邮箱登录后可免费调用 qwen3-coder-30b，第一天 10 万 token、50 次请求，之后每天 3 万 token、25 次请求，无需信用卡；另外各月付套餐有 3 天免费试用，需绑卡，不取消会自动续订。
 api:
   protocol:
   - openai
@@ -26,44 +26,46 @@ quotas:
   reset: 00:00 UTC
   scope: account
   models: qwen3-coder-30b
-  condition: 账号开通后前 7 天
+  condition: 账号开通后第 1 天（从账号创建与 2026-11-16 两者中较晚者起算）
+  new_users: true
   note: 输入输出合计；每次最多输出 4096 token
   evidence: https://synap402.com/free.html
-  quote: 100,000 a day for your first 7 days, input and output counted
+  quote: 100,000 on your first day, then 30,000 a day, input and output counted
 - unit: requests
   amount: 50
   period: day
   reset: 00:00 UTC
   scope: account
   models: qwen3-coder-30b
-  condition: 账号开通后前 7 天
+  condition: 账号开通后第 1 天（从账号创建与 2026-11-16 两者中较晚者起算）
+  new_users: true
   evidence: https://synap402.com/free.html
-  quote: 50 a day, 10 a minute per key
+  quote: 50 on your first day, then 25 a day, 10 a minute per key
 - unit: tokens
-  amount: 50000
+  amount: 30000
   period: day
   reset: 00:00 UTC
   scope: account
   models: qwen3-coder-30b
-  condition: 第 8 天起
+  condition: 第 2 天起
   evidence: https://synap402.com/free.html
-  quote: 'From day 8: 50,000 tokens a day, 10 requests a day'
+  quote: 'From day 2: 30,000 tokens a day, 25 requests a day'
 - unit: requests
-  amount: 10
+  amount: 25
   period: day
   reset: 00:00 UTC
   scope: account
   models: qwen3-coder-30b
-  condition: 第 8 天起
+  condition: 第 2 天起
   evidence: https://synap402.com/free.html
-  quote: 'From day 8: 50,000 tokens a day, 10 requests a day'
+  quote: 'From day 2: 30,000 tokens a day, 25 requests a day'
 - unit: requests
   amount: 10
   period: minute
   scope: key
   models: qwen3-coder-30b
   evidence: https://synap402.com/free.html
-  quote: 50 a day, 10 a minute per key
+  quote: 50 on your first day, then 25 a day, 10 a minute per key
 - unit: tokens
   amount: 300000
   period: day
@@ -112,7 +114,7 @@ sources:
 - https://synap402.com/api/account/free-tier
 - https://synap402.com/terms.html
 en:
-  summary: Open-model API platform; after signing in with Google or email you can call qwen3-coder-30b for free, 100K tokens and 50 requests a day for the first 7 days, then 50K tokens and 10 requests a day, no credit card needed. Monthly plans also have a 3-day free trial that needs a card and renews automatically unless cancelled.
+  summary: Open-model API platform; after signing in with Google or email you can call qwen3-coder-30b for free, 100K tokens and 50 requests on the first day, then 30K tokens and 25 requests a day, no credit card needed. Monthly plans also have a 3-day free trial that needs a card and renews automatically unless cancelled.
   signup_notes: Sign in with a Google account or email, no credit card; create a key on the account page, keys start with sk-pool-
   tags:
   - Free model
@@ -120,14 +122,14 @@ en:
   - Trial
   quotas:
   - models: qwen3-coder-30b
-    condition: First 7 days after the account starts
+    condition: First day of the account (counted from the later of account creation and 2026-11-16)
     note: Input and output counted together; at most 4,096 output tokens per request
   - models: qwen3-coder-30b
-    condition: First 7 days after the account starts
+    condition: First day of the account (counted from the later of account creation and 2026-11-16)
   - models: qwen3-coder-30b
-    condition: From day 8
+    condition: From day 2
   - models: qwen3-coder-30b
-    condition: From day 8
+    condition: From day 2
   - models: qwen3-coder-30b
   - models: qwen3-coder-30b
     note: The same network address is also limited to 150 requests a day; whichever of the account or network allowance runs out first applies; total free capacity across all users is also capped daily
