@@ -4,8 +4,8 @@ homepage: https://kenari.id
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-14'
-summary: 印尼的模型聚合网关，ID 以 :free 结尾的模型不收费，未充值账号每天 50 次、每分钟 5 次，余额为零也能调用。
+last_verified: '2026-12-15'
+summary: 印尼的模型聚合网关，ID 以 :free 结尾的模型不收费，未充值账号每天 50 次、每分钟 5 次，余额为零也能调用；开源项目可申请免费套餐。
 api:
   protocol:
   - openai
@@ -29,7 +29,7 @@ quotas:
   scope: account
   models: 全部 :free 模型合计
   condition: 未充值账号
-  note: 只计成功的请求；单个模型可能另有每分钟、每日、并发或总 token 限制；官方说明免费模型尽力提供，数值可能调整
+  note: 只计成功的请求；单个模型可能另有每分钟、每日、并发或总 token 限制；官方说明免费模型尽力提供，数值可能调整；2026-12-13 新增 clef-2:free
   evidence: https://kenari.id
   quote: 'Tanpa top up: 50 request per hari, 5 request per menit.'
 - unit: requests
@@ -60,6 +60,15 @@ quotas:
   note: 官方未公布这个模型单独的限额，默认计入账号的 :free 模型每日和每分钟限额；2026-12-10 加入目录，变更接口的 sunset_at 为 1797407999（2026-12-16 07:59 UTC）
   evidence: https://kenari.id/models/changes
   quote: Tersedia hingga 16 Des
+- unit: credits
+  amount: null
+  period: month
+  scope: account
+  models: 所给套餐（Indie、Kreator 或 Studio）覆盖的模型
+  condition: 开源项目维护者或贡献者、独立开发者、学生或社区、小型创业公司申请 Kenari OSS Grant，人工审核通过后
+  note: 免费提供 1 到 6 个月的 Kenari 套餐，额度按所给套餐的印尼盾周额度和月额度计算，期限由审核人决定；需用同一邮箱的 Kenari 账号申请，印尼开发者优先；官方未公布每个项目的具体额度
+  evidence: https://grant.kenari.id
+  quote: Paket AI kenari gratis untuk proyek open source yang membutuhkannya.
 overage: blocked
 expires: null
 onboarding:
@@ -89,7 +98,7 @@ sources:
 - https://kenari.id/terms
 - https://kenari.id/privacy
 en:
-  summary: Indonesian model gateway; models whose id ends in :free cost nothing, 50 requests a day and 5 a minute for accounts that have not topped up, usable with a zero balance.
+  summary: Indonesian model gateway; models whose id ends in :free cost nothing, 50 requests a day and 5 a minute for accounts that have not topped up, usable with a zero balance; open-source projects can apply for a free plan.
   signup_notes: Sign up with email or Google; free models need no top up. Paid models are billed in Rupiah and topped up via Indonesian QRIS or crypto.
   free_model_rule: Model ids ending in :free are free; the built-in kenari-free route picks a free model at random. The free models change over time; check pricing.free in /v1/models. Some :free models are offered for a limited time only; see sunset_at in /v1/models and kenari.id/models/changes for the retirement time.
   tags:
@@ -100,7 +109,7 @@ en:
   quotas:
   - models: All :free models combined
     condition: Accounts that have not topped up
-    note: Only successful requests count; a single model may carry its own per-minute, daily, concurrency or token-budget limit; free models are best effort and the numbers can change
+    note: Only successful requests count; a single model may carry its own per-minute, daily, concurrency or token-budget limit; free models are best effort and the numbers can change; clef-2:free was added on 2026-12-13
   - models: All :free models combined
     condition: Accounts that have not topped up
   - models: All :free models combined
@@ -109,6 +118,9 @@ en:
   - models: muse-ember-1-1:free
     condition: Free for a limited time; listed as available until 2026-12-16
     note: No separate limit is published for this model, so by default it counts against the account's daily and per-minute :free limits; added to the catalog on 2026-12-10, and the changes feed gives sunset_at 1797407999 (2026-12-16 07:59 UTC)
+  - models: Models covered by the granted plan (Indie, Kreator or Studio)
+    condition: After a manually reviewed Kenari OSS Grant application is approved (open-source maintainers or contributors, indie builders, students or communities, small startups)
+    note: A free Kenari plan for 1 to 6 months, with the plan's weekly and monthly Rupiah quota; the reviewer sets the length; apply with the same email as your Kenari account, Indonesian builders get priority; no per-project amount is published
   terms:
   - Reselling access in breach of the terms without a written agreement is prohibited (section 3)
   - Model providers' usage policies must be followed; breaches of section 3 can lead to immediate suspension
