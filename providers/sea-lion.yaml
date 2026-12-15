@@ -4,16 +4,16 @@ homepage: https://sea-lion.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-14'
-summary: 新加坡 AI Singapore 的东南亚语言模型 API，用 Google 账号登录后可免费申请一把试用 Key，每人每分钟 10 次请求，面向概念验证。
+last_verified: '2026-12-15'
+summary: 新加坡 AI Singapore 的东南亚语言模型 API（含 SEA-LION v5），用 Google 账号登录后可免费申请一把试用 Key，每人每分钟 10 次请求，面向概念验证。
 api:
   protocol:
   - openai
   base_url: https://api.sea-lion.ai/v1
   models_access: free
   models:
-  - aisingapore/Qwen-SEA-LION-v4.5-27B-IT
-  - aisingapore/Llama-SEA-LION-v3.5-70B-R
+  - aisingapore/Qwen-SEA-LION-v5-27B
+  - aisingapore/SEA-Guard
 signup:
   url: https://playground.sea-lion.ai/
   requires:
@@ -25,9 +25,9 @@ quotas:
   period: minute
   scope: account
   models: 全部模型
-  note: 官方称免费 API 仅用于概念验证，不适合生产，也不提供提额；可用模型以 /v1/models 返回为准
+  note: 官方称免费 API 仅用于概念验证，不适合生产，也不提供提额；可用模型以 /v1/models 返回为准，文档示例中的模型 ID 仅作示意
   evidence: https://docs.sea-lion.ai/guides/inferencing/api
-  quote: As of 04 Jun 2026, our rate limits is set to 10 requests per minute per user.
+  quote: As of 04 Jun 2026, our rate limit is set to 10 requests per minute per user.
 overage: blocked
 expires: null
 onboarding:
@@ -48,14 +48,14 @@ sources:
 - https://docs.sea-lion.ai/overview/readme/faq.md
 - https://sea-lion.ai/terms-of-use/
 en:
-  summary: AI Singapore's Southeast Asian language model API. Sign in with Google to create one free trial key, limited to 10 requests per minute per user and intended for proofs of concept.
+  summary: AI Singapore's Southeast Asian language model API (including SEA-LION v5). Sign in with Google to create one free trial key, limited to 10 requests per minute per user and intended for proofs of concept.
   signup_notes: Sign in to SEA-LION Playground with a Google account and click "Create New Trial API Key" on the API key page; each user can create only one key and it is shown once. No credit card needed; minors and people barred by law may not use it.
   tags:
   - Trial
   - Free model
   quotas:
   - models: All models
-    note: The free API is for proofs of concept only, not production, and limits cannot be raised; check /v1/models for the available models
+    note: The free API is for proofs of concept only, not production, and limits cannot be raised; check /v1/models for the available models, as model IDs in the docs are only examples
   terms:
   - The free API is for proofs of concept only and is rate-limited with no production commitment; use a cloud partner for higher throughput
   - Inputs and outputs may be used to provide, maintain, develop and improve the service
