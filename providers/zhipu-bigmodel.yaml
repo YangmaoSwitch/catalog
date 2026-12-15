@@ -5,8 +5,8 @@ homepage: https://bigmodel.cn
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-13'
-summary: GLM Flash 系列模型永久免费；新用户注册另送 2000 万 tokens 资源包和 120 次图像和视频资源包；邀请好友注册并实名后双方各得 2000 万 tokens。
+last_verified: '2026-12-15'
+summary: GLM Flash 系列模型永久免费；邀请好友注册并实名后双方各得 2000 万 tokens。首页原有的新用户注册资源包（2000 万 tokens、120 次图像和视频）2026-12-14 起已不再展示。
 api:
   protocol:
   - openai
@@ -44,7 +44,8 @@ quotas:
   new_users: true
   evidence: https://bigmodel.cn
   quote: 2000万 免费Tokens资源包
-  note: 首页展示的新用户注册专享资源包；适用模型、有效期和实名要求官方页面未说明
+  note: 首页原先展示的新用户注册专享资源包；适用模型、有效期和实名要求官方页面未说明。2026-12-14 复查时首页已不再展示这项内容，其他官方页面也没有写明，官方没有发结束公告，按页面撤下的日期标为已结束；活动页仍写通过邀请链接注册的新用户另得 2500 万 Tokens 新用户礼包（见邀请奖励一条）
+  ended: '2026-12-14'
 - unit: requests
   amount: 120
   period: one-time
@@ -53,7 +54,8 @@ quotas:
   evidence: https://bigmodel.cn
   quote: 120次 图像和视频资源包
   models: 图像和视频生成模型
-  note: 首页展示的新用户注册专享资源包；具体适用模型和有效期官方页面未说明
+  note: 首页原先展示的新用户注册专享资源包；具体适用模型和有效期官方页面未说明。2026-12-14 复查时首页已不再展示这项内容，其他官方页面也没有写明，官方没有发结束公告，按页面撤下的日期标为已结束；活动页仍写通过邀请链接注册的新用户另得 2500 万 Tokens 新用户礼包（见邀请奖励一条）
+  ended: '2026-12-14'
 - unit: tokens
   amount: 20000000
   period: one-time
@@ -62,7 +64,7 @@ quotas:
   quote: 每成功邀请一位新用户完成注册及实名认证，邀请人与被邀请人均可获赠 2000 万 GLM-4.5-Air Tokens 额度（按标准刊例价计算，价值 58 元）
   models: GLM-4.5-Air
   condition: 通过邀请链接注册并完成实名认证；每邀请一位新用户，邀请人与被邀请人各得一次
-  note: 推荐有礼活动；每位用户每月最多成功邀请 10 位，每月最高 2 亿 tokens。活动页写被邀请人另得 2500 万 tokens 新用户礼包，与首页的 2000 万不一致；特惠专区页写“邀请好友注册认证，狂得 2亿 最新模型Tokens”，适用模型说法不一致，按活动页填写
+  note: 推荐有礼活动；每位用户每月最多成功邀请 10 位，每月最高 2 亿 tokens。活动页写被邀请人另得 2500 万 Tokens 新用户礼包（首页原有的 2000 万 tokens 新用户资源包 2026-12-14 起已不再展示）；特惠专区页写“邀请好友注册认证，狂得 2亿 最新模型Tokens”，适用模型说法不一致，按活动页填写
 overage: blocked
 onboarding:
   level: L1
@@ -78,7 +80,7 @@ tags:
 - 永久免费
 - 新人赠送
 en:
-  summary: GLM Flash models are free permanently; new users also get a 20M-token pack and a 120-use image and video pack on sign-up; inviting a friend who signs up and completes real-name verification gives each side 20M tokens.
+  summary: GLM Flash models are free permanently; inviting a friend who signs up and completes real-name verification gives each side 20M tokens. The new-user sign-up packs formerly on the homepage (20M tokens, 120 image and video uses) have not been shown since 2026-12-14.
   signup_notes: Non-Chinese phone numbers are supported
   tags:
   - Always free
@@ -86,12 +88,12 @@ en:
   quotas:
   - models: Free Flash models
     note: Free models are not billed; rate-limited per model. The GLM-Z1-Flash model page says the GLM-Z1 series has been taken offline, so it was removed from the free model list; the pricing page still keeps its historical price row
-  - note: New-user sign-up pack shown on the homepage; applicable models, validity period and real-name requirements are not stated
+  - note: New-user sign-up pack formerly shown on the homepage; applicable models, validity period and real-name requirements were not stated. At the 2026-12-14 recheck the homepage no longer showed it and no other official page states it. No end notice was posted, so it is marked ended on the date it disappeared; the event page still says new users who sign up through an invite link get a 25M-token new-user pack (see the referral reward)
   - models: Image and video generation models
-    note: New-user sign-up pack shown on the homepage; exact applicable models and validity period are not stated
+    note: New-user sign-up pack formerly shown on the homepage; exact applicable models and validity period were not stated. At the 2026-12-14 recheck the homepage no longer showed it and no other official page states it. No end notice was posted, so it is marked ended on the date it disappeared; the event page still says new users who sign up through an invite link get a 25M-token new-user pack (see the referral reward)
   - models: GLM-4.5-Air
     condition: Sign up through an invite link and complete real-name verification; inviter and invitee each get it once per successful invite
-    note: Referral event; up to 10 successful invites and 200M tokens per user per month. The event page says invitees also get a 25M-token new-user pack, which differs from the 20M on the homepage; the special-offers page says "latest model" tokens, so the applicable model differs between pages; filled per the event page
+    note: Referral event; up to 10 successful invites and 200M tokens per user per month. The event page says invitees also get a 25M-token new-user pack (the 20M-token new-user pack formerly on the homepage has not been shown since 2026-12-14); the special-offers page says "latest model" tokens, so the applicable model differs between pages; filled per the event page
   terms:
   - Free features are for non-commercial personal research and study only
   - Improper registration or use of multiple accounts may lead to account freeze or closure
