@@ -4,8 +4,8 @@ homepage: https://openrouter.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-14'
-summary: 聚合平台，名称以 :free 结尾的模型免费调用（如 2026-12-08 上线的 Meta Muse Ember 1.1、Z.ai GLM 5.3），每分钟 20 次、每天 50 次，累计充值满 10 美元后每天 1000 次；此前免费的 stealth 测试模型 Tinsel Alpha 已公布为 Muse Ember 1.1 并下线，Particle-1 的免费版已无可用端点，现仅按量计费。
+last_verified: '2026-12-15'
+summary: 聚合平台，名称以 :free 结尾的模型免费调用（如 2026-12-08 上线的 Meta Muse Ember 1.1、Z.ai GLM 5.3 及其别名 ~z-ai/glm-latest:free），每分钟 20 次、每天 50 次，累计充值满 10 美元后每天 1000 次；此前免费的 stealth 测试模型 Tinsel Alpha 已公布为 Muse Ember 1.1 并下线，Particle-1 的免费版已无可用端点，现仅按量计费。
 api:
   protocol:
   - openai
@@ -26,6 +26,7 @@ api:
   - google/gemma-4-26b-a4b-it:free
   - google/gemma-4-31b-it:free
   - z-ai/glm-5.3:free
+  - ~z-ai/glm-latest:free
 signup:
   url: https://openrouter.ai
   requires:
@@ -58,6 +59,7 @@ quotas:
   reset: 00:00 UTC
   models: :free 模型
   condition: 累计充值满 10 美元
+  note: 免费模型合集页说明，为抵扣充值手续费，累计充值 9 美元起即可获得每天 1000 次；失败的请求也计入每日次数
 overage: blocked
 onboarding:
   level: L3
@@ -79,7 +81,7 @@ tags:
 - 聚合
 - 永久免费
 en:
-  summary: Aggregator; models whose names end in :free can be called for free (such as Meta Muse Ember 1.1, added 2026-12-08, and Z.ai GLM 5.3), at 20 requests per minute and 50 per day, or 1,000 per day after $10 in total top-ups. The previously free stealth test model Tinsel Alpha has been revealed as Muse Ember 1.1 and taken offline, and the free variant of Particle-1 no longer has an endpoint (it is now paid only).
+  summary: Aggregator; models whose names end in :free can be called for free (such as Meta Muse Ember 1.1, added 2026-12-08, Z.ai GLM 5.3 and its alias ~z-ai/glm-latest:free), at 20 requests per minute and 50 per day, or 1,000 per day after $10 in total top-ups. The previously free stealth test model Tinsel Alpha has been revealed as Muse Ember 1.1 and taken offline, and the free variant of Particle-1 no longer has an endpoint (it is now paid only).
   free_model_rule: Model ID ends in :free; you can also set model to openrouter/free and the platform routes the request to a free model. Stealth test models are priced at $0 during their test period; none is live now (stealth/tinsel-alpha has been revealed as Meta Muse Ember 1.1 and its endpoint is offline)
   tags:
   - Aggregator
@@ -90,6 +92,7 @@ en:
     condition: Less than $10 in total top-ups
   - models: :free models
     condition: $10 or more in total top-ups
+    note: The free models collection page says the higher cap already starts at $9 in total purchases to absorb top-up fees; failed requests also count toward the daily cap
   terms:
   - One person must not open multiple accounts to get around limits (7.3)
   - Free models also return 402 when the balance is negative
