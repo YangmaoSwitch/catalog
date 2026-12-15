@@ -4,8 +4,8 @@ homepage: https://freemodel.online
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-14'
-summary: 聚合网关，优先把请求路由到有免费额度的模型；免费档 fm-v1-lite 无需订阅，每月 800 轮、每天 30 轮，不会转为付费。
+last_verified: '2026-12-15'
+summary: 聚合网关，优先把请求路由到有免费额度的模型；免费档 fm-v1-lite 无需订阅，每月 800 轮、每天 30 轮，不会转为付费；价格表另把 GLM-4.7-Flash、GLM-4.5-Flash、Hunyuan-lite、Nex-N2-Pro 和 Yi 系列标为免费，免费容量来自上游，用完按标价计费。
 api:
   protocol:
   - openai
@@ -16,7 +16,15 @@ api:
   models_access: paid
   free_models:
   - fm-v1-lite
+  - GLM-4.7-Flash
+  - GLM-4.5-Flash
+  - Hunyuan-lite
+  - Nex-N2-Pro
+  - yi-large
+  - yi-medium
+  - yi-lightning
   free_pattern: (:free|-free)$
+  free_model_rule: fm-v1-lite 是平台自己的免费档；其余几个模型在价格表里标为 Free，由上游免费容量提供，容量用完后按该模型标价计费。模型名照抄价格表，实际调用 ID 以 /v1/models 为准。
 signup:
   url: https://alli.website/
   requires:
@@ -56,6 +64,7 @@ tags:
 - 聚合
 - 免费模型
 - 每日赠送
+- 每月赠送
 sources:
 - https://freemodel.online/
 - https://freemodel.online/pricing/
@@ -66,12 +75,14 @@ sources:
 - https://freemodel.online/docs/
 - https://alli.website/
 en:
-  summary: Aggregator gateway that routes requests to models with free quota first; the free tier fm-v1-lite needs no subscription, allows 800 rounds a month and 30 a day, and never turns into paid usage.
+  summary: Aggregator gateway that routes requests to models with free quota first; the free tier fm-v1-lite needs no subscription, allows 800 rounds a month and 30 a day, and never turns into paid usage; the price table also marks GLM-4.7-Flash, GLM-4.5-Flash, Hunyuan-lite, Nex-N2-Pro and the Yi series as free, served from upstream free capacity and billed at list price once it runs out.
   signup_notes: The console at alli.website supports email signup as well as Google or GitHub login; no credit card is needed to start. The console gives https://alli.website/v1 as the base URL and marks https://freemodel.online/v1 as the legacy address until 2027-01-31; the docs and FAQ on freemodel.online still show the old address. The Anthropic-compatible address in those docs is still https://freemodel.online/api/gateway; the console's public page gives no new one.
+  free_model_rule: fm-v1-lite is the platform's own free tier; the other models are marked Free in the price table and are served from upstream free capacity, billed at the model's listed rate once that capacity runs out. Names are copied from the price table; the actual IDs are those in /v1/models.
   tags:
   - Aggregator
   - Free model
   - Daily credits
+  - Monthly credits
   quotas:
   - models: fm-v1-lite free tier
     note: Counted in "rounds"; the current allowance and reset window are shown in the console
