@@ -4,8 +4,8 @@ homepage: https://bf16.ai/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-15'
-summary: 提供去除拒答的开源权重模型（DeepSeek、GLM、Kimi、Qwen）的 API 平台，新账号验证邮箱后获赠 0.20 美元额度，30 天内有效，无需绑卡；开源项目维护者可另行申请 50 美元 API 额度。
+last_verified: '2026-12-16'
+summary: 提供去除拒答的开源权重模型（DeepSeek、GLM、Kimi、Qwen）的 API 平台，新账号验证邮箱后获赠 0.20 美元额度，30 天内有效，无需绑卡；开源项目维护者可另行申请 50 美元 API 额度，发布接入教程或测评的作者可申请 20–50 美元 API 额度。
 api:
   protocol:
   - openai
@@ -47,6 +47,15 @@ quotas:
   note: 非现金 API 额度，只能用于 API 调用，不可提现，不过期；需在项目文档或主页以及 README 中加上“Inference supported by bf16.ai”署名链接；额度仅限项目开发、CI 和演示使用；持续维护的仓库用完后可申请续期。
   evidence: https://bf16.ai/open-source
   quote: We sponsor maintainers with $50 in non-cash bf16.ai API inference credits to run CI evals, long-context tests, and live demos on uncensored 1M-context models with strict Zero Data Retention.
+- unit: usd
+  amount: 20
+  period: one-time
+  scope: account
+  expires_days: 365
+  condition: 创作者计划：先公开发布原创的 bf16.ai 接入教程或真实测评（博客、GitHub、Rentry、YouTube、Bilibili、Zenn 等，须含指向 bf16.ai 的链接），再把链接和账号邮箱发到 hello@bf16.ai，人工审核（24 小时内）通过后发放
+  note: 图文教程 20 美元，视频教程或深度测评 50 美元；非现金 API 额度，不可提现、不可转让；额度技术上 365 天过期，活跃创作者可申请延期；每发布一篇覆盖不同客户端或主要流程的新教程可再次申请；刷屏推广、私信群发、虚假测评不予发放。
+  evidence: https://bf16.ai/creator-grants
+  quote: We thank helpful creators with $20–$50 in strictly non-cash bf16.ai API inference credits.
 overage: blocked
 expires: null
 onboarding:
@@ -82,7 +91,7 @@ sources:
 - https://bf16.ai/privacy
 - https://api.bf16.ai/v1/models
 en:
-  summary: API platform serving open-weight models with refusals removed (DeepSeek, GLM, Kimi, Qwen); new accounts get $0.20 in credit after verifying their email, valid for 30 days, no card needed; maintainers of open-source projects can separately apply for $50 in API credits.
+  summary: API platform serving open-weight models with refusals removed (DeepSeek, GLM, Kimi, Qwen); new accounts get $0.20 in credit after verifying their email, valid for 30 days, no card needed; maintainers of open-source projects can separately apply for $50 in API credits, and creators who publish a setup guide or review can apply for $20–$50 in API credits.
   signup_notes: Sign up with email and password, or sign in with Google; the credit is granted after email verification and no card is needed. Accounts using relay or disposable email addresses may not receive the credit.
   tags:
   - Signup credits
@@ -93,6 +102,8 @@ en:
     note: Shared by all keys and models of the account; at most 3 concurrent requests; promotional credit does not count toward the top-up total that raises the tier.
   - condition: 'Open-source maintainers only, by application: a public repository under an OSI-approved license with recent commits or releases, plus a standalone project homepage or docs site (or 100+ GitHub stars for active developer tools); apply by email to hello@bf16.ai and pass review'
     note: Non-cash API credits, usable for API calls only, not withdrawable, never expire; an "Inference supported by bf16.ai" attribution link is required on the project docs or homepage and in the README; credits are only for project development, CI and demos; actively maintained repositories can apply for renewal once the credits are spent.
+  - condition: 'Creator grants: first publish an original bf16.ai setup guide or honest review (blog, GitHub, Rentry, YouTube, Bilibili, Zenn, etc., with a link to bf16.ai), then email the URL and your account email to hello@bf16.ai; granted after manual review (within 24 hours)'
+    note: $20 for a written walkthrough, $50 for a video tutorial or in-depth benchmark review; non-cash API credits, not withdrawable or transferable; credits carry a technical 365-day expiry that active creators can have extended; you can apply again for each substantially new guide covering a different client or workflow; spam, DM blasts and fake reviews are disqualified.
   terms:
   - The welcome credit is limited to one per person; it may be withheld or revoked for accounts created by scripts or in bulk, accounts using relay or disposable email addresses, and duplicate accounts (section 3)
   - Using multiple accounts to abuse promotional credit is prohibited (Tier 3)
