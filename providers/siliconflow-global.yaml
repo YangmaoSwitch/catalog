@@ -5,15 +5,13 @@ homepage: https://www.siliconflow.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-15'
-summary: 硅基流动国际站，按量付费的模型 API 平台；官方定价页写明新账号可用 1 美元免费额度起步，模型页显示 Xing4.1-Preview 输入输出标价为 0 美元；不面向中国大陆用户。
+last_verified: '2026-12-16'
+summary: 硅基流动国际站，按量付费的模型 API 平台；官方定价页写明新账号可用 1 美元免费额度起步；此前标价为 0 的 Xing4.1-Preview 现已收费；不面向中国大陆用户。
 api:
   protocol:
   - openai
   base_url: https://api.siliconflow.com/v1
   models_access: quota
-  free_models:
-  - XingChenAGI/Xing4.1-Preview
 signup:
   url: https://cloud.siliconflow.com
   requires:
@@ -37,8 +35,11 @@ quotas:
   scope: model
   models: XingChenAGI/Xing4.1-Preview
   evidence: https://www.siliconflow.com/models/xing4-1-preview
-  quote: Input Price $ 0.0 / M Tokens
-  note: 模型页与模型列表页显示该模型输入、缓存读取、输出价格均为 $0.0 / M Tokens（2026-12-03 上架，状态 Available）；国际站页面未说明免费期限，也未公布该模型的限速数值，限速文档仅写明免费模型的限速为固定值。
+  quote: Input Price $ 0.0225 / M Tokens
+  note: 模型页与模型列表页曾显示该模型输入、缓存读取、输出价格均为 $0.0 / M Tokens（2026-12-03 上架）；2026-12-16 复查时已改为输入 $0.0225、缓存读取 $0.0011、输出 $0.0902 / M Tokens，免费定价结束。
+  ended: '2026-12-16'
+  ended_quote: Input Price $ 0.0225 / M Tokens
+  ended_evidence: https://www.siliconflow.com/models/xing4-1-preview
 overage: unknown
 onboarding:
   level: L1
@@ -54,22 +55,20 @@ terms:
   url: https://docs.siliconflow.com/en/legals/terms-of-service
 tags:
 - 新人赠送
-- 免费模型
 sources:
 - https://www.siliconflow.com/pricing
 - https://docs.siliconflow.com/en/userguide/quickstart
 - https://docs.siliconflow.com/en/userguide/rate-limits/rate-limit-and-upgradation
 - https://docs.siliconflow.com/en/legals/terms-of-service
 en:
-  summary: SiliconFlow's international site, a pay-as-you-go model API platform; the official pricing page says you can start with $1 in free credits, and the model page lists Xing4.1-Preview at $0 for input and output. Not available to users in mainland China.
+  summary: SiliconFlow's international site, a pay-as-you-go model API platform; the official pricing page says you can start with $1 in free credits. Xing4.1-Preview, previously listed at $0, is now paid. Not available to users in mainland China.
   signup_notes: The login page offers Google or GitHub sign-in; the terms say the service is not available in mainland China, where users should use siliconflow.cn.
   tags:
   - New users
-  - Free models
   quotas:
   - note: Starting free credit stated in the pricing FAQ; eligibility is not published. The release notes (2026.03.26) say bonus balance is now issued as coupons with an expiration date, shown in the Account Overview. A separate pricing page priced in RMB and not listed in the docs index (docs.siliconflow.com/en/faqs/billing-rules) still says new users get 14 yuan of free credit, which conflicts with the pricing page; the $1 from the pricing page is used here.
   - models: XingChenAGI/Xing4.1-Preview
-    note: The model page and the model list show input, cache read and output all priced at $0.0 / M Tokens (listed 2026-12-03, state Available). The international pages give no end date for the free pricing and no rate-limit numbers for this model; the rate-limit doc only says that rate limits for free models are fixed.
+    note: The model page and model list previously showed input, cache read and output all at $0.0 / M Tokens (listed 2026-12-03). On the 2026-12-16 re-check they show $0.0225 input, $0.0011 cache read and $0.0902 output per M tokens, so the free pricing has ended.
   terms:
   - Not available to users in mainland China; they should use siliconflow.cn
   - You may not make the platform available to others, or rent, resell or distribute it (3.4 e, f)
