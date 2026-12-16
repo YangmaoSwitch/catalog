@@ -4,7 +4,7 @@ homepage: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-15'
+last_verified: '2026-12-16'
 summary: 法国云厂商 OVHcloud 的模型服务，不带 Key 匿名调用全部模型免费，按 IP、按模型每分钟限 2 次；自研 Olala 系列 3 个模型和 2 个 Qwen3Guard 内容安全审核模型在官方目录中标价为 0，带 Key 调用每分钟限 400 次；首次创建 Public Cloud 项目另有 200 美元试用额度，一个月内有效，需先添加支付方式，用完或到期后自动扣费。
 api:
   protocol:
@@ -62,6 +62,9 @@ quotas:
   evidence: https://catalog.endpoints.ai.ovh.net/rest/v1/models_v2?id=eq.qwen-guard-gen-8b
   note: 官方目录接口中这 2 个模型的输入、输出标价均为 0，状态标为 beta（2026-01-21 上线），同一接口写明带 Key 限速 400 req/m；官方未公布免费期限，页面没有使用“免费”字样。这两个是内容安全审核模型，通过 chat/completions 调用，只返回安全标签（Safe / Controversial / Unsafe）和类别，不能当通用对话模型使用。超出返回 429
   quote: '"price_unit":"million_input_tokens","price_usd":0,"price_xof":0}'
+  ended: '2026-12-16'
+  ended_quote: '"price_unit":"million_input_tokens","price_usd":0.12,"price_xof":65.6}'
+  ended_evidence: https://catalog.endpoints.ai.ovh.net/rest/v1/models_v2?id=eq.qwen-guard-gen-8b
 overage: blocked
 onboarding:
   level: L1
