@@ -4,8 +4,8 @@ homepage: https://www.merkium.nl
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-15'
-summary: 葡萄牙个人运营的独立 AI 实验室，自研模型当前全部通过 API 免费，每个 Key 每分钟 30 次请求，无需信用卡。
+last_verified: '2026-12-16'
+summary: 葡萄牙个人运营的独立 AI 实验室，价格页所列自研模型通过 API 免费，每个 Key 每分钟 30 次请求，无需信用卡；新模型 Charon 1.2 也宣布免费；旗舰 Proximus Preview 按 token 收费且尚未开放。
 api:
   protocol:
   - openai
@@ -30,10 +30,18 @@ quotas:
   amount: 30
   period: minute
   scope: key
-  models: 全部当前模型
-  note: 超限返回 429 并带 Retry-After；是否长期免费官方页面说法不一：API 文档（注明最后核对于 2026-10-20）写当前模型永久免费、之后发布的新模型可能收费，价格页只写当前模型免费、价格可能变化，首页 API 部分写“Pay per token”和“Per-token pricing”；本条按价格页的说法填写
-  evidence: https://www.merkium.nl/docs
-  quote: The free tier allows 30 requests per minute per API key; see Rate limits.
+  models: 价格页所列全部当前模型
+  note: 超限返回 429 并带 Retry-After；价格页写当前模型免费、价格可能变化；原 API 文档页已无法访问（404）；旗舰 Proximus Preview 按 token 收费（输入每百万 €2、输出每百万 €10），尚未开放
+  evidence: https://www.merkium.nl/pricing
+  quote: 'Rate limit: 30 requests per minute per API key, which is one request every two seconds.'
+- unit: requests
+  amount: null
+  period: minute
+  scope: key
+  models: Charon 1.2
+  note: 2026-12-10 发布的新模型，官方公告称在 Merkium Chat 和 API 中免费；具体速率限制和 API 模型 ID 官方未公布，价格页暂未列出；公告称更改免费政策前会提前说明
+  evidence: https://www.merkium.nl/blog/introducing-charon-1-2
+  quote: Charon 1.2 is available now, free, in Merkium Chat and through the Merkium API.
 overage: blocked
 expires: null
 onboarding:
@@ -57,13 +65,15 @@ sources:
 - https://www.merkium.nl/docs/authentication
 - https://www.merkium.nl/legal
 en:
-  summary: Self-built models from an independent AI lab run by an individual in Portugal; all current models are free through the API at 30 requests per minute per key, no credit card needed.
+  summary: Self-built models from an independent AI lab run by an individual in Portugal; the models listed on the pricing page are free through the API at 30 requests per minute per key, no credit card needed; the new Charon 1.2 is also announced as free, while the flagship Proximus Preview is priced per token and not yet open.
   signup_notes: Sign in at chat.merkium.nl and create a key on the Console API tab; it is free with no card. The operator is an individual, not a registered company.
   tags:
   - Free model
   quotas:
-  - models: All current models
-    note: Over the limit you get 429 with Retry-After; official pages differ on whether this stays free. The API docs (marked last verified on October 20, 2026) say current models are free permanently and later models may be paid, the pricing page only says current models are at no charge and pricing may change, and the homepage API section says "Pay per token" and "Per-token pricing"; this entry follows the pricing page
+  - models: All current models listed on the pricing page
+    note: Over the limit you get 429 with Retry-After; the pricing page says current models are at no charge and pricing may change; the former API docs page no longer loads (404); the flagship Proximus Preview is priced per token (€2 per million input, €10 per million output) and is not open yet
+  - models: Charon 1.2
+    note: New model released on December 10, 2026; the announcement says it is free in Merkium Chat and the API; its rate limit and API model ID are not published and the pricing page does not list it yet; the announcement says changes to its free status will be communicated in advance
   terms:
   - The terms of service took effect on December 3, 2026; the operator is an individual running an independent business from São Miguel, Azores, Portugal, not a registered company
   - The privacy policy says user conversations are never used to train, fine-tune or evaluate models
