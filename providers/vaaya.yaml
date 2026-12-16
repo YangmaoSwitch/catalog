@@ -4,8 +4,8 @@ homepage: https://vaaya.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-15'
-summary: 面向 AI 代理的预付费钱包和模型聚合接口；4 个开放权重模型免费，每个账号每天 20 万 token、每分钟 30 次请求，无需信用卡，需绑定注册满 90 天的 GitHub 账号。
+last_verified: '2026-12-16'
+summary: 面向 AI 代理的预付费钱包和模型聚合接口；4 个开放权重模型免费，每个账号每天 20 万 token、每分钟 30 次请求，同一 Key 另有每天 5000 字符语音合成和 30 分钟语音转写免费，无需信用卡，需绑定注册满 90 天的 GitHub 账号。
 api:
   protocol:
   - openai
@@ -18,7 +18,9 @@ api:
   - deepseek/deepseek-v4-flash:free
   - google/gemma-4-26b-a4b-it:free
   - openai/gpt-oss-20b:free
-  free_model_rule: 官方列出的 4 个 ID 以 :free 结尾的模型免费；vaaya/free 是别名，指向默认的 GPT-OSS 120B。其余模型按 token 计费，需先充值。
+  - hexgrad/kokoro-82m:free
+  - openai/whisper-large-v3-turbo:free
+  free_model_rule: 官方列出的 4 个 ID 以 :free 结尾的对话模型免费；vaaya/free 是别名，指向默认的 GPT-OSS 120B。同一 Key 还可免费使用语音合成 Kokoro 82M（每天 5000 字符）和语音转写 Whisper Large v3 Turbo（每天 30 分钟音频），不占免费 token。其余模型按 token 计费，需先充值。
 signup:
   url: https://vaaya.ai/free-llm-api/key
   requires:
@@ -72,9 +74,9 @@ sources:
 - https://vaaya.ai/privacy
 - https://vaaya.ai/terms
 en:
-  summary: Prepaid wallet for AI agents with an aggregated model endpoint; 4 open-weight models are free, 200,000 tokens a day and 30 requests a minute per account, no card needed; requires connecting a GitHub account at least 90 days old.
+  summary: Prepaid wallet for AI agents with an aggregated model endpoint; 4 open-weight models are free, 200,000 tokens a day and 30 requests a minute per account, and the same key also gets 5,000 characters of speech and 30 minutes of transcription a day free; no card needed; requires connecting a GitHub account at least 90 days old.
   signup_notes: Sign up with GitHub, Google or an email sign-in link; the free key requires connecting a GitHub account at least 90 days old, no card needed. The pricing page also mentions a $1 welcome credit for personal accounts (subject to signup checks), but the official blog says paid models need a recharge, and whether the welcome credit covers paid models is not stated, so it is not counted as a quota here.
-  free_model_rule: The 4 listed models whose IDs end in :free are free; vaaya/free is an alias for the default, GPT-OSS 120B. Other models are billed per token and need a recharge first.
+  free_model_rule: The 4 listed chat models whose IDs end in :free are free; vaaya/free is an alias for the default, GPT-OSS 120B. The same key also gets Kokoro 82M text to speech (5,000 characters a day) and Whisper Large v3 Turbo transcription (30 minutes of audio a day) free, without using the free tokens. Other models are billed per token and need a recharge first.
   tags:
   - Aggregator
   - Free model
