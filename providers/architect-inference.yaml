@@ -56,7 +56,7 @@ quotas:
   scope: account
   condition: 新建工作区
   new_users: true
-  note: 接入指南写明新工作区有起始余额，金额官方未公布，在控制台 Credits 页查看；快速上手页没有提到起始余额，只写免费模型不需要余额。
+  note: 接入指南写明新工作区有起始余额，金额官方未公布，在控制台 Credits 页查看；推荐计划页把它称为注册赠送额度（signup credit），只能用于推理、不能提现。快速上手页没有提到起始余额，只写免费模型不需要余额。
   evidence: https://inference.ai.exchange/docs/connect-overview.md
   quote: A new workspace has a starting balance
 - unit: usd
@@ -67,6 +67,14 @@ quotas:
   note: 每个付款方只送一次；付款方指组织，没有组织的工作区自己算一个付款方。充值页会在金额达到条件时显示这笔赠送。
   evidence: https://inference.ai.exchange/docs/billing.md
   quote: The first payment of $10 or more adds $2 of credit.
+- unit: usd
+  amount: null
+  period: one-time
+  scope: account
+  condition: 停止消费两周后收到回归优惠通知，14 天内首次充值满 10 美元（需先付费）
+  note: 赠送充值金额的一半，上限以通知中的金额为准，官方未公布具体上限；每个付款方只有一次回归优惠、一次赠送；同一笔充值同时满足首充赠送时只取较大的一项。
+  evidence: https://inference.ai.exchange/docs/billing.md
+  quote: For 14 days, the first payment of $10 or more adds credit of half the payment, up to the amount in the offer.
 overage: blocked
 onboarding:
   level: L2
@@ -109,9 +117,11 @@ en:
     condition: Starts automatically when the balance cannot pay a chat request; one per person
     note: The number of trial requests and days is not published; each request has a price limit and an output limit; the trial ends when funds are added; the platform can refuse a trial to an account without giving a reason. On 2026-12-16 the fees page no longer had this passage and no other official page mentions a trial; no end was announced, so it is marked ended on the day the text was removed.
   - condition: New workspace
-    note: The connection guide states that a new workspace has a starting balance; the amount is not published and is shown on the Credits page of the console. The quickstart page does not mention a starting balance and only says a free model needs no balance.
+    note: The connection guide states that a new workspace has a starting balance; the amount is not published and is shown on the Credits page of the console. The referrals page calls it the signup credit, which can be spent on inference but not withdrawn. The quickstart page does not mention a starting balance and only says a free model needs no balance.
   - condition: First payment of $10 or more (payment required)
     note: Each payer gets the bonus once; a payer is an organization, or a workspace that has no organization. The Add funds form shows the bonus when the amount earns it.
+  - condition: A comeback offer, sent after two weeks without spending; first payment of $10 or more within 14 days (payment required)
+    note: Adds credit of half the payment, up to the amount in the offer; the cap is not published. Each payer gets one comeback offer and one bonus; if a payment also earns the first top-up bonus, it gets the larger of the two.
   terms:
   - Accounts cannot be opened or used from China, Russia, Cuba, Iran, North Korea, Syria and some other locations; requests from restricted locations get 451
   - With a balance, architect.auto moves to the next model once the free limit is used up, and that can be a paid model
