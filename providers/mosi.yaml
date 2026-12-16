@@ -5,8 +5,8 @@ homepage: https://mosi.cn
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-15'
-summary: 模思智能的 MOSS API 平台，图片与视频理解模型 moss-vl-1.0 限时免费（扣 0 积分），同一用户每分钟 70 次、每天 30,000 次请求；对话模型 nex-n2.6 按量收费，限免截止日期官方未公布。
+last_verified: '2026-12-16'
+summary: 模思智能的 MOSS API 平台，图片与视频理解模型 moss-vl-1.0 限时免费（扣 0 积分），同一用户每分钟 70 次、每天 30,000 次请求，限免截止日期官方未公布；实时音视频模型 moss-live-1.1 预计限免至 2026-12-21 15:00；对话模型 nex-n2.6 按量收费。
 api:
   protocol:
   - openai
@@ -16,7 +16,7 @@ api:
   models_access: paid
   free_models:
   - moss-vl-1.0
-  free_model_rule: moss-vl-1.0 只支持 POST /v1/responses，每次请求须同时带文本指令和 1～5 张图片或 1 个视频，不支持 /v1/chat/completions。moss-vl-realtime-1.0 和 moss-live-1.1 也标为限时免费，但只能通过 WebSocket /v1/realtime 调用。
+  free_model_rule: moss-vl-1.0 只支持 POST /v1/responses，每次请求须同时带文本指令和 1～5 张图片或 1 个视频，不支持 /v1/chat/completions。moss-vl-realtime-1.0 和 moss-live-1.1 也标为限时免费，但只能通过 WebSocket /v1/realtime 调用；官网公告写 moss-live-1.1 预计限免至 12 月 21 日 15:00。
   models:
   - nex-n2.6
   - moss-vl-1.0
@@ -82,9 +82,9 @@ sources:
 - https://platform.moss.cn/docs/errors-and-limits/limits
 - https://create.moss.cn/service-agreement
 en:
-  summary: MOSS API platform by MOSI Intelligence; the image and video understanding model moss-vl-1.0 is free for a limited time (0 credits deducted), with 70 requests per minute and 30,000 requests per day per user. The chat model nex-n2.6 is billed by usage, and no end date for the free period is published.
+  summary: MOSS API platform by MOSI Intelligence; the image and video understanding model moss-vl-1.0 is free for a limited time (0 credits deducted), with 70 requests per minute and 30,000 requests per day per user, and no end date for its free period is published. The real-time audio/video model moss-live-1.1 is expected to stay free until 2026-12-21 15:00. The chat model nex-n2.6 is billed by usage.
   signup_notes: Log in with a phone number or email; an account is created automatically for an unregistered phone number or email. The official pages state no sign-up credits and do not say whether the free models can be called with a zero balance.
-  free_model_rule: moss-vl-1.0 only supports POST /v1/responses; every request must include a text instruction plus 1-5 images or 1 video, and /v1/chat/completions is not supported. moss-vl-realtime-1.0 and moss-live-1.1 are also marked free for a limited time but can only be called over WebSocket /v1/realtime.
+  free_model_rule: moss-vl-1.0 only supports POST /v1/responses; every request must include a text instruction plus 1-5 images or 1 video, and /v1/chat/completions is not supported. moss-vl-realtime-1.0 and moss-live-1.1 are also marked free for a limited time but can only be called over WebSocket /v1/realtime; the site banner says moss-live-1.1 is expected to stay free until 21 Dec 15:00.
   tags:
   - Limited-time free
   - Free model
