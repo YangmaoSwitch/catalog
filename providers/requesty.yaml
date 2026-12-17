@@ -4,7 +4,7 @@ homepage: https://www.requesty.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 summary: 聚合网关，免费计划可调用官方列出的免费模型，每个组织每天 200 次请求，无需信用卡；免费模型清单随上游增减。
 api:
   protocol:
@@ -32,7 +32,7 @@ quotas:
   scope: org
   models: 全部免费模型合计
   condition: 新组织（未付费）
-  note: 文档页列出 13 个免费模型 ID，官网实时模型目录（requesty.ai/models/free）当前只标出 4 个免费模型；本条目的免费模型按两处都确认的 4 个填写。
+  note: 文档页（2026-12-17 按实时目录核对）与官网模型目录（requesty.ai/models/free）一致，均列出 4 个免费模型；免费模型清单会随上游变化。
   evidence: https://docs.requesty.ai/features/free-models
   quote: New organizations20020
 - unit: requests
@@ -84,7 +84,7 @@ en:
   quotas:
   - models: All free models combined
     condition: New (unpaid) organizations
-    note: The docs page lists 13 free model IDs, while the live model catalog (requesty.ai/models/free) currently marks only 4 models as free; the free models in this entry are the 4 confirmed on both.
+    note: The docs page (checked against the live catalog on 2026-12-17) and the live model catalog (requesty.ai/models/free) agree and both list 4 free models; the free model list changes with upstream providers.
   - models: All free models combined
     condition: New (unpaid) organizations
   - models: All free models combined
