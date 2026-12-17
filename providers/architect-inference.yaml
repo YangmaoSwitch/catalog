@@ -4,7 +4,7 @@ homepage: https://architect.co/inference/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 summary: 推理竞价平台（聚合多家供应商的报价，原名 Liquid Inference），标价为零的免费模型每个账号每天可调用 50 次，00:00 UTC 重置，无需余额和绑卡；中国、俄罗斯等地区不能注册和使用。
 api:
   protocol:
@@ -36,7 +36,7 @@ quotas:
   scope: account
   models: 标价为零的免费模型（含 architect.free 路由）
   condition: 未订阅月度套餐（Free 或 Pay as you go）
-  note: 组织下的工作区共用组织的额度；超出后指定模型的请求返回 429 free_limit_reached。靠促销变为免费的模型也计入这个额度，且仍需余额覆盖原价。付费月度套餐 Lite / Plus / Pro 的免费模型额度分别为每天 2,000 / 10,000 / 100,000 次。architect.free 的模型页列出它当前路由到的零价模型，2026-12-16 为 105 个。
+  note: 组织下的工作区共用组织的额度；超出后指定模型的请求返回 429 free_limit_reached。靠促销变为免费的模型也计入这个额度，且仍需余额覆盖原价。付费月度套餐 Lite / Plus / Pro 的免费模型额度分别为每天 2,000 / 10,000 / 100,000 次。architect.free 的模型页列出它当前路由到的零价模型，2026-12-17 为 579 个（2026-12-16 为 105 个）。
   evidence: https://inference.ai.exchange/pricing.md
   quote: 'Free models: 50 requests a day.'
 - unit: requests
@@ -112,7 +112,7 @@ en:
   quotas:
   - models: Free models priced at zero (including the architect.free router)
     condition: No monthly plan (Free or Pay as you go)
-    note: 'Workspaces under an organization share the organization''s limit; above the limit a request for a named model gets 429 free_limit_reached. A model that a promotion makes free also counts against this limit and still needs a balance that covers the full price. The paid monthly plans Lite / Plus / Pro allow 2,000 / 10,000 / 100,000 free-model requests a day. The architect.free model page lists the zero-priced models it routes to now: 105 on 2026-12-16.'
+    note: 'Workspaces under an organization share the organization''s limit; above the limit a request for a named model gets 429 free_limit_reached. A model that a promotion makes free also counts against this limit and still needs a balance that covers the full price. The paid monthly plans Lite / Plus / Pro allow 2,000 / 10,000 / 100,000 free-model requests a day. The architect.free model page lists the zero-priced models it routes to now: 579 on 2026-12-17 (105 on 2026-12-16).'
   - models: Some chat models chosen by the platform
     condition: Starts automatically when the balance cannot pay a chat request; one per person
     note: The number of trial requests and days is not published; each request has a price limit and an output limit; the trial ends when funds are added; the platform can refuse a trial to an account without giving a reason. On 2026-12-16 the fees page no longer had this passage and no other official page mentions a trial; no end was announced, so it is marked ended on the day the text was removed.
