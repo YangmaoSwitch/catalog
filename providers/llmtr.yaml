@@ -4,7 +4,7 @@ homepage: https://llmtr.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 summary: 土耳其的模型聚合网关，目录中标为免费的模型（如 Nemotron 3 Ultra、Qwen3.8 27B Free、Nemotron 3.5 Super VL Free、Inkling 2 Mini Free、OpenRouter Auto Router，以及限时免费的 LFM3-1.7B Free 到 2026-12-30、Parallel Free 到 2027-01-04）调用不扣余额，按每日配额或用量额度限量，邮箱验证码注册即可使用。
 api:
   protocol:
@@ -150,7 +150,8 @@ sources:
 en:
   summary: Turkish model aggregator gateway. Models marked free in the catalog, such as Nemotron 3 Ultra, Qwen3.8 27B Free, Nemotron 3.5 Super VL Free, Inkling 2 Mini Free and the OpenRouter Auto Router, plus limited-time free LFM3-1.7B Free (until 2026-12-30) and Parallel Free (until 2027-01-04), cost nothing within a daily quota or usage allowance; sign up with an email one-time code.
   signup_notes: Sign up with email and a one-time code; free models need no top-up. Paid models need a top-up from $5 or $10, with an 8% platform fee added at top-up.
-  free_model_rule: Models marked free with a price of 0 in the catalog. EVREN models show 0 because they need your own EVREN key and are not free. Some free models have end dates (liquid/lfm3-1.7b-free until 2026-12-30 23:59, parallel/parallel-free until 2027-01-04 23:59, Turkey time; they close earlier if the free allowance runs out). saanora/mark-1x-27b-free ended on 2026-12-07, llmtr/bilge-9b-base ended and was retired on 2026-12-12 12:00, moonshot/kimi-k3.1-pro-free and sandbase/deepseek-v4.1-flash-sandbase-free ended on 2026-12-14 23:59, aleph-alpha/bienenelfe-1.1 ended on 2026-12-15 03:00, internlm/sage-s2.1-flash-free was retired early on 2026-12-15 (originally free until 2026-12-31) and meta/muse-ember-1.1-free ended on 2026-12-16 10:00; the catalog shows them as retired and requests return 410 model_retired. parallel/search-free is also free until 2027-01-04 but works only through the Search API, is not a chat model and is not in the list. openrouter/auto and openrouter/auto-code are routers whose requests do not reduce the balance. The official errors doc says some free models may require one top-up on the account (402 top_up_required) or a one-time feedback form (403 feedback_required) before use continues, without naming the models. The list changes over time
+  free_model_rule: Models marked free with a price of 0 in the catalog. EVREN models show 0 because they need your own EVREN key and are not free. Some free models have end dates (liquid/lfm3-1.7b-free until 2026-12-30 23:59, parallel/parallel-free until 2027-01-04 23:59, Turkey time; they close earlier if the free allowance runs out). saanora/mark-1x-27b-free ended on 2026-12-07, llmtr/bilge-9b-base ended and was retired on 2026-12-12 12:00, moonshot/kimi-k3.1-pro-free and sandbase/deepseek-v4.1-flash-sandbase-free ended on 2026-12-14 23:59, aleph-alpha/bienenelfe-1.1 ended on 2026-12-15 03:00, internlm/sage-s2.1-flash-free was retired early on 2026-12-15 (originally free until 2026-12-31) and meta/muse-ember-1.1-free ended on 2026-12-16 10:00; the catalog shows them as retired and requests return 410 model_retired. parallel/search-free is also free until 2027-01-04 but works only through the Search API, is not a chat model and is not in the list. openrouter/auto and openrouter/auto-code
+    are routers whose requests do not reduce the balance. The official errors doc says some free models may require one top-up on the account (402 top_up_required) or a one-time feedback form (403 feedback_required) before use continues, without naming the models. The list changes over time
   tags:
   - Free model
   - Limited-time free
