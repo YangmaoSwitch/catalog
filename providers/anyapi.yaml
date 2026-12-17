@@ -4,14 +4,14 @@ homepage: https://anyapi.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 summary: 聚合网关，免费计划每天赠送 10 万 AnyToken，UTC 零点重置，可调用免费模型和基础模型，无需信用卡。
 api:
   protocol:
   - openai
   base_url: https://api.anyapi.ai/v1
   models_access: paid
-  free_pattern: ':free$'
+  free_pattern: :free$
   free_models:
   - qwen/qwen3.8-27b:free
   - inclusionai/ling-3.0-flash-fin:free
@@ -61,7 +61,7 @@ sources:
 en:
   summary: Aggregator gateway; the free plan grants 100,000 AnyTokens a day, reset at 00:00 UTC, for free and basic models, no credit card needed.
   signup_notes: The free plan needs no credit card
-  free_model_rule: 'Models whose IDs end in :free are priced at 0; the list of free models changes over time. The price table also lists Google Gemma 3n 4B (free) at 0, but its model page gives inconsistent IDs (google/gemma-4-26b-a4b-it:free vs gemma-3n-e4b-it:free in the sample code)'
+  free_model_rule: Models whose IDs end in :free are priced at 0; the list of free models changes over time. The price table also lists Google Gemma 3n 4B (free) at 0, but its model page gives inconsistent IDs (google/gemma-4-26b-a4b-it:free vs gemma-3n-e4b-it:free in the sample code)
   tags:
   - Aggregator
   - Daily credits
