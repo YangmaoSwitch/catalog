@@ -4,7 +4,7 @@ homepage: https://www.merkium.nl
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 summary: 葡萄牙个人运营的独立 AI 实验室，价格页所列自研模型通过 API 免费，每个 Key 每分钟 30 次请求，无需信用卡；新模型 Charon 1.2 也宣布免费；旗舰 Proximus Preview 按 token 收费且尚未开放。
 api:
   protocol:
