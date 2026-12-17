@@ -4,21 +4,21 @@ homepage: https://crusoe.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-16'
-summary: Crusoe 的托管推理平台，文档写明可用 5 美元免费额度试用 Serverless Inference 和 Serverless Fine-Tuning，之后按 token 计费；价格表中 NVIDIA Nemotron 3.5 Decision 模型标价为 0 美元。
+last_verified: '2026-12-17'
+summary: Crusoe 的托管推理平台，文档写明可用 5 美元免费额度试用 Serverless Inference 和 Serverless Fine-Tuning，之后按 token 计费；目前价格表中没有完全免费的模型。
 api:
   protocol:
   - openai
   base_url: https://api.inference.crusoecloud.com/v1
   models_access: quota
-  free_models:
-  - nvidia/nemotron-3.5-decision
-  free_model_rule: 价格页 Serverless Inference 表中 Nemotron 3.5 Decision 的输入、输出、缓存价格均为 $0.00（2026-12-15 上线的 8B 决策模型）；其余模型按 token 计费，可用 5 美元免费额度抵扣。
+  free_models: []
+  free_model_rule: 价格页 Serverless Inference 表中没有输入、输出均为 $0 的模型（Nemotron 3.5 Decision 仅输出为 $0.00，输入与缓存为每百万 token $0.04）；所有模型按 token 计费，可用 5 美元免费额度抵扣。GLM-5.3 将于 2026-12-24 弃用并自动转到 GLM-5.4。
   models:
   - deepseek-ai/DeepSeek-V4.1-Flash
   - deepseek-ai/DeepSeek-V4.1-Flash-1214
   - google/gemma-4-31b-it
   - nvidia/Nemotron-3-Nano-Omni-Reasoning-30B-A3B
+  - nvidia/Nemotron-3-VoiceChat
   - nvidia/nemotron-3.5-decision
   - nvidia/nemotron-3.5-lightning-30b-a3b
   - nvidia/nemotron-3.5-super-vl-120b-a12b
@@ -67,7 +67,6 @@ terms:
   url: https://docs.crusoe.ai/create-an-account
 tags:
 - 新人赠送
-- 免费模型
 - 试用
 sources:
 - https://www.crusoe.ai/cloud/pricing
@@ -77,12 +76,11 @@ sources:
 - https://docs.crusoe.ai/serverless-inference/available-models
 - https://docs.crusoe.ai/create-an-account
 en:
-  summary: Crusoe's managed inference platform; the docs say you can use $5 in free credits to try Serverless Inference and Serverless Fine-Tuning, then usage is billed per token; the NVIDIA Nemotron 3.5 Decision model is priced at $0 on the pricing page.
+  summary: Crusoe's managed inference platform; the docs say you can use $5 in free credits to try Serverless Inference and Serverless Fine-Tuning, then usage is billed per token; no model is currently fully free on the pricing page.
   signup_notes: The sign-up form asks for a company name; Google or GitHub sign-up is available. The account docs say billing must be enabled with a valid non-prepaid credit card to use managed inference, while the rate-limit docs list default limits for organizations with no payment method; the two disagree, so a card is recorded as required.
-  free_model_rule: In the Serverless Inference pricing table, Nemotron 3.5 Decision (an 8B decision model launched 2026-12-15) is listed at $0.00 for input, output and cached tokens; other models are billed per token and can be paid with the $5 free credits.
+  free_model_rule: No model in the Serverless Inference pricing table is $0 for both input and output (Nemotron 3.5 Decision is $0.00 for output only, $0.04 per 1M input and cached tokens); all models are billed per token and can be paid with the $5 free credits. GLM-5.3 will be deprecated on 2026-12-24 and routed to GLM-5.4.
   tags:
   - New-user credits
-  - Free models
   - Trial
   quotas:
   - models: Serverless Inference and Serverless Fine-Tuning
