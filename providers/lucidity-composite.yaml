@@ -4,8 +4,8 @@ homepage: https://composite.lucidity.sh
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-15'
-summary: 面向角色扮演的 OpenAI 兼容 API。自家模型 Synth 免费不限量，限每账号每分钟 5 次；另有部分免费模型共用每日额度（基础数量官方未公布），部分模型每次调用按多次计，在控制台看广告每天最多可再加 300 次。
+last_verified: '2026-12-17'
+summary: 面向角色扮演的 OpenAI 兼容 API。免费次数要自己挣：账号起始免费次数为 0，在控制台看广告每天最多加 300 次，关联 Discord 后给图片评分每天最多再加 40 次，当天 00:00 UTC 清零。自家模型 Synth 和部分 :free 模型共用这些次数，部分模型每次调用按多次计；Synth 另限每账号每分钟 5 次。新账号要先验证邮箱才能用免费模型。2026-12-16 之前 Synth 免费不限量，现已取消。
 api:
   protocol:
   - openai
@@ -18,11 +18,12 @@ api:
   free_models:
   - lucidityai/synth-2.5-flash
   free_pattern: :free$
-  free_model_rule: 模型 ID 以 :free 结尾的为免费模型，共用每日额度（基础数量官方未公布）；Synth（lucidityai/synth-2.5-flash）免费且不计入每日额度。
+  free_model_rule: 模型 ID 以 :free 结尾的为免费模型，和 Synth（lucidityai/synth-2.5-flash）共用挣来的每日次数；账号起始次数为 0。
 signup:
   url: https://composite.lucidity.sh
-  requires: []
-  notes: 需注册免费账号后在 Keys 页面创建 Key，Key 只显示一次。官方页面未写明注册所需信息。
+  requires:
+  - email
+  notes: 注册免费账号后在 Keys 页面创建 Key，Key 只显示一次。新账号要在 Account 页验证邮箱后才能用免费模型（含 Synth），老账号不受影响。
 quotas:
 - unit: requests
   amount: null
@@ -30,27 +31,40 @@ quotas:
   reset: 00:00 UTC
   scope: account
   models: 全部 :free 免费模型合计
-  note: 每日基础额度的具体数量官方未公布，需在控制台 Earn free RPD 查看（此前页面写过每天 80 次，现已不再写明）。模型页注明部分免费模型每次调用按多次计（2026-12-13 模型页所示，如 GLM 5.3 Flash 每次计 14 次，DeepSeek V4 Flash 0731 每次计 22 次，DeepSeek V4.1 Flash 每次计 49 次，MiMo-V2.6-Flash 每次计 53 次，Amazon Nova Micro 每次计 18 次，Baidu ERNIE-5.5-Flash-Preview 每次计 80 次，Mistral Nemo 模型页写每次计 6 次、官方博客写按 1 次计；NVIDIA Nemotron 3 Ultra 未标注倍数），倍数会调整，实际可用调用次数会更少。关联 Discord 后给图片评分每次加 10 次、每天最多加 40 次，当天 00:00 UTC 失效；Discord 服务器标签和邀请也可增加每日额度（数量官方未公布）。免费模型名单会变动。
+  note: 账号自带的每日基础次数已取消：官方写明账号起始免费次数为 0，免费次数都要挣（见下面看广告和 Discord 评分两条）。此前官方未公布基础数量，更早的页面写过每天 80 次。
   evidence: https://composite.lucidity.sh/docs/features.html
   quote: Selected free models share a daily allowance that resets at midnight UTC.
+  ended: '2026-12-16'
+  ended_quote: Accounts start with zero free requests.
+  ended_evidence: https://composite.lucidity.sh/docs/features.html
 - unit: requests
   amount: 5
   period: minute
   scope: account
   models: Synth（lucidityai/synth-2.5-flash）
-  note: Synth 不设每日上限；免费请求和自带 Key 请求共用每分钟 5 次的限制。
+  note: Synth 不再不限量：和 :free 模型共用挣来的次数，账号起始为 0；有余额或有效套餐时 Synth 不限量。免费请求和自带 Key 请求共用每分钟 5 次的限制。
   evidence: https://composite.lucidity.sh/
-  quote: Synth, LuciditySH's creative model, has no daily cap and is free for everyone, with a limit of 5 requests per minute per account.
+  quote: Synth, LuciditySH's creative model, shares your earned allowance and starts with zero free requests, with a limit of 5 requests per minute per account.
 - unit: requests
   amount: 300
   period: day
   reset: 00:00 UTC
   scope: account
-  models: 全部 :free 免费模型合计
+  models: Synth 和全部 :free 免费模型合计
   condition: 需在控制台观看广告
-  note: 看广告获得的次数加到免费模型共用的每日额度上，最多 300 次，当天 00:00 UTC 失效。
+  note: 看广告挣来的次数最多 300 次，当天 00:00 UTC 失效。模型页注明部分免费模型每次调用按多次计，倍数会调整，实际可用调用次数会更少。免费模型名单会变动。
   evidence: https://composite.lucidity.sh/blog/best-janitorai-proxies.html
   quote: Watch an ad on your dashboard to add up to 300 requests to your shared free-model allowance until midnight UTC.
+- unit: requests
+  amount: 40
+  period: day
+  reset: 00:00 UTC
+  scope: account
+  models: Synth 和全部 :free 免费模型合计
+  condition: 先把账号关联到 Discord，在官方 Discord 服务器用 lc task 给图片评分
+  note: 每评一张加 10 次，每天最多加 40 次，跳过不计；当天 00:00 UTC 失效。Discord 服务器标签和邀请也可增加次数（数量官方未公布）。
+  evidence: https://composite.lucidity.sh/docs/features.html
+  quote: Each "Looks good" or "Does not look good" rating earns +10 on your selected free-model daily limit, up to +40 a day, on top of existing bonuses.
 overage: blocked
 expires: null
 onboarding:
@@ -66,7 +80,6 @@ terms:
   url: https://lucidity.sh/terms.html
 tags:
 - 免费模型
-- 每日赠送
 sources:
 - https://composite.lucidity.sh/
 - https://composite.lucidity.sh/docs
@@ -75,20 +88,22 @@ sources:
 - https://composite.lucidity.sh/models/lucidityai/synth-2.5-flash
 - https://lucidity.sh/terms.html
 en:
-  summary: Roleplay-focused OpenAI-compatible API. Its own model Synth is free with no daily cap, limited to 5 requests per minute per account; some other free models share a daily allowance (base amount not published), some of them count each call as several requests, and watching an ad on the dashboard adds up to 300 requests a day.
-  signup_notes: Create a free account, then make a key on the Keys page; the key is shown once. The official pages do not state what sign-up requires.
-  free_model_rule: Model IDs ending in :free are free and share a daily allowance (base amount not published); Synth (lucidityai/synth-2.5-flash) is free and not counted against it.
+  summary: 'Roleplay-focused OpenAI-compatible API. Free requests have to be earned: an account starts with zero, watching ads on the dashboard adds up to 300 a day, and rating images on Discord with a linked account adds up to 40 more; they expire at 00:00 UTC. Its own model Synth and selected :free models share these requests, some models count each call as several, and Synth is also limited to 5 requests per minute per account. New accounts must verify their email before using free models. Until 2026-12-16 Synth was free with no daily cap; that has ended.'
+  signup_notes: Create a free account, then make a key on the Keys page; the key is shown once. New accounts must verify their email on the Account page before using free models, Synth included; existing accounts keep their access.
+  free_model_rule: Model IDs ending in :free are free and share the earned daily requests with Synth (lucidityai/synth-2.5-flash); an account starts with zero.
   tags:
   - Free model
-  - Daily allowance
   quotas:
   - models: All :free models combined
-    note: The base daily amount is not published; check Earn free RPD in the dashboard (the pages used to say 80 requests a day and no longer state it). The model pages say some free models count each call as several requests (as shown on 2026-12-13, e.g. GLM 5.3 Flash counts as 14, DeepSeek V4 Flash 0731 as 22, DeepSeek V4.1 Flash as 49, MiMo-V2.6-Flash as 53, Amazon Nova Micro as 18, Baidu ERNIE-5.5-Flash-Preview as 80; Mistral Nemo is listed as 6 on its model page while the official blog says 1; NVIDIA Nemotron 3 Ultra is listed without a multiplier); the multipliers get adjusted, so fewer actual calls are possible. With a linked Discord account, each image rating adds 10 requests, up to 40 a day, expiring at 00:00 UTC; the Discord server tag and invites also add to the daily allowance (amount not published). The free model list changes.
+    note: 'The base daily allowance that came with an account is gone: the provider says accounts start with zero free requests and all free requests are earned (see the ad and Discord rating quotas below). The base amount was not published before; older pages said 80 requests a day.'
   - models: Synth (lucidityai/synth-2.5-flash)
-    note: Synth has no daily cap; free and BYOK requests share the 5-per-minute limit.
-  - models: All :free models combined
+    note: 'Synth is no longer uncapped: it shares the earned requests with the :free models and an account starts with zero; credits or an active plan make Synth unlimited. Free and BYOK requests share the 5-per-minute limit.'
+  - models: Synth and all :free models combined
     condition: Watch an ad on the dashboard
-    note: Requests earned from ads are added to the shared daily free-model allowance, up to 300, and expire at 00:00 UTC.
+    note: Requests earned from ads, up to 300, expire at 00:00 UTC. The model pages say some free models count each call as several requests and the multipliers get adjusted, so fewer actual calls are possible. The free model list changes.
+  - models: Synth and all :free models combined
+    condition: Link the account to Discord, then rate images with lc task in the official Discord server
+    note: Each rating adds 10 requests, up to 40 a day; skips earn nothing; they expire at 00:00 UTC. The Discord server tag and invites also add requests (amounts not published).
   terms:
   - Using Composite with code editors, IDEs or coding agents is prohibited; requests that define tools are rejected and repeated attempts can lead to suspension
   - Circumventing rate limits or other technical protections is prohibited
