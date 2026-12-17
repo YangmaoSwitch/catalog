@@ -4,8 +4,8 @@ homepage: https://nabh.cloud
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-16'
-summary: 印度预付费模型 API 平台，免费计划注册送 50 积分，之后每月 1 日再送 50 积分（1 积分 = 1 卢比），只能调用 GPT OSS 20B，每分钟 5 次、每天 500 次。另有 2027 年 1 月 1 日启动的校园大使计划，入选的印度在校学生每月得 3,000 积分起。
+last_verified: '2026-12-17'
+summary: 印度预付费模型 API 平台，免费计划注册送 50 积分，之后每月 1 日再送 50 积分（1 积分 = 1 卢比），只能调用 GPT OSS 20B，每分钟 5 次、每天 500 次。另有校园大使计划（首期 2027 年 1 月 1 日至 3 月 31 日），入选的印度在校学生每月得 3,000 积分起，需每月组织工作坊。
 api:
   protocol:
   - openai
@@ -54,14 +54,14 @@ quotas:
   reset: rolling
   scope: account
   condition: 免费计划
-  quote: 5 Requests/Min Rate Limit
+  quote: Req/Min5
   evidence: https://nabh.cloud/pricing
 - unit: credits
   amount: 3000
   period: month
   scope: account
-  condition: 校园大使计划成员：印度认可院校在读学生，需申请并通过审核和学生身份验证，2027 年 1 月 1 日启动
-  note: Ambassador 级每月 3,000 积分，升为 Associate 为 5,000、Campus Lead 为 6,000（各级为总额，不叠加）；需每月组织校园工作坊并提交月度报告，每周约 2–4 小时；积分不是现金，按计划条款发放；可用模型页面未写明
+  condition: 校园大使计划成员：印度认可院校在读学生，需申请并通过审核和学生身份验证；首期 2027 年 1 月 1 日至 3 月 31 日，之后可能延期，页面未作承诺
+  note: Ambassador 级每月 3,000 积分，升为 Associate 为 5,000、Campus Lead 为 6,000（各级为总额，不叠加）；保持资格须每月组织一次至少 50 人的工作坊，其中至少 25 名为用你的推荐码注册并创建 API Key 的新学生，并提交月度报告，每周约 2–4 小时；首月积分在完成入职后发放，之后每月积分以上月保持活跃为前提；未用完的积分月底过期；积分不是现金，按计划条款发放；可用模型页面未写明
   quote: Active Ambassadors receive 3,000 credits per month, Associates receive 5,000 and Campus Leads receive 6,000, subject to programme terms.
   evidence: https://nabh.cloud/ambassadors
 overage: blocked
@@ -90,7 +90,7 @@ sources:
 - https://nabh.cloud/docs/rate-limits
 - https://nabh.cloud/terms
 en:
-  summary: Indian prepaid model API platform; the Free plan gives 50 credits on signup and 50 more on the 1st of every month (1 credit = ₹1), usable only on GPT OSS 20B, at 5 requests per minute and 500 per day. A Campus Ambassador Programme launching 1 January 2027 gives selected students in India 3,000 or more credits a month.
+  summary: Indian prepaid model API platform; the Free plan gives 50 credits on signup and 50 more on the 1st of every month (1 credit = ₹1), usable only on GPT OSS 20B, at 5 requests per minute and 500 per day. A Campus Ambassador Programme (first run 1 January to 31 March 2027) gives selected students in India 3,000 or more credits a month in return for running monthly workshops.
   signup_notes: Sign up with email or Google, no card needed. A first recharge of ₹500 or more moves you to the Developer plan with more models.
   tags:
   - Monthly credits
@@ -102,8 +102,8 @@ en:
   - condition: Free plan
     note: Shared by all API keys; the Free plan allows only 1 key
   - condition: Free plan
-  - condition: 'Campus Ambassador Programme members: students enrolled at a recognised Indian college or university who apply and pass review and student verification; launches 1 January 2027'
-    note: Ambassadors get 3,000 credits a month, Associates 5,000 and Campus Leads 6,000 (totals per level, not cumulative); members run a monthly campus workshop and send a monthly report, about 2–4 hours a week; credits are not cash and follow programme terms; usable models not stated
+  - condition: 'Campus Ambassador Programme members: students enrolled at a recognised Indian college or university who apply and pass review and student verification; the first programme runs 1 January to 31 March 2027 and may be extended, with no promise on the page'
+    note: Ambassadors get 3,000 credits a month, Associates 5,000 and Campus Leads 6,000 (totals per level, not cumulative); to stay active you must run one workshop a month with at least 50 attendees, at least 25 of them new students who sign up with your referral code and create an API key, and send a monthly report, about 2–4 hours a week; first-month credits arrive after onboarding, later months only if you were active the month before; unused credits expire at the end of each month; credits are not cash and follow programme terms; usable models not stated
   terms:
   - Free credits have no cash value and may expire or be withdrawn (section 6)
   - Bypassing rate limits, balance checks or other technical controls is prohibited (section 5)
