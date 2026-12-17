@@ -5,7 +5,7 @@ homepage: https://bigmodel.cn
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-16'
+last_verified: '2026-12-17'
 summary: GLM Flash 系列模型永久免费；邀请好友注册并实名后双方各得 2000 万 tokens。首页原有的新用户注册资源包（2000 万 tokens、120 次图像和视频）2026-12-14 起已不再展示。
 api:
   protocol:
