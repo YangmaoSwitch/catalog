@@ -4,8 +4,8 @@ homepage: https://aistudio.google.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-16'
-summary: Gemini API 免费档，按项目限速，免费档可用 Gemini 4 Hydrogen、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite 等模型；Gemini 4 Carbon/Neon 仅付费档可用（Gemini 4 Argon 已于 2026-12-15 弃用）；具体限额在 AI Studio 页面显示。
+last_verified: '2026-12-17'
+summary: Gemini API 免费档，按项目限速，免费档可用 Gemini 4 Hydrogen、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite 等模型，2026-12-16 起实时音视频模型 Gemini Live 1、Gemini Live Duplex 1 也有免费档；Gemini 4 Carbon/Neon 仅付费档可用（Gemini 4 Argon 已于 2026-12-15 弃用）；具体限额在 AI Studio 页面显示。
 api:
   protocol:
   - openai
@@ -15,6 +15,9 @@ api:
   models_access: quota
   models:
   - gemini-4-hydrogen
+  - gemini-3.8-flash
+  - gemini-3.6-flash
+  - gemini-3.5-flash-lite
 signup:
   url: https://aistudio.google.com/app/apikey
   requires:
@@ -33,6 +36,15 @@ quotas:
   reset: 00:00 America/Los_Angeles
   note: 另有每分钟请求数、每分钟 token 数限制；具体数值按模型在 AI Studio 显示
   quote: Rate limits are applied per project, not per API key.
+- unit: requests
+  amount: 20
+  period: day
+  scope: project
+  reset: 00:00 America/Los_Angeles
+  models: gemini-live-1
+  evidence: https://aistudio.google.com/docs/rate-limits
+  note: 免费档 Gemini Live 1 每分钟 5 次请求、每分钟 65,000 token、每天 20 次请求，并发会话上限 5 个；通过 Live API（WebSocket/WebRTC）调用，不走 OpenAI 兼容接口。2026-12-16 发布
+  quote: alongside shared concurrent-session caps of 5 on the Free tier and 100 / 250 / 1,000 across Paid Tiers 1 to 3
 overage: blocked
 onboarding:
   level: L2
@@ -47,13 +59,14 @@ tags:
 - 永久免费
 - 免费模型
 en:
-  summary: Free tier of the Gemini API, rate-limited per project; the free tier includes models such as Gemini 4 Hydrogen, Gemini 3.8 Flash and Gemini 3.5 Flash-Lite, while Gemini 4 Carbon/Neon are paid only (Gemini 4 Argon was deprecated on 2026-12-15); the limits are shown in AI Studio.
+  summary: Free tier of the Gemini API, rate-limited per project; the free tier includes models such as Gemini 4 Hydrogen, Gemini 3.8 Flash and Gemini 3.5 Flash-Lite, and since 2026-12-16 the real-time audio/video models Gemini Live 1 and Gemini Live Duplex 1 also have a free tier; Gemini 4 Carbon/Neon are paid only (Gemini 4 Argon was deprecated on 2026-12-15); the limits are shown in AI Studio.
   signup_notes: Users in the EEA, the UK and Switzerland can only use the paid service
   tags:
   - Always free
   - Free models
   quotas:
   - note: Requests per minute and tokens per minute are also limited; AI Studio shows the values per model
+  - note: Free tier for Gemini Live 1 is 5 RPM, 65,000 TPM and 20 requests per day, with up to 5 concurrent sessions; used through the Live API (WebSocket/WebRTC), not the OpenAI-compatible endpoint. Released 2026-12-16
   terms:
   - Free-tier inputs and outputs are used to improve the products
   - Limits must not be circumvented
