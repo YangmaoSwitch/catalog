@@ -4,11 +4,8 @@ homepage: https://speka.me
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-13'
-ended: '2026-12-12'
-ended_quote: We're not opening new Builder plans or top-ups right now.
-ended_evidence: https://speka.me/
-summary: OpenAI 兼容的模型网关。原先新账号绑卡后可试用 Builder 套餐 3 天，期间送 1 美元用量。2026-12-12 起官网首页写明暂停开通新的 Builder 套餐和充值（“New plans are paused right now”）；试用就是 Builder 套餐的试用，没有套餐也没有余额时调用模型返回 402，新账号目前拿不到免费用量，按已下线处理。官网的注册页、条款和首页的步骤说明里还留着 3 天试用的描述，标下线时已考虑在内；官网恢复开通后再重新上架。更早的“无需信用卡、送 1 美元终身额度”免费档此前已取消。
+last_verified: '2026-12-17'
+summary: OpenAI 兼容的模型网关。新账号有一次 3 天的免费使用期，含 1 美元模型用量，不用绑卡，从第一次进入控制台起算，按 Builder 套餐的限制调用全部在线模型。3 天后账号转为 Free，调用模型返回 402，不会转成付费套餐。官方条款同时写明目前暂停开通新的付费套餐和充值。首页的套餐卡片和 llms.txt 里还留着“试用须绑卡”的旧说法，条款和首页顶部写的是不用绑卡，以后者为准。此前（2026-12-12 至 12-16）因官方暂停开通套餐、试用须绑卡而标为已下线。
 api:
   protocol:
   - openai
@@ -19,8 +16,7 @@ signup:
   requires:
   - email
   - google
-  - card
-  notes: 可用邮箱密码或 Google 注册；注册后开通 3 天试用须绑卡。注册页默认勾选“在社区动态中显示邮箱”，可取消。注册后自动生成一个 API Key，只显示一次。
+  notes: 可用 Google 登录，或用公司邮箱加密码注册；官方写明邮箱注册只接受公司地址，个人邮箱请用 Google。不用绑卡。注册页有“在 speka.me 的新成员弹窗里显示我的邮箱”选项，默认不勾选。注册后自动生成一个 API Key，只显示一次。
 quotas:
 - unit: usd
   amount: 1
@@ -28,20 +24,20 @@ quotas:
   scope: account
   new_users: true
   expires_days: 3
-  condition: 绑卡开通 Builder 3 天试用
+  condition: 新账号，不用绑卡；从第一次进入控制台起算 3 天
   models: 全部在线模型
-  note: 试用期内取消不扣费；到期未取消自动按 19 美元/月续订（每月含 25 美元用量）。用量额度与充值余额是硬上限，不会产生超额账单。
-  evidence: https://speka.me/
-  quote: 3 days free with $1 of usage (card required), then $19.00/month for $25.00 of usage. Cancel anytime in Billing.
+  note: 每个账号一次，每个邮箱地址最多两次。3 天后账号转为 Free，调用模型返回 402，不会转成付费套餐。
+  evidence: https://speka.me/terms
+  quote: 'New accounts get one free access window: 3 days with $1 of model usage and Builder limits. No card is needed and the window does not convert into a paid plan.'
 - unit: requests
   amount: 60
   period: minute
   scope: account
-  condition: Builder 套餐（含试用）
+  condition: 免费使用期内按 Builder 套餐的限制
   note: 同时最多 8 个请求在途；每次请求最多 16,384 个输出 token；最多 5 个 API Key
   evidence: https://speka.me/llms.txt
   quote: 'Limits on Builder: 60 requests/minute, 8 requests in flight, up to 16,384 output tokens per request, 5 API keys.'
-overage: auto_paid
+overage: blocked
 expires: 3 天
 onboarding:
   level: L2
@@ -50,11 +46,9 @@ onboarding:
 terms:
 - point: 禁止通过轮换 Key、刷请求或代理绕过速率限制和额度，违者可能被停用账号
   url: https://speka.me/acceptable-use
-- point: 禁止转售原始 API 访问
-  url: https://speka.me/acceptable-use
-- point: 官方称不保存提示词内容，也不用于训练模型
+- point: 官方称默认不记录提示词和模型输出，也不用于训练模型
   url: https://speka.me/terms
-- point: 部分模型许可限制商用（如 FLUX.1 [dev]），使用前需自行核对模型许可
+- point: 部分模型的许可只限非商用（官方提到部分图像模型），使用前需自行核对模型许可
   url: https://speka.me/acceptable-use
 tags:
 - 聚合
@@ -70,20 +64,19 @@ sources:
 - https://speka.me/privacy
 - https://speka.me/llms.txt
 en:
-  summary: OpenAI-compatible model gateway. New accounts that added a card used to get a 3-day trial of the Builder plan with $1 of usage. Since 2026-12-12 the homepage says new Builder plans and top-ups are paused ("New plans are paused right now"); the trial is a Builder trial and model calls return 402 without a plan or balance, so a new account cannot get free usage at the moment and the entry is treated as ended. The sign-up page, the terms and the steps on the homepage still describe the 3-day trial; that was taken into account. It will be listed again when the provider reopens plans. The earlier no-card $1 lifetime credit had already been discontinued.
-  signup_notes: Sign up with email and password or Google; a card is required to start the 3-day trial. The sign-up form pre-ticks showing your email in the community feed; you can untick it. An API key is created automatically and shown only once.
+  summary: 'OpenAI-compatible model gateway. Each new account gets one free window: 3 days with $1 of model usage, no card, starting on the first dashboard visit, with Builder limits on all live models. After the 3 days the account stays on Free, model calls return 402, and the window does not turn into a paid plan. The terms also say new paid plans and top-ups are paused right now. The plan card on the home page and llms.txt still say the trial needs a card; the terms and the top of the home page say no card, and those are followed here. From 2026-12-12 to 12-16 the entry was marked ended, when plans were paused and the trial needed a card.'
+  signup_notes: Sign in with Google, or sign up with a company email and a password; the provider says email sign-up is for company addresses and personal addresses should use Google. No card. The form has an option to show your email in the "new members" pop-up, off by default. An API key is created automatically and shown only once.
   tags:
   - Aggregator
   - New-user credit
   - Trial
   quotas:
   - models: All live models
-    condition: Add a card to start the 3-day Builder trial
-    note: Cancel during the trial and nothing is charged; if not cancelled it renews automatically at $19/month (including $25 of usage each month). Included usage plus top-up balance is a hard cap, so there are no overage bills.
-  - condition: Builder plan (including the trial)
+    condition: New account, no card; 3 days from the first dashboard visit
+    note: Once per account and at most twice per email address. After the 3 days the account stays on Free, model calls return 402, and it does not turn into a paid plan.
+  - condition: Builder limits during the free window
     note: Up to 8 requests in flight; up to 16,384 output tokens per request; up to 5 API keys
   terms:
   - Bypassing rate limits or quotas through key rotation, request flooding or proxy routing is prohibited and may lead to suspension
-  - Reselling raw API access is prohibited
-  - The provider says it does not store prompt content or use it to train models
-  - Some model licenses restrict commercial use (e.g. FLUX.1 [dev]); check the model license yourself
+  - The provider says it does not log prompt content or model outputs by default, or use inputs to train models
+  - Some models are licensed for non-commercial use only (the provider mentions some image models); check the model license yourself
