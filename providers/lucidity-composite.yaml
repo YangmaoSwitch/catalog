@@ -4,7 +4,7 @@ homepage: https://composite.lucidity.sh
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-17'
+last_verified: '2026-12-18'
 summary: 面向角色扮演的 OpenAI 兼容 API。免费次数要自己挣：账号起始免费次数为 0，在控制台看广告每天最多加 300 次，关联 Discord 后给图片评分每天最多再加 40 次，当天 00:00 UTC 清零。自家模型 Synth 和部分 :free 模型共用这些次数，部分模型每次调用按多次计；Synth 另限每账号每分钟 5 次。新账号要先验证邮箱才能用免费模型。2026-12-16 之前 Synth 免费不限量，现已取消。
 api:
   protocol:
