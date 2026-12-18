@@ -5,8 +5,8 @@ homepage: https://kilo.ai/gateway
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-17'
-summary: 编程智能体 Kilo Code 的模型网关，名称以 :free 结尾的模型、kilo-auto/free 和模型列表中标为免费的模型免费调用，不登录也能用，按 IP 每小时限 200 次；Upstage Solar Mini 4.5 限时免费至 2026-12-21。
+last_verified: '2026-12-18'
+summary: 编程智能体 Kilo Code 的模型网关，名称以 :free 结尾的模型、kilo-auto/free 和模型列表中标为免费的模型免费调用，不登录也能用；匿名调用按 IP 每小时限 100 次，登录后按账号限速（未公布具体数字）；Upstage Solar Mini 4.5 限时免费至 2026-12-21。
 api:
   protocol:
   - openai
@@ -28,13 +28,21 @@ signup:
   notes: 免费模型不带 Key 也能调用；也可用 GitHub、Google 等账号登录后在个人资料页底部复制 API Key
 quotas:
 - unit: requests
-  amount: 200
+  amount: 100
   period: hour
   scope: ip
-  models: :free 模型和 kilo-auto/free
+  models: :free 模型和 kilo-auto/free（匿名调用）
+  evidence: https://kilo.ai/docs/gateway/models-and-providers
+  note: 不登录的匿名调用按 IP 计算，超出返回 429；部分免费模型另受上游限速
+  quote: Anonymous users are rate-limited to 100 requests per hour per IP address.
+- unit: requests
+  amount: null
+  period: hour
+  scope: account
+  models: :free 模型和 kilo-auto/free（登录调用）
   evidence: https://kilo.ai/docs/gateway/usage-and-billing
-  note: 登录与匿名请求都按 IP 计算，超出返回 429；部分免费模型另受上游限速
-  quote: 'All free model requests (both anonymous and authenticated) are rate-limited by IP address:'
+  note: 登录后的免费模型调用按账号限速，官方未公布具体数字，周期也未写明；超出返回 429
+  quote: 'Signed-in callers: Rate-limited per account.'
 overage: blocked
 onboarding:
   level: L2
@@ -52,7 +60,7 @@ tags:
 - 限时免费
 - 聚合
 en:
-  summary: Model gateway of the Kilo Code coding agent. Models whose IDs end in :free, kilo-auto/free and other models marked free in the model list are free, even without signing in, limited to 200 requests per hour per IP; Upstage Solar Mini 4.5 is free for a limited time until 2026-12-21.
+  summary: Model gateway of the Kilo Code coding agent. Models whose IDs end in :free, kilo-auto/free and other models marked free in the model list are free, even without signing in; anonymous calls are limited to 100 requests per hour per IP, signed-in calls are rate-limited per account (no number published); Upstage Solar Mini 4.5 is free for a limited time until 2026-12-21.
   signup_notes: Free models can be called without a key; you can also sign in with GitHub, Google and others and copy the API key from the bottom of your profile page
   free_model_rule: Model ID ends in :free (such as nvidia/nemotron-3.5-super-vl:free, nvidia/nemotron-3-ultra-550b-a55b:free and scaledown/toolcall-fast:free), or use the kilo-auto/free router (currently routing to nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3.5-super-vl:free and upstage/solar-mini-4-5-free); a few free models without the :free suffix (such as upstage/solar-mini-4-5-free, free from December 14 through December 21 per the official blog and then $0.10/$0.40 per 1M tokens, and reflection/beam-contributor) are also free, check isFree in the model list; the list of free models changes over time
   tags:
@@ -60,8 +68,10 @@ en:
   - Limited-time free
   - Aggregator
   quotas:
-  - models: :free models and kilo-auto/free
-    note: Counted per IP for both signed-in and anonymous requests; 429 when exceeded. Some free models are also rate-limited upstream
+  - models: :free models and kilo-auto/free (anonymous calls)
+    note: Anonymous calls without signing in are counted per IP; 429 when exceeded. Some free models are also rate-limited upstream
+  - models: :free models and kilo-auto/free (signed-in calls)
+    note: Signed-in free model calls are rate-limited per account; the number and period are not published; 429 when exceeded
   terms:
   - An individual or organization may hold only one account (3.C)
   - kilo-auto/free and NVIDIA free endpoints may log prompts and outputs to improve their services; do not submit personal or confidential data
