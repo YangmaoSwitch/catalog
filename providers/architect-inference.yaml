@@ -4,7 +4,7 @@ homepage: https://architect.co/inference/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-17'
+last_verified: '2026-12-18'
 summary: 推理竞价平台（聚合多家供应商的报价，原名 Liquid Inference），标价为零的免费模型每个账号每天可调用 50 次，00:00 UTC 重置，无需余额和绑卡；中国、俄罗斯等地区不能注册和使用。
 api:
   protocol:
