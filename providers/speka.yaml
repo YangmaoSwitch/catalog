@@ -4,7 +4,10 @@ homepage: https://speka.me
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-17'
+last_verified: '2026-12-18'
+ended: '2026-12-18'
+ended_quote: Creating an account costs nothing, but calling Speka models needs paid credit or a plan.
+ended_evidence: https://speka.me/
 summary: OpenAI 兼容的模型网关。新账号有一次 3 天的免费使用期，含 1 美元模型用量，不用绑卡，从第一次进入控制台起算，按 Builder 套餐的限制调用全部在线模型。3 天后账号转为 Free，调用模型返回 402，不会转成付费套餐。官方条款同时写明目前暂停开通新的付费套餐和充值。首页的套餐卡片和 llms.txt 里还留着“试用须绑卡”的旧说法，条款和首页顶部写的是不用绑卡，以后者为准。此前（2026-12-12 至 12-16）因官方暂停开通套餐、试用须绑卡而标为已下线。
 api:
   protocol:
