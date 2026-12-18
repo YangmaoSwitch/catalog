@@ -5,8 +5,8 @@ homepage: https://minekuai.cn
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-17'
-summary: 麦块云本地部署的 DeepSeek V4.1 Flash 1017 在公开模型列表中标价为 0；注册即为 Lite 免费档，调用消耗免费额度，额度来自每日签到鱼币兑换及邀请、新手任务，用尽后调用被拒绝。原不限量通道已取消，具体额度官方未公布。
+last_verified: '2026-12-18'
+summary: 麦块云本地部署的 DeepSeek V4.1 Flash 1017 在公开模型列表中标价为 0；注册即为 Lite 免费档，新人注册获赠 5000 万免费 Token（限 1 并发），每邀请 1 位好友注册再得 1000 万免费额度，额度用尽后需购买按量 token。原每日签到兑换额度已不再列出。
 api:
   protocol:
   - openai
@@ -39,18 +39,31 @@ quotas:
   scope: account
   models: DeepSeek V4.1 Flash 1017
   condition: 每日签到所得鱼币兑换
-  evidence: https://minekuai.cn/llm
-  quote: 注册即是 Lite（免费），签到兑换免费额度即可调用标注「免费」的模型
-  note: 当日有效，额度数值官方未公布；站点状态接口仍保留“算力不足，按量额度兑换暂停。”文案，但标记为 open
+  evidence: https://minekuai.cn
+  quote: 鱼币（1 元 = 10 鱼币，也可每日签到领取）用于付费文本模型、鱼币加购和兑换订阅档位；余额以元计，用于购买按量 token、云服务器和订阅档位。
+  note: 原签到鱼币兑换当日免费额度；现官网免费说明只写注册赠送和邀请赠送，签到所得鱼币改为用于付费文本模型、加购和兑换订阅档位
+  ended: '2026-12-18'
+  ended_quote: 注册即是 Lite（免费），可调用标注「免费」的模型：调用消耗免费额度，注册获赠 5000 万 Token，每邀请一位好友注册再得 1000 万 Token。
+  ended_evidence: https://minekuai.cn
 - unit: tokens
-  amount: null
+  amount: 10000000
   period: one-time
   scope: account
   models: DeepSeek V4.1 Flash 1017
-  condition: 邀请好友、完成新手任务
+  condition: 每邀请 1 位好友注册
   evidence: https://minekuai.cn/llm
-  quote: 注册即是 Lite（免费），可调用标注「免费」的模型：调用消耗免费额度，每日签到所得鱼币可兑换当日额度，邀请好友、新手任务另得永久额度，额度用尽后调用将被拒绝。
-  note: 永久额度，数值官方未公布
+  quote: 注册即领 5000 万免费 Token（1 并发），每邀请 1 位好友再得 1000 万免费额度。
+  note: 每邀请一位好友注册得 1000 万 Token；原新手任务额度已不再列出
+- unit: tokens
+  amount: 50000000
+  period: one-time
+  scope: account
+  models: DeepSeek V4.1 Flash 1017
+  condition: 新人注册，限 1 并发
+  new_users: true
+  evidence: https://minekuai.cn/llm
+  quote: 注册即领 5000 万免费 Token（1 并发），每邀请 1 位好友再得 1000 万免费额度。
+  note: 注册赠送，免费额度调用限 1 并发；用尽后需购买按量 token
 overage: blocked
 onboarding:
   level: L1
@@ -68,23 +81,26 @@ terms:
   url: https://minekuai.cn/llm
 tags:
 - 免费模型
-- 每日赠送
+- 新人赠送
 en:
-  summary: Minekuai's self-hosted DeepSeek V4.1 Flash 1017 is listed at zero price in the public model list. Registering gives the free Lite tier, where calls spend a free allowance from daily check-in coins, invites and newbie tasks, and are refused once it runs out. The former unlimited lane is gone; allowance amounts are not published.
+  summary: Minekuai's self-hosted DeepSeek V4.1 Flash 1017 is listed at zero price in the public model list. Registering gives the free Lite tier with a 50 million token sign-up grant (1 concurrent request), plus 10 million free tokens for each invited friend who registers; after that, pay-as-you-go tokens must be bought. The former daily check-in allowance is no longer listed.
   signup_notes: Sign up or log in with a mainland China phone number and an SMS code; an unregistered number gets an account once it is verified. The login page says the phone number also serves as the real-name registration. Identity verification with name and ID number is required before buying cloud products; the privacy policy says skipping it does not affect use of the text models.
   free_model_rule: Marked by the platform as a temporary test deployment that may change; zero-priced models are shown as free in the model list
   tags:
   - Free model
-  - Daily credits
+  - New-user gift
   quotas:
   - models: DeepSeek V4.1 Flash 1017 (unlimited lane)
     note: The unlimited lane that used no allowance was removed; free model calls now spend the free allowance and are refused when it runs out
   - models: DeepSeek V4.1 Flash 1017
     condition: Bought with coins from the daily check-in
-    note: Valid for the day; amount not published. The site status endpoint still carries a "exchange paused for lack of capacity" message but flags it as open
+    note: Check-in coins used to buy a daily free allowance. The site's free-use description now lists only the sign-up and invite grants, and check-in coins are now for paid text models, add-ons and plan exchanges
   - models: DeepSeek V4.1 Flash 1017
-    condition: Inviting friends and completing newbie tasks
-    note: Permanent allowance; amount not published
+    condition: For each invited friend who registers
+    note: 10 million tokens per invited friend; the former newbie-task allowance is no longer listed
+  - models: DeepSeek V4.1 Flash 1017
+    condition: New registration, limited to 1 concurrent request
+    note: Sign-up grant; free calls are limited to 1 concurrent request. Once used up, pay-as-you-go tokens must be bought
   terms:
   - Mass-registering accounts to collect free allowance, check-in or invite rewards is prohibited; banned users may not continue on new accounts
   - Using multiple accounts or keys to get around rate limits and allowances, inflating usage, or sustained high-frequency calls that tie up shared capacity are prohibited
