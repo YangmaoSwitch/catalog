@@ -5,14 +5,14 @@ homepage: https://new.xinjianya.top
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-17'
+last_verified: '2026-12-18'
 summary: 个人运营的公益 API 中转站（New API 站），官方 FAQ 写明调用免费，但需在个人资料页签到获取额度，签到额度数值未公布；站方自述不稳定、随时可能中断，并曾因服务器更新丢失数据要求重新注册。
 api:
   protocol:
   - openai
   base_url: https://new.xinjianya.top/v1
   models_access: quota
-  free_model_rule: 2026-12-09 公开价格接口列出 34 个模型，default 分组倍率为 0、模型广场显示单价 0.0000；FAQ 则写明需通过签到获取额度才能调用，两处说法并存，按“需要签到额度”处理。模型广场中部分模型成功率为 0%，可用模型以站内模型广场和排行榜为准。站方未说明各模型的上游来源，联系页写明接受用户贡献渠道。
+  free_model_rule: 2026-12-18 公开价格接口列出 37 个模型（2026-12-09 为 34 个），default 与 GPT 两个分组倍率均为 0、模型单价为 0；FAQ 则写明需通过签到获取额度才能调用，两处说法并存，按“需要签到额度”处理。模型广场中部分模型成功率为 0%，可用模型以站内模型广场和排行榜为准。站方未说明各模型的上游来源，联系页写明接受用户贡献渠道。
 signup:
   url: https://new.xinjianya.top/register
   requires:
@@ -57,7 +57,7 @@ sources:
 en:
   summary: A personally run non-profit API relay (New API site). Its FAQ says calls are free but need quota obtained by checking in on the profile page; the check-in amount is not published. The operator describes the service as unstable and liable to stop at any time, and once asked users to re-register after a server update lost data.
   signup_notes: Email sign-up needs a verification code; the site status endpoint also shows GitHub and LinuxDO (trust level 1 or above) sign-in enabled. Check-in is on the profile page and needs a captcha. The docs also list a second station at https://星见雅.cn/v1.
-  free_model_rule: On 2026-12-09 the public pricing endpoint listed 34 models with a group ratio of 0 for the default group and the model page showed a price of 0.0000, while the FAQ says calls need quota from check-in; both are stated, and this entry assumes check-in quota is needed. Some models show a 0% success rate; check the site's model page and rankings for what works. The site does not say where its upstream model access comes from; the contact page says it accepts channels contributed by users.
+  free_model_rule: On 2026-12-18 the public pricing endpoint listed 37 models (34 on 2026-12-09), with a group ratio of 0 for both the default and GPT groups and a model price of 0, while the FAQ says calls need quota from check-in; both are stated, and this entry assumes check-in quota is needed. Some models show a 0% success rate; check the site's model page and rankings for what works. The site does not say where its upstream model access comes from; the contact page says it accepts channels contributed by users.
   tags:
   - Daily credits
   quotas:
