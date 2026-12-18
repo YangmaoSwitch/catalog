@@ -4,21 +4,23 @@ homepage: https://www.merkium.nl
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-17'
-summary: 葡萄牙个人运营的独立 AI 实验室，价格页所列自研模型通过 API 免费，每个 Key 每分钟 30 次请求，无需信用卡；新模型 Charon 1.2 也宣布免费；旗舰 Proximus Preview 按 token 收费且尚未开放。
+last_verified: '2026-12-18'
+summary: 葡萄牙个人运营的独立 AI 实验室，API 文档列出 Charon 1.2、Charon 1.2 RP 和 Neptune 1.1 免费，每个 Key 每分钟 30 次请求，无需信用卡；Ceres 1.2 和旗舰 Proximus Preview 按 token 从账户余额扣费。
 api:
   protocol:
   - openai
   base_url: https://chat.merkium.nl/api/v1
-  models_access: free
+  models_access: paid
+  free_models:
+  - charon-1.2
+  - charon-1.2-rp
+  - neptune-1.1
   models:
-  - ganymede-1.1
-  - pluto-1.2-flash
-  - pluto-1.2-pro
-  - ceres-1.0
-  - ceres-1.0-pro
-  - pluto-1.1-flash
-  - pluto-1.1-pro
+  - charon-1.2
+  - charon-1.2-rp
+  - neptune-1.1
+  - ceres-1.2
+  - proximus-preview
 signup:
   url: https://chat.merkium.nl/
   requires:
@@ -30,18 +32,26 @@ quotas:
   amount: 30
   period: minute
   scope: key
-  models: 价格页所列全部当前模型
-  note: 超限返回 429 并带 Retry-After；价格页写当前模型免费、价格可能变化；原 API 文档页已无法访问（404）；旗舰 Proximus Preview 按 token 收费（输入每百万 €2、输出每百万 €10），尚未开放
+  models: API 文档所列免费模型（charon-1.2、charon-1.2-rp、neptune-1.1）
+  note: 超限返回 429 并带 Retry-After，同一 Key 两次请求需间隔至少 2 秒；价格页仍写当前模型免费并列出 ganymede-1.1、pluto-1.2-flash/pro、ceres-1.0/pro、pluto-1.1-flash/pro，但 API 文档（GET /models）已不再列出这些模型，按文档为准；Ceres 1.2（输入每百万 $0.20、输出 $1）和 Proximus Preview（输入每百万 $2、输出 $10）收费，从账户余额扣除
   evidence: https://www.merkium.nl/pricing
   quote: 'Rate limit: 30 requests per minute per API key, which is one request every two seconds.'
 - unit: requests
-  amount: null
+  amount: 30
   period: minute
   scope: key
-  models: Charon 1.2
-  note: 2026-12-10 发布的新模型，官方公告称在 Merkium Chat 和 API 中免费；具体速率限制和 API 模型 ID 官方未公布，价格页暂未列出；公告称更改免费政策前会提前说明
-  evidence: https://www.merkium.nl/blog/introducing-charon-1-2
-  quote: Charon 1.2 is available now, free, in Merkium Chat and through the Merkium API.
+  models: Charon 1.2（charon-1.2）、Charon 1.2 RP（charon-1.2-rp）
+  note: 2026-12-10 发布的新模型，上下文 100 万 token，最大输出 16384；API 文档标为免费，速率限制同免费档每 Key 每分钟 30 次；公告称更改免费政策前会提前说明
+  evidence: https://www.merkium.nl/docs/pricing
+  quote: Charon and Neptune are free.
+- unit: requests
+  amount: 30
+  period: minute
+  scope: key
+  models: Neptune 1.1（neptune-1.1）
+  note: API 文档标为免费的通用模型，最大输出 16384；免费档每 Key 每分钟 30 次，未公布每日上限
+  evidence: https://www.merkium.nl/docs/rate-limits
+  quote: The free tier allows 30 requests per minute per API key, spaced at least two seconds apart.
 overage: blocked
 expires: null
 onboarding:
@@ -65,15 +75,17 @@ sources:
 - https://www.merkium.nl/docs/authentication
 - https://www.merkium.nl/legal
 en:
-  summary: Self-built models from an independent AI lab run by an individual in Portugal; the models listed on the pricing page are free through the API at 30 requests per minute per key, no credit card needed; the new Charon 1.2 is also announced as free, while the flagship Proximus Preview is priced per token and not yet open.
+  summary: Independent AI lab run by an individual in Portugal; the API docs list Charon 1.2, Charon 1.2 RP and Neptune 1.1 as free at 30 requests per minute per key, no credit card needed; Ceres 1.2 and the flagship Proximus Preview are paid per token from account credits.
   signup_notes: Sign in at chat.merkium.nl and create a key on the Console API tab; it is free with no card. The operator is an individual, not a registered company.
   tags:
   - Free model
   quotas:
-  - models: All current models listed on the pricing page
-    note: Over the limit you get 429 with Retry-After; the pricing page says current models are at no charge and pricing may change; the former API docs page no longer loads (404); the flagship Proximus Preview is priced per token (€2 per million input, €10 per million output) and is not open yet
-  - models: Charon 1.2
-    note: New model released on December 10, 2026; the announcement says it is free in Merkium Chat and the API; its rate limit and API model ID are not published and the pricing page does not list it yet; the announcement says changes to its free status will be communicated in advance
+  - models: Free models listed in the API docs (charon-1.2, charon-1.2-rp, neptune-1.1)
+    note: Over the limit you get 429 with Retry-After, and requests with the same key must be at least 2 seconds apart; the pricing page still says current models are free and lists ganymede-1.1, pluto-1.2-flash/pro, ceres-1.0/pro and pluto-1.1-flash/pro, but the API docs (GET /models) no longer list them, so the docs are followed; Ceres 1.2 ($0.20 input, $1 output per million) and Proximus Preview ($2 input, $10 output per million) are paid from account credits
+  - models: Charon 1.2 (charon-1.2), Charon 1.2 RP (charon-1.2-rp)
+    note: New models released on December 10, 2026 with a one million token context and 16,384 max output; the API docs mark them free, at the free-tier limit of 30 requests per minute per key; the announcement says changes to their free status will be communicated in advance
+  - models: Neptune 1.1 (neptune-1.1)
+    note: General model marked free in the API docs, 16,384 max output; free tier is 30 requests per minute per key, no daily limit published
   terms:
   - The terms of service took effect on December 3, 2026; the operator is an individual running an independent business from São Miguel, Azores, Portugal, not a registered company
   - The privacy policy says user conversations are never used to train, fine-tune or evaluate models
