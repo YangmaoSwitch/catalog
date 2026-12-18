@@ -4,14 +4,14 @@ homepage: https://gizmoplatforms.com/developers
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-17'
+last_verified: '2026-12-18'
 summary: 模型聚合 API，免费方案无需信用卡：标价 $0 的免费模型每月可调用 1,000 次，API 每分钟 20 次请求，另每周含 1 美元用量可用于符合条件的收费模型；付费方案（每月 $20 起）另含 25 美元赠送额度；服务条款仍写使用服务需要付费月度计划，按待确认处理。
 api:
   protocol:
   - openai
   base_url: https://api.gizmoplatforms.com/api/v1
   models_access: paid
-  free_model_rule: 模型列表中价格为 $0 / $0 的模型免费，调用计入每月免费模型请求额度，名称多带 (free)：2026-12-17 复查时有 Nemotron 3.5 Lightning (free)（NVIDIA）、LFM3-1.7B (free)（Liquid AI，与收费版并列）、Toolcall Fast (free)（Scaledown）、GLM 5.3 (free)（Z.ai，2026-12-16 时不在列表中，本次又出现）、Flint 1.1 (free)（Recursive，2026-12-16 时不在列表中，本次又出现），以及 Google 的 Lyria 4（列在文本模型中，标价 $0 / $0，首页示例使用的 ID 为 google/lyria-4）；免费模型时有时无。Muse Ember 1.1 (free)（Meta）自 2026-12-16 起已不在模型列表中，只剩收费版；Nemotron 3 Ultra (free) 自 2026-12-15 起已不在 NVIDIA 模型页，只剩收费版；Particle-1 (free) 自 2026-12-10 起已不在 Particle AI 模型页，只剩收费版 Particle-1；Stealth 模型 Tinsel Alpha 自 2026-12-08 起已不在模型列表中；ERNIE-5.5-Flash-Preview (free) 已不再列出，同名模型现为收费。准确的模型 ID 需用 Key 调用 /api/v1/models 查看。
+  free_model_rule: 模型列表中价格为 $0 / $0 的模型免费，调用计入每月免费模型请求额度，名称多带 (free)：2026-12-18 复查时有 Nemotron 3.5 Lightning (free)（NVIDIA）、LFM3-1.7B (free)（Liquid AI，与收费版并列）、GLM 5.3 (free)（Z.ai）、Flint 1.1 (free)（Recursive），以及 Google 的 Lyria 4（列在文本模型中，标价 $0 / $0，首页示例使用的 ID 为 google/lyria-4）；免费模型时有时无。Toolcall Fast (free)（Scaledown）自 2026-12-18 起已不在模型列表中（Scaledown 模型页已不存在）；Muse Ember 1.1 (free)（Meta）自 2026-12-16 起已不在模型列表中，只剩收费版；Nemotron 3 Ultra (free) 自 2026-12-15 起已不在 NVIDIA 模型页，只剩收费版；Particle-1 (free) 自 2026-12-10 起已不在 Particle AI 模型页，只剩收费版 Particle-1；Stealth 模型 Tinsel Alpha 自 2026-12-08 起已不在模型列表中；ERNIE-5.5-Flash-Preview (free) 已不再列出，同名模型现为收费。准确的模型 ID 需用 Key 调用 /api/v1/models 查看。
 signup:
   url: https://gizmoplatforms.com/signup
   requires: []
@@ -81,7 +81,7 @@ sources:
 en:
   summary: Model aggregator API; the Free plan needs no card and allows up to 1,000 API requests a month to models priced $0, 20 API requests a minute, plus $1 of usage each week for eligible paid models. Paid plans (from $20 a month) also include $25 in bonus credits. The Terms of Service still say access requires a paid monthly plan, so this is kept as unconfirmed.
   signup_notes: The sign-up page says it is free to start with no card needed; paid models require a card and credits.
-  free_model_rule: Models priced $0 / $0 are free and count against the monthly free-model request quota; most have names ending in (free). At the 2026-12-17 re-check these were Nemotron 3.5 Lightning (free) (NVIDIA), LFM3-1.7B (free) (Liquid AI, listed alongside the paid version), Toolcall Fast (free) (Scaledown), GLM 5.3 (free) (Z.ai; missing on 2026-12-16, back this time), Flint 1.1 (free) (Recursive; missing on 2026-12-16, back this time), and Google's Lyria 4 (listed among text models at $0 / $0; the home page example uses the ID google/lyria-4); free models come and go. Muse Ember 1.1 (free) (Meta) is no longer in the model list as of 2026-12-16, only the paid version remains; Nemotron 3 Ultra (free) is no longer on the NVIDIA model page as of 2026-12-15, only the paid version remains; Particle-1 (free) is no longer on the Particle AI model page as of 2026-12-10, only the paid Particle-1 remains; the Stealth model Tinsel Alpha is no longer in the model list as of 2026-12-08; ERNIE-5.5-Flash-Preview (free) is no longer listed (the model of the same name is now paid). Exact model IDs are listed by /api/v1/models with a key.
+  free_model_rule: Models priced $0 / $0 are free and count against the monthly free-model request quota; most have names ending in (free). At the 2026-12-18 re-check these were Nemotron 3.5 Lightning (free) (NVIDIA), LFM3-1.7B (free) (Liquid AI, listed alongside the paid version), GLM 5.3 (free) (Z.ai), Flint 1.1 (free) (Recursive), and Google's Lyria 4 (listed among text models at $0 / $0; the home page example uses the ID google/lyria-4); free models come and go. Toolcall Fast (free) (Scaledown) is no longer in the model list as of 2026-12-18 (the Scaledown model page is gone); Muse Ember 1.1 (free) (Meta) is no longer in the model list as of 2026-12-16, only the paid version remains; Nemotron 3 Ultra (free) is no longer on the NVIDIA model page as of 2026-12-15, only the paid version remains; Particle-1 (free) is no longer on the Particle AI model page as of 2026-12-10, only the paid Particle-1 remains; the Stealth model Tinsel Alpha is no longer in the model list as of 2026-12-08; ERNIE-5.5-Flash-Preview (free) is no longer listed (the model of the same name is now paid). Exact model IDs are listed by /api/v1/models with a key.
   tags:
   - Aggregator
   - Free model
