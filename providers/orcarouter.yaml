@@ -4,7 +4,7 @@ homepage: https://www.orcarouter.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-17'
+last_verified: '2026-12-18'
 summary: 聚合网关，名称以 -free 结尾的模型和 orcarouter/free 免费调用，未充值账号每分钟 10 次、每天 50 次，需绑定注册较久的 GitHub 账号。
 api:
   protocol:
@@ -33,8 +33,8 @@ quotas:
   models: -free 模型和 orcarouter/free
   condition: 从未充值的工作区
   note: 当前免费模型为 deepseek/deepseek-v4.1-flash-1214-free 和 z-ai/glm-5.3-flash-free，此档均为每天 50 次、每分钟 10 次；单次请求另有未公布的提示词长度上限
-  evidence: https://www.orcarouter.ai/offers
-  quote: which lifts its cap from 50 to 800 requests a day.
+  evidence: https://api.orcarouter.ai/api/free-package/public
+  quote: '"free_tier":{"tiers":[{"min_paid_usd":0,"rpm":10,"rpd":50}'
 - unit: requests
   amount: 10
   period: minute
@@ -51,8 +51,8 @@ quotas:
   models: -free 模型和 orcarouter/free
   condition: 累计充值满 20 美元的工作区（另限每分钟 20 次）
   note: 具体数值以官方公开接口 /api/free-package/public 为准，官方会实时调整；deepseek/deepseek-v4.1-flash-1214-free 在此档为每天 500 次、每分钟 100 次
-  evidence: https://www.orcarouter.ai/offers
-  quote: which lifts its cap from 50 to 800 requests a day.
+  evidence: https://api.orcarouter.ai/api/free-package/public
+  quote: '{"min_paid_usd":20,"rpm":20,"rpd":800}'
 overage: blocked
 expires: null
 onboarding:
