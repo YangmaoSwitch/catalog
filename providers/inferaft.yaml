@@ -5,6 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-18'
+ends: '2027-03-30'
 summary: 韩国公司运营的编程智能体开源模型推理服务。没有订阅套餐、没有绑卡的工作区每天可以免费用 DeepSeek V4.1 Flash 500 万 token（输入加输出合计，00:00 UTC 重置），官方写明到 2027-03-30 为止；其他模型和加速通道要订阅套餐或预付额度。此前（2026-11-27 至 12-17）因官方写明没有免费档而标为已下线。
 api:
   protocol:
