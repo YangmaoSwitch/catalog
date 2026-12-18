@@ -4,8 +4,8 @@ homepage: https://inferaft.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-11-27'
-summary: 韩国公司运营的编程智能体开源模型推理服务，前 300 个新账号注册送 300 万 GLM 5.3 Flash token，邀请好友双方再各得 300 万。
+last_verified: '2026-12-18'
+summary: 韩国公司运营的编程智能体开源模型推理服务。没有订阅套餐、没有绑卡的工作区每天可以免费用 DeepSeek V4.1 Flash 500 万 token（输入加输出合计，00:00 UTC 重置），官方写明到 2027-03-30 为止；其他模型和加速通道要订阅套餐或预付额度。此前（2026-11-27 至 12-17）因官方写明没有免费档而标为已下线。
 api:
   protocol:
   - openai
@@ -14,32 +14,24 @@ api:
   anthropic_base_url: https://inferaft.com
   models_access: paid
   quota_models:
-  - glm-5.3-flash
+  - deepseek-v4.1-flash
 signup:
   url: https://inferaft.com/signup
   requires:
   - email
-  notes: 注册后需验证邮箱才能创建 API Key；付费套餐通过 Paddle 刷卡订阅。
+  notes: 用姓名、邮箱和密码注册，官方写明注册时不收费；免费用量不需要套餐，也不用绑卡。付费套餐和预付额度通过 Paddle 购买。
 quotas:
 - unit: tokens
-  amount: 3000000
-  period: one-time
+  amount: 5000000
+  period: day
+  reset: 00:00 UTC
   scope: account
-  models: glm-5.3-flash
-  condition: 前 300 个新账号（2026-11-22 首页显示剩 250 个）
-  note: 官方未写明有效期；服务条款称免费预览访问在控制台显示的时间结束
-  evidence: https://inferaft.com/llms.txt
-- unit: tokens
-  amount: 3000000
-  period: one-time
-  scope: account
-  models: glm-5.3-flash
-  condition: 邀请好友注册，双方各得
-  evidence: https://inferaft.com/llms.txt
+  models: deepseek-v4.1-flash
+  condition: 工作区没有订阅套餐、没有绑卡；官方写明到 2027-03-30 为止
+  note: 输入加输出合计。其他模型和 DeepSeek V4.1 Flash 的加速通道（deepseek-v4.1-flash-speed）不在免费范围内，要订阅套餐或预付额度。
+  evidence: https://inferaft.com/pricing
+  quote: Without a plan or a card you can use DeepSeek V4.1 Flash free, up to 5M tokens a day (input plus output, reset at 00:00 UTC), until March 30, 2027.
 overage: blocked
-ended: '2026-11-27'
-ended_quote: 'Plans have explicit rolling usage limits. There is no free tier: every model needs a plan.'
-ended_evidence: https://inferaft.com/llms.txt
 expires: null
 onboarding:
   level: L2
@@ -49,12 +41,13 @@ terms:
   url: https://inferaft.com/terms
 - point: 不要为绕过限额额外开 API Key，所有 Key 共享工作区的并发上限
   url: https://inferaft.com/docs
-- point: 免费预览访问在控制台显示的时间结束；所有购买不退款
+- point: 免费预览访问在控制台显示的时间结束；订阅购买不退款，未用完的预付额度在购买后 14 天内可以申请退款
   url: https://inferaft.com/terms
 - point: 只存请求元数据和 token 数，不保存提示词和回复正文
   url: https://inferaft.com/docs
 tags:
-- 新人
+- 每日赠送
+- 限时免费
 sources:
 - https://inferaft.com/
 - https://inferaft.com/pricing
@@ -63,18 +56,17 @@ sources:
 - https://inferaft.com/terms
 - https://inferaft.com/llms.txt
 en:
-  summary: Open-model inference service for coding agents run by a Korean company; the first 300 new accounts get 3M GLM 5.3 Flash tokens, and inviting a friend gives both of you 3M more.
-  signup_notes: You must verify your email before creating an API key; paid plans are card subscriptions through Paddle.
+  summary: Open-model inference service for coding agents run by a Korean company. A workspace without a plan or a card can use DeepSeek V4.1 Flash free, up to 5M tokens a day (input plus output, reset at 00:00 UTC); the provider says this runs until 2027-03-30. Every other model and the speed lane need a plan or prepaid credits. From 2026-11-27 to 12-17 the entry was marked ended, when the provider said there was no free tier.
+  signup_notes: Sign up with a name, an email address and a password; the provider says no charge is made at signup. The free usage needs no plan and no card. Paid plans and prepaid credits are bought through Paddle.
   tags:
-  - New users
+  - Daily credits
+  - Limited-time free
   quotas:
-  - models: glm-5.3-flash
-    condition: First 300 new accounts (250 left on the home page on 2026-11-22)
-    note: No expiry is stated; the terms say free preview access ends at the time shown in your console
-  - models: glm-5.3-flash
-    condition: Invite a friend to sign up; both of you get it
+  - models: deepseek-v4.1-flash
+    condition: Workspace with no plan and no card; until 2027-03-30 according to the provider
+    note: Input plus output. Other models and the DeepSeek V4.1 Flash speed lane (deepseek-v4.1-flash-speed) are not covered and need a plan or prepaid credits.
   terms:
   - One account per person; do not bypass shared limits
   - Do not open extra API keys to get around limits; all keys share the workspace concurrency cap
-  - Free preview access ends at the time shown in your console; all purchases are final
+  - Free preview access ends at the time shown in your console; subscription purchases are final, and unused prepaid credits can be refunded on request within 14 days of purchase
   - Only request metadata and token counts are stored, not prompt or completion bodies
