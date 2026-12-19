@@ -4,8 +4,8 @@ homepage: https://aistudio.google.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-18'
-summary: Gemini API 免费档，按项目限速，免费档可用 Gemini 4 Hydrogen、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite 等模型，2026-12-16 起实时音视频模型 Gemini Live 1、Gemini Live Duplex 1 也有免费档；Gemini 4 Carbon/Neon 仅付费档可用（Gemini 4 Argon 已于 2026-12-15 弃用）；具体限额在 AI Studio 页面显示。
+last_verified: '2026-12-19'
+summary: Gemini API 免费档，按项目限速，免费档可用 Gemini Helium（2026-12-18 发布，接替 Gemini 4 Hydrogen）、Gemini 4 Hydrogen、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite 等模型，2026-12-16 起实时音视频模型 Gemini Live 1、Gemini Live Duplex 1 也有免费档；Gemini 4 Carbon/Neon 仅付费档可用（Gemini 4 Argon 已于 2026-12-15 弃用）；具体限额在 AI Studio 页面显示。
 api:
   protocol:
   - openai
@@ -14,6 +14,7 @@ api:
   modelsdev: google
   models_access: quota
   models:
+  - gemini-helium
   - gemini-4-hydrogen
   - gemini-3.8-flash
   - gemini-3.6-flash
@@ -59,7 +60,7 @@ tags:
 - 永久免费
 - 免费模型
 en:
-  summary: Free tier of the Gemini API, rate-limited per project; the free tier includes models such as Gemini 4 Hydrogen, Gemini 3.8 Flash and Gemini 3.5 Flash-Lite, and since 2026-12-16 the real-time audio/video models Gemini Live 1 and Gemini Live Duplex 1 also have a free tier; Gemini 4 Carbon/Neon are paid only (Gemini 4 Argon was deprecated on 2026-12-15); the limits are shown in AI Studio.
+  summary: Free tier of the Gemini API, rate-limited per project; the free tier includes models such as Gemini Helium (released 2026-12-18, succeeding Gemini 4 Hydrogen), Gemini 4 Hydrogen, Gemini 3.8 Flash and Gemini 3.5 Flash-Lite, and since 2026-12-16 the real-time audio/video models Gemini Live 1 and Gemini Live Duplex 1 also have a free tier; Gemini 4 Carbon/Neon are paid only (Gemini 4 Argon was deprecated on 2026-12-15); the limits are shown in AI Studio.
   signup_notes: Users in the EEA, the UK and Switzerland can only use the paid service
   tags:
   - Always free
