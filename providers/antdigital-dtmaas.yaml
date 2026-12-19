@@ -59,7 +59,7 @@ quotas:
   models: lingsante-3.1-flash, lingsante-3.1-air-vl
   condition: 按量付费调用；官方文档写明使用按量付费 API Key 前需先完成账户充值并开通按量付费服务
   evidence: https://maas.antdigital.com/models
-  quote: 输入:¥0/M 输出:¥0/M
+  quote: 输入:¥0/M
   note: 模型市场中这些模型标为限时免费，输入和输出价格均为 ¥0/M；额度上限和截止日期官方未公布。护栏模型 lingsante-medguard-4b 同样标为限时免费，它只输出 safe/unsafe 判断，不是对话模型，未列入
 overage: unknown
 onboarding:
