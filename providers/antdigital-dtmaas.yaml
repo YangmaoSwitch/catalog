@@ -1,0 +1,95 @@
+id: antdigital-dtmaas
+name: AntDigital DTMaaS
+name_zh: 蚂蚁数科大模型服务平台（DTMaaS）
+homepage: https://maas.antdigital.com
+region: cn
+api_usable: true
+status: verified
+last_verified: '2026-12-19'
+summary: 蚂蚁数科的大模型聚合平台，新用户可免费领取一次 1000 Credit，用于 Token Plan for Agent 套餐支持的模型；另有部分 LingSante 医疗模型在模型市场标为限时免费。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://maas-api.antdigital.com/v1
+  anthropic_base_url: https://maas-api.antdigital.com
+  models_access: quota
+  models:
+  - ling-3.2-air
+  - ling-3.2-flash
+  - qwen4-max
+  - qwen3.8-max
+  - qwen3.8-flash
+  - qwen3.7-plus
+  - qwen3-vl-plus
+  - deepseek-v4-pro-0813
+  - deepseek-v4.1-flash-1017
+  - kimi-k3.1-pro
+  - glm-5.4
+  - glm-5.3
+  - glm-5.3-flash
+  - minimax-m4
+  - minimax-m3.1-flash
+  - minimax-m3
+  - step-3.7-flash
+  - qwen3-coder-flash
+  - kimi-k2.7-code
+  free_models:
+  - lingsante-3.1-flash
+  - lingsante-3.1-air-vl
+  free_model_rule: 模型市场上标“限时免费”、输入和输出价格均为 ¥0/M 的对话模型；截止日期官方未公布
+signup:
+  url: https://maas.antdigital.com
+  requires: []
+  notes: 注册所需条件官方页面未写明；免费版 Token Plan 新客限领 1 次
+quotas:
+- unit: credits
+  amount: 1000
+  period: one-time
+  scope: account
+  new_users: true
+  models: Token Plan for Agent 套餐支持的模型（文本、代码、图像、视频、语音、向量）
+  evidence: https://maas.antdigital.com/pricing
+  quote: 免费版 ¥0 1,000 Credit
+  note: 免费版 Token Plan for Agent，新客限 1 次；官方称约可进行 2,000 次对话；需用 Token Plan for Agent 类型的 API Key 调用；有效期官方未在页面写明，付费套餐写明到期清零
+- unit: tokens
+  amount: null
+  period: day
+  scope: account
+  models: lingsante-3.1-flash, lingsante-3.1-air-vl
+  condition: 按量付费调用；官方文档写明使用按量付费 API Key 前需先完成账户充值并开通按量付费服务
+  evidence: https://maas.antdigital.com/models
+  quote: 输入:¥0/M 输出:¥0/M
+  note: 模型市场中这些模型标为限时免费，输入和输出价格均为 ¥0/M；额度上限和截止日期官方未公布。护栏模型 lingsante-medguard-4b 同样标为限时免费，它只输出 safe/unsafe 判断，不是对话模型，未列入
+overage: unknown
+onboarding:
+  level: L2
+terms:
+- point: 官方承诺不将用户数据用于模型训练
+  url: https://maas.antdigital.com/pricing
+tags:
+- 新人赠送
+- 限时免费
+sources:
+- https://maas.antdigital.com/
+- https://maas.antdigital.com/pricing
+- https://maas.antdigital.com/models
+- https://maas.antdigital.com/dt-maas-docs/quick-access
+- https://maas.antdigital.com/dt-maas-docs/token-plan-agent
+- https://maas.antdigital.com/dt-maas-docs/console/api-key
+- https://maas.antdigital.com/dt-maas-docs/get-model-list
+- https://antdigital.com/products/DTMaaS
+en:
+  summary: Ant Digital's model aggregation platform. New users can claim 1,000 credits once, for the models covered by the Token Plan for Agent; some LingSante medical models are also marked limited-time free in the model market.
+  signup_notes: Sign-up requirements are not stated on the official pages; the free Token Plan can be claimed once per new customer
+  free_model_rule: Chat models marked “限时免费” (limited-time free) in the model market with ¥0/M input and output prices; no end date is published
+  tags:
+  - New-user credits
+  - Limited-time free
+  quotas:
+  - models: Models covered by the Token Plan for Agent (text, code, image, video, speech, embeddings)
+    note: Free Token Plan for Agent, once per new customer; officially about 2,000 chats; calls need a Token Plan for Agent API key; validity not stated, paid plans say unused credits are cleared at expiry
+  - condition: Pay-as-you-go calls; the docs say an account top-up and the pay-as-you-go service are needed before a pay-as-you-go API key can be used
+    note: These models are marked limited-time free in the model market with ¥0/M input and output; limits and end date not published. The guardrail model lingsante-medguard-4b is marked the same way; it only returns a safe/unsafe verdict, is not a chat model and is not listed
+  terms:
+  - Officially promises not to use user data for model training
