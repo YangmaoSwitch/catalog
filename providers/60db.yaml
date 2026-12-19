@@ -4,8 +4,8 @@ homepage: https://60db.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-18'
-summary: 语音 AI 平台，另提供 OpenAI 兼容的对话接口（自研小模型 vyas）；免费计划每月 3,000 积分，语音、对话、记忆等服务共用，无需信用卡；对话按 1M tokens 扣 25,000 积分计。
+last_verified: '2026-12-19'
+summary: 语音 AI 平台，另提供 OpenAI 兼容的对话接口（自研小模型 vyas）；免费计划每月 3,000 积分，语音、对话、记忆等服务共用，无需信用卡；对话按 1M tokens 扣 25,000 积分计。另有 60db Coding（编程模型）新客户 1 个席位的免费试用，需绑卡，到期自动转为每席位每月 200 美元。
 api:
   protocol:
   - openai
@@ -42,6 +42,16 @@ quotas:
   condition: 免费计划
   evidence: https://docs.60db.ai/authentication
   quote: Free101,000
+- unit: tokens
+  amount: null
+  period: one-time
+  scope: account
+  models: 60db Coding 模型（60db-glm-5.3-flash、60db-deepseek-v4.1-flash），不含网络安全模型
+  condition: 新客户，60db Coding 1 个席位的免费试用；需绑卡（Dodo 验卡）
+  note: 试用天数和包含的 tokens 官方未公布；试用到期或 tokens 用完后自动按每席位每月 200 美元扣费，到期前在 Coding → Seats & billing 取消则不收费。席位每个 2 个并发、每分钟 60 次请求。
+  new_users: true
+  evidence: https://docs.60db.ai/features/coding
+  quote: 'New customers can start with a free trial of one seat: Dodo checks your card and charges nothing until the trial ends (after its days, or sooner if its tokens are used up), then the monthly price.'
 overage: blocked
 expires: null
 onboarding:
@@ -49,6 +59,7 @@ onboarding:
   key_page: https://app.60db.ai
 tags:
 - 每月赠送
+- 试用
 sources:
 - https://60db.ai/pricing
 - https://docs.60db.ai/get-started/plans-credits-and-top-ups.md
@@ -56,13 +67,17 @@ sources:
 - https://docs.60db.ai/api-reference/llm/chat-completion.md
 - https://docs.60db.ai/authentication
 en:
-  summary: Voice AI platform that also offers an OpenAI-compatible chat API (its own small model vyas); the Free plan gives 3,000 credits a month shared by voice, chat, memory and other services, no credit card needed; chat costs 25,000 credits per 1M tokens.
+  summary: Voice AI platform that also offers an OpenAI-compatible chat API (its own small model vyas); the Free plan gives 3,000 credits a month shared by voice, chat, memory and other services, no credit card needed; chat costs 25,000 credits per 1M tokens. 60db Coding (coding models) also offers new customers a free trial of one seat, card required, renewing into $200 per seat a month.
   signup_notes: The Free plan needs no credit card; credits belong to the workspace, not to a person.
   tags:
   - Monthly credits
+  - Trial
   quotas:
   - models: Shared by all 60db services (including vyas chat)
     note: Credits belong to the workspace; they renew monthly and do not roll over. Chat costs 25,000 credits per 1M tokens (input and output alike); 1 credit = 1 TTS character. When used up, the Free plan cannot top up; upgrade or wait for the monthly renewal.
   - condition: Free plan
     note: The docs rate-limit table lists 10 requests per minute and 1,000 per day for the Free plan.
   - condition: Free plan
+  - models: 60db Coding models (60db-glm-5.3-flash, 60db-deepseek-v4.1-flash), not the cyber security models
+    condition: New customers, free trial of one 60db Coding seat; card required (checked by Dodo)
+    note: Trial length and included tokens are not published; when the trial ends or its tokens run out it renews automatically at $200 per seat a month unless cancelled before then in Coding → Seats & billing. Each seat allows 2 parallel requests and 60 requests per minute.
