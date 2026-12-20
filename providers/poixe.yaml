@@ -1,0 +1,207 @@
+id: poixe
+name: Poixe AI
+homepage: https://poixe.com/
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-20'
+summary: API 聚合平台，所有用户可在模型名后加 :free 免费调用部分模型；大杯组未充值每天 5 次、小杯组每天 50 次，充值后分别为 20 次和 1000 次，每次请求输入限 4000 token，每日刷新。
+api:
+  protocol:
+  - openai
+  - anthropic
+  - gemini
+  base_url: https://api.poixe.com/v1
+  anthropic_base_url: https://api.poixe.com
+  models_url: https://api.poixe.com/v1/models
+  models_access: paid
+  free_pattern: ':free$'
+  free_model_rule: 在模型名后加 :free 后缀调用免费版本；价格页上标有 free 的模型可免费调用。/v1/models 列表不含 :free 后缀的名称。
+  free_models:
+  - gpt-3.5-turbo:free
+  - gpt-3.5-turbo-0125:free
+  - gpt-4.1:free
+  - gpt-4.1-2025-04-14:free
+  - gpt-4.1-mini:free
+  - gpt-4.1-mini-2025-04-14:free
+  - gpt-4.1-nano:free
+  - gpt-4.1-nano-2025-04-14:free
+  - gpt-4o:free
+  - gpt-4o-2024-08-06:free
+  - gpt-4o-2024-11-20:free
+  - gpt-4o-mini:free
+  - gpt-4o-mini-2024-07-18:free
+  - gpt-5:free
+  - gpt-5-2025-08-07:free
+  - gpt-5-chat-latest:free
+  - gpt-5-mini:free
+  - gpt-5-mini-2025-08-07:free
+  - gpt-5-nano:free
+  - gpt-5-nano-2025-08-07:free
+  - gpt-5.1:free
+  - gpt-5.1-2025-11-13:free
+  - gpt-5.2:free
+  - gpt-5.2-2025-12-11:free
+  - gpt-oss-120b:free
+  - gpt-oss-20b:free
+  - o1-mini:free
+  - o1-mini-2024-09-12:free
+  - o3-mini:free
+  - o3-mini-2025-01-31:free
+  - o4-mini:free
+  - o4-mini-2025-04-16:free
+  - claude-sonnet-4-20250514:free
+  - claude-sonnet-4-5-20250929:free
+  - doubao-1-5-lite-32k-250115:free
+  - doubao-1-5-pro-256k-250115:free
+  - doubao-1-5-pro-32k-250115:free
+  - doubao-1-5-pro-32k-character-250228:free
+  - doubao-1-5-thinking-pro-250415:free
+  - doubao-1-5-thinking-vision-pro-250428:free
+  - doubao-1-5-vision-pro-32k-250115:free
+  - doubao-1.5-vision-lite-250315:free
+  - doubao-1.5-vision-pro-250328:free
+  - doubao-seed-1-6-250615:free
+  - doubao-seed-1-6-flash-250615:free
+  - doubao-seed-1-6-thinking-250615:free
+  - gemini-2.5-flash:free
+  - gemini-2.5-flash-lite:free
+  - gemini-2.5-pro:free
+  - gemini-3-flash-preview:free
+  - grok-3:free
+  - grok-3-beta:free
+  - grok-3-mini:free
+  - grok-3-mini-beta:free
+  - grok-4:free
+  - qwen-long:free
+  - qwen-long-2025-01-25:free
+  - qwen-long-latest:free
+  - qwen-max:free
+  - qwen-max-2025-01-25:free
+  - qwen-max-latest:free
+  - qwen-plus:free
+  - qwen-plus-2025-04-28:free
+  - qwen-plus-latest:free
+  - qwen-turbo:free
+  - qwen-turbo-2025-04-28:free
+  - qwen-turbo-latest:free
+  - qwen3-0.6b:free
+  - qwen3-1.7b:free
+  - qwen3-14b:free
+  - qwen3-235b-a22b:free
+  - qwen3-235b-a22b-instruct-2507:free
+  - qwen3-30b-a3b:free
+  - qwen3-32b:free
+  - qwen3-4b:free
+  - qwen3-8b:free
+  - qwen3-coder-480b-a35b-instruct:free
+  - qwq-plus:free
+  - qwq-plus-2025-03-05:free
+  - qwq-plus-latest:free
+signup:
+  url: https://poixe.com/dashboard
+  requires: []
+  min_age: 13
+  notes: 官方页面未写明注册所需信息；条款要求年满 18 岁，或年满 13 岁并获监护人同意。
+quotas:
+- unit: requests
+  amount: 5
+  period: day
+  scope: account
+  models: 大杯组免费模型
+  condition: 未充值账户（Level 0）；每分钟 2 次；每次请求输入 4000、输出 2000 token
+  note: 两组配额独立，每日自动刷新，刷新时间未写明；页面未以文字列出哪些模型属于大杯组。免费页写“106 个模型可免费调用”，价格页标 free 的为 80 个，free_models 按价格页填写。
+  evidence: https://poixe.com/products/free
+  quote: 平台为所有用户提供免费模型调用，分为大杯和小杯两个组，各组配额独立，每日自动刷新，可用于测试与接入验证。
+- unit: requests
+  amount: 20
+  period: day
+  scope: account
+  models: 大杯组免费模型
+  condition: 充值过的账户（Level 1-3）；每分钟 2 次；每次请求输入 4000、输出 2000 token
+  evidence: https://poixe.com/products/free
+  quote: 平台为所有用户提供免费模型调用，分为大杯和小杯两个组，各组配额独立，每日自动刷新，可用于测试与接入验证。
+- unit: requests
+  amount: 50
+  period: day
+  scope: account
+  models: 小杯组免费模型
+  condition: 未充值账户（Level 0）；每分钟 20 次；每次请求输入 4000、输出 4000 token
+  evidence: https://poixe.com/products/free
+  quote: 平台为所有用户提供免费模型调用，分为大杯和小杯两个组，各组配额独立，每日自动刷新，可用于测试与接入验证。
+- unit: requests
+  amount: 1000
+  period: day
+  scope: account
+  models: 小杯组免费模型
+  condition: 充值过的账户（Level 1-3）；每分钟 20 次；每次请求输入 4000、输出 4000 token
+  evidence: https://poixe.com/products/free
+  quote: 平台为所有用户提供免费模型调用，分为大杯和小杯两个组，各组配额独立，每日自动刷新，可用于测试与接入验证。
+- unit: requests
+  amount: 200
+  period: day
+  scope: account
+  models: CLI2API 免费资源（Claude Code / Anthropic Messages 协议）
+  note: 另限每分钟 10 次、每分钟 10 万 token、每天 200 万 token；页面未以文字列出包含的模型。
+  evidence: https://poixe.com/products/free
+  quote: 此外，平台还提供 CLI2API 免费资源，支持 Codex 和 Claude Code 工具协议调用。
+- unit: requests
+  amount: 1000
+  period: day
+  scope: account
+  models: CLI2API 免费资源（Codex / OpenAI Responses 协议）
+  note: 另限每分钟 20 次、每分钟 20 万 token、每天 1000 万 token；页面未以文字列出包含的模型。
+  evidence: https://poixe.com/products/free
+  quote: 此外，平台还提供 CLI2API 免费资源，支持 Codex 和 Claude Code 工具协议调用。
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://poixe.com/token
+terms:
+- point: 严格禁止个人或实体注册或控制多个账户，违者可能被封号并没收余额（2.3）
+  url: https://poixe.com/policies/terms-of-use
+- point: 禁止用爬虫、机器人等自动化手段抓取数据或滥用服务（8）
+  url: https://poixe.com/policies/terms-of-use
+- point: 免费模型仅用于测试与集成验证，不提供付费保障，平台可随时调整免费规则
+  url: https://poixe.com/products/free
+- point: 付费额度为预付费，自购买起 24 个月有效，充值 24 小时内可申请退还未使用部分（3.3、3.4）
+  url: https://poixe.com/policies/terms-of-use
+tags:
+- 聚合
+- 免费模型
+- 每日赠送
+sources:
+- https://poixe.com/products/free
+- https://poixe.com/pricing
+- https://docs.poixe.com/cn/docs/models-pricing/models.md
+- https://docs.poixe.com/cn/api-reference/introduction/base-url.md
+- https://docs.poixe.com/cn/api-reference/extension-api/models/overview.md
+- https://poixe.com/policies/terms-of-use
+en:
+  summary: API aggregator; all users can call some models for free by adding the :free suffix to the model name. Large group 5 requests/day and small group 50 requests/day without a top-up, 20 and 1,000 after a top-up; 4,000 input tokens per request; refreshed daily.
+  signup_notes: The official pages do not say what sign-up requires; the terms require age 18, or 13 with parental consent.
+  free_model_rule: Add the :free suffix to the model name to call the free version; models marked free on the pricing page can be called for free. The /v1/models list does not include the :free names.
+  tags:
+  - Aggregator
+  - Free model
+  - Daily credits
+  quotas:
+  - models: Large-group free models
+    condition: Accounts without a top-up (Level 0); 2 per minute; 4,000 input / 2,000 output tokens per request
+    note: The two groups have separate quotas and refresh daily; refresh time not stated; the page does not list in text which models are in the large group. The free page says 106 models can be called for free; the pricing page marks 80 as free, and free_models follows the pricing page.
+  - models: Large-group free models
+    condition: Accounts that have topped up (Level 1-3); 2 per minute; 4,000 input / 2,000 output tokens per request
+  - models: Small-group free models
+    condition: Accounts without a top-up (Level 0); 20 per minute; 4,000 input / 4,000 output tokens per request
+  - models: Small-group free models
+    condition: Accounts that have topped up (Level 1-3); 20 per minute; 4,000 input / 4,000 output tokens per request
+  - models: CLI2API free resource (Claude Code / Anthropic Messages)
+    note: Also 10 per minute, 100,000 tokens per minute, 2,000,000 tokens per day; the included models are not listed in text.
+  - models: CLI2API free resource (Codex / OpenAI Responses)
+    note: Also 20 per minute, 200,000 tokens per minute, 10,000,000 tokens per day; the included models are not listed in text.
+  terms:
+  - Registering or controlling multiple accounts is strictly prohibited; accounts may be closed and balances forfeited (2.3)
+  - Scraping or abusing the service with crawlers, bots or other automated means is prohibited (8)
+  - Free models are only for testing and integration checks, with no paid-service guarantee; the platform may change free rules at any time
+  - Paid credits are prepaid and valid for 24 months; unused credit can be refunded within 24 hours of a top-up (3.3, 3.4)
