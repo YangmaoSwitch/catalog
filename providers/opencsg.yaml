@@ -5,8 +5,8 @@ homepage: https://opencsg.com
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-19'
-summary: 模型社区兼模型 API 网关（OpenAI 兼容），按量付费，目前模型列表中没有标价为 0 的对话模型；官方更新说明写有新用户自主注册赠送 50 额度，但未说明单位、有效期及是否可用于 API 调用；盐城站黑客松报名送 20 Token券，每邀请 1 人再得 20（报名截至 2027-01-08，首轮面向前 200 个有效报名项目），券的额度和有效期以官方发放页面为准。
+last_verified: '2026-12-20'
+summary: 模型社区兼模型 API 网关（OpenAI 兼容），按量付费，目前模型列表中没有标价为 0 的对话模型；官方更新说明写有新用户自主注册赠送 50 额度，但未说明单位、有效期及是否可用于 API 调用；盐城站黑客松报名送 20 Token券，每邀请 1 人再得 20（报名截至 2027-01-08，首轮面向前 200 个有效报名项目），券自到账起有效 3 个月、使用前须实名认证，限赛事指定模型。
 api:
   protocol:
   - openai
@@ -14,7 +14,7 @@ api:
   models_url: https://opencsg.com/aigateway/v1/models
   models_access: paid
   free_models: []
-  free_model_rule: 目前没有免费模型。模型列表接口中的对话模型均有输入、输出单价；此前由社区用户经 CSGLite 边缘设备提供、标价为 0 的 James/GLM-5.3-Flash-IQ2_XXS 和按闲时/忙时计费的 JasonChiang1916/DeepSeek-V4.1-Flash-1214 均已不在列表中。列表中的边缘模型 xxxx/Agentic-27B 按 0.35/1 元每百万 Token 计费，xxxx/Qwen-Image-2512 为图片模型、按每张 0.2 元计费；用户部署的 Qwen2-0.5B-Instruct:1mz 未标价，官方也未写明免费（2026-12-18 核对）。
+  free_model_rule: 目前没有免费模型。模型列表接口中的对话模型均有输入、输出单价；此前由社区用户经 CSGLite 边缘设备提供、标价为 0 的 James/GLM-5.3-Flash-IQ2_XXS 和按闲时/忙时计费的 JasonChiang1916/DeepSeek-V4.1-Flash-1214 均已不在列表中。列表中的边缘模型 xxxx/Agentic-27B 按 0.35/1 元每百万 Token 计费，xxxx/Qwen-Image-2512 为图片模型、按每张 0.2 元计费；用户部署的 Qwen2-0.5B-Instruct:1mz 未标价，官方也未写明免费（2026-12-20 核对）。
 signup:
   url: https://opencsg.com/signup
   requires:
@@ -35,18 +35,20 @@ quotas:
   amount: 20
   period: one-time
   scope: account
-  condition: 报名参加“开放引力 OPC 创新巡回大赛·盐城站”黑客松：注册或登录 OpenCSG、完成账号验证、绑定项目主账号，提交负责人及成员信息和 300—500 字项目简述，并通过赛事运营核验
+  expires_days: 90
+  condition: 报名参加“开放引力 OPC 创新巡回大赛·盐城站”黑客松：注册或登录 OpenCSG、完成账号验证、绑定项目主账号，提交负责人及成员信息和 300—500 字项目简述，并通过赛事运营核验；券发到报名时绑定的项目主账号，使用前须完成实名认证
   evidence: https://opencsg.com/blogs/d6ec7bd1-f8a8-48bf-9155-0d46519db422
   quote: 30现场签到即得 20报名即送+20邀请 1 人再得
-  note: 出自官方博客（2026-12-07）中的“报名即送 20”；此前引用的站内活动横幅已不在活动页上。“20 Token券”的单位官方未写明。活动页（https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a）写参赛者“符合条件可获得报名轮Token券”，并写“Token及软件授权名额、额度、有效期以官方发放页面为准，不承诺无限Token”，发券有名额并按材料补齐时间排序。官方博客（2026-12-03）写赛事提供 15 万元 Token 激励，首轮支持面向前 200 个有效报名项目，晋级复赛、决赛可再获额度，每队累计最高 1,700 元。官方博客（2026-12-02）把报名赠送写成“20算力券”，12-07 的博客写的是 Token券；账单文档写算力券不支持抵扣 Token 调用费用，模型券按有效期、剩余额度及适用模型抵扣模型 API 调用，两种说法不一致，以实际发放为准。校园行现场签到另送 30 Token券（12-08 盐城工学院、12-09 江南大学两场已结束，后续场次官方未公布）。报名截止日期为 2027-01-08（活动页顶部写 1/8 05:00，规则正文写 2027年1月8日18:00 北京时间，两处时间不一致）。
+  note: 出自官方博客（2026-12-07）中的“报名即送 20”。官方常见问题（2026-12-09，https://opencsg.com/blogs/d4e50aec-a34c-4c38-b33e-116c149fd65b）写明：报名比赛券、项目开发券面额 20，发到报名时绑定的项目主账号；资格审核通过、名额确认后 3 个工作日内自动派发；报名时无需实名认证，使用 Token 券前须完成实名认证；券自实际到账之日起有效 3 个月，过期余额失效，不可转让、提现；可用于赛事指定模型的开发，具体支持模型、调用入口及扣费方式以发券页面为准。面额单位官方未写明。活动页（https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a）写“Token及软件授权名额、额度、有效期以官方发放页面为准，不承诺无限Token”，发券有名额并按材料补齐时间排序。官方博客（2026-12-03）写赛事提供 15 万元 Token 激励，首轮支持面向前 200 个有效报名项目；常见问题列出复赛券 500、决赛券 1,000（发到项目主账号）。官方博客（2026-12-02）把报名赠送写成“20算力券”，后续博客写的是 Token券；账单文档写算力券不支持抵扣 Token 调用费用，模型券按有效期、剩余额度及适用模型抵扣模型 API 调用，以实际发放为准。校园行现场签到另送 30 体验券（12-08 盐城工学院、12-09 江南大学两场已结束，后续场次官方未公布）。报名截止日期为 2027-01-08（活动页顶部写 1/8 05:00，规则正文和常见问题写 2027年1月8日18:00 北京时间，两处时间不一致）。
 - unit: credits
   amount: 20
   period: one-time
   scope: account
-  condition: 已报名盐城站黑客松并通过核验后，用专属推荐码邀请其他团队报名；每邀请 1 人再得 20 Token券，可叠加领取
+  expires_days: 90
+  condition: 已报名盐城站黑客松并通过核验后，用专属邀请链接或邀请码邀请他人报名；受邀人完成有效报名并通过核验，邀请人每次得 20 Token券（发到邀请人个人账号，可叠加），使用前须完成实名认证
   evidence: https://opencsg.com/blogs/d6ec7bd1-f8a8-48bf-9155-0d46519db422
   quote: 30现场签到即得 20报名即送+20邀请 1 人再得
-  note: 数额按每次邀请计，同页写“邀请 Token 券可叠加领取”“Token 福利按公布规则申请、审核及发放”；“Token券”的单位和有效期官方未写明。官方博客（2026-12-03，https://opencsg.com/blogs/d1adfde7-b452-49a6-a34c-517fc6f8eee6）写有效推荐的条件是对方首次报名时填写推荐码、按时提交正式作品并通过核验。报名于 2027-01-08 18:00 关闭。
+  note: 数额按每次邀请计，同页写“邀请 Token 券可叠加领取”“Token 福利按公布规则申请、审核及发放”。官方常见问题（2026-12-09，https://opencsg.com/blogs/d4e50aec-a34c-4c38-b33e-116c149fd65b）写明：受邀人须在首次报名时通过邀请链接或填写邀请码建立关系，报名后不能补填；每名受邀用户、每个有效报名项目最多计一次，仅注册、仅入群、自我邀请或重复报名不计入；拉新奖面额 20，发到邀请人 OpenCSG 个人账号；券自到账起有效 3 个月，使用前须实名认证；面额单位官方未写明。官方博客（2026-12-03，https://opencsg.com/blogs/d1adfde7-b452-49a6-a34c-517fc6f8eee6）写有效推荐还要求对方按时提交正式作品并通过核验。报名于 2027-01-08 18:00 关闭。
 overage: blocked
 onboarding:
   level: L2
@@ -69,19 +71,18 @@ sources:
 - https://opencsg.com/policy
 - https://opencsg.com/aigateway/v1/models
 en:
-  summary: Model hub with an OpenAI-compatible model API gateway, billed by usage; the model list currently has no chat model priced at 0. An official release note says self-service sign-up grants new users 50 quota credits, but the unit, validity and whether it covers API calls are not stated. Signing up for the Yancheng hackathon gives a "20 Token" voucher and each invited person adds 20 more (sign-up closes 2027-01-08; the first round covers the first 200 valid registered projects); voucher amount and validity follow the official issuing page.
+  summary: Model hub with an OpenAI-compatible model API gateway, billed by usage; the model list currently has no chat model priced at 0. An official release note says self-service sign-up grants new users 50 quota credits, but the unit, validity and whether it covers API calls are not stated. Signing up for the Yancheng hackathon gives a "20 Token" voucher and each invited person adds 20 more (sign-up closes 2027-01-08; the first round covers the first 200 valid registered projects); vouchers are valid for 3 months from arrival, need real-name verification before use and cover the event's designated models.
   signup_notes: Sign-up asks for a mobile number and an email address; the agreement says virtual numbers and disposable email addresses are not supported. Some functions may require real-name verification.
-  free_model_rule: There are currently no free models. Every chat model in the model list endpoint has input and output prices; James/GLM-5.3-Flash-IQ2_XXS, the zero-priced model previously served by a community user from a CSGLite edge device, and JasonChiang1916/DeepSeek-V4.1-Flash-1214, billed at off-peak/peak prices, are both no longer listed. The edge model xxxx/Agentic-27B is billed at RMB 0.35/1 per million tokens and xxxx/Qwen-Image-2512 is an image model billed at RMB 0.2 per image; the user-deployed Qwen2-0.5B-Instruct:1mz has no listed price and is not stated to be free (checked 2026-12-18).
+  free_model_rule: There are currently no free models. Every chat model in the model list endpoint has input and output prices; James/GLM-5.3-Flash-IQ2_XXS, the zero-priced model previously served by a community user from a CSGLite edge device, and JasonChiang1916/DeepSeek-V4.1-Flash-1214, billed at off-peak/peak prices, are both no longer listed. The edge model xxxx/Agentic-27B is billed at RMB 0.35/1 per million tokens and xxxx/Qwen-Image-2512 is an image model billed at RMB 0.2 per image; the user-deployed Qwen2-0.5B-Instruct:1mz has no listed price and is not stated to be free (checked 2026-12-20).
   tags:
   - Sign-up bonus
   quotas:
   - condition: New users who register by themselves
     note: From the AgenticHub v0.6.3 release note (an older version). The unit and validity of the credits are not stated, and the official pages do not say whether they can be spent through a gateway API key or whether the grant is still given. The community docs say free quota and charges follow each model page; the API market page only lists prices.
-  - condition: 'Sign up for the OpenCSG "Open Gravity" OPC hackathon, Yancheng stop: register or log in to OpenCSG, verify the account, bind the project main account, submit leader and member details plus a 300-500 character project brief, and pass the organiser''s check'
-    note: From the official blog of 2026-12-07 ("20 given on sign-up"); the site-wide event banner quoted before is no longer on the campaigns page. The unit of the "20 Token" voucher is not stated. The event page (https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a) says eligible entrants get a sign-up-round Token voucher, that voucher slots, amounts and validity follow the official issuing page and that unlimited tokens are not promised; vouchers are limited and ordered by when the materials are completed. The official blog (2026-12-03) says the event provides RMB 150,000 of Token incentives, the first round covers the first 200 valid registered projects, teams reaching the semi-final and final get more, and one team can receive up to RMB 1,700 in total. The official blog of 2026-12-02 calls the sign-up gift a "20" compute voucher, while the 2026-12-07 posts call it a Token voucher; the billing docs say compute vouchers cannot offset Token call fees and model vouchers
-      offset model API calls according to their validity, remaining amount and applicable models, so the two wordings differ and the issued voucher decides. Campus-tour sessions also gave a "30 Token" voucher for on-site check-in (the 8 December and 9 December sessions are over; later sessions are not published). Sign-up closes on 2027-01-08 (the page header says 1/8 05:00, the rules say 18:00 Beijing time on 8 January 2027; the two times differ).
-  - condition: After signing up for the Yancheng hackathon and passing the check, invite other teams with your referral code; each invited person adds another "20 Token" voucher, and these can be stacked
-    note: The amount is per invitation; the same page says invitation Token vouchers can be stacked and that Token benefits are applied for, reviewed and issued under the published rules. The unit and validity of the voucher are not stated. The official blog of 2026-12-03 (https://opencsg.com/blogs/d1adfde7-b452-49a6-a34c-517fc6f8eee6) says a referral counts when the invited team enters the referral code at first sign-up, submits its formal work on time and passes the check. Sign-up closes at 18:00 on 2027-01-08.
+  - condition: 'Sign up for the OpenCSG "Open Gravity" OPC hackathon, Yancheng stop: register or log in to OpenCSG, verify the account, bind the project main account, submit leader and member details plus a 300-500 character project brief, and pass the organiser''s check; the voucher goes to the bound project main account and real-name verification is required before it can be used'
+    note: From the official blog of 2026-12-07 ("20 given on sign-up"). The official FAQ of 2026-12-09 (https://opencsg.com/blogs/d4e50aec-a34c-4c38-b33e-116c149fd65b) says the sign-up / project development voucher has a face value of 20 and goes to the project main account bound at sign-up; it is issued automatically within 3 working days after eligibility and slots are confirmed; no real-name verification is needed to sign up, but it is required before using a Token voucher; vouchers are valid for 3 months from arrival, unused balance expires, and they cannot be transferred or cashed; they can be used for development with the event's designated models, with supported models, call entry and deduction method following the issuing page. The unit of the face value is not stated. The event page (https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a) says voucher slots, amounts and validity follow the official issuing page and that unlimited tokens are not promised; vouchers are limited and ordered by when the materials are completed. The official blog of 2026-12-03 says the event provides RMB 150,000 of Token incentives and the first round covers the first 200 valid registered projects; the FAQ lists a semi-final voucher of 500 and a final voucher of 1,000 (to the project main account). The official blog of 2026-12-02 calls the sign-up gift a "20" compute voucher, while later posts call it a Token voucher; the billing docs say compute vouchers cannot offset Token call fees and model vouchers offset model API calls according to their validity, remaining amount and applicable models, so the issued voucher decides. Campus-tour sessions also gave a 30 experience voucher for on-site check-in (the 8 December and 9 December sessions are over; later sessions are not published). Sign-up closes on 2027-01-08 (the page header says 1/8 05:00, the rules and FAQ say 18:00 Beijing time on 8 January 2027; the two times differ).
+  - condition: After signing up for the Yancheng hackathon and passing the check, invite others with your referral link or code; for each invitee who completes a valid sign-up and passes the check, the inviter gets a "20 Token" voucher (to the inviter's personal account, stackable); real-name verification is required before use
+    note: The amount is per invitation; the same page says invitation Token vouchers can be stacked and that Token benefits are applied for, reviewed and issued under the published rules. The official FAQ of 2026-12-09 (https://opencsg.com/blogs/d4e50aec-a34c-4c38-b33e-116c149fd65b) says the invitee must use the invite link or enter the code at first sign-up (it cannot be added later); each invitee and each valid registered project counts at most once, and registering only, joining the group only, self-invitation or duplicate sign-ups do not count; the referral voucher has a face value of 20 and goes to the inviter's OpenCSG personal account; vouchers are valid for 3 months from arrival and need real-name verification before use; the unit is not stated. The official blog of 2026-12-03 (https://opencsg.com/blogs/d1adfde7-b452-49a6-a34c-517fc6f8eee6) says a referral also requires the invited team to submit its formal work on time and pass the check. Sign-up closes at 18:00 on 2027-01-08.
   terms:
   - No API abuse, bulk account registration or malicious resource consumption
   - No unauthorized resale of the service; no improper sharing or leaking of API keys
