@@ -52,6 +52,14 @@ def model_key(model_id: str) -> str:
     return s
 
 
+FREE_MARK = re.compile(r"[:\-_.]free(?:-\d{6})?$")
+
+
+def free_marked(model_id: str) -> bool:
+    """The id names the free variant of a model: x:free, x-free (also before a date stamp)."""
+    return bool(FREE_MARK.search(model_id.split("/")[-1].lower()))
+
+
 def fetch_json(url: str) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": "YangmaoSwitch-catalog"})
     with urllib.request.urlopen(req, timeout=90) as r:
@@ -146,7 +154,14 @@ def provider_models(p: dict, md: dict | None) -> list[dict]:
         raw += [{"model": m} for m in live]
     raw += [{"model": n} for n in api.get("models", [])] + [{"model": n} for n in api.get("free_models", [])]
 
-    free = {model_key(n) for n in api.get("free_models", [])}
+    # A listed id that names the free variant (x:free, x-free) makes only rows so named free: the platform
+    # usually sells the same model under the plain id as well, and model_key() gives both the same key. Until
+    # 2026-12-20 the plain id was marked free too, at price 0, and became the platform's offer for the model
+    # (108 of 466 free offers that day; the app routes to the id an offer names). A plain name still covers
+    # every variant of the model.
+    listed = api.get("free_models", [])
+    free = {model_key(n) for n in listed if not free_marked(n)}
+    free_variant = {model_key(n) for n in listed if free_marked(n)}
     try:
         free_re = re.compile(api["free_pattern"]) if api.get("free_pattern") else None
     except re.error as e:  # build.py rejects this; never empty the platform's list over it
@@ -158,7 +173,9 @@ def provider_models(p: dict, md: dict | None) -> list[dict]:
     out: dict[str, dict] = {}
     for r in raw:
         k = r.get("key") or model_key(r["model"])
-        acc = "free" if (r.get("free") or model_key(r["model"]) in free or k in free or (free_re and free_re.search(r["model"]))) else "quota" if (model_key(r["model"]) in quota or k in quota) else default
+        named = model_key(r["model"]) in free or k in free or (
+            free_marked(r["model"]) and (model_key(r["model"]) in free_variant or k in free_variant))
+        acc = "free" if (r.get("free") or named or (free_re and free_re.search(r["model"]))) else "quota" if (model_key(r["model"]) in quota or k in quota) else default
         cur = out.get(r["model"])
         if cur is None:
             out[r["model"]] = {"key": k, "model": r["model"], "access": acc, "price": r.get("price"), "meta": r.get("meta")}
@@ -403,6 +420,13 @@ def main() -> int:
     today = dt.date.today().isoformat()
     baseline = prev.get("baseline") or today
     seen = {f"{o['provider']}|{o['model']}": o.get("since") for pm in prev.get("models", []) for o in pm.get("offers", []) if o.get("since")}
+    # by platform and model, for an offer whose id changed (the free variant instead of the plain id)
+    seen_model: dict[str, str] = {}
+    for pm in prev.get("models", []):
+        for o in pm.get("offers", []):
+            if o.get("since") and pm.get("key"):
+                sk = f"{o['provider']}|{pm['key']}"
+                seen_model[sk] = min(seen_model.get(sk, o["since"]), o["since"])
     try:
         dls = downloads(models, prev)
     except Exception as ex:
@@ -428,7 +452,7 @@ def main() -> int:
         m["openrouter_tokens_day"] = usage.get(m["_key"]) or None
         for o in m["offers"]:
             if o["access"] != "paid":
-                o["since"] = seen.get(f"{o['provider']}|{o['model']}") or today
+                o["since"] = seen.get(f"{o['provider']}|{o['model']}") or seen_model.get(f"{o['provider']}|{m['_key']}") or today
         del m["_key"]
     models.sort(key=lambda m: m["heat"], reverse=True)
 
