@@ -6,7 +6,7 @@ api_usable: true
 status: verified
 last_verified: '2026-12-20'
 ends: '2027-03-30'
-summary: 韩国公司运营的编程智能体开源模型推理服务。没有订阅套餐、没有绑卡的工作区每天可以免费用 DeepSeek V4.1 Flash 500 万 token（输入加输出合计，00:00 UTC 重置），官方写明到 2027-03-30 为止；其他模型和加速通道要订阅套餐或预付额度。首页写的是用 Google 登录后每天免费，定价页和 llms.txt 没有提登录方式，官方没有说明用邮箱和密码注册的账号有没有这项免费用量，这里按需要用 Google 登录记录。此前（2026-11-27 至 12-17）因官方写明没有免费档而标为已下线。
+summary: 韩国公司运营的编程智能体开源模型推理服务。没有订阅套餐、没有绑卡的工作区每天可以免费用 DeepSeek V4.1 Flash 500 万 token（输入加输出合计，00:00 UTC 重置），官方写明到 2027-03-30 为止；其他模型和加速通道要订阅套餐或预付额度，首次购买预付额度另送 5 美元。首页写的是用 Google 登录后每天免费，定价页和 llms.txt 没有提登录方式，官方没有说明用邮箱和密码注册的账号有没有这项免费用量，这里按需要用 Google 登录记录。此前（2026-11-27 至 12-17）因官方写明没有免费档而标为已下线。
 api:
   protocol:
   - openai
@@ -32,6 +32,15 @@ quotas:
   note: '输入加输出合计。其他模型和 DeepSeek V4.1 Flash 的加速通道（deepseek-v4.1-flash-speed）不在免费范围内，要订阅套餐或预付额度。各官方页面对登录方式的说法不完全一致：首页写“Free every day with Google sign-in: 5M tokens on DeepSeek V4.1 Flash. No card needed.”；定价页（横幅和问答）和 llms.txt 只写没有套餐、没有绑卡的工作区可用，没有提 Google 登录；官方页面也没有说明用邮箱和密码注册的账号有没有这项免费用量。这里按较严的说法记为需要用 Google 登录。'
   evidence: https://inferaft.com/pricing
   quote: Without a plan or a card you can use DeepSeek V4.1 Flash free, up to 5M tokens a day (input plus output, reset at 00:00 UTC), until March 30, 2027.
+- unit: usd
+  amount: 5
+  period: one-time
+  scope: account
+  models: 所有文本模型
+  condition: 首次购买预付额度（额度包 5 / 10 / 20 / 50 美元，通过 Paddle 刷卡付款）
+  note: 要先付费充值，不是免费赠送。赠送额度按预付额度使用，所有文本模型都能用（生成图片要订阅套餐），整个余额在最近一次充值 12 个月后过期。条款写明促销赠送的额度不能退款，购买退款或拒付时赠送额度一并扣除。
+  evidence: https://inferaft.com/pricing
+  quote: 'First top-up: +$5 bonus'
 overage: blocked
 expires: null
 onboarding:
@@ -59,7 +68,7 @@ sources:
 - https://inferaft.com/signup
 - https://inferaft.com/login
 en:
-  summary: Open-model inference service for coding agents run by a Korean company. A workspace without a plan or a card can use DeepSeek V4.1 Flash free, up to 5M tokens a day (input plus output, reset at 00:00 UTC); the provider says this runs until 2027-03-30. Every other model and the speed lane need a plan or prepaid credits. The home page says the daily tokens are free with Google sign-in, while the pricing page and llms.txt do not mention how you sign in, and no page says whether an account made with an email address and a password gets them; this entry follows the stricter reading and lists Google sign-in as required. From 2026-11-27 to 12-17 the entry was marked ended, when the provider said there was no free tier.
+  summary: Open-model inference service for coding agents run by a Korean company. A workspace without a plan or a card can use DeepSeek V4.1 Flash free, up to 5M tokens a day (input plus output, reset at 00:00 UTC); the provider says this runs until 2027-03-30. Every other model and the speed lane need a plan or prepaid credits, and the first credit top-up comes with a $5 bonus. The home page says the daily tokens are free with Google sign-in, while the pricing page and llms.txt do not mention how you sign in, and no page says whether an account made with an email address and a password gets them; this entry follows the stricter reading and lists Google sign-in as required. From 2026-11-27 to 12-17 the entry was marked ended, when the provider said there was no free tier.
   signup_notes: The home page says the free daily tokens come with Google sign-in ("Free every day with Google sign-in"); the pricing page and llms.txt only say a workspace without a plan or a card can use them and do not mention how you sign in. No page says whether an account made with an email address and a password gets the free tokens, so Google sign-in is listed as required here. The sign-up page says no charge is made at signup; as fetched it shows no sign-up method (on 2026-12-18 it showed a form asking for a name, an email address and a password), and the sign-in page has email address and password fields. The free usage needs no plan and no card. Paid plans and prepaid credits are bought through Paddle.
   tags:
   - Daily credits
@@ -68,6 +77,9 @@ en:
   - models: deepseek-v4.1-flash
     condition: Google sign-in (per the home page); workspace with no plan and no card; until 2027-03-30 according to the provider
     note: 'Input plus output. Other models and the DeepSeek V4.1 Flash speed lane (deepseek-v4.1-flash-speed) are not covered and need a plan or prepaid credits. The provider''s pages do not fully agree on sign-in: the home page says "Free every day with Google sign-in: 5M tokens on DeepSeek V4.1 Flash. No card needed."; the pricing page (banner and FAQ) and llms.txt state the free daily tokens for a workspace without a plan or a card and do not mention Google sign-in; no page says whether an account made with an email address and a password gets them. The stricter reading is followed here: Google sign-in is needed.'
+  - models: Every text model
+    condition: First prepaid credit purchase ($5 / $10 / $20 / $50 packs, paid by card through Paddle)
+    note: Needs a paid top-up first; it is not a free gift. The bonus works like prepaid credits on every text model (image generation needs a plan), and the whole balance expires 12 months after the latest top-up. The terms say promotional bonus credits cannot be refunded and are removed if the purchase that earned them is refunded or charged back.
   terms:
   - One account per person; do not bypass shared limits
   - Do not open extra API keys to get around limits; all keys share the workspace concurrency cap
