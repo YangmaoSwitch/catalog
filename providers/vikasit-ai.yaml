@@ -4,7 +4,7 @@ homepage: https://vikasit.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-18'
+last_verified: '2026-12-20'
 summary: 印度公司 Chandorkar Technologies 的 OpenAI 兼容推理 API，用 GitHub 登录后可免费调用 vikasit-nova，每个账号每天 200 万 tokens，不需要信用卡；其他模型按量付费。
 api:
   protocol:
@@ -40,8 +40,8 @@ terms:
   url: https://vikasit.ai/terms
 - point: 免费额度可能变动，按账号适用合理使用限制，官方可随时调整或取消免费档
   url: https://vikasit.ai/inference
-- point: 自家付费模型的内容不用于训练；CLI 中由第三方运营的 Free Preview 模型，其运营方可能用请求内容训练
-  url: https://vikasit.ai/privacy
+- point: 官方文档写明，对编程工具 Vikasit Code 的 5 个付费模型（订阅或按量付费）采用零留存政策，不用用户数据训练模型；免费的 vikasit-nova 是否同样适用，官方未说明
+  url: https://vikasit.ai/docs/providers
 tags:
 - 免费模型
 - 每日赠送
@@ -50,6 +50,7 @@ sources:
 - https://vikasit.ai/inference
 - https://vikasit.ai/terms
 - https://vikasit.ai/privacy
+- https://vikasit.ai/docs/providers
 en:
   summary: OpenAI-compatible inference API from India's Chandorkar Technologies; after GitHub sign-in, vikasit-nova is free at 2M tokens per account per day with no card required; other models are pay-as-you-go.
   signup_notes: Sign in with GitHub to get an API key; the free allowance needs no credit card.
@@ -64,4 +65,4 @@ en:
   - Circumventing usage limits, billing, rate limits or security controls is prohibited (section 3)
   - Reselling or sublicensing the service is prohibited unless expressly permitted (section 3)
   - The free allowance may change, fair-use limits apply per account, and the free tier may be adjusted or retired at any time
-  - Content sent to paid Vikasit models is not used for training; third-party operators of Free Preview models in the CLI may train on request content
+  - The docs say that for the 5 paid models of the Vikasit Code coding tool (subscription or pay-as-you-go) the provider follows a zero-retention policy and does not use user data for model training; it does not say whether the same applies to the free vikasit-nova

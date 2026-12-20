@@ -1,12 +1,12 @@
 id: dxnt
-name: DX TOKEN
-name_zh: 地心网络
+name: DaxiNiu Token (formerly DX TOKEN)
+name_zh: 大犀牛Token
 homepage: https://www.dxnt.com
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-18'
-summary: 国内 API 中转平台，注册送 10 元体验金（关于页写明无需绑定信用卡），但 2026-12-10 免费路由页仍显示“暂未配置可使用体验金的模型”，目前用不上；其余模型按量付费。
+last_verified: '2026-12-20'
+summary: 国内 API 中转平台，注册送 10 元体验金（关于页写明无需绑定信用卡），但 2026-12-20 免费路由页仍显示“暂未配置可使用体验金的模型”，目前用不上；其余模型按量付费；会员每日另有免费调用额度，但会员要按月付费订阅（¥9.9/月起）。
 api:
   protocol:
   - openai
@@ -18,15 +18,15 @@ signup:
   url: https://www.dxnt.com/auth/login
   requires:
   - phone_cn
-  notes: 登录页只提供微信扫码（关注公众号自动注册）和手机号登录两种方式。
+  notes: 登录页只提供微信扫码（关注公众号自动注册）和手机号登录两种方式。服务条款页写“可以使用邮箱、手机号或微信注册账号”，但常见问题页只列出微信扫码和手机号验证码两种注册方式。
 quotas:
 - unit: cny
   amount: 10
   period: one-time
   scope: account
-  models: 免费路由页列出的模型（2026-12-10 列表为空）
+  models: 免费路由页列出的模型（2026-12-20 列表为空）
   condition: 新注册账号
-  note: 体验金入口随机调用可用模型，列表内模型按原价优先扣体验金，不足部分扣主余额；其他模型只用主余额。2026-12-10 页面仍显示“暂未配置可使用体验金的模型”。官方未写明有效期
+  note: 体验金入口随机调用可用模型，列表内模型按原价优先扣体验金，不足部分扣主余额；其他模型只用主余额。2026-12-20 页面仍显示“暂未配置可使用体验金的模型”。官方未写明有效期；服务条款页另提到邀请奖励也发体验金，数额未公布
   evidence: https://www.dxnt.com/free
   quote: 注册即送 10 元体验金，体验金入口随机调用可用模型，按量计费畅用主流大模型 API。
 - unit: tokens
@@ -44,12 +44,16 @@ overage: manual
 expires: null
 onboarding:
   level: L2
-  key_pattern: ^sk-at-
+  key_pattern: ^(sk-at-|atk-)
 terms:
-- point: 余额不足时接口返回 402 insufficient_quota，需在控制台充值
-  url: https://www.dxnt.com/docs
-- point: 页脚“服务条款”“隐私政策”链接都指向关于页，未找到单独的条款正文
-  url: https://www.dxnt.com/about
+- point: 体验金只能抵扣指定模型的按量调用费用，不能提现，也不能用来购买套餐或会员；任何情况下不退、不折现，账号注销时剩余的余额和体验金视为自愿放弃
+  url: https://www.dxnt.com/terms
+- point: API Key 仅用于自己的应用；未经书面许可，不得把 API 访问能力转租、转售或以任何形式向第三方再分发（在自己的终端用户应用里内嵌调用除外）
+  url: https://www.dxnt.com/terms
+- point: 不得对服务做逆向工程、滥用性压测，不得绕过限流与计费机制或利用漏洞获取不正当利益；违反的，平台可立即暂停或终止服务、冻结余额
+  url: https://www.dxnt.com/terms
+- point: 平台称不主动记录对话内容和提示词正文，也不用于训练；例外是 temperature=0 的纯文本请求的响应会在内存缓存中保存不超过 30 分钟，故障诊断日志可能含截断的请求开头。提示词和文件会实时转发给上游模型厂商；调用日志（模型、用量、费用等元数据）保留 180 天
+  url: https://www.dxnt.com/terms
 tags:
 - 新人
 - 聚合
@@ -59,18 +63,23 @@ sources:
 - https://www.dxnt.com/docs
 - https://www.dxnt.com/pricing
 - https://www.dxnt.com/auth/login
+- https://www.dxnt.com/terms
+- https://www.dxnt.com/faq
+- https://www.dxnt.com/llms.txt
 en:
-  summary: Chinese API relay platform. Signup gives CNY 10 of trial credit (the about page says no credit card is needed), but on 2026-12-10 the free-route page still said no model is set up to use it, so it cannot be spent for now; all other models are pay-as-you-go.
-  signup_notes: The login page only offers WeChat QR login (following the official account registers you) and phone-number login.
+  summary: Chinese API relay platform. Signup gives CNY 10 of trial credit (the about page says no credit card is needed), but on 2026-12-20 the free-route page still said no model is set up to use it, so it cannot be spent for now; all other models are pay-as-you-go. Members also get a daily allowance of free calls, but membership is a paid monthly subscription (from CNY 9.9 a month).
+  signup_notes: The login page only offers WeChat QR login (following the official account registers you) and phone-number login. The terms page says you can register with an email address, a phone number or WeChat, but the FAQ page lists only two ways to sign up, the WeChat QR code and a phone verification code.
   tags:
   - New users
   - Aggregator
   quotas:
-  - models: Models listed on the free-route page (the list was empty on 2026-12-10)
+  - models: Models listed on the free-route page (the list was empty on 2026-12-20)
     condition: New accounts
-    note: The trial-credit route picks an available model at random; listed models draw on the credit first at list price, then the main balance; other models use only the main balance. On 2026-12-10 the page still said no model is set up to use the credit. No expiry is stated
+    note: The trial-credit route picks an available model at random; listed models draw on the credit first at list price, then the main balance; other models use only the main balance. On 2026-12-20 the page still said no model is set up to use the credit. No expiry is stated; the terms page also mentions trial credit as an invitation reward, with no amount published
   - condition: New accounts
     note: The about page FAQ says signup gives 1M free tokens with no credit card, which disagrees with the CNY 10 on the free-route page; check what is actually credited
   terms:
-  - When the balance runs out the API returns 402 insufficient_quota and you top up in the console
-  - The footer Terms of Service and Privacy Policy links both point to the about page; no separate terms text was found
+  - Trial credit can only be set against pay-as-you-go charges for the designated models; it cannot be withdrawn or used to buy a plan or membership, is never refunded or cashed out, and any balance or trial credit left when the account is closed is treated as given up
+  - An API key is for your own applications only; without written permission, API access may not be sublet, resold or redistributed to third parties in any form (calls embedded in your own end-user application are excepted)
+  - No reverse engineering or abusive load testing of the service, no getting around rate limits or billing, and no exploiting bugs for improper gain; on a violation the platform may suspend or end the service at once and freeze the balance
+  - The platform says it does not actively record conversation content or prompt text and does not use it for training; the exceptions are responses to plain-text requests with temperature=0, kept in an in-memory cache for up to 30 minutes, and fault-diagnosis logs, which may contain the truncated start of a request. Prompts and files are forwarded in real time to the upstream model vendors; call logs (metadata such as model, usage and cost) are kept for 180 days
