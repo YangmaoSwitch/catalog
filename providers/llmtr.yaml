@@ -4,8 +4,8 @@ homepage: https://llmtr.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-19'
-summary: 土耳其的模型聚合网关，目录中标为免费的模型（如 Nemotron 3 Ultra、Qwen3.8 27B Free、Nemotron 3.5 Super VL Free、Inkling 2 Mini Free、OpenRouter Auto Router，以及限时免费的 INTELLECT-4 Free 到 2026-12-22、LFM3-1.7B Free 到 2026-12-30、Parallel Free 到 2027-01-04）调用不扣余额，按每日配额或用量额度限量，邮箱验证码注册即可使用。
+last_verified: '2026-12-20'
+summary: 土耳其的模型聚合网关，目录中标为免费的模型（如 Nemotron 3 Ultra、Qwen3.8 27B Free、Nemotron 3.5 Super VL Free、Inkling 2 Mini Free、预览期免费的 North Alpha 1、OpenRouter Auto Router，以及限时免费的 INTELLECT-4 Free 到 2026-12-22、LFM3-1.7B Free 到 2026-12-30、Parallel Free 到 2027-01-04）调用不扣余额，按每日配额或用量额度限量，邮箱验证码注册即可使用。
 api:
   protocol:
   - openai
@@ -23,7 +23,8 @@ api:
   - openrouter/auto
   - openrouter/auto-code
   - prime-intellect/intellect-4-free
-  free_model_rule: 目录中标为免费、价格为 0 的模型；EVREN 系列价格为 0 是因为要自带 EVREN Key，不算免费；部分免费模型有截止日期（如 prime-intellect/intellect-4-free 到 2026-12-22 23:59、liquid/lfm3-1.7b-free 到 2026-12-30 23:59、parallel/parallel-free 到 2027-01-04 23:59，土耳其时间，免费额度提前用完会提前关闭）；saanora/mark-1x-27b-free 已于 2026-12-07 结束，llmtr/bilge-9b-base 已于 2026-12-12 12:00 结束并下线，moonshot/kimi-k3.1-pro-free 和 sandbase/deepseek-v4.1-flash-sandbase-free 已于 2026-12-14 23:59 结束，aleph-alpha/bienenelfe-1.1 已于 2026-12-15 03:00 结束，internlm/sage-s2.1-flash-free 已于 2026-12-15 提前退役（原定到 2026-12-31），meta/muse-ember-1.1-free 已于 2026-12-16 10:00 结束；这些模型在目录中标为已退役，请求返回 410 model_retired；parallel/search-free 也免费到 2027-01-04，但只能通过 Search API 调用，不是对话模型，未列入名单；openrouter/auto 和 openrouter/auto-code 是路由，请求不扣余额；官方错误文档写明个别免费模型可能要求账号充值过一次（402 top_up_required）或填写一次反馈（403 feedback_required）后才能继续使用，未列出具体模型；名单随时调整
+  - sybil/north-alpha-1
+  free_model_rule: 目录中标为免费、价格为 0 的模型；EVREN 系列价格为 0 是因为要自带 EVREN Key，不算免费；sybil/north-alpha-1 在 Sybil 免费预览期内免费，预览结束可能关闭；部分免费模型有截止日期（如 prime-intellect/intellect-4-free 到 2026-12-22 23:59、liquid/lfm3-1.7b-free 到 2026-12-30 23:59、parallel/parallel-free 到 2027-01-04 23:59，土耳其时间，免费额度提前用完会提前关闭）；saanora/mark-1x-27b-free 已于 2026-12-07 结束，llmtr/bilge-9b-base 已于 2026-12-12 12:00 结束并下线，moonshot/kimi-k3.1-pro-free 和 sandbase/deepseek-v4.1-flash-sandbase-free 已于 2026-12-14 23:59 结束，aleph-alpha/bienenelfe-1.1 已于 2026-12-15 03:00 结束，internlm/sage-s2.1-flash-free 已于 2026-12-15 提前退役（原定到 2026-12-31），meta/muse-ember-1.1-free 已于 2026-12-16 10:00 结束；这些模型在目录中标为已退役，请求返回 410 model_retired；parallel/search-free 也免费到 2027-01-04，但只能通过 Search API 调用，不是对话模型，未列入名单；openrouter/auto 和 openrouter/auto-code 是路由，请求不扣余额；官方错误文档写明个别免费模型可能要求账号充值过一次（402 top_up_required）或填写一次反馈（403 feedback_required）后才能继续使用，未列出具体模型；名单随时调整
 signup:
   url: https://llmtr.com
   requires:
@@ -131,6 +132,30 @@ quotas:
   note: 限时免费到 2026-12-22 23:59（土耳其时间），可能提前结束；目录写明 2026-12-23 退役，之后请求返回 410 model_retired，可改用付费的 prime-intellect/intellect-4；官方未公布具体限额和重置周期，这里的周期只是占位
   evidence: https://llmtr.com/models/prime-intellect/intellect-4-free
   quote: Ücretsiz kullanım 22 Aralık 2026 23:59'a (TSİ) kadardır; daha önce sona erebilir.
+- unit: tokens
+  amount: null
+  period: day
+  scope: account
+  models: sybil/north-alpha-1（North Alpha 1，Sybil 基于 Qwen3.5 9B 的推理模型）
+  note: Sybil 免费预览期内免费，未公布截止日期，预览结束可能关闭；支持文本和图片输入，262K 上下文，工具调用不可靠；提示和回复可能被提供方保存并用于训练；官方未公布具体限额和重置周期，这里的周期只是占位
+  evidence: https://llmtr.com/models/sybil/north-alpha-1
+  quote: Sybil'in ücretsiz önizlemesi sürdükçe ücretsizdir ve önizleme sona erince kapanabilir.
+- unit: tokens
+  amount: null
+  period: one-time
+  scope: account
+  models: liquid/lfm3-1.7b-free（LFM3-1.7B 免费版）
+  note: 限时免费到 2026-12-30 23:59（土耳其时间），免费配额提前用完会提前关闭；目录写明 2026-12-31 退役，之后请求返回 410 model_retired，可改用付费的 liquid/lfm3-1.7b；免费用量是一份额度，输入输出合计，期内不重置；官方未公布具体数量
+  evidence: https://llmtr.com/models/liquid/lfm3-1.7b-free
+  quote: Ücretsiz kullanım bir hakla sınırlıdır; hak girdi ve çıktıyı birlikte sayar ve dönem içinde yenilenmez.
+- unit: requests
+  amount: null
+  period: one-time
+  scope: account
+  models: parallel/parallel-free（Parallel 免费版，联网检索回答）
+  note: 限时免费到 2027-01-04 23:59（土耳其时间），免费配额提前用完会提前关闭；目录写明 2027-01-05 退役，之后请求返回 410 model_retired；每个账号的免费用量有限，reasoning_effort 越高消耗越多；官方未公布具体数量和是否重置，这里的周期只是占位
+  evidence: https://llmtr.com/models/parallel/parallel-free
+  quote: Parallel (Ücretsiz), soruyu canlı web'de araştırıp kaynaklarıyla yanıtlayan modelin 4 Ocak 2027 23:59'a (TSİ) kadar ücretsiz sunulan sürümüdür; ücretsiz kullanım için ayrılan kota daha önce biterse o tarihten önce kapanır.
 overage: blocked
 expires: null
 onboarding:
@@ -157,9 +182,9 @@ sources:
 - https://llmtr.com/docs/faq/
 - https://llmtr.com/terms
 en:
-  summary: Turkish model aggregator gateway. Models marked free in the catalog, such as Nemotron 3 Ultra, Qwen3.8 27B Free, Nemotron 3.5 Super VL Free, Inkling 2 Mini Free and the OpenRouter Auto Router, plus limited-time free INTELLECT-4 Free (until 2026-12-22), LFM3-1.7B Free (until 2026-12-30) and Parallel Free (until 2027-01-04), cost nothing within a daily quota or usage allowance; sign up with an email one-time code.
+  summary: Turkish model aggregator gateway. Models marked free in the catalog, such as Nemotron 3 Ultra, Qwen3.8 27B Free, Nemotron 3.5 Super VL Free, Inkling 2 Mini Free, North Alpha 1 (free during its preview) and the OpenRouter Auto Router, plus limited-time free INTELLECT-4 Free (until 2026-12-22), LFM3-1.7B Free (until 2026-12-30) and Parallel Free (until 2027-01-04), cost nothing within a daily quota or usage allowance; sign up with an email one-time code.
   signup_notes: Sign up with email and a one-time code; free models need no top-up. Paid models need a top-up from $5 or $10, with an 8% platform fee added at top-up.
-  free_model_rule: Models marked free with a price of 0 in the catalog. EVREN models show 0 because they need your own EVREN key and are not free. Some free models have end dates (prime-intellect/intellect-4-free until 2026-12-22 23:59, liquid/lfm3-1.7b-free until 2026-12-30 23:59, parallel/parallel-free until 2027-01-04 23:59, Turkey time; they close earlier if the free allowance runs out). saanora/mark-1x-27b-free ended on 2026-12-07, llmtr/bilge-9b-base ended and was retired on 2026-12-12 12:00, moonshot/kimi-k3.1-pro-free and sandbase/deepseek-v4.1-flash-sandbase-free ended on 2026-12-14 23:59, aleph-alpha/bienenelfe-1.1 ended on 2026-12-15 03:00, internlm/sage-s2.1-flash-free was retired early on 2026-12-15 (originally free until 2026-12-31) and meta/muse-ember-1.1-free ended on 2026-12-16 10:00; the catalog shows them as retired and requests return 410 model_retired. parallel/search-free is also free until 2027-01-04 but works only through the Search API, is not a chat model and is not in the list. openrouter/auto and openrouter/auto-code are routers whose requests do not reduce the balance. The official errors doc says some free models may require one top-up on the account (402 top_up_required) or a one-time feedback form (403 feedback_required) before use continues, without naming the models. The list changes over time
+  free_model_rule: Models marked free with a price of 0 in the catalog. EVREN models show 0 because they need your own EVREN key and are not free. sybil/north-alpha-1 is free while Sybil's free preview lasts and may close when it ends. Some free models have end dates (prime-intellect/intellect-4-free until 2026-12-22 23:59, liquid/lfm3-1.7b-free until 2026-12-30 23:59, parallel/parallel-free until 2027-01-04 23:59, Turkey time; they close earlier if the free allowance runs out). saanora/mark-1x-27b-free ended on 2026-12-07, llmtr/bilge-9b-base ended and was retired on 2026-12-12 12:00, moonshot/kimi-k3.1-pro-free and sandbase/deepseek-v4.1-flash-sandbase-free ended on 2026-12-14 23:59, aleph-alpha/bienenelfe-1.1 ended on 2026-12-15 03:00, internlm/sage-s2.1-flash-free was retired early on 2026-12-15 (originally free until 2026-12-31) and meta/muse-ember-1.1-free ended on 2026-12-16 10:00; the catalog shows them as retired and requests return 410 model_retired. parallel/search-free is also free until 2027-01-04 but works only through the Search API, is not a chat model and is not in the list. openrouter/auto and openrouter/auto-code are routers whose requests do not reduce the balance. The official errors doc says some free models may require one top-up on the account (402 top_up_required) or a one-time feedback form (403 feedback_required) before use continues, without naming the models. The list changes over time
   tags:
   - Free model
   - Limited-time free
@@ -185,6 +210,12 @@ en:
     note: Free for a limited time until 2026-12-12 12:00 Turkey time; afterwards requests return 410 model_retired. It is a base model that only continues the given text; it does not chat and has no tool calling or JSON output. Accounts that have never topped up get only a trial allowance; once it is used up requests return 402 and one top-up is needed to continue, while the model itself still does not reduce the balance. The trial allowance, exact limits and the reset period are not published; the period here is a placeholder
   - models: prime-intellect/intellect-4-free (INTELLECT-4 free version)
     note: Free for a limited time until 2026-12-22 23:59 Turkey time and may end sooner; the catalog says it retires on 2026-12-23, after which requests return 410 model_retired and the paid prime-intellect/intellect-4 can be used. Exact limits and the reset period are not published; the period here is a placeholder
+  - models: sybil/north-alpha-1 (North Alpha 1, Sybil's reasoning model built on Qwen3.5 9B)
+    note: Free while Sybil's free preview lasts, with no end date published; it may close when the preview ends. Text and image input, 262K context, tool calling is not reliable. Prompts and responses may be stored by the provider and used for training. Exact limits and the reset period are not published; the period here is a placeholder
+  - models: liquid/lfm3-1.7b-free (LFM3-1.7B free version)
+    note: Free for a limited time until 2026-12-30 23:59 Turkey time, or earlier if the free quota runs out; the catalog says it retires on 2026-12-31, after which requests return 410 model_retired and the paid liquid/lfm3-1.7b can be used. Free use is a single allowance counting input and output together that does not renew within the period; the exact amount is not published
+  - models: parallel/parallel-free (Parallel free version, web-researched answers)
+    note: Free for a limited time until 2027-01-04 23:59 Turkey time, or earlier if the free quota runs out; the catalog says it retires on 2027-01-05, after which requests return 410 model_retired. Free use per account is limited and higher reasoning_effort uses more of it; the exact amount and whether it resets are not published, so the period here is a placeholder
   terms:
   - Using fake identities, automation or deceptive techniques to exceed service limits is prohibited (section 6)
   - Reselling the platform or using it to build a competing service is prohibited (section 6)
