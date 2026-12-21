@@ -4,7 +4,7 @@ homepage: https://60db.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-20'
+last_verified: '2026-12-21'
 summary: 语音 AI 平台，另提供 OpenAI 兼容的对话接口（自研小模型 vyas）；免费计划每月 3,000 积分，语音、对话、记忆等服务共用，无需信用卡；对话按 1M tokens 扣 25,000 积分计。另有 60db Coding（编程模型）新客户 1 个席位的免费试用，需绑卡，到期自动转为每席位每月 200 美元。
 api:
   protocol:
