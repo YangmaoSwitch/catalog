@@ -4,7 +4,7 @@ homepage: https://kenari.id
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-20'
+last_verified: '2026-12-21'
 summary: 印尼的模型聚合网关，ID 以 :free 结尾的模型不收费，未充值账号每天 50 次、每分钟 5 次，余额为零也能调用；开源项目可申请免费套餐。
 api:
   protocol:
@@ -71,7 +71,7 @@ quotas:
   condition: 开源项目维护者或贡献者、独立开发者、学生或社区、小型创业公司申请 Kenari OSS Grant，人工审核通过后
   note: 免费提供 1 到 6 个月的 Kenari 套餐，额度按所给套餐的印尼盾周额度和月额度计算，期限由审核人决定；需用同一邮箱的 Kenari 账号申请，印尼开发者优先；官方未公布每个项目的具体额度
   evidence: https://grant.kenari.id
-  quote: Paket AI kenari gratis untuk proyek open source yang membutuhkannya.
+  quote: 1 sampai 6 bulan, dipilih kenari
 overage: blocked
 expires: null
 onboarding:
