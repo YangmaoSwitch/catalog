@@ -4,7 +4,7 @@ homepage: https://openrouter.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-20'
+last_verified: '2026-12-21'
 summary: 聚合平台，名称以 :free 结尾的模型免费调用（如 Z.ai GLM 5.3、NVIDIA Nemotron 3 Ultra、2026-12-19 上线的 Prime Intellect INTELLECT-4），每分钟 20 次、每天 50 次，累计充值满 10 美元后每天 1000 次；Meta Muse Ember 1.1 的免费版和别名 ~recursive/flint-latest:free、~z-ai/glm-latest:free 目前没有免费端点，Muse Ember 1.1 现仅按量计费。
 api:
   protocol:
