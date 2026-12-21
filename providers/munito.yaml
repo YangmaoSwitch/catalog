@@ -4,7 +4,7 @@ homepage: https://munito.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-20'
+last_verified: '2026-12-21'
 summary: 面向欧洲的开放模型推理平台，验证手机号后可使用免费档：每个组织对每个对话模型每天可用 200 万或 400 万 token，运行在空闲算力上，优先级低于付费流量。
 api:
   protocol:
@@ -29,7 +29,7 @@ quotas:
   scope: model
   models: deepseek-ai/deepseek-v4.1-flash-1017、zai-org/glm-5.3-flash、deepseek-ai/deepseek-v4-flash
   condition: 组织处于免费档（已验证手机号、无余额）
-  note: 按组织、按模型分别计算，输入（含缓存读取）和输出 token 都计入；达到上限后该模型返回 429，其他模型不受影响。官方同一句还列出 munito/deepseek-v4.1-flash-1017-abliterated，但该模型不在公开的 /models 接口返回中，更新日志称它一次只向一个组织开放。免费档单次请求的提示加输出最多 256,000 token。
+  note: 按组织、按模型分别计算，输入（含缓存读取）和输出 token 都计入；达到上限后该模型返回 429，其他模型不受影响。munito/deepseek-v4.1-flash-1017-abliterated 没有免费档，免费档请求返回 403（paid_tier_required）。deepseek-v4-flash 和 glm-5.3-flash 已弃用：2026-12-26 起 deepseek-v4-flash 改为 deepseek-v4.1-flash-1017 的别名，2026-12-29 起 glm-5.3-flash 改为 deepseek-v4.1-flash-1214 的别名。免费档单次请求的提示加输出最多 256,000 token。
   evidence: https://docs.munito.ai/rate-limits
   quote: 2,000,000 tokens a day each.
 - unit: tokens
@@ -48,7 +48,7 @@ quotas:
   scope: model
   models: deepseek-ai/deepseek-v4-flash、zai-org/glm-5.3-flash
   condition: 组织处于免费档
-  note: 同时限每分钟输入 150,000 token、输出 15,000 token。其他对话模型的免费档每分钟请求数为 1.5 至 200 次不等，各有每分钟输入和输出 token 限制，见该页各模型的表格；免费档限额不会自动提高。
+  note: 同时限每分钟输入 150,000 token、输出 15,000 token。其他对话模型的免费档每分钟请求数为 1.5 至 200 次不等，各有每分钟输入和输出 token 限制，见该页各模型的表格；免费档限额不会自动提高。这两个模型已弃用，将分别改为其他模型的别名（见第一条）。
   evidence: https://docs.munito.ai/rate-limits.md
   quote: '| Free | 10 | 150,000 | 15,000 |'
 overage: blocked
@@ -90,13 +90,13 @@ en:
   quotas:
   - models: deepseek-ai/deepseek-v4.1-flash-1017, zai-org/glm-5.3-flash, deepseek-ai/deepseek-v4-flash
     condition: Organization on the free tier (verified phone number, no credit balance)
-    note: Counted per organization and per model; input tokens (cache reads included) and output tokens count. At the limit that model returns 429 and the other models keep working. The same official sentence also names munito/deepseek-v4.1-flash-1017-abliterated, which the public /models endpoint does not return; the changelog says it is given to one organization at a time. On the free tier a request can use at most 256,000 tokens, prompt and output together.
+    note: Counted per organization and per model; input tokens (cache reads included) and output tokens count. At the limit that model returns 429 and the other models keep working. munito/deepseek-v4.1-flash-1017-abliterated has no free tier; a free-tier request gets 403 (paid_tier_required). deepseek-v4-flash and glm-5.3-flash are deprecated; from 2026-12-26 deepseek-v4-flash becomes an alias of deepseek-v4.1-flash-1017, and from 2026-12-29 glm-5.3-flash becomes an alias of deepseek-v4.1-flash-1214. On the free tier a request can use at most 256,000 tokens, prompt and output together.
   - models: Each other chat model
     condition: Organization on the free tier (verified phone number, no credit balance)
     note: Counted per organization and per model; input tokens (cache reads included) and output tokens count. The free tier runs on spare capacity and is subject to available capacity.
   - models: deepseek-ai/deepseek-v4-flash, zai-org/glm-5.3-flash
     condition: Organization on the free tier
-    note: Also 150,000 input tokens and 15,000 output tokens per minute. Other chat models have free-tier limits from 1.5 to 200 requests per minute, each with its own per-minute input and output token limits; see the per-model tables on that page. Free limits do not rise automatically.
+    note: Also 150,000 input tokens and 15,000 output tokens per minute. Other chat models have free-tier limits from 1.5 to 200 requests per minute, each with its own per-minute input and output token limits; see the per-model tables on that page. Free limits do not rise automatically. Both models are deprecated and will become aliases of other models (see the first quota).
   terms:
   - Do not bypass usage limits or use another person's credentials without authorization (section 5)
   - Do not share your password or publish API keys in client code (section 3)
