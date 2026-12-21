@@ -5,8 +5,8 @@ homepage: https://maas.antdigital.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-19'
-summary: 蚂蚁数科的大模型聚合平台，新用户可免费领取一次 1000 Credit，用于 Token Plan for Agent 套餐支持的模型；另有部分 LingSante 医疗模型在模型市场标为限时免费。
+last_verified: '2026-12-21'
+summary: 蚂蚁数科的大模型聚合平台，新用户可免费领取一次 1000 Credit，用于 Token Plan for Agent 套餐支持的模型；支付宝冬促另有 2000 Credits 的免费体验包，符合活动条件的新客每人限领 1 份；另有部分 LingSante 医疗模型在模型市场标为限时免费。
 api:
   protocol:
   - openai
@@ -49,18 +49,28 @@ quotas:
   scope: account
   new_users: true
   models: Token Plan for Agent 套餐支持的模型（文本、代码、图像、视频、语音、向量）
-  evidence: https://maas.antdigital.com/pricing
-  quote: 免费版 ¥0 1,000 Credit
-  note: 免费版 Token Plan for Agent，新客限 1 次；官方称约可进行 2,000 次对话；需用 Token Plan for Agent 类型的 API Key 调用；有效期官方未在页面写明，付费套餐写明到期清零
+  evidence: https://maas.antdigital.com/api/v1/agent-credit/specs
+  quote: '"planDisplayName":"免费版","planLevel":"Free2","creditAmount":1000.000000,"priceMonthly":"0","currency":"CNY"'
+  note: 免费版 Token Plan for Agent，新客限 1 次；套餐页（maas.antdigital.com/pricing）上免费版标价 ¥0、1,000 Credit，按钮为“免费领取”，官方公开的套餐接口（maas.antdigital.com/api/v1/agent-credit/specs）里免费版的 creditAmount 为 1000、priceMonthly 为 0（套餐页的卡片读自这个接口；2026-12-21 复查时站点多次响应缓慢，套餐页有时不显示卡片）；官方称约可进行 2,000 次对话；需用 Token Plan for Agent 类型的 API Key 调用；有效期官方未在页面写明，付费套餐写明到期清零。2026-12-21 复查时，文档中心还有一页旧版 Token Plan（按调用次数计的 AI Coding 套餐）的说明，写免费版每 5 小时 100 次、每周上限 1,000 次、0 元/月；但套餐页只列 Token Plan for Agent，“获取 API Key”文档写平台目前支持 Token Plan for Agent 和按量付费两类 API Key，旧版免费版现在能否开通未确认，未列入
 - unit: tokens
   amount: null
   period: day
   scope: account
   models: lingsante-3.1-flash, lingsante-3.1-air-vl
   condition: 按量付费调用；官方文档写明使用按量付费 API Key 前需先完成账户充值并开通按量付费服务
-  evidence: https://maas.antdigital.com/models
-  quote: 输入:¥0/M
-  note: 模型市场中这些模型标为限时免费，输入和输出价格均为 ¥0/M；额度上限和截止日期官方未公布。护栏模型 lingsante-medguard-4b 同样标为限时免费，它只输出 safe/unsafe 判断，不是对话模型，未列入
+  evidence: https://maas.antdigital.com/api/v1/model-service/public/page-list?displayName=lingsante-3.1
+  quote: '"priceCode":"INPUT","priceName":"Input","priceNameZH":"输入","priceValue":"0.000000"'
+  note: 模型市场（maas.antdigital.com/models）中这两个模型标为限时免费，输入和输出价格均为 ¥0/M；官方公开的模型列表接口（maas.antdigital.com/api/v1/model-service/public/page-list）里它们的输入、输出价格（priceValue）均为 0.000000（模型市场的列表读自这个接口；站点响应缓慢时页面可能不显示模型）；额度上限和截止日期官方未公布。2026-12-21 该接口按免费筛选（free=true）共返回 5 个模型，另外 3 个不是对话模型，未列入：护栏模型 lingsante-medguard-4b，只输出 safe/unsafe 判断；决策模型 lingdt-decision-1.0 和 lingdt-decision-fast-1.0（输入原价 ¥0.2/M，现为 ¥0/M），通过 /v1/systemone 接口返回单选、判断、打分等结果，不生成文本
+- unit: credits
+  amount: 2000
+  period: one-time
+  scope: account
+  new_users: true
+  models: Token Plan for Agent 套餐内模型（文本与推理、代码生成、图像与视频、语音与向量）
+  condition: 仅限通过支付宝冬促领取；面向符合活动条件的新客，每人限领 1 份，具体资格以活动页核验结果为准
+  evidence: https://maas.antdigital.com/api/v1/agent-credit/purchase/plans
+  quote: '"planDisplayName":"冬促专属试用token包","planLevel":"zfb1215-0","creditAmount":2000.000000,"currency":"CNY","priceSource":"ENQUIRY","payAmount":"0.00"'
+  note: 支付宝冬促的免费体验包：官方公开的活动套餐接口（maas.antdigital.com/api/v1/agent-credit/purchase/plans）里名为“冬促专属试用token包”，2,000 Credits，应付金额 0.00。活动页（maas.antdigital.com/h5/token-plan-for-agent）写“限领1次，开通后1个月有效”，约可进行 4,000 次对话；常见问题写免费包领取成功当日生效，具体有效期以领取后的额度详情为准，到期未使用的积分失效。领取后用同一平台账号登录官网，在控制台创建或使用 Token Plan for Agent 类型的 API Key 调用。活动截止日期官方页面未写明
 overage: unknown
 onboarding:
   level: L2
@@ -79,8 +89,15 @@ sources:
 - https://maas.antdigital.com/dt-maas-docs/console/api-key
 - https://maas.antdigital.com/dt-maas-docs/get-model-list
 - https://antdigital.com/products/DTMaaS
+- https://maas.antdigital.com/api/v1/agent-credit/specs
+- https://maas.antdigital.com/api/v1/model-service/public/page-list?page=1&pageSize=1000&free=true
+- https://maas.antdigital.com/h5/token-plan-for-agent
+- https://maas.antdigital.com/api/v1/agent-credit/purchase/plans
+- https://maas.antdigital.com/dt-maas-docs/lingdt-decision-api-guide
+- https://maas.antdigital.com/dt-maas-docs/about/lingdt-decision-release
+- https://maas.antdigital.com/dt-maas-docs/token-plan
 en:
-  summary: Ant Digital's model aggregation platform. New users can claim 1,000 credits once, for the models covered by the Token Plan for Agent; some LingSante medical models are also marked limited-time free in the model market.
+  summary: Ant Digital's model aggregation platform. New users can claim 1,000 credits once, for the models covered by the Token Plan for Agent; the Alipay Winter Promotion (支付宝冬促) also has a free 2,000-credit trial pack, one per new customer who meets the campaign conditions; some LingSante medical models are also marked limited-time free in the model market.
   signup_notes: Sign-up requirements are not stated on the official pages; the free Token Plan can be claimed once per new customer
   free_model_rule: Chat models marked “限时免费” (limited-time free) in the model market with ¥0/M input and output prices; no end date is published
   tags:
@@ -88,8 +105,12 @@ en:
   - Limited-time free
   quotas:
   - models: Models covered by the Token Plan for Agent (text, code, image, video, speech, embeddings)
-    note: Free Token Plan for Agent, once per new customer; officially about 2,000 chats; calls need a Token Plan for Agent API key; validity not stated, paid plans say unused credits are cleared at expiry
+    note: Free Token Plan for Agent, once per new customer; the plans page (maas.antdigital.com/pricing) shows the free plan at ¥0 with 1,000 Credit and a “免费领取” (claim for free) button, and the provider's public plan endpoint (maas.antdigital.com/api/v1/agent-credit/specs) gives the free plan creditAmount 1000 and priceMonthly 0 (the cards on the plans page are read from this endpoint; at the 2026-12-21 re-check the site was often slow to answer and the page sometimes showed no cards); officially about 2,000 chats; calls need a Token Plan for Agent API key; validity not stated, paid plans say unused credits are cleared at expiry. At the 2026-12-21 re-check the docs still had a page for the older Token Plan (an AI coding plan counted in model calls) that lists a free tier of 100 calls per 5 hours, at most 1,000 a week, for 0 yuan a month; but the plans page lists only the Token Plan for Agent and the API-key doc says the platform currently supports two kinds of API key, Token Plan for Agent
+      and pay-as-you-go, so whether the older free tier can still be opened is not confirmed and it is not listed
   - condition: Pay-as-you-go calls; the docs say an account top-up and the pay-as-you-go service are needed before a pay-as-you-go API key can be used
-    note: These models are marked limited-time free in the model market with ¥0/M input and output; limits and end date not published. The guardrail model lingsante-medguard-4b is marked the same way; it only returns a safe/unsafe verdict, is not a chat model and is not listed
+    note: 'These two models are marked limited-time free in the model market (maas.antdigital.com/models) with ¥0/M input and output; in the provider''s public model list endpoint (maas.antdigital.com/api/v1/model-service/public/page-list) their input and output prices (priceValue) are 0.000000 (the model market reads its list from this endpoint; when the site is slow to answer the page may show no models); limits and end date not published. On 2026-12-21 the endpoint''s free filter (free=true) returned 5 models; the other 3 are not chat models and are not listed: the guardrail model lingsante-medguard-4b, which only returns a safe/unsafe verdict, and the decision models lingdt-decision-1.0 and lingdt-decision-fast-1.0 (input list price ¥0.2/M, now ¥0/M), which return choices, yes/no judgements and scores through the /v1/systemone endpoint and do not generate text'
+  - models: Models included in the Token Plan for Agent pack (text and reasoning, code generation, image and video, speech and embeddings)
+    condition: Only through the Alipay Winter Promotion (支付宝冬促); for new customers who meet the campaign conditions, one pack per person; the campaign page checks eligibility
+    note: 'Free trial pack of the Alipay Winter Promotion: the provider''s public endpoint for the campaign''s packs (maas.antdigital.com/api/v1/agent-credit/purchase/plans) lists it as “冬促专属试用token包” with 2,000 Credits and an amount payable of 0.00. The campaign page (maas.antdigital.com/h5/token-plan-for-agent) says it can be claimed once and is valid for 1 month after activation, and estimates about 4,000 chats; its FAQ says a free pack takes effect on the day it is claimed, its exact validity is shown in the credit details after claiming, and credits not used by expiry are lost. After claiming, sign in on the website with the same platform account and create or use a Token Plan for Agent API key in the console. No end date of the campaign is stated on the official pages'
   terms:
   - Officially promises not to use user data for model training
