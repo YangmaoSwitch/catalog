@@ -4,7 +4,7 @@ homepage: https://poixe.com/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-20'
+last_verified: '2026-12-21'
 summary: API 聚合平台，所有用户可在模型名后加 :free 免费调用部分模型；大杯组未充值每天 5 次、小杯组每天 50 次，充值后分别为 20 次和 1000 次，每次请求输入限 4000 token，每日刷新。
 api:
   protocol:
@@ -15,7 +15,7 @@ api:
   anthropic_base_url: https://api.poixe.com
   models_url: https://api.poixe.com/v1/models
   models_access: paid
-  free_pattern: ':free$'
+  free_pattern: :free$
   free_model_rule: 在模型名后加 :free 后缀调用免费版本；价格页上标有 free 的模型可免费调用。/v1/models 列表不含 :free 后缀的名称。
   free_models:
   - gpt-3.5-turbo:free
