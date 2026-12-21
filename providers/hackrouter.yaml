@@ -1,0 +1,75 @@
+id: hackrouter
+name: Hackrouter
+homepage: https://hackrouter.ai/
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-21'
+summary: 按量付费的模型 API（DeepSeek、Kimi、GLM、Qwen 等 7 个模型），新账号每个邮箱一次性送少量免费额度，官网写 $1.00 和 $0.03 两种数字；之后需预充值。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://api.hackrouter.ai/v1
+  anthropic_base_url: https://api.hackrouter.ai
+  models_url: https://api.hackrouter.ai/v1/models
+  models_access: quota
+signup:
+  url: https://hackrouter.ai/
+  requires:
+  - email
+  min_age: 18
+  regions_blocked:
+  - CN
+  notes: 免费额度每个邮箱地址限一次；用完后用银行卡预充值（$5 至 $500）。
+quotas:
+- unit: usd
+  amount: 0.03
+  period: one-time
+  scope: account
+  models: 全部模型（按各模型单价扣除）
+  condition: 新账号，每个邮箱地址一次
+  new_users: true
+  note: 官网前后不一致：正文和 FAQ 写新账号送 $1.00 免费额度，价格卡片写 "Free credit to start $0.03"，按保守的 $0.03 填。条款写明免费额度无现金价值、可能过期或被收回，具体有效期官方未公布。免费额度计入充值总额，零充值档限速为每分钟 60 次请求、突发 20 次。
+  evidence: https://hackrouter.ai/
+  quote: New accounts get $1.00 of free credit to start, once per email address.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+terms:
+- point: 禁止开设多个账号规避限制（第 5 条）
+  url: https://hackrouter.ai/terms
+- point: 免费赠送的额度无现金价值、不退款，可能过期或被收回（第 3 条）
+  url: https://hackrouter.ai/terms
+- point: 不向中国大陆提供服务，也不得在违反法律、制裁或出口管制的地区使用（第 1 条）
+  url: https://hackrouter.ai/terms
+- point: 须年满 18 岁（第 1 条）
+  url: https://hackrouter.ai/terms
+- point: 官方称不存储提示词和回答，不用于训练模型（第 6 条）
+  url: https://hackrouter.ai/terms
+tags:
+- 新人赠送
+sources:
+- https://hackrouter.ai/
+- https://hackrouter.ai/docs
+- https://hackrouter.ai/docs/quickstart
+- https://hackrouter.ai/docs/billing
+- https://hackrouter.ai/docs/rate-limits
+- https://hackrouter.ai/terms
+- https://api.hackrouter.ai/v1/models
+en:
+  summary: Pay-as-you-go model API (7 models including DeepSeek, Kimi, GLM and Qwen); new accounts get a small one-time free credit per email address, which the site states as both $1.00 and $0.03; after that a prepaid top-up is needed.
+  signup_notes: Free credit is once per email address; after it is used, top up a prepaid balance by card ($5 to $500).
+  tags:
+  - New-user credit
+  quotas:
+  - models: All models (charged at each model's price)
+    condition: New accounts, once per email address
+    note: 'The site is inconsistent: the body text and FAQ say new accounts get $1.00 of free credit, while the pricing card shows "Free credit to start $0.03"; the conservative $0.03 is used. The terms say free credit has no cash value and may expire or be withdrawn; no validity period is published. Free credit counts toward total top-ups; the $0 tier is limited to 60 requests per minute with a burst of 20.'
+  terms:
+  - Opening several accounts to evade a limit is prohibited (section 5)
+  - Free credit has no cash value, is never refunded, and may expire or be withdrawn (section 3)
+  - Not offered in mainland China, or where use would break the law, sanctions or export controls (section 1)
+  - Must be at least 18 (section 1)
+  - The provider says prompts and answers are not stored or used for training (section 6)
