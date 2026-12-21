@@ -4,8 +4,8 @@ homepage: https://kado.so/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-20'
-summary: 靠广告支撑的 OpenAI 兼容网关，Managed Free 档长期免费（无付费档），提供 kado（DeepSeek-V4.1-Flash-1017）模型，每个终端用户每 UTC 日最多 1,000 次请求；另有免费的 kado-decisions 判定模型（/v1/decisions，单独每用户每日 2,000 次）；新工作区处于 Sandbox 档，每天最多服务 5 个不同终端用户；回复中可能插入赞助商优惠信息。
+last_verified: '2026-12-21'
+summary: 靠广告支撑的 OpenAI 兼容网关，Managed Free 档长期免费（无付费档），提供 kado（DeepSeek-V4.1-Flash-1017）模型，每个终端用户每 UTC 日最多 1,000 次请求；另有免费的 kado-decisions 判定模型（/v1/decisions，单独每用户每日 2,000 次）；新工作区处于 Sandbox 档，每天最多服务 5 个不同终端用户；节日期间有邀请好友双方各得 25M token 的限量活动；回复中可能插入赞助商优惠信息。
 api:
   protocol:
   - openai
@@ -68,6 +68,14 @@ quotas:
   note: 2026-12-19 上线的免费判定模型，通过 POST /v1/decisions 调用。按每个终端用户计算，另有每日 2M 输入 token 上限，先到为准，超出返回 429 到 UTC 零点；另限每分钟 120 次、同时 10 个请求。该额度与 kado 对话的请求和 token 额度分开计算，但共用工作区每日终端用户名额和托管可用额度。仅限 Managed Free 工作区，官方要求用于交互式应用中的路由、护栏、审核等，不用于离线批量标注。
   evidence: https://kado.so/docs/products/decisions
   quote: 2,000 requests or 2M input tokens / UTC day
+- unit: tokens
+  amount: 25000000
+  period: one-time
+  scope: account
+  condition: 节日活动：邀请好友注册，邀请人和好友各得一次
+  note: 官网首页的节日活动横幅写明“邀请好友，双方各得 25M token”，名额有限（2026-12-21 显示剩余 9,990 个）。官方未公布活动详情页、截止日期、token 的使用范围和有效期。
+  evidence: https://kado.so/
+  quote: Bring a friend. Get 25M tokens each.
 overage: blocked
 expires: null
 onboarding:
@@ -85,6 +93,7 @@ tags:
 - 永久免费
 - 免费模型
 - 每日赠送
+- 限时免费
 sources:
 - https://kado.so/
 - https://kado.so/docs/products/llm
@@ -93,13 +102,14 @@ sources:
 - https://kado.so/sign-up
 - https://api.kado.so/v1/models
 en:
-  summary: Ad-supported OpenAI-compatible gateway; the Managed Free tier is permanently free (there is no paid tier) and serves the kado model (DeepSeek-V4.1-Flash-1017), up to 1,000 requests per end user per UTC day, plus a free kado-decisions classification model (/v1/decisions, a separate 2,000 requests per user per day); new workspaces start in the Sandbox tier, which serves at most 5 distinct end users per day; sponsor offers may be injected into replies.
+  summary: Ad-supported OpenAI-compatible gateway; the Managed Free tier is permanently free (there is no paid tier) and serves the kado model (DeepSeek-V4.1-Flash-1017), up to 1,000 requests per end user per UTC day, plus a free kado-decisions classification model (/v1/decisions, a separate 2,000 requests per user per day); new workspaces start in the Sandbox tier, which serves at most 5 distinct end users per day; a limited holiday referral event gives 25M tokens each to the referrer and the invited friend; sponsor offers may be injected into replies.
   free_model_rule: kado maps to DeepSeek-V4.1-Flash-1017 (128K context), hosted on Microsoft Azure, with inline base64 image input; auto is a compatibility alias for kado with the same limits. kado-overflow is no longer supported and all managed requests, including coding workloads, use kado; a former Overflow conversation can continue on kado by sending the full history. kado-decisions (Microsoft-Decision-1.1, 32K context) is a non-generative structured-decision model (yes/no, choice, score, optional images) called via POST /v1/decisions rather than chat/completions; Managed Free workspaces only, not on BYOK. Every request must include a safety_identifier (pseudonymous end-user ID).
   signup_notes: Email/password sign-up is temporarily disabled; sign in with Google or GitHub, then create a Managed Free key under Dashboard → API Keys.
   tags:
   - Permanently free
   - Free model
   - Daily credits
+  - Limited-time free
   quotas:
   - models: kado (including the auto alias)
     note: Counted per safety_identifier (end user), also capped at 2M effective tokens per day, whichever comes first; returns 429 until UTC midnight. Usage is shared across conversations and both API endpoints, and cached prompt tokens count at 1/10th weight toward the daily token quota. kado-overflow has been retired, so there is no overflow phase. Workspace-level daily limits are listed as a separate item.
@@ -110,6 +120,8 @@ en:
     note: 'Workspace-level limits: distinct end users served per UTC day are 5 on Sandbox, 100 on Build, 1,000 on Launch, and as approved on Scale; new workspaces start in Sandbox (stated to be for development and testing only), all tiers are free, upgrades require review, and users beyond the slots get 429. Each workspace also has a daily managed usage allowance whose request count is not published; once reached, managed requests pause for the whole workspace until the reset time. An account can own 2 workspaces by default.'
   - models: kado-decisions
     note: Free decision model launched 2026-12-19, called via POST /v1/decisions. Counted per end user, also capped at 2M input tokens per day, whichever comes first, 429 until UTC midnight; also 120 requests per minute and 10 concurrent. This allowance is separate from the kado chat request and token quota but shares the workspace's daily end-user slots and managed availability. Managed Free workspaces only; intended for routing, guardrails and moderation inside interactive apps, not offline batch labeling.
+  - condition: 'Holiday event: invite a friend to sign up; the referrer and the friend each receive it once'
+    note: The homepage holiday banner says "Bring a friend. Get 25M tokens each." with limited seats (9,990 left on 2026-12-21). No details page, end date, token scope or expiry has been published.
   terms:
   - Free inference is ad-funded; on commercial queries such as product comparisons, sponsor offers are injected into model context
   - Do not circumvent rate limits, circuit breakers or security controls, and do not send PII such as emails or phone numbers in safety_identifier
