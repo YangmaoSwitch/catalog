@@ -4,7 +4,7 @@ homepage: https://www.tokenrouter.com
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-20'
+last_verified: '2026-12-21'
 summary: 多模型聚合网关，deepseek/deepseek-v4.1-flash-1214-free 和 nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free 在官方定价接口里标价为 0（免费），官方未公布调用次数上限；此前同样标价为 0 的 deepseek/deepseek-v4.1-flash-1017-free 和 z-ai/glm-5.3-flash-free 已撤下（2026-12-19 复查时定价接口里已没有这两个模型，模型页返回 404，官方页面上没有找到下线说明）；首页另有“Top up 8, get 2 free”充值赠送活动，细则未公布；其余模型按量付费。
 api:
   protocol:
