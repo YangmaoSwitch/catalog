@@ -5,7 +5,7 @@ homepage: https://token8341.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-20'
+last_verified: '2026-12-21'
 summary: 按量计费的大模型 API 聚合平台，新用户注册赠送 ¥0.5 体验额度，无需绑定信用卡；没有长期免费模型。
 api:
   protocol:
@@ -25,8 +25,8 @@ quotas:
   new_users: true
   condition: 新注册用户
   note: 体验额度不可提现、不可转让；有效期官方未公布；余额不足时接口返回 402。
-  evidence: https://www.token8341.com/knowledge/brand.md
-  quote: 注册即送 ¥0.5 体验额度，首次充值满 ¥5 再送 ¥5，无需绑定信用卡
+  evidence: https://docs.token8341.com
+  quote: 新用户注册后将获得 ¥0.5 免费体验额度；首次充值满 ¥5 额外赠送 ¥5，无需绑定信用卡即可开始使用。
 overage: blocked
 expires: null
 onboarding:
