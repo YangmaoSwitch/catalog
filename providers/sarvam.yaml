@@ -4,7 +4,7 @@ homepage: https://www.sarvam.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-20'
+last_verified: '2026-12-21'
 summary: 印度 Sarvam AI 的模型 API，每个通过验证的新用户注册送 100 卢比额度，永不过期，可用于大模型对话及语音、翻译等全部接口。
 api:
   protocol:
@@ -32,8 +32,8 @@ quotas:
   period: minute
   scope: account
   models: sarvam-105b、sarvam-105b-conversations
-  condition: 按量付费档（另 gemma4、glm5.3、deepseekv4.1-flash-1017 为每分钟 50 次）
-  evidence: https://docs.sarvam.ai/api-reference-docs/getting-started/pricing
+  condition: 按量付费档（gemma4、glm5.3、glm5.3-flash、deepseekv4.1-flash-1017/-1017-interactive/-1214、deepseekv4-pro、kimi-k3.1-pro、qwen38-27b 为每分钟 50 次）
+  evidence: https://docs.sarvam.ai/api-reference-docs/getting-started/rate-limits
   quote: Rate Limit60 req/min200 req/min1,000 req/min2,000 req/min
 overage: blocked
 expires: null
@@ -69,7 +69,7 @@ en:
   - condition: New users who pass verification
     note: 1 credit = ₹1 (Indian rupee), so ₹100 in total, usable across all APIs and never expires; returns 402 when used up, top up yourself to continue
   - models: sarvam-105b and sarvam-105b-conversations
-    condition: Pay-as-you-go plan (gemma4, glm5.3 and deepseekv4.1-flash-1017 are 50 per minute)
+    condition: Pay-as-you-go plan (gemma4, glm5.3, glm5.3-flash, deepseekv4.1-flash-1017/-1017-interactive/-1214, deepseekv4-pro, kimi-k3.1-pro and qwen38-27b are 50 per minute)
   terms:
   - Exceeding, circumventing or manipulating rate limits and quotas, or creating multiple accounts to exploit free plans, is prohibited (10.5(c))
   - Creating accounts in bulk or by automated means is prohibited (9(c))
