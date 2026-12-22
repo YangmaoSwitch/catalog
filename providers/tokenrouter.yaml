@@ -4,8 +4,8 @@ homepage: https://www.tokenrouter.com
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-21'
-summary: 多模型聚合网关，deepseek/deepseek-v4.1-flash-1214-free 和 nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free 在官方定价接口里标价为 0（免费），官方未公布调用次数上限；此前同样标价为 0 的 deepseek/deepseek-v4.1-flash-1017-free 和 z-ai/glm-5.3-flash-free 已撤下（2026-12-19 复查时定价接口里已没有这两个模型，模型页返回 404，官方页面上没有找到下线说明）；首页另有“Top up 8, get 2 free”充值赠送活动，细则未公布；其余模型按量付费。
+last_verified: '2026-12-22'
+summary: 多模型聚合网关，deepseek/deepseek-v4.1-flash-1214-free 和 nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free 在官方定价接口里标价为 0（免费），官方未公布调用次数上限；此前同样标价为 0 的 deepseek/deepseek-v4.1-flash-1017-free 和 z-ai/glm-5.3-flash-free 已撤下（2026-12-19 复查时定价接口里已没有这两个模型，模型页返回 404，官方页面上没有找到下线说明）；模型列表页另有“Top up 8, get 2 free”充值赠送活动，细则未公布；其余模型按量付费。
 api:
   protocol:
   - openai
@@ -45,8 +45,8 @@ quotas:
   period: one-time
   scope: account
   condition: 需先充值，按充值金额获赠额度
-  note: 首页横幅写“Top up 8, get 2 free (20% off)”，带 LIMITED OFFER 字样；金额单位、赠送上限、截止日期官方页面均未写明。模型列表中部分模型标有 Eligible for Top up 8 Get 2，赠送额度是否仅限这些模型官方未说明。
-  evidence: https://www.tokenrouter.com
+  note: 模型列表页横幅写“Top up 8, get 2 free (20% off)”，带 LIMITED OFFER 字样；金额单位、赠送上限、截止日期官方页面均未写明。模型列表中部分模型标有 Eligible for Top up 8 Get 2，赠送额度是否仅限这些模型官方未说明。首页另有“Claim Free Credits”按钮，未写明金额和领取条件，是否指这个充值赠送官方未说明。
+  evidence: https://www.tokenrouter.com/models
   quote: Top up 8, get 2 free (20% off)
 - unit: requests
   amount: null
@@ -96,7 +96,7 @@ sources:
 - https://www.tokenrouter.com/docs/rate-limits-concurrency
 - https://www.tokenrouter.com/blog/tokenrouter-announces-day-0-availability-of-self-hosted-glm-5-3
 en:
-  summary: Multi-model aggregator gateway; deepseek/deepseek-v4.1-flash-1214-free and nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free are priced at 0 (free) in the official pricing endpoint, with no published request limit; deepseek/deepseek-v4.1-flash-1017-free and z-ai/glm-5.3-flash-free, priced at 0 until then, have been withdrawn (at the 2026-12-19 re-check they were gone from the pricing endpoint and their model pages returned 404; no end notice was found on the official pages); the homepage also advertises a "Top up 8, get 2 free" top-up gift without published details; other models are pay-as-you-go.
+  summary: Multi-model aggregator gateway; deepseek/deepseek-v4.1-flash-1214-free and nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free are priced at 0 (free) in the official pricing endpoint, with no published request limit; deepseek/deepseek-v4.1-flash-1017-free and z-ai/glm-5.3-flash-free, priced at 0 until then, have been withdrawn (at the 2026-12-19 re-check they were gone from the pricing endpoint and their model pages returned 404; no end notice was found on the official pages); the models page also advertises a "Top up 8, get 2 free" top-up gift without published details; other models are pay-as-you-go.
   signup_notes: Sign up with email and create an API key in the console; usage is deducted from a prepaid balance.
   tags:
   - Aggregator
@@ -107,7 +107,7 @@ en:
   - models: z-ai/glm-5.3
     note: GLM 5.3 was free for all accounts during its first week (through September 4); the promotion has ended and standard pricing applies.
   - condition: Requires a top-up first; bonus credit is granted in proportion to the top-up
-    note: The homepage banner says "Top up 8, get 2 free (20% off)" under a LIMITED OFFER label; the units, any cap and the end date are not published. Some models in the list are tagged Eligible for Top up 8 Get 2; whether the bonus is limited to those models is not stated.
+    note: The banner on the models page says "Top up 8, get 2 free (20% off)" under a LIMITED OFFER label; the units, any cap and the end date are not published. Some models in the list are tagged Eligible for Top up 8 Get 2; whether the bonus is limited to those models is not stated. The homepage also has a "Claim Free Credits" button without an amount or conditions; whether it refers to this top-up gift is not stated.
   - models: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
     note: The model list prices input and output at $0.0000 / 1M Tokens; it is not labelled Self-hosted Inference and also carries the Eligible for Top up 8 Get 2 tag. The official pricing endpoint (api.tokenrouter.com/api/pricing) gives it a model_ratio and model_price of 0. No request or token limit and no end date are published. Concurrency is tiered by real-time balance; whether zero-balance accounts can call it is not stated.
   - models: z-ai/glm-5.3-flash-free
