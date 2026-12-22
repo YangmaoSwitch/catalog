@@ -4,8 +4,8 @@ homepage: https://www.jamaibase.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
-summary: EmbeddedLLM 的 AI 后端平台，免费计划每月含 300 万 Token 可用于 ELLM 托管模型（输入加输出合计），无需信用卡；其他厂商模型按价格表付费。
+last_verified: '2026-12-22'
+summary: EmbeddedLLM 的 AI 后端平台，免费计划每月含 300 万 Token 可用于 ELLM 托管模型（输入加输出合计），另含每月 400 万向量 Token，无需信用卡；其他厂商对话模型按价格表付费。
 api:
   protocol:
   - openai
@@ -25,7 +25,16 @@ quotas:
   condition: Free 计划（$0/月，1 名成员）
   evidence: https://www.jamaibase.com/pricing
   quote: 3 M Tokens for ELLM-hosted models
-  note: 输入加输出合计；免费计划每月 credit 赠送为 $0，其他厂商模型需付费；未用完的免费额度不结转到下月；具体哪些模型 ID 属于 ELLM 托管未逐一列出；重置时间未写明
+  note: 输入加输出合计；免费计划每月 credit 赠送为 $0，其他厂商对话模型需付费；未用完的免费额度不结转到下月；具体哪些模型 ID 属于 ELLM 托管未逐一列出；重置时间未写明；价格页还写明免费计划含 Nano Banana Pro/GPT - Image 1.5 免费图片生成，但未公布数量和周期
+- unit: tokens
+  amount: 4000000
+  period: month
+  scope: org
+  models: 向量（Embedding）模型
+  condition: Free 计划（$0/月，1 名成员）
+  evidence: https://www.jamaibase.com/pricing
+  quote: 4M embedding tokens/month
+  note: 仅用于向量模型，不能用于对话；适用的模型 ID 和重置时间未写明
 overage: unknown
 onboarding:
   level: L2
@@ -41,13 +50,16 @@ sources:
 - https://docs.jamaibase.com/introducing-jamai-base-v2/new-features-and-required-actions.md
 - https://docs.jamaibase.com/developer-reference/typescript-sdk-documentation.md
 en:
-  summary: EmbeddedLLM's AI backend platform; the free plan includes 3M tokens per month for ELLM-hosted models (input plus output), no credit card needed; other providers' models are paid per the price list.
+  summary: EmbeddedLLM's AI backend platform; the free plan includes 3M tokens per month for ELLM-hosted models (input plus output) and 4M embedding tokens per month, no credit card needed; other providers' chat models are paid per the price list.
   signup_notes: The site states the free trial needs no credit card. The API uses a Personal Access Token (PAT) as a Bearer token; linking the PAT to a project lets you omit the X-PROJECT-ID header. The chat path /api/v1/chat/completions comes from the official SDK source; the docs do not explicitly state full OpenAI client compatibility.
   tags:
   - Monthly credits
   quotas:
   - models: ELLM-hosted models
     condition: Free plan ($0/month, 1 team member)
-    note: Input plus output combined; the free plan's monthly credit grant is $0, so other providers' models are paid; unused free credits do not carry over; the exact ELLM-hosted model IDs are not listed; reset time not stated
+    note: Input plus output combined; the free plan's monthly credit grant is $0, so other providers' chat models are paid; unused free credits do not carry over; the exact ELLM-hosted model IDs are not listed; reset time not stated; the pricing page also lists free image generation with Nano Banana Pro/GPT - Image 1.5 on the free plan, without an amount or period
+  - models: Embedding models
+    condition: Free plan ($0/month, 1 team member)
+    note: For embedding models only, not chat; the eligible model IDs and reset time are not stated
   terms:
   - Unused free credits do not carry over to the next month
