@@ -1,0 +1,67 @@
+id: lightning-ai
+name: Lightning AI
+homepage: https://lightning.ai
+region: global
+api_usable: true
+status: unconfirmed
+last_verified: '2026-12-22'
+summary: AI 云平台，符合条件的免费计划用户可获得赠送额度，可用于模型推理、算力和存储；官方未公布赠送金额和具体资格，Model APIs 按 token 从额度中扣费。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://lightning.ai/api/v1
+  anthropic_base_url: https://lightning.ai
+  models_access: quota
+  models:
+  - openai/gpt-5
+  - deepseek-v4.1-flash
+  - glm-5.3
+signup:
+  url: https://lightning.ai/sign-up
+  requires:
+  - email
+  - phone
+  notes: 可用邮箱、Google、GitHub 或企业 SSO 注册；需验证手机号，不接受虚拟号码。文档提到部分个人组织会看到验证银行卡领取免费额度的选项，未写明是否所有用户都需绑卡。价格页写明免费计划的 Model APIs 限每分钟 15 次请求、120,000 token，文档说明限制按模型计算。
+quotas:
+- unit: credits
+  amount: null
+  period: one-time
+  scope: account
+  condition: 符合条件的免费计划用户，资格由官方决定
+  note: 官方未公布赠送金额、发放周期和有效期，此处按一次性填写；文档写明额度不累积、不可转让，官方可随时更改或限制，同时提到用完后可等待新的免费额度。1 额度等于 1 美元。额度由推理、算力和存储共用。
+  evidence: https://lightning.ai/docs/platform/overview/faq/billing
+  quote: Free credits can be used for compute, inference, and storage.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+terms:
+- point: 每人只能有 1 个账号获得赠送额度
+  url: https://lightning.ai/docs/platform/overview/faq
+- point: 不得让授权用户以外的人使用服务，不得转授权、出租或转让给第三方（2.5）
+  url: https://lightning.ai/legal/terms-and-conditions
+- point: 位于美国政府禁运国家或在美国限制名单上的用户不得使用（2.6）
+  url: https://lightning.ai/legal/terms-and-conditions
+tags:
+- 试用
+sources:
+- https://lightning.ai/pricing
+- https://lightning.ai/docs/platform/inference/model-apis
+- https://lightning.ai/docs/platform/overview/faq/billing
+- https://lightning.ai/docs/platform/overview/faq
+- https://lightning.ai/docs/platform/overview/faq/create-account
+- https://lightning.ai/docs/platform/team-management/organizations/manage-costs
+- https://lightning.ai/legal/terms-and-conditions
+en:
+  summary: AI cloud platform; eligible free plan users receive complimentary credits usable for model inference, compute and storage. The amount and exact eligibility are not published, and Model APIs usage is billed per token against credits.
+  signup_notes: Sign up with email, Google, GitHub or company SSO; phone verification is required and virtual numbers are not accepted. The docs mention that some personal organizations are offered free credits for verifying a card, without saying whether every user needs one. The pricing page lists 15 requests and 120,000 tokens per minute for Model APIs on the Free plan; the docs say limits apply to each model.
+  tags:
+  - Trial
+  quotas:
+  - condition: Eligible free plan users; eligibility is decided by Lightning AI
+    note: The amount, grant schedule and expiry are not published, so this is entered as one-time. The docs say free credits do not accumulate, are non-transferable and may be changed or limited at any time, and also mention waiting for additional free credits when they run out. 1 credit equals 1 US dollar. Credits are shared by inference, compute and storage.
+  terms:
+  - Free credits are given for only 1 account per person
+  - Do not let anyone other than Authorized Users use the Services, or sublicense, rent or transfer them to third parties (2.5)
+  - Not available to users in countries under a US government embargo or on US restricted-party lists (2.6)
