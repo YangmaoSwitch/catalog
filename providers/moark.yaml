@@ -5,8 +5,8 @@ homepage: https://moark.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
-summary: 每个账号每天可免费调用模型共 100 次，使用系统默认的免费体验访问令牌，不产生扣费。
+last_verified: '2026-12-22'
+summary: 每个账号每天可免费调用模型共 100 次，使用系统默认的免费体验访问令牌，不产生扣费；另有部分标价为 0 的模型，需先购买任意金额的全模型资源包后用自建令牌调用。
 api:
   protocol:
   - openai
@@ -14,6 +14,15 @@ api:
   models_url: https://api.moark.com/v1/models
   modelsdev: moark
   models_access: quota
+  free_models:
+  - Atria-Dawn-Free
+  - Intern-S2
+  - Qwen3-8B
+  - Qwen3-0.6B
+  - internlm3-8b-instruct
+  - DeepSeek-R1-Distill-Qwen-14B
+  - Lingshu-32B
+  free_model_rule: 所列模型输入、输出标价均为 0，但需先购买任意金额的全模型资源包并创建访问令牌；Intern-S2 标注为限时免费，未公布截止日期
 signup:
   url: https://moark.com
   requires:
@@ -28,6 +37,15 @@ quotas:
   evidence: https://moark.com/docs/getting-started
   note: 所有模型合计；重置时间未写明；免费体验令牌不可编辑或删除，官方提示勿用于生产环境
   quote: 完成登录后，系统将您引导至控制台。每个账号每天可以免费调用各种模型，共 100 次。
+- unit: requests
+  amount: null
+  period: day
+  scope: account
+  models: 标价为 0 的模型（见免费模型列表）
+  condition: 需先购买任意金额的全模型资源包，并创建访问令牌
+  evidence: https://moark.com/docs/FAQ
+  note: 官方未公布这些模型的调用次数上限；Intern-S2 标注为限时免费，未公布截止日期
+  quote: 用户需购买任意金额的全模型资源包，并创建一个访问令牌（Token），使用该令牌即可调用免费的 API 服务。
 overage: blocked
 onboarding:
   level: L2
@@ -39,16 +57,22 @@ terms:
   url: https://moark.com/docs/appendix/terms
 tags:
 - 每日赠送
+- 免费模型
 sources:
 - https://moark.com/docs/getting-started
 - https://moark.com/docs/account/access-token
 en:
-  summary: Each account can call models for free 100 times a day in total, using the default free-trial access token, which is never charged.
+  summary: Each account can call models for free 100 times a day in total, using the default free-trial access token, which is never charged. Some models are also priced at 0, but calling them with your own token first requires buying a full-model resource pack of any amount.
   signup_notes: Sign in with a Gitee account; the terms of service require identity verification
+  free_model_rule: The listed models are priced at 0 for input and output, but you must first buy a full-model resource pack of any amount and create an access token; Intern-S2 is marked as free for a limited time, with no end date announced
   tags:
   - Daily credits
+  - Free models
   quotas:
   - note: Shared by all models; reset time not stated; the free-trial token cannot be edited or deleted and is not meant for production
+  - models: Models priced at 0 (see the free model list)
+    condition: Requires buying a full-model resource pack of any amount and creating an access token
+    note: No call limit is published for these models; Intern-S2 is marked as free for a limited time, with no end date announced
   terms:
   - The account is for your own use only and may not be given to others without consent
   - Do not cause abnormally heavy traffic or unreasonable use of resources
