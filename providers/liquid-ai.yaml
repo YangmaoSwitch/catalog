@@ -1,0 +1,81 @@
+id: liquid-ai
+name: Liquid AI
+homepage: https://www.liquid.ai
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-22'
+summary: LFM 系列模型的官方 API，新用户的个人工作区一次性赠送 2 美元额度，364 天内有效，使用期间无需绑卡；额度用完或到期后，未绑卡则暂停调用。
+api:
+  protocol:
+  - openai
+  base_url: https://api.liquid.ai/openai/v1
+  models_access: quota
+  models:
+  - lfm3-1.7b
+  - lfm3-vl-2b
+  - lfm3-audio-2b
+  - lfm3-omni-2b
+  - lfm2.5-24b-a2b
+signup:
+  url: https://console.liquid.ai/sign-up
+  requires:
+  - email
+  min_age: 18
+  notes: 使用赠送额度无需绑卡；隐私政策提到可关联 Google 或 GitHub 账号登录，注册所需信息以注册页为准；所在地区法定年龄高于 18 岁的，以较高者为准。
+quotas:
+- unit: usd
+  amount: 2
+  period: one-time
+  scope: account
+  expires_days: 364
+  new_users: true
+  condition: 仅限新用户的个人工作区，另建的组织不再赠送
+  note: 价格页写的是每个新组织赠送 2 美元，计费文档写明只有个人工作区赠送，此处按计费文档填写；控制台首页标注为限时活动，未公布截止日期。绑卡后，超出额度的用量会自动扣费。各模型的速率限制需登录控制台查看。
+  evidence: https://docs.liquid.ai/api/guides/billing
+  quote: Your personal workspace starts with a one-time $2 trial credit, usable for 364 days.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://console.liquid.ai/dashboard/api-keys
+terms:
+- point: API Key 只能提供给代表本人或本组织使用服务的授权人员和承包商（第 4 条）
+  url: https://www.liquid.ai/terms-conditions
+- point: 禁止规避速率限制、额度、计量或计费（第 7 条）
+  url: https://www.liquid.ai/terms-conditions
+- point: 赠送等用量额度不可转让或转售，没有现金价值（第 5 条）
+  url: https://www.liquid.ai/terms-conditions
+- point: 标准接口的输入输出可能被保存并用于改进模型；标为 ZDR（零数据保留）的接口不保存也不用于训练，付费模型接口默认为 ZDR
+  url: https://docs.liquid.ai/api/guides/your-data
+- point: 禁止用服务或输出内容开发、训练、微调其他 AI 模型（第 7 条）
+  url: https://www.liquid.ai/terms-conditions
+- point: 不得位于受全面制裁的地区（第 17 条）
+  url: https://www.liquid.ai/terms-conditions
+tags:
+- 新人赠送
+sources:
+- https://www.liquid.ai/pricing
+- https://docs.liquid.ai/api/guides/billing
+- https://docs.liquid.ai/api/quickstart.md
+- https://docs.liquid.ai/api/models.md
+- https://docs.liquid.ai/api/reference/rate-limits.md
+- https://docs.liquid.ai/api/guides/your-data
+- https://www.liquid.ai/terms-conditions
+- https://www.liquid.ai/privacy-policy
+- https://console.liquid.ai/
+en:
+  summary: Official API for the LFM models. A new user's personal workspace gets a one-time US$2 credit, usable for 364 days, with no card needed while it lasts; once it runs out or expires, requests are paused if no card is on file.
+  signup_notes: No card is needed to use the trial credit. The privacy policy mentions linking a Google or GitHub account for sign-in; check the sign-up page for what is required. If the minimum age in your location is higher than 18, the higher age applies.
+  tags:
+  - New-user credits
+  quotas:
+  - condition: Only the personal workspace of a new user; additional organizations get no trial credit
+    note: The pricing page says every new organization gets US$2, while the billing docs say only the personal workspace does; this entry follows the billing docs. The console home page calls it a limited-time offer, with no end date given. Once a card is added, usage beyond the credit is charged automatically. Per-model rate limits are only shown in the console after login.
+  terms:
+  - API keys may be shared only with personnel and contractors authorized to use the services on your behalf (Section 4)
+  - Circumventing rate limits, quotas, metering or billing is prohibited (Section 7)
+  - Usage credits may not be transferred or resold and have no cash value (Section 5)
+  - Standard endpoints may save prompts and outputs and use them to improve models; endpoints marked ZDR (zero data retention) neither store them nor use them for training, and paid model endpoints are ZDR by default
+  - Using the services or outputs to develop, train or fine-tune other AI models is prohibited (Section 7)
+  - You may not be located in a comprehensively sanctioned jurisdiction (Section 17)
