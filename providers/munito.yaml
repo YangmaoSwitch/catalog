@@ -4,8 +4,8 @@ homepage: https://munito.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
-summary: 面向欧洲的开放模型推理平台，验证手机号后可使用免费档：每个组织对每个对话模型每天可用 200 万或 400 万 token，运行在空闲算力上，优先级低于付费流量。
+last_verified: '2026-12-22'
+summary: 面向欧洲的开放模型推理平台，验证手机号后可使用免费档：每个组织对每个对话模型每天可用 100 万或 400 万 token，运行在空闲算力上，优先级低于付费流量。
 api:
   protocol:
   - openai
@@ -23,15 +23,15 @@ signup:
   notes: 邮箱验证后可进入控制台；免费档需要再完成手机号验证并通过自动防滥用检查后才启用，用 Google 或 GitHub 登录不能代替手机号验证。条款写的是“在提供手机验证的情况下”，平台也可能对账号做人工审核。
 quotas:
 - unit: tokens
-  amount: 2000000
+  amount: 1000000
   period: day
   reset: 00:00 UTC
   scope: model
-  models: deepseek-ai/deepseek-v4.1-flash-1017、zai-org/glm-5.3-flash、deepseek-ai/deepseek-v4-flash
+  models: deepseek-ai/deepseek-v4.1-flash-1214、deepseek-ai/deepseek-v4.1-flash-1017、zai-org/glm-5.3-flash、deepseek-ai/deepseek-v4-flash
   condition: 组织处于免费档（已验证手机号、无余额）
-  note: 按组织、按模型分别计算，输入（含缓存读取）和输出 token 都计入；达到上限后该模型返回 429，其他模型不受影响。munito/deepseek-v4.1-flash-1017-abliterated 没有免费档，免费档请求返回 403（paid_tier_required）。deepseek-v4-flash 和 glm-5.3-flash 已弃用：2026-12-26 起 deepseek-v4-flash 改为 deepseek-v4.1-flash-1017 的别名，2026-12-29 起 glm-5.3-flash 改为 deepseek-v4.1-flash-1214 的别名。免费档单次请求的提示加输出最多 256,000 token。
+  note: 按组织、按模型分别计算，输入（含缓存读取）和输出 token 都计入；达到上限后该模型返回 429，其他模型不受影响。2026-12-22 起下调为 100 万（此前 deepseek-v4.1-flash-1214 为 400 万，其余三个为 200 万）。munito/deepseek-v4.1-flash-1017-abliterated 没有免费档，免费档请求返回 403（paid_tier_required）。deepseek-v4-flash、glm-5.3-flash 和 deepseek-v4.1-flash-1017 已弃用，弃用页写明将分别于 2026-12-26、2026-12-29 和 2027-01-05 改为 deepseek-v4.1-flash-1214 的别名（更新日志 2026-12-12 的条目写 deepseek-v4-flash 改为 deepseek-v4.1-flash-1017 的别名）。免费档单次请求的提示加输出最多 256,000 token。
   evidence: https://docs.munito.ai/rate-limits
-  quote: 2,000,000 tokens a day each.
+  quote: 1,000,000 tokens a day each.
 - unit: tokens
   amount: 4000000
   period: day
@@ -39,7 +39,7 @@ quotas:
   scope: model
   models: 其余每个对话模型
   condition: 组织处于免费档（已验证手机号、无余额）
-  note: 按组织、按模型分别计算，输入（含缓存读取）和输出 token 都计入；免费档使用空闲算力，官方说明视可用容量而定。
+  note: 按组织、按模型分别计算，输入（含缓存读取）和输出 token 都计入；免费档使用空闲算力，官方说明视可用容量而定。其中 thinkingmachines/inkling-2-mini 和 google/gemma-4-12b 已弃用，2027-01-05 起改为 deepseek-v4.1-flash-1214 的别名。
   evidence: https://docs.munito.ai/rate-limits
   quote: 'Each other chat model: 4,000,000 tokens a day.'
 - unit: requests
@@ -83,17 +83,17 @@ sources:
 - https://docs.munito.ai/changelog.md
 - https://legal.munito.ai/terms
 en:
-  summary: Open-model inference platform for Europe; after phone verification the free tier gives each organization 2 or 4 million tokens a day on each chat model, on spare capacity at a lower priority than paid traffic.
+  summary: Open-model inference platform for Europe; after phone verification the free tier gives each organization 1 or 4 million tokens a day on each chat model, on spare capacity at a lower priority than paid traffic.
   signup_notes: A verified email gives console access; the free tier is activated only after phone verification and automatic abuse checks, and Google or GitHub sign-in does not replace the phone check. The terms say "where phone verification is available", and an account can be held for manual review.
   tags:
   - Daily credits
   quotas:
-  - models: deepseek-ai/deepseek-v4.1-flash-1017, zai-org/glm-5.3-flash, deepseek-ai/deepseek-v4-flash
+  - models: deepseek-ai/deepseek-v4.1-flash-1214, deepseek-ai/deepseek-v4.1-flash-1017, zai-org/glm-5.3-flash, deepseek-ai/deepseek-v4-flash
     condition: Organization on the free tier (verified phone number, no credit balance)
-    note: Counted per organization and per model; input tokens (cache reads included) and output tokens count. At the limit that model returns 429 and the other models keep working. munito/deepseek-v4.1-flash-1017-abliterated has no free tier; a free-tier request gets 403 (paid_tier_required). deepseek-v4-flash and glm-5.3-flash are deprecated; from 2026-12-26 deepseek-v4-flash becomes an alias of deepseek-v4.1-flash-1017, and from 2026-12-29 glm-5.3-flash becomes an alias of deepseek-v4.1-flash-1214. On the free tier a request can use at most 256,000 tokens, prompt and output together.
+    note: Counted per organization and per model; input tokens (cache reads included) and output tokens count. At the limit that model returns 429 and the other models keep working. Lowered to 1 million on 2026-12-22 (previously 4 million for deepseek-v4.1-flash-1214 and 2 million for the other three). munito/deepseek-v4.1-flash-1017-abliterated has no free tier; a free-tier request gets 403 (paid_tier_required). deepseek-v4-flash, glm-5.3-flash and deepseek-v4.1-flash-1017 are deprecated; the deprecations page says they become aliases of deepseek-v4.1-flash-1214 on 2026-12-26, 2026-12-29 and 2027-01-05 respectively (the 2026-12-12 changelog entry says deepseek-v4-flash becomes an alias of deepseek-v4.1-flash-1017). On the free tier a request can use at most 256,000 tokens, prompt and output together.
   - models: Each other chat model
     condition: Organization on the free tier (verified phone number, no credit balance)
-    note: Counted per organization and per model; input tokens (cache reads included) and output tokens count. The free tier runs on spare capacity and is subject to available capacity.
+    note: Counted per organization and per model; input tokens (cache reads included) and output tokens count. The free tier runs on spare capacity and is subject to available capacity. Of these, thinkingmachines/inkling-2-mini and google/gemma-4-12b are deprecated and become aliases of deepseek-v4.1-flash-1214 on 2027-01-05.
   - models: deepseek-ai/deepseek-v4-flash, zai-org/glm-5.3-flash
     condition: Organization on the free tier
     note: Also 150,000 input tokens and 15,000 output tokens per minute. Other chat models have free-tier limits from 1.5 to 200 requests per minute, each with its own per-minute input and output token limits; see the per-model tables on that page. Free limits do not rise automatically. Both models are deprecated and will become aliases of other models (see the first quota).
