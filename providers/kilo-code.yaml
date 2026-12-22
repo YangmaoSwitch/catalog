@@ -5,8 +5,8 @@ homepage: https://kilo.ai/gateway
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
-summary: 编程智能体 Kilo Code 的模型网关，名称以 :free 结尾的模型、kilo-auto/free 和模型列表中标为免费的模型免费调用，不登录也能用；免费模型共用一份请求额度，匿名调用按 IP 计、登录后按账号计，官方未公布具体数字和周期，用完返回 429；Upstage Solar Mini 4.5 限时免费至 2026-12-21。
+last_verified: '2026-12-22'
+summary: 编程智能体 Kilo Code 的模型网关，名称以 :free 结尾的模型、kilo-auto/free 和模型列表中标为免费的模型免费调用，不登录也能用；免费模型共用一份请求额度，匿名调用按 IP 计、登录后按账号计，官方未公布具体数字和周期，用完返回 429；Upstage Solar Mini 4.5 官方博客写限时免费至 2026-12-21，2026-12-22 模型列表仍标为免费。
 api:
   protocol:
   - openai
@@ -19,8 +19,9 @@ api:
   - kilo-auto/free
   - upstage/solar-mini-4-5-free
   - openrouter/free
+  - reflection/beam-contributor
   - stealth/glyph-cluster
-  free_model_rule: 模型 ID 以 :free 结尾（如 nvidia/nemotron-3.5-super-vl:free、nvidia/nemotron-3-ultra-550b-a55b:free、prime-intellect/intellect-4:free、scaledown/toolcall-fast:free），或使用 kilo-auto/free 自动路由（目前路由到 nvidia/nemotron-3.5-super-vl:free 和 upstage/solar-mini-4-5-free）；另有少数不带 :free 后缀的免费模型，目前是 upstage/solar-mini-4-5-free（官方博客称 12 月 14 日至 12 月 21 日限时免费，之后按 $0.10/$0.40 每百万 token 收费）、openrouter/free（从 OpenRouter 上的免费模型中随机选用的路由）和 stealth/glyph-cluster（匿名的早期测试推理模型，模型说明写明提示词和输出会被提供方留存），以模型列表中 isFree 为准；免费模型名单随时调整
+  free_model_rule: 模型 ID 以 :free 结尾（如 nvidia/nemotron-3.5-super-vl:free、nvidia/nemotron-3-ultra-550b-a55b:free、prime-intellect/intellect-4:free、scaledown/toolcall-fast:free），或使用 kilo-auto/free 自动路由（目前路由到 nvidia/nemotron-3.5-super-vl:free 和 upstage/solar-mini-4-5-free）；另有少数不带 :free 后缀的免费模型，目前是 upstage/solar-mini-4-5-free（官方博客称 12 月 14 日至 12 月 21 日限时免费，之后按 $0.10/$0.40 每百万 token 收费；2026-12-22 模型列表仍标为免费）、openrouter/free（从 OpenRouter 上的免费模型中随机选用的路由）、reflection/beam-contributor（Reflection 的 Beam 1.0 推理模型，按贡献者条款免费，模型说明写明 Reflection 可将提示词和输出用于改进模型）和 stealth/glyph-cluster（匿名的早期测试推理模型，模型说明写明提示词和输出会被提供方留存），以模型列表中 isFree 为准；免费模型名单随时调整
 signup:
   url: https://app.kilo.ai
   requires:
@@ -61,9 +62,10 @@ tags:
 - 限时免费
 - 聚合
 en:
-  summary: Model gateway of the Kilo Code coding agent. Models whose IDs end in :free, kilo-auto/free and other models marked free in the model list are free, even without signing in; free models share one request allowance, counted per IP for anonymous calls and per account for signed-in calls (the provider publishes no number or period), with 429 once it is used up; Upstage Solar Mini 4.5 is free for a limited time until 2026-12-21.
+  summary: Model gateway of the Kilo Code coding agent. Models whose IDs end in :free, kilo-auto/free and other models marked free in the model list are free, even without signing in; free models share one request allowance, counted per IP for anonymous calls and per account for signed-in calls (the provider publishes no number or period), with 429 once it is used up; Upstage Solar Mini 4.5 was announced as free until 2026-12-21 on the official blog, and the model list still marks it free on 2026-12-22.
   signup_notes: Free models can be called without a key; you can also sign in with GitHub, Google and others, open Personal access tokens on your profile page and click New token to create a personal access token (it starts with kilo_pat_, is valid for 1 to 365 days, 90 by default, and is shown only once); the Legacy API key in the Support card on the profile page is an older 30-day key (a JWT), and the provider recommends a personal access token for new integrations
-  free_model_rule: Model ID ends in :free (such as nvidia/nemotron-3.5-super-vl:free, nvidia/nemotron-3-ultra-550b-a55b:free, prime-intellect/intellect-4:free and scaledown/toolcall-fast:free), or use the kilo-auto/free router (currently routing to nvidia/nemotron-3.5-super-vl:free and upstage/solar-mini-4-5-free); a few models without the :free suffix are also free, currently upstage/solar-mini-4-5-free (free from December 14 through December 21 per the official blog and then $0.10/$0.40 per 1M tokens), openrouter/free (a router that picks at random among the free models on OpenRouter) and stealth/glyph-cluster (an anonymous reasoning model in early access; its description says prompts and outputs will be retained by the provider); check isFree in the model list; the list of free models changes over time
+  free_model_rule: Model ID ends in :free (such as nvidia/nemotron-3.5-super-vl:free, nvidia/nemotron-3-ultra-550b-a55b:free, prime-intellect/intellect-4:free and scaledown/toolcall-fast:free), or use the kilo-auto/free router (currently routing to nvidia/nemotron-3.5-super-vl:free and upstage/solar-mini-4-5-free); a few models without the :free suffix are also free, currently upstage/solar-mini-4-5-free (free from December 14 through December 21 per the official blog and then $0.10/$0.40 per 1M tokens; the model list still marks it free on 2026-12-22), openrouter/free (a router that picks at random among the free models on OpenRouter), reflection/beam-contributor (Reflection's Beam 1.0 reasoning model, free under contributor terms; its description says Reflection may use prompts and outputs to improve its models) and stealth/glyph-cluster (an anonymous reasoning model in early access; its description says prompts and outputs will be retained by the provider); check isFree in the model list;
+    the list of free models changes over time
   tags:
   - Free model
   - Limited-time free
