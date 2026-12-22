@@ -1,0 +1,96 @@
+id: xiaomi-mimo
+name: Xiaomi MiMo
+name_zh: 小米 MiMo
+homepage: https://mimo.mi.com
+region: cn
+api_usable: true
+status: verified
+last_verified: '2026-12-22'
+summary: 中国大陆新用户在注册 3 天内绑定好友邀请码，可获得 ¥10 赠金，用于抵扣 MiMo 模型 API 费用，到账后 40 天内有效；另有语音合成模型限时免费，对话模型没有长期免费额度。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://api.xiaomimimo.com/v1
+  anthropic_base_url: https://api.xiaomimimo.com/anthropic
+  models:
+  - mimo-v2.6-pro
+  - mimo-v2.6-flash
+  models_access: quota
+  free_models:
+  - mimo-v2.5-tts
+  - mimo-v2.5-tts-voiceclone
+  - mimo-v2.5-tts-voicedesign
+  free_model_rule: 所列均为语音合成模型，价格页标注限时免费，未公布截止日期；对话模型按量计费，可用赠金抵扣
+signup:
+  url: https://mimo.mi.com/platform/console
+  requires:
+  - phone_cn
+  notes: 使用小米账号登录，中国大陆用户可用手机号注册；充值或购买套餐前需完成个人或企业实名认证。
+quotas:
+- unit: cny
+  amount: 10
+  period: one-time
+  scope: account
+  new_users: true
+  expires_days: 40
+  condition: 注册 3 天内绑定他人的邀请码，且账号注册地区为中国大陆
+  note: 绑定后即时到账，无需付费；不可抵扣 Token Plan 套餐，不可提现或转让。邀请人同样得 ¥10，前 30 次绑定有效，超出后双方均不再发放。
+  evidence: https://mimo.mi.com/docs/zh-CN/quick-start/promotions/refer
+  quote: 已注册用户分享 6 位邀请码或邀请链接给好友，好友绑定后双方各得 ¥10 赠金
+- unit: cny
+  amount: null
+  period: one-time
+  scope: account
+  new_users: true
+  expires_days: 40
+  condition: 新客注册
+  note: 官方未公布金额。活动 FAQ 仍写明新客注册可获赠金，但原新人活动页现已跳转到欢迎页，是否仍发放以控制台为准。
+  evidence: https://mimo.mi.com/docs/zh-CN/quick-start/faq/promotions
+  quote: 可通过「邀请有礼」和新客注册两种途径获得赠送金额。
+- unit: requests
+  amount: null
+  period: day
+  scope: account
+  models: mimo-v2.5-tts、mimo-v2.5-tts-voiceclone、mimo-v2.5-tts-voicedesign
+  note: 语音合成模型限时免费，官方未公布截止日期和每日上限；限速页列明每个模型每分钟 100 次请求、10M tokens。
+  evidence: https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go
+  quote: 限时免费：mimo-v2.5-tts、mimo-v2.5-tts-voiceclone、mimo-v2.5-tts-voicedesign
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://mimo.mi.com/platform/console/api-keys
+terms:
+- point: 不能邀请自己的其他账号；批量注册、机器人、虚拟号码等方式参与的，奖励不予发放或被收回
+  url: https://mimo.mi.com/docs/zh-CN/quick-start/promotions/refer
+- point: 邀请活动无固定结束时间，平台可调整、暂停或下线
+  url: https://mimo.mi.com/docs/zh-CN/quick-start/promotions/refer
+tags:
+- 新人赠送
+- 限时免费
+sources:
+- https://mimo.mi.com/docs/zh-CN/quick-start/promotions/refer
+- https://mimo.mi.com/docs/zh-CN/quick-start/faq/promotions
+- https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go
+- https://mimo.mi.com/docs/zh-CN/api/guidance/rate-limit
+- https://mimo.mi.com/docs/zh-CN/quick-start/summary/first-api-call
+- https://mimo.mi.com/docs/zh-CN/quick-start/faq/account
+- https://mimo.mi.com/docs/zh-CN/quick-start/faq/payment
+en:
+  summary: New users in mainland China who bind a friend's invite code within 3 days of sign-up get a ¥10 credit for MiMo model API charges, valid for 40 days after it arrives; speech synthesis models are also free for a limited time, and chat models have no ongoing free quota.
+  signup_notes: Sign in with a Xiaomi account; mainland China users can register with a phone number. Individual or company verification is required before topping up or buying a plan.
+  free_model_rule: The listed models are all speech synthesis models, marked free for a limited time on the pricing page with no end date announced; chat models are pay-as-you-go and can be paid for with the credit
+  tags:
+  - New-user credits
+  - Limited-time free
+  quotas:
+  - condition: Bind another user's invite code within 3 days of sign-up; the account must be registered in mainland China
+    note: Credited immediately, no payment needed; cannot be used for Token Plan subscriptions, withdrawn or transferred. The inviter also gets ¥10; this applies to an inviter's first 30 bindings, after which neither side gets the credit.
+  - condition: New user registration
+    note: No amount is published. The promotions FAQ still says new user registration gives credit, but the former new-user promotion page now redirects to the welcome page, so check the console to see whether it is still given.
+  - models: mimo-v2.5-tts, mimo-v2.5-tts-voiceclone, mimo-v2.5-tts-voicedesign
+    note: The speech synthesis models are free for a limited time; no end date or daily cap is published. The rate limit page lists 100 requests and 10M tokens per minute for each model.
+  terms:
+  - You may not invite your own other accounts; rewards are withheld or taken back for bulk registration, bots or virtual phone numbers
+  - The referral offer has no fixed end date; the platform may change, pause or withdraw it
