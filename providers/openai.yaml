@@ -4,7 +4,7 @@ homepage: https://platform.openai.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
+last_verified: '2026-12-22'
 summary: OpenAI API 的两类免费内容：一是数据共享计划，符合资格的组织开启“与 OpenAI 共享流量”后，每天在指定模型上获得免费 Token（00:00 UTC 重置），账户余额须为正，共享的提示词和回复会提供给 OpenAI，超出部分按原价扣费；二是付费 ChatGPT Pro 或 Business 订阅的所有者可把订阅关联到自己的 API 组织，每月领取最多 500 美元 API 额度，当期未用完即作废。
 api:
   protocol:
@@ -21,25 +21,15 @@ api:
   - gpt-5.4-2026-03-05
   - gpt-5.2-2025-12-11
   - gpt-5.1-2025-11-13
-  - gpt-5.1-codex
-  - gpt-5-codex
-  - gpt-5-2025-08-07
-  - gpt-5-chat-latest
   - gpt-4.1-2025-04-14
+  - gpt-4o-2024-08-06
   - gpt-4o-2024-11-20
-  - o3-2025-04-16
   - gpt-5.6-terra
   - gpt-5.6-luna
   - gpt-5.4-mini-2026-03-17
   - gpt-5.4-nano-2026-03-17
-  - gpt-5.1-codex-mini
-  - gpt-5-mini-2025-08-07
-  - gpt-5-nano-2025-08-07
   - gpt-4.1-mini-2025-04-14
-  - gpt-4.1-nano-2025-04-14
   - gpt-4o-mini-2024-07-18
-  - o4-mini-2025-04-16
-  - codex-mini-latest
 signup:
   url: https://platform.openai.com/settings/organization/data-controls/sharing
   requires:
@@ -52,9 +42,9 @@ quotas:
   period: day
   reset: 00:00 UTC
   scope: org
-  models: 大模型组（gpt-6.1-sol、gpt-6-sol、gpt-5.5、gpt-5.4、gpt-5.2、gpt-5.1、gpt-5、gpt-4.1、gpt-4o、o3 等），组内共用
+  models: 大模型组（gpt-6.1-sol、gpt-6-astra、gpt-6-sol、gpt-6-luna、gpt-5.6-sol、gpt-5.5、gpt-5.4、gpt-5.2、gpt-5.1、gpt-4.1、gpt-4o），组内共用
   condition: 符合资格并开启数据共享的组织；只算共享给 OpenAI 的流量；Build 档 25 万，Launch 和 Grow 档 100 万
-  note: 单次请求若使当天累计超过上限，整次请求按原价计费；不含微调模型、微调训练、评测和工具调用
+  note: 单次请求若使当天累计超过上限，整次请求按原价计费；不含微调模型、微调训练、评测和工具调用；官方名单里已停用的模型未列出；gpt-4.1、gpt-4o 将于 2027-01-14 停用，gpt-5.1 将于 2027-04-01 停用
   evidence: https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai
   quote: Eligible Build organizations receive up to 250,000 tokens for the first group and 2.5 million for the second.
 - unit: tokens
@@ -62,9 +52,9 @@ quotas:
   period: day
   reset: 00:00 UTC
   scope: org
-  models: 小模型组（gpt-5.6-terra、gpt-5.6-luna、gpt-5.4-mini、gpt-5.4-nano、gpt-5-mini、gpt-5-nano、gpt-4.1-mini、gpt-4.1-nano、gpt-4o-mini、o4-mini、codex-mini-latest 等），组内共用
+  models: 小模型组（gpt-5.6-terra、gpt-5.6-luna、gpt-5.4-mini、gpt-5.4-nano、gpt-4.1-mini、gpt-4o-mini），组内共用
   condition: 符合资格并开启数据共享的组织；只算共享给 OpenAI 的流量；Build 档 250 万，Launch 和 Grow 档 1000 万
-  note: 单次请求若使当天累计超过上限，整次请求按原价计费；不含微调模型、微调训练、评测和工具调用
+  note: 单次请求若使当天累计超过上限，整次请求按原价计费；不含微调模型、微调训练、评测和工具调用；官方名单里已停用的模型未列出；gpt-4.1-mini、gpt-4o-mini 将于 2027-01-14 停用，gpt-5.4-nano 将于 2027-04-01 停用
   evidence: https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai
   quote: Eligible Launch and Grow organizations receive up to 1 million tokens for the first group and 10 million for the second.
 - unit: usd
@@ -73,7 +63,7 @@ quotas:
   scope: org
   models: 关联组织的付费 API 用量（Responses、Agents、Decisions、GPT-Live/Realtime、Images、内置工具等）；不含通过 API Key 使用 Codex
   condition: 需有已付费至少 7 天的 ChatGPT Pro 或 Business 订阅（试用和赠送订阅不算），且同时是该订阅和接收额度的 API 组织的所有者，两边用同一邮箱；Pro 100/200/500 美元档分别每月 100/200/500 美元，Business 每个付费 Standard 席位 20 美元、Premium 席位 100 美元，每个工作区每月最多 500 美元
-  note: 订阅续费时自动发放，首次按剩余天数折算；未用完的额度在当期账单周期结束时作废，不累计；免费额度先于已购额度使用，用完且无已购额度时请求返回 429；不需要 API 付款方式
+  note: 订阅续费时自动发放，首次按剩余天数折算；未用完的额度在当期账单周期结束时作废，不累计；按年预付的 Business 工作区一次性发放全年额度（每个年度周期最多 6000 美元），年度周期结束时作废；免费额度先于已购额度使用，用完且无已购额度时请求返回 429；不需要 API 付款方式
   evidence: https://developers.openai.com/api/docs/guides/chatgpt-api-credits.md
   quote: Business API Credits are pooled and capped at $500 per workspace per month.
 overage: auto_paid
@@ -99,15 +89,15 @@ en:
   - Daily credits
   - Monthly credits
   quotas:
-  - models: Large model group (gpt-6.1-sol, gpt-6-sol, gpt-5.5, gpt-5.4, gpt-5.2, gpt-5.1, gpt-5, gpt-4.1, gpt-4o, o3 and others), shared within the group
+  - models: Large model group (gpt-6.1-sol, gpt-6-astra, gpt-6-sol, gpt-6-luna, gpt-5.6-sol, gpt-5.5, gpt-5.4, gpt-5.2, gpt-5.1, gpt-4.1, gpt-4o), shared within the group
     condition: Eligible organizations with data sharing on; only traffic shared with OpenAI counts; 250K for Build, 1M for Launch and Grow
-    note: A request that takes the day's total past the limit is billed in full; fine-tuned models, fine-tuning training, evals and tool use are not included
-  - models: Small model group (gpt-5.6-terra, gpt-5.6-luna, gpt-5.4-mini, gpt-5.4-nano, gpt-5-mini, gpt-5-nano, gpt-4.1-mini, gpt-4.1-nano, gpt-4o-mini, o4-mini, codex-mini-latest and others), shared within the group
+    note: A request that takes the day's total past the limit is billed in full; fine-tuned models, fine-tuning training, evals and tool use are not included; models on the official list that have already shut down are left out; gpt-4.1 and gpt-4o shut down on 2027-01-14, gpt-5.1 on 2027-04-01
+  - models: Small model group (gpt-5.6-terra, gpt-5.6-luna, gpt-5.4-mini, gpt-5.4-nano, gpt-4.1-mini, gpt-4o-mini), shared within the group
     condition: Eligible organizations with data sharing on; only traffic shared with OpenAI counts; 2.5M for Build, 10M for Launch and Grow
-    note: A request that takes the day's total past the limit is billed in full; fine-tuned models, fine-tuning training, evals and tool use are not included
+    note: A request that takes the day's total past the limit is billed in full; fine-tuned models, fine-tuning training, evals and tool use are not included; models on the official list that have already shut down are left out; gpt-4.1-mini and gpt-4o-mini shut down on 2027-01-14, gpt-5.4-nano on 2027-04-01
   - models: Paid API usage of the linked organization (Responses, Agents, Decisions, GPT-Live/Realtime, Images, built-in tools and more); Codex usage through API keys is not covered
     condition: Requires a paid ChatGPT Pro or Business subscription at least seven days old (free trials and complimentary subscriptions don't qualify), and you must own both the subscription and the receiving API organization with the same email; Pro $100/$200/$500 tiers get $100/$200/$500 per month, Business gets $20 per paid Standard seat and $100 per paid Premium seat, capped at $500 per workspace per month
-    note: Granted automatically on renewal, the first grant is prorated; unused credits expire at the end of the billing cycle and don't roll over; free credits are used before purchased credits, and with no credits left requests fail with HTTP 429; no API payment method required
+    note: Granted automatically on renewal, the first grant is prorated; unused credits expire at the end of the billing cycle and don't roll over; Business workspaces that prepay annually get the full year's credits at once (up to $6,000 per annual cycle), expiring at the end of the annual cycle; free credits are used before purchased credits, and with no credits left requests fail with HTTP 429; no API payment method required
   terms:
   - Free tokens only apply to traffic shared with OpenAI; inputs and outputs of those requests are provided to OpenAI
   - A positive account balance is required to use the models and the free tokens
