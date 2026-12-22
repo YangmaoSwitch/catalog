@@ -5,7 +5,7 @@ homepage: https://cloudbase.net
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
+last_verified: '2026-12-22'
 summary: 腾讯云的后端开发平台。小程序成长计划二期（报名至 2026-12-31，须有微信小程序账号）报名时没有微信云开发环境的，可免费获得一个 6 个月有效的个人版环境，每月 40,000 资源点（1000 点约 1 元），可抵扣内置大模型的 Token 用量，与数据库、存储等其他资源共用。免费体验版（每月 3,000 资源点）按官方套餐表已不含内置模型调用，这条额度记为 2026-12-07 下线。
 api:
   protocol:
@@ -17,6 +17,7 @@ api:
   models:
   - hy4-flash
   - hy4
+  - deepseek-v4.1-flash-1214
   - deepseek-v4.1-flash
   - deepseek-v4.1-flash-1017
   - glm-5.2
@@ -44,10 +45,10 @@ quotas:
   amount: 40000
   period: month
   scope: project
-  models: 个人版可开通的内置模型；官方写二期的个人版环境支持 deepseek-v4-flash、glm-5.2、kimi-k3、minimax-m3 等模型，可开通范围以控制台为准
+  models: 个人版可开通的内置模型；官方写二期的个人版环境支持 deepseek-v4-flash、glm-5.2、kimi-k3、minimax-m3 等模型（其中 deepseek-v4-flash 在官方已下线模型列表中，下线时间 2026-09-27），可开通范围以控制台为准
   condition: 报名小程序成长计划二期（2026-07-01 至 2026-12-31），须有微信小程序账号，一个小程序账号只能参与一次；报名时没有微信云开发环境（已有开发阶段免费体验环境的，报名后自动升级为个人版）
   expires_days: 180
-  note: 个人版每月 40,000 资源点出自官方计费页，成长计划页面的配额详情指向该页；资源点为整个环境共用，数据库、存储、云函数等也会消耗；1000 点约等于 1 元；各模型每 Token 消耗的资源点未在文档公布，以控制台为准；超出套餐资源点后，要手动开启超限按量或购买资源包才能继续使用。按官方治理公告，直接 HTTP 调用、Web 端 SDK、第三方 API 和 AI 工具里的调用从套餐资源点扣除；成长计划另送的 10 亿 Token 和 10 万张生图资源包只能由小程序基础库、小程序调用的云函数或云托管、云开发控制台使用。报名时选择非开发阶段免费体验环境的不送个人版环境，改领一张 120 元的云开发代金券（通过教育平台报名不发代金券）。成长计划页面的概述写“免费获得”，同页“云开发个人版资源”一节另注“限时优惠价”。个人版环境 6 个月有效，到期后怎么处理官方页面没有写。
+  note: 个人版每月 40,000 资源点出自官方计费页，成长计划页面的配额详情指向该页；资源点为整个环境共用，数据库、存储、云函数等也会消耗；1000 点约等于 1 元；各模型每 Token 消耗的资源点未在文档公布，以控制台为准；超出套餐资源点后，要手动开启超限按量或购买资源包才能继续使用。官方 2026-12-22 公告，deepseek-v4.1-flash 和 deepseek-v4.1-flash-1017 将于北京时间 2027-01-22 00:00 下线，到期未迁移的自动切换到 deepseek-v4.1-flash-1214，并按后者计费。按官方治理公告，直接 HTTP 调用、Web 端 SDK、第三方 API 和 AI 工具里的调用从套餐资源点扣除；成长计划另送的 10 亿 Token 和 10 万张生图资源包只能由小程序基础库、小程序调用的云函数或云托管、云开发控制台使用，这项来源限制 2026-12-23 开始灰度、12-24 全部生效。报名时选择非开发阶段免费体验环境的不送个人版环境，改领一张 120 元的云开发代金券（通过教育平台报名不发代金券）。成长计划页面的概述写“免费获得”，同页“云开发个人版资源”一节另注“限时优惠价”。个人版环境 6 个月有效，成长计划页面没有写到期后怎么处理；官方 2026-12-22 关于“个人版免费期”环境的说明写，超出免费周期的环境在销毁前续费或升级可保留数据，逾期未处理会被回收，该说明没有点名成长计划环境。另外，官方计费问答写初次使用云开发可免费试用 1 个月个人版，但读到的页面没有写明试用环境是否为资源点套餐、有多少资源点、能否调用内置模型，因此没有单列为额度。
   evidence: https://docs.cloudbase.net/ai/ai-inspire-plan.md
   quote: 报名时没有微信云开发环境，可以免费获得一个 6 个月有效的个人版环境并获得“AI 资源包”。
 overage: manual
@@ -91,10 +92,9 @@ en:
   - models: According to the official plan table the free trial edition no longer includes built-in model calls; it could enable some built-in models (Hunyuan etc.) before
     condition: One free trial environment per account, created with a one-time code; renewed manually 6 months at a time
     note: In the plan comparison table of the official billing page (last updated 2026-12-07), the row for CloudBase built-in model calls reads “-” for the free trial edition, “partly supported” for the personal edition and “✓” from the standard edition up; at the 2026-12-06 re-check the free trial edition cell still said “partly supported (Hunyuan etc.)”. The official remark says the models the trial and personal editions can enable may change with promotions, are shown in the console, and that models already enabled are not affected. The 3,000 points a month are still provided, “for trying the features” in the official wording; 1,000 points ≈ ¥1; the free environment cannot buy packs or use pay-as-you-go; after a mini program is published the environment expires on day 15 after launch.
-  - models: Built-in models the personal edition can enable; the official page says the phase 2 personal-edition environment supports deepseek-v4-flash, glm-5.2, kimi-k3, minimax-m3 and others, with the range shown in the console
+  - models: Built-in models the personal edition can enable; the official page says the phase 2 personal-edition environment supports deepseek-v4-flash, glm-5.2, kimi-k3, minimax-m3 and others (deepseek-v4-flash is on the official list of retired models, dated 2026-09-27), with the range shown in the console
     condition: Sign up for the Mini Program Growth Plan phase 2 (2026-07-01 to 2026-12-31); needs a WeChat mini program account, one sign-up per mini program account; no WeChat CloudBase environment at sign-up (an existing development-stage free trial environment is upgraded to the personal edition after sign-up)
-    note: The 40,000 points a month of the personal edition come from the official billing page, which the Growth Plan page points to for quota details; points are shared by the whole environment, including database, storage and functions; 1,000 points ≈ ¥1; points per token are not published in the docs (see console); past the plan's points, use only continues after pay-as-you-go overage is turned on by hand or a resource pack is bought. According to the official governance notice, direct HTTP calls, the Web SDK, third-party APIs and calls from AI tools are deducted from the plan's points; the Growth Plan's separate packs of 1 billion tokens and 100,000 images can only be used from the mini program base library, cloud functions or cloud hosting called by a mini program, and the CloudBase console. An applicant who chooses a free trial environment that is not in the development stage gets no personal-edition environment and receives a ¥120 CloudBase voucher instead (no voucher when signing
-      up through the education platform). The overview of the Growth Plan page says the environment is obtained free; its section on personal-edition resources adds “limited-time promotional price” (限时优惠价). The personal-edition environment is valid for 6 months; the official pages do not say what happens afterwards.
+    note: The 40,000 points a month of the personal edition come from the official billing page, which the Growth Plan page points to for quota details; points are shared by the whole environment, including database, storage and functions; 1,000 points ≈ ¥1; points per token are not published in the docs (see console); past the plan's points, use only continues after pay-as-you-go overage is turned on by hand or a resource pack is bought. An official notice of 2026-12-22 says deepseek-v4.1-flash and deepseek-v4.1-flash-1017 will be retired at 00:00 Beijing time on 2027-01-22; calls not migrated by then switch automatically to deepseek-v4.1-flash-1214 and are billed at its rates. According to the official governance notice, direct HTTP calls, the Web SDK, third-party APIs and calls from AI tools are deducted from the plan's points; the Growth Plan's separate packs of 1 billion tokens and 100,000 images can only be used from the mini program base library, cloud functions or cloud hosting called by a mini program, and the CloudBase console, a restriction that starts rolling out on 2026-12-23 and fully applies from 12-24. An applicant who chooses a free trial environment that is not in the development stage gets no personal-edition environment and receives a ¥120 CloudBase voucher instead (no voucher when signing up through the education platform). The overview of the Growth Plan page says the environment is obtained free; its section on personal-edition resources adds “limited-time promotional price” (限时优惠价). The personal-edition environment is valid for 6 months and the Growth Plan page does not say what happens afterwards; an official notice of 2026-12-22 on “personal edition free period” environments says that data is kept if an environment past its free period is renewed or upgraded before it is destroyed, and that it is reclaimed otherwise, without naming Growth Plan environments. Separately, the official billing FAQ says first-time CloudBase users can try the personal edition free for 1 month, but the pages read do not say whether that trial is on the resource-point plan, how many points it has or whether it can call built-in models, so it is not listed as a quota.
   terms:
   - One free trial environment per account; a new one only after the old one is converted to paid or destroyed
   - The platform may restrict environments with abnormal resource use or violations
