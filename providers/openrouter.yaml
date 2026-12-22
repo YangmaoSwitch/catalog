@@ -4,8 +4,8 @@ homepage: https://openrouter.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
-summary: 聚合平台，名称以 :free 结尾的模型免费调用（如 Z.ai GLM 5.3、NVIDIA Nemotron 3 Ultra、2026-12-19 上线的 Prime Intellect INTELLECT-4），每分钟 20 次、每天 50 次，累计充值满 10 美元后每天 1000 次；Meta Muse Ember 1.1 的免费版和别名 ~recursive/flint-latest:free、~z-ai/glm-latest:free 目前没有免费端点，Muse Ember 1.1 现仅按量计费。
+last_verified: '2026-12-22'
+summary: 聚合平台，名称以 :free 结尾的模型免费调用（如 Z.ai GLM 5.3、NVIDIA Nemotron 3 Ultra、Particle AI Particle-1、2026-12-19 上线的 Prime Intellect INTELLECT-4），每分钟 20 次、每天 50 次，累计充值满 10 美元后每天 1000 次；Meta Muse Ember 1.1 的免费版和别名 ~recursive/flint-latest:free、~z-ai/glm-latest:free 目前没有免费端点，Muse Ember 1.1 现仅按量计费。
 api:
   protocol:
   - openai
@@ -19,6 +19,7 @@ api:
   - scaledown/toolcall:free
   - scaledown/toolcall-fast:free
   - liquid/lfm-3-1.7b:free
+  - particle-ai/particle-1:free
   - nvidia/nemotron-3.5-super-vl:free
   - nvidia/nemotron-3.5-lightning:free
   - nvidia/nemotron-3-ultra-550b-a55b:free
@@ -80,7 +81,7 @@ tags:
 - 聚合
 - 永久免费
 en:
-  summary: Aggregator; models whose names end in :free can be called for free (such as Z.ai GLM 5.3, NVIDIA Nemotron 3 Ultra, and Prime Intellect INTELLECT-4, added 2026-12-19), at 20 requests per minute and 50 per day, or 1,000 per day after $10 in total top-ups. The free variant of Meta Muse Ember 1.1 and the aliases ~recursive/flint-latest:free and ~z-ai/glm-latest:free currently have no free endpoint; Muse Ember 1.1 is now paid only.
+  summary: Aggregator; models whose names end in :free can be called for free (such as Z.ai GLM 5.3, NVIDIA Nemotron 3 Ultra, Particle AI Particle-1, and Prime Intellect INTELLECT-4, added 2026-12-19), at 20 requests per minute and 50 per day, or 1,000 per day after $10 in total top-ups. The free variant of Meta Muse Ember 1.1 and the aliases ~recursive/flint-latest:free and ~z-ai/glm-latest:free currently have no free endpoint; Muse Ember 1.1 is now paid only.
   free_model_rule: Model ID ends in :free; you can also set model to openrouter/free and the platform routes the request to a free model. Stealth test models are priced at $0 during their test period; none is live now. meta/muse-ember-1.1:free, ~recursive/flint-latest:free and ~z-ai/glm-latest:free currently have no available endpoint
   tags:
   - Aggregator
