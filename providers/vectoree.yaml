@@ -4,7 +4,7 @@ homepage: https://vectoree.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
+last_verified: '2026-12-22'
 summary: 面向编程智能体的后端云，模型网关聚合多家模型；新人完成三步新手引导最多得 3 美元，余额用完需充值。
 api:
   protocol:
@@ -21,8 +21,9 @@ quotas:
   amount: 3
   period: one-time
   scope: org
+  new_users: true
   condition: 完成三步新手引导（用 CLI 登录并关联项目等）
-  note: 原为 5 美元（2026-11-23 的 1.0.6 起分三步：关联 Google 或 GitHub 1 美元、连接检查 2 美元、保存银行卡 2 美元）；2026-12-07 复查时定价页和首页已改为最多 3 美元、分三步，更新日志仍是旧的 5 美元说法；2026-12-16 复查时定价页抓取不到正文，改以首页定价卡片和 FAQ 为证据；进入组织钱包，按模型目录价格扣费；扣费顺序为套餐余额、赠送额度、自充余额；官方未写明有效期
+  note: 原为 5 美元（2026-11-23 的 1.0.6 起分三步：关联 Google 或 GitHub 1 美元、连接检查 2 美元、保存银行卡 2 美元）；2026-12-07 复查时定价页和首页已改为最多 3 美元、分三步，更新日志仍是旧的 5 美元说法；2026-12-16 复查时定价页抓取不到正文，改以首页定价卡片和 FAQ 为证据，2026-12-22 复查时定价页已可读取，说法与首页一致；进入组织钱包，按模型目录价格扣费；扣费顺序为套餐余额、赠送额度、自充余额；从未付费的组织为 Tier 0，模型网关限同时 1 个请求、每分钟 3 次请求、每分钟 50 万 token、每天 150 万 token，每日计数在北京时间零点重置（见 https://docs.vectoree.ai/subscription.md）；官方未写明有效期
   evidence: https://vectoree.ai/
   quote: Up to $3 welcome credit across 3 onboarding steps
 overage: blocked
@@ -59,7 +60,7 @@ en:
   - Aggregator
   quotas:
   - condition: Complete the three onboarding steps (log in with the CLI, link a project, and so on)
-    note: Previously $5 (from 1.0.6 on 2026-11-23, in three steps of $1 for linking Google or GitHub, $2 after a connection check and $2 after saving a card); at the 2026-12-07 re-check the pricing page and homepage said up to $3 across three steps, while the changelog still shows the old $5; at the 2026-12-16 re-check the pricing page returned no text, so the homepage pricing card and FAQ are used as evidence; goes into the organization wallet and is deducted at catalog prices; charges draw from plan balance first, then promotional credit, then self top-ups; no expiry is stated
+    note: Previously $5 (from 1.0.6 on 2026-11-23, in three steps of $1 for linking Google or GitHub, $2 after a connection check and $2 after saving a card); at the 2026-12-07 re-check the pricing page and homepage said up to $3 across three steps, while the changelog still shows the old $5; at the 2026-12-16 re-check the pricing page returned no text, so the homepage pricing card and FAQ are used as evidence, and at the 2026-12-22 re-check the pricing page was readable again and matches the homepage; goes into the organization wallet and is deducted at catalog prices; charges draw from plan balance first, then promotional credit, then self top-ups; organizations that have never paid are on Tier 0, where the model gateway allows 1 request at a time, 3 requests per minute, 500,000 tokens per minute and 1,500,000 tokens per day, with the daily count resetting at midnight Beijing time (see https://docs.vectoree.ai/subscription.md); no expiry is stated
   terms:
   - Gateway calls return an insufficient-balance error when the wallet is empty, with no silent charge
   - Bypassing rate limits or security is prohibited and may lead to suspension (section 5)
