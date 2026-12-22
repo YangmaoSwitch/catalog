@@ -4,19 +4,39 @@ homepage: https://build.nvidia.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-20'
-summary: build.nvidia.com 上的模型可免费用于原型开发，按速率限制计算，大多数模型每分钟最多 40 次请求，不按 token 计费。
+last_verified: '2026-12-22'
+summary: build.nvidia.com 的免费档用于原型开发，按速率限制计算，大多数模型每分钟最多 40 次请求，不按 token 计费；免费托管端点只在模型页标有 Free Endpoint 的模型上提供。生成 API Key 前要验证账号，包括手机号。
 api:
   protocol:
   - openai
   base_url: https://integrate.api.nvidia.com/v1
   models_url: https://integrate.api.nvidia.com/v1/models
   modelsdev: nvidia
-  models_access: free
+  models_access: paid
+  free_models:
+  - fastino/gliner2-pii
+  - minimaxai/minimax-m3.1-flash
+  - moonshotai/kimi-k3.1-pro
+  - nvidia/ising-calibration-1.5-31b
+  - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+  - nvidia/nemotron-3-ultra-550b-a55b
+  - nvidia/nemotron-3.5-bolt-e4b
+  - nvidia/nemotron-3.5-decision-8b
+  - nvidia/nemotron-3.5-lightning-30b-a3b
+  - nvidia/nemotron-3.5-super-vl-120b-a12b
+  - perplexity-ai/pplx-decider-v1.3
+  - poolside/laguna-xs-2.1
+  - stepfun-ai/step-5-preview
+  - thinkingmachines/inkling-2-mini
+  - thinkingmachines/inkling-2-small
+  - z-ai/glm-5.3-flash
+  free_model_rule: 以模型页的标注为准：build.nvidia.com 模型页 Model Availability 一栏写 Free Endpoint Available 的模型才有免费托管端点（模型列表页用 Free Endpoint 标签和筛选项标出，2026-12-22 为 91 个模型中的 28 个）。这里列出的是 2026-12-22 在 /v1/models 中、且模型页这样写的对话类模型，名单随时调整。FAQ 写 “All models on build.nvidia.com are free to prototype with”，但部分模型页写 Free Endpoint Not available，只提供下载自行部署（Downloadable）或合作方端点（Partner Endpoint，由合作方计费），例如 qwen/qwen4-35b-a3b；两处官方说法不一致，本条目按较严的模型页处理。/v1/models 里其余未列为免费的对话类模型：nvidia/cosmos-reason2-8b 的模型页写该端点已弃用，google/gemma-3-12b-it 和 google/gemma-3-4b-it 没有找到模型页。
 signup:
   url: https://build.nvidia.com
   requires:
   - email
+  - phone
+  notes: 用邮箱注册 NVIDIA 账号，注册即加入 NVIDIA Developer Program。帮助中心写明要先 “Create and verify your account” 才能完整使用 NIM API；NVIDIA 员工在官方开发者论坛答复：点 Get API Key 时 “you should be asked to add your phone number as part of the registration process”，也就是拿到 API Key 前要验证手机号（API 快速入门文档只写了邮箱和密码，没有提手机号）。验证不了时，论坛置顶帖写明发邮件到 help@build.nvidia.com，附上注册邮箱、试过的手机号和报错截图。以下是用户反馈，不是官方说法：该论坛上有多个用户发帖称收不到短信验证码（如 +86 中国大陆、+84 越南号码），或所在国家不在可选地区列表里（如巴基斯坦、土耳其、哈萨克斯坦、埃及）。
 quotas:
 - unit: credits
   amount: null
@@ -33,6 +53,7 @@ quotas:
   condition: 仅限原型开发；个人速率限制以控制台右上角显示为准
   evidence: https://build.nvidia.com/faq
   quote: The free tier runs on rate limits - up to 40 requests per minute (RPM) for most models, with no per-token billing.
+  note: 只适用于有免费托管端点的模型，即模型页标有 Free Endpoint 的模型。
 overage: blocked
 onboarding:
   level: L1
@@ -42,7 +63,9 @@ tags:
 - 免费模型
 - 试用
 en:
-  summary: Models on build.nvidia.com are free for prototyping under rate limits, up to 40 requests per minute for most models, with no per-token billing.
+  summary: The free tier on build.nvidia.com is for prototyping and runs on rate limits, up to 40 requests per minute for most models, with no per-token billing; a free hosted endpoint exists only for models marked Free Endpoint on their model page. An API key needs a verified account, including a phone number.
+  signup_notes: 'Sign up with an email address for an NVIDIA account; signing up makes you a member of the NVIDIA Developer Program. The Help Center says to "Create and verify your account to unlock full access to NVIDIA NIM APIs"; an NVIDIA employee answered on NVIDIA''s developer forum that on clicking Get API Key "you should be asked to add your phone number as part of the registration process", so a phone number has to be verified before a key is issued (the API quickstart doc mentions only an email address and a password, not a phone number). If verification fails, the pinned forum post says to email help@build.nvidia.com with the registered email address, the phone numbers tried and a screenshot of the error. Reported by users, not stated by NVIDIA: several user threads on that forum say the SMS code never arrives (for example +86 mainland China and +84 Vietnam numbers) or that their country is missing from the location list (for example Pakistan, Turkey, Kazakhstan, Egypt).'
+  free_model_rule: 'Go by the marker on the model page: only models whose build.nvidia.com page says Free Endpoint Available under Model Availability have a free hosted endpoint (the models list marks them with a Free Endpoint label and filter: 28 of 91 models on 2026-12-22). The models listed here are the chat models in /v1/models whose pages said so on 2026-12-22; the list changes over time. The FAQ says "All models on build.nvidia.com are free to prototype with", but some model pages say Free Endpoint Not available and offer only a download for self-hosting (Downloadable) or a partner endpoint (Partner Endpoint, billed by the partner), for example qwen/qwen4-35b-a3b; the two official statements disagree and this entry follows the stricter one, the model pages. The other chat models in /v1/models are not listed as free: the page of nvidia/cosmos-reason2-8b says its endpoint is deprecated, and no model page was found for google/gemma-3-12b-it and google/gemma-3-4b-it.'
   tags:
   - Free models
   - Trial
@@ -50,3 +73,4 @@ en:
   - note: Older docs mention trial credits with no published amount; the build.nvidia.com FAQ now says the free tier runs on rate limits with no per-token billing.
   - models: Most models
     condition: Prototyping only; your personal rate limit is shown in the top-right of the dashboard
+    note: Applies only to models with a free hosted endpoint, that is, models marked Free Endpoint on their model page.
