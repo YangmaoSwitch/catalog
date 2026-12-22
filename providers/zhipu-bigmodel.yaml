@@ -5,8 +5,8 @@ homepage: https://bigmodel.cn
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
-summary: GLM Flash 系列模型永久免费；邀请好友注册并实名后双方各得 2000 万 tokens。首页原有的新用户注册资源包（2000 万 tokens、120 次图像和视频）2026-12-14 起已不再展示。
+last_verified: '2026-12-22'
+summary: GLM Flash 系列模型永久免费；完成实名认证可得 500 万 tokens；邀请好友注册并实名后双方各得 2000 万 tokens。首页原有的新用户注册资源包（2000 万 tokens、120 次图像和视频）2026-12-14 起已不再展示。
 api:
   protocol:
   - openai
@@ -65,6 +65,14 @@ quotas:
   models: GLM-4.5-Air
   condition: 通过邀请链接注册并完成实名认证；每邀请一位新用户，邀请人与被邀请人各得一次
   note: 推荐有礼活动；每位用户每月最多成功邀请 10 位，每月最高 2 亿 tokens。活动页写被邀请人另得 2500 万 Tokens 新用户礼包（首页原有的 2000 万 tokens 新用户资源包 2026-12-14 起已不再展示）；特惠专区页写“邀请好友注册认证，狂得 2亿 最新模型Tokens”，适用模型说法不一致，按活动页填写
+- unit: tokens
+  amount: 5000000
+  period: one-time
+  scope: account
+  evidence: https://docs.bigmodel.cn/cn/guide/tools/batch
+  quote: 成功认证后，将免费获得 500 万 tokens
+  condition: 完成个人或企业实名认证
+  note: 写在批量处理（Batch API）文档的常见问题里；适用模型和有效期官方页面未说明。调用 Batch API 必须实名认证
 overage: blocked
 onboarding:
   level: L1
@@ -80,7 +88,7 @@ tags:
 - 永久免费
 - 新人赠送
 en:
-  summary: GLM Flash models are free permanently; inviting a friend who signs up and completes real-name verification gives each side 20M tokens. The new-user sign-up packs formerly on the homepage (20M tokens, 120 image and video uses) have not been shown since 2026-12-14.
+  summary: GLM Flash models are free permanently; completing real-name verification gives 5M tokens; inviting a friend who signs up and completes real-name verification gives each side 20M tokens. The new-user sign-up packs formerly on the homepage (20M tokens, 120 image and video uses) have not been shown since 2026-12-14.
   signup_notes: Non-Chinese phone numbers are supported
   tags:
   - Always free
@@ -94,6 +102,8 @@ en:
   - models: GLM-4.5-Air
     condition: Sign up through an invite link and complete real-name verification; inviter and invitee each get it once per successful invite
     note: Referral event; up to 10 successful invites and 200M tokens per user per month. The event page says invitees also get a 25M-token new-user pack (the 20M-token new-user pack formerly on the homepage has not been shown since 2026-12-14); the special-offers page says "latest model" tokens, so the applicable model differs between pages; filled per the event page
+  - condition: Complete personal or company real-name verification
+    note: Stated in the FAQ of the Batch API docs; applicable models and validity period are not stated. Real-name verification is required to call the Batch API
   terms:
   - Free features are for non-commercial personal research and study only
   - Improper registration or use of multiple accounts may lead to account freeze or closure
