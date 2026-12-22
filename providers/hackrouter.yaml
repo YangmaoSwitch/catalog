@@ -4,7 +4,7 @@ homepage: https://hackrouter.ai/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
+last_verified: '2026-12-22'
 summary: 按量付费的模型 API（DeepSeek、Kimi、GLM、Qwen 等 7 个模型），新账号每个邮箱一次性送少量免费额度，官网写 $1.00 和 $0.03 两种数字；之后需预充值。
 api:
   protocol:
