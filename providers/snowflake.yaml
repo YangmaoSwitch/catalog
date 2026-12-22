@@ -1,0 +1,73 @@
+id: snowflake
+name: Snowflake Cortex AI
+homepage: https://www.snowflake.com
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-22'
+summary: 云数据平台 Snowflake 的新试用账号有 30 天试用期和 400 美元额度，绑定信用卡后可用于 Cortex REST API 的模型调用；到期或额度用完即停用，不会自动转为付费；模型功能不在中国大陆提供。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://ACCOUNT_IDENTIFIER.snowflakecomputing.com/api/v2/cortex/v1
+  anthropic_base_url: https://ACCOUNT_IDENTIFIER.snowflakecomputing.com/api/v2/cortex
+  models_access: quota
+signup:
+  url: https://signup.snowflake.com/
+  requires:
+  - email
+  - card
+  regions_blocked:
+  - CN
+  notes: 注册不需要付款信息，表单要填写工作邮箱、公司名称和职位；自助试用账号默认关闭 AI 功能，需绑定信用卡才能开启，绑卡不会升级为付费账号，也不会结束试用。API 地址中的 ACCOUNT_IDENTIFIER 要换成自己的账号标识。Key 使用 Programmatic Access Token（PAT），在 Snowsight 的 Governance & security » Users & roles 中生成；默认要求用户受网络策略约束才能用 PAT 认证，可在生成后临时绕过。Anthropic 接口须用 Bearer 方式传 PAT。
+quotas:
+- unit: usd
+  amount: 400
+  period: one-time
+  scope: account
+  new_users: true
+  expires_days: 30
+  condition: 注册试用账号；调用模型需先绑定信用卡
+  note: 额度由计算、存储和 AI 功能共用；30 天到期或额度用完（以先到者为准）试用结束，账号停用，未用额度作废；手动升级为付费账号后，剩余额度仍可用，超出部分按用量计费
+  evidence: https://signup.snowflake.com/
+  quote: Start your 30-day trial with $400 in free credits
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://app.snowflake.com/
+terms:
+- point: Cortex AI 模型功能不在中国大陆提供
+  url: https://docs.snowflake.com/en/user-guide/snowflake-cortex/model-availability.md
+- point: GPT-5.6 及之后的 OpenAI 模型受模型方要求限制，部分账号可能无法使用
+  url: https://docs.snowflake.com/en/user-guide/snowflake-cortex/model-availability.md
+- point: 试用结束后账号停用，需绑卡并手动升级为付费账号才能恢复
+  url: https://docs.snowflake.com/en/user-guide/admin-trial-account
+- point: 官方称不会用客户数据训练提供给客户群的模型
+  url: https://docs.snowflake.com/en/guides-overview-ai-features
+tags:
+- 新人赠送
+- 试用
+sources:
+- https://signup.snowflake.com/
+- https://docs.snowflake.com/en/user-guide/admin-trial-account
+- https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-rest-api
+- https://docs.snowflake.com/en/user-guide/snowflake-cortex/model-availability.md
+- https://docs.snowflake.com/en/user-guide/snowflake-cortex/pricing.md
+- https://docs.snowflake.com/en/user-guide/programmatic-access-tokens
+- https://docs.snowflake.com/en/guides-overview-ai-features
+en:
+  summary: New trial accounts on the Snowflake cloud data platform get a 30-day trial with $400 in credits, usable for model calls through the Cortex REST API once a credit card is added; the account is suspended when the trial ends or the credits run out, and it does not turn into a paid account automatically. The model features are not available in mainland China.
+  signup_notes: Sign-up needs no payment details; the form asks for a work email, company name and job title. AI features are off by default on self-service trial accounts until a credit card is added; adding a card does not upgrade the account or end the trial. Replace ACCOUNT_IDENTIFIER in the API address with your own account identifier. The key is a programmatic access token (PAT), generated in Snowsight under Governance & security » Users & roles; by default the user must be subject to a network policy to authenticate with a PAT, which can be bypassed temporarily after generating it. The Anthropic endpoint needs the PAT sent as a Bearer token.
+  tags:
+  - New-user credits
+  - Trial
+  quotas:
+  - condition: Sign up for a trial account; model calls require adding a credit card first
+    note: Credits are shared by compute, storage and AI features; the trial ends after 30 days or when the credits run out, whichever comes first, and the account is then suspended and unused credits expire; after a manual upgrade to a paid account, remaining credits still apply and usage beyond them is billed
+  terms:
+  - Cortex AI model features are not available in mainland China
+  - OpenAI models from GPT-5.6 onward are subject to model provider requirements and may not be available to some accounts
+  - After the trial ends the account is suspended; restoring it requires a credit card and a manual upgrade to a paid account
+  - Snowflake says it never uses customer data to train models made available to its customer base
