@@ -16,7 +16,7 @@ api:
   models_url: https://api.poixe.com/v1/models
   models_access: paid
   free_pattern: :free$
-  free_model_rule: 在模型名后加 :free 后缀调用免费版本；价格页上标有 free 的模型可免费调用。/v1/models 列表不含 :free 后缀的名称。
+  free_model_rule: 在模型名后加 :free 后缀调用免费版本；价格页上标有 free 的模型可免费调用。大杯、小杯组的 :free 模型只能走默认路由和 OpenAI Chat Completions 接口；CLI2API 免费模型需通过 Messages / Responses 协议调用。/v1/models 列表不含 :free 后缀的名称。
   free_models:
   - gpt-3.5-turbo:free
   - gpt-3.5-turbo-0125:free
@@ -110,7 +110,7 @@ quotas:
   scope: account
   models: 大杯组免费模型
   condition: 未充值账户（Level 0）；每分钟 2 次；每次请求输入 4000、输出 2000 token
-  note: 两组配额独立，每日自动刷新，刷新时间未写明；页面未以文字列出哪些模型属于大杯组。免费页写“106 个模型可免费调用”：页面的数据接口返回 106 个名称，其中 80 个在 /v1/models 和价格页里（价格页标 free），free_models 即这 80 个；其余 26 个（Claude 3.x、DeepSeek、Kimi K2、Gemini 1.5 / 2.0 及若干预览版等）不在 /v1/models 里，未列入。
+  note: 两组配额独立，每日自动刷新，刷新时间未写明；页面未以文字列出哪些模型属于大杯组。Level 定价体系自 2026-12-08 起废除，但免费页仍用 Level 0 / Level 1-3 区分未充值和充值过的账户。免费页写“106 个模型可免费调用”：页面的数据接口返回 106 个名称，其中 80 个在 /v1/models 和价格页里（价格页标 free），free_models 即这 80 个；其余 26 个（Claude 3.x、DeepSeek、Kimi K2、Gemini 1.5 / 2.0 及若干预览版等）不在 /v1/models 里，未列入。
   evidence: https://poixe.com/products/free
   quote: 平台为所有用户提供免费模型调用，分为大杯和小杯两个组，各组配额独立，每日自动刷新，可用于测试与接入验证。
 - unit: requests
@@ -153,6 +153,31 @@ quotas:
   note: 另限每分钟 20 次、每分钟 20 万 token、每天 1000 万 token。包含的模型（页面的数据接口，2026-12-22）：gpt-5.4、gpt-5.4-mini。
   evidence: https://poixe.com/products/free
   quote: 此外，平台还提供 CLI2API 免费资源，支持 Codex 和 Claude Code 工具协议调用。
+- unit: usd
+  amount: 1
+  period: one-time
+  scope: account
+  condition: 2026-01-20 之前注册且已绑定邮箱的 OpenKey.Cloud 普通用户；用同一邮箱注册 Poixe 后在领取页手动领取
+  note: OpenKey 迁移赠金，仅用于平台内 API 消耗抵扣，不可提现。OpenKey 将于 2026-12-31 停止运营，领取截止日期官方未写明。
+  evidence: https://docs.poixe.com/cn/programs/migration-openkey.md
+  quote: 赠送 **\$1 Credits（Poixe AI）**
+- unit: usd
+  amount: 5
+  period: one-time
+  scope: account
+  condition: 2026-01-20 之前注册且已绑定邮箱、有过充值记录的 OpenKey.Cloud 付费用户；用同一邮箱注册 Poixe 后在领取页手动领取
+  note: OpenKey 迁移赠金，仅用于平台内 API 消耗抵扣，不可提现。OpenKey 将于 2026-12-31 停止运营，领取截止日期官方未写明。
+  evidence: https://docs.poixe.com/cn/programs/migration-openkey.md
+  quote: 赠送 **\$5 Credits（Poixe AI）**
+- unit: usd
+  amount: 2.5
+  period: one-time
+  scope: account
+  new_users: true
+  condition: 通过邀请链接注册的新用户，并在 7 天内完成首次充值
+  note: 需要充值才能获得，礼包金额在充值时自动计入余额。官方公告（2025-04-28）写 2.5 至 5.0 美元，这里按较低的填；流量主权益页（poixe.com/tiers/affiliate）仍写明此礼包，金额视邀请人是否认证而定，2026-12-22 抓取时该页的金额未显示。
+  evidence: https://community.poixe.com/t/470.json
+  quote: 受邀用户注册后可领取新人礼包，但需在绑定关系成立后 7 天内完成首次充值，礼包金额将在充值时自动兑换到账户余额。
 overage: blocked
 expires: null
 onboarding:
@@ -181,7 +206,7 @@ sources:
 en:
   summary: API aggregator; all users can call some models for free by adding the :free suffix to the model name. Large group 5 requests/day and small group 50 requests/day without a top-up, 20 and 1,000 after a top-up; 4,000 input tokens per request; refreshed daily.
   signup_notes: The official pages do not say what sign-up requires; the terms require age 18, or 13 with parental consent.
-  free_model_rule: Add the :free suffix to the model name to call the free version; models marked free on the pricing page can be called for free. The /v1/models list does not include the :free names.
+  free_model_rule: Add the :free suffix to the model name to call the free version; models marked free on the pricing page can be called for free. Large- and small-group :free models only work through the default route and the OpenAI Chat Completions API; CLI2API free models must be called through the Messages / Responses protocols. The /v1/models list does not include the :free names.
   tags:
   - Aggregator
   - Free model
@@ -189,7 +214,7 @@ en:
   quotas:
   - models: Large-group free models
     condition: Accounts without a top-up (Level 0); 2 per minute; 4,000 input / 2,000 output tokens per request
-    note: 'The two groups have separate quotas and refresh daily; refresh time not stated; the page does not list in text which models are in the large group. The free page says 106 models can be called for free: the page''s data interface returns 106 names, of which 80 are in /v1/models and on the pricing page (marked free there), and free_models is those 80; the other 26 (Claude 3.x, DeepSeek, Kimi K2, Gemini 1.5 / 2.0, some preview versions and the like) are not in /v1/models and are not listed here.'
+    note: 'The two groups have separate quotas and refresh daily; refresh time not stated; the page does not list in text which models are in the large group. The Level pricing system was dropped on 2026-12-08, but the free page still uses Level 0 / Level 1-3 to separate accounts without and with a top-up. The free page says 106 models can be called for free: the page''s data interface returns 106 names, of which 80 are in /v1/models and on the pricing page (marked free there), and free_models is those 80; the other 26 (Claude 3.x, DeepSeek, Kimi K2, Gemini 1.5 / 2.0, some preview versions and the like) are not in /v1/models and are not listed here.'
   - models: Large-group free models
     condition: Accounts that have topped up (Level 1-3); 2 per minute; 4,000 input / 2,000 output tokens per request
   - models: Small-group free models
@@ -200,6 +225,12 @@ en:
     note: 'Also 10 per minute, 100,000 tokens per minute, 2,000,000 tokens per day. Included models (from the page''s data interface, 2026-12-22): claude-sonnet-4-6, claude-haiku-4-5-20251001.'
   - models: CLI2API free resource (Codex / OpenAI Responses)
     note: 'Also 20 per minute, 200,000 tokens per minute, 10,000,000 tokens per day. Included models (from the page''s data interface, 2026-12-22): gpt-5.4, gpt-5.4-mini.'
+  - condition: Ordinary OpenKey.Cloud users registered before 2026-01-20 with a bound email; register on Poixe with the same email and claim by hand on the claim page
+    note: OpenKey migration credits, only for API usage on the platform, not withdrawable. OpenKey stops operating on 2026-12-31; no claim deadline is stated.
+  - condition: OpenKey.Cloud users with a past top-up, registered before 2026-01-20 with a bound email; register on Poixe with the same email and claim by hand on the claim page
+    note: OpenKey migration credits, only for API usage on the platform, not withdrawable. OpenKey stops operating on 2026-12-31; no claim deadline is stated.
+  - condition: New users who sign up through an invite link and make their first top-up within 7 days
+    note: Requires a top-up; the gift is added to the balance at the time of the top-up. The official announcement (2025-04-28) says $2.5 to $5.0, and the lower figure is used here; the affiliate tier page (poixe.com/tiers/affiliate) still describes this gift, with the amount depending on whether the inviter is verified, but the amount did not show when the page was fetched on 2026-12-22.
   terms:
   - Registering or controlling multiple accounts is strictly prohibited; accounts may be closed and balances forfeited (2.3)
   - Scraping or abusing the service with crawlers, bots or other automated means is prohibited (8)
