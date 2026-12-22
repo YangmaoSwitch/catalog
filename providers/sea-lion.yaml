@@ -4,7 +4,7 @@ homepage: https://sea-lion.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
+last_verified: '2026-12-22'
 summary: 新加坡 AI Singapore 的东南亚语言模型 API（含 SEA-LION v5），用 Google 账号登录后可免费申请一把试用 Key，每人每分钟 10 次请求，面向概念验证。
 api:
   protocol:
@@ -25,7 +25,7 @@ quotas:
   period: minute
   scope: account
   models: 全部模型
-  note: 官方称免费 API 仅用于概念验证，不适合生产，也不提供提额；可用模型以 /v1/models 返回为准，文档示例中的模型 ID 仅作示意
+  note: 官方称免费 API 仅用于概念验证，不适合生产；提额说法不一，FAQ 称免费档不能提额，API 文档称可发邮件咨询提额。可用模型以 /v1/models 返回为准，文档示例中的模型 ID 仅作示意；文档还列出安全模型 SEA-LION-Guard v2（走 /v1/systemone）和向量模型（走 /v1/embeddings），两者不走对话接口
   evidence: https://docs.sea-lion.ai/guides/inferencing/api
   quote: As of 04 Jun 2026, our rate limit is set to 10 requests per minute per user.
 overage: blocked
@@ -55,7 +55,7 @@ en:
   - Free model
   quotas:
   - models: All models
-    note: The free API is for proofs of concept only, not production, and limits cannot be raised; check /v1/models for the available models, as model IDs in the docs are only examples
+    note: The free API is for proofs of concept only, not production. Official pages differ on rate limit increases; the FAQ says the free tier cannot be raised, while the API docs invite users to email about an increase. Check /v1/models for the available models, as model IDs in the docs are only examples; the docs also show the SEA-LION-Guard v2 safety model (via /v1/systemone) and an embedding model (via /v1/embeddings), neither of which uses the chat endpoint
   terms:
   - The free API is for proofs of concept only and is rate-limited with no production commitment; use a cloud partner for higher throughput
   - Inputs and outputs may be used to provide, maintain, develop and improve the service
