@@ -4,8 +4,8 @@ homepage: https://llm.kiwi
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
-summary: 免费的 OpenAI 兼容接口，提供自动路由模型 auto 和克罗地亚语模型 hrllm，无需信用卡，受限速和合理使用限制。
+last_verified: '2026-12-22'
+summary: 免费的 OpenAI 兼容接口，提供自动路由模型 auto 和克罗地亚语模型 hrllm，模型列表接口另列出 Nemotron 3、MiniMax 等模型，无需信用卡，受限速和合理使用限制。
 api:
   protocol:
   - openai
@@ -14,6 +14,11 @@ api:
   models:
   - auto
   - hrllm
+  - nemotron-3-ultra
+  - nemotron-3-super
+  - minimax-m2.5
+  - minimax-m3
+  free_model_rule: 官方文档的免费访问说明以 GET /v1/models 返回的列表为准；价格页只点名免费计划可用 auto 和 hrllm，未逐一说明其他模型。hrllm 目前不在该接口的公开返回结果中，但价格页和文档仍列出
 signup:
   url: https://llm.kiwi/login
   requires:
@@ -53,8 +58,9 @@ sources:
 - https://llm.kiwi/login
 - https://llm.kiwi/terms-of-service
 en:
-  summary: Free OpenAI-compatible API with the auto router model and the Croatian-focused hrllm model, no credit card, subject to rate limits and fair use.
+  summary: Free OpenAI-compatible API with the auto router model and the Croatian-focused hrllm model; the model list endpoint also lists Nemotron 3 and MiniMax models. No credit card, subject to rate limits and fair use.
   signup_notes: Sign in with Google or GitHub (either one); the account is created automatically on first sign-in, with no password and no separate registration; no credit card needed. Up to 3 active API keys on the free plan
+  free_model_rule: The docs' free access section refers to GET /v1/models for current availability; the pricing page names only auto and hrllm for the free plan and does not address the other models individually. hrllm is currently missing from the endpoint's public response, but the pricing page and docs still list it
   tags:
   - Always free
   quotas:
