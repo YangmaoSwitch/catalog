@@ -4,7 +4,7 @@ homepage: https://poixe.com/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
+last_verified: '2026-12-22'
 summary: API 聚合平台，所有用户可在模型名后加 :free 免费调用部分模型；大杯组未充值每天 5 次、小杯组每天 50 次，充值后分别为 20 次和 1000 次，每次请求输入限 4000 token，每日刷新。
 api:
   protocol:
@@ -110,7 +110,7 @@ quotas:
   scope: account
   models: 大杯组免费模型
   condition: 未充值账户（Level 0）；每分钟 2 次；每次请求输入 4000、输出 2000 token
-  note: 两组配额独立，每日自动刷新，刷新时间未写明；页面未以文字列出哪些模型属于大杯组。免费页写“106 个模型可免费调用”，价格页标 free 的为 80 个，free_models 按价格页填写。
+  note: 两组配额独立，每日自动刷新，刷新时间未写明；页面未以文字列出哪些模型属于大杯组。免费页写“106 个模型可免费调用”：页面的数据接口返回 106 个名称，其中 80 个在 /v1/models 和价格页里（价格页标 free），free_models 即这 80 个；其余 26 个（Claude 3.x、DeepSeek、Kimi K2、Gemini 1.5 / 2.0 及若干预览版等）不在 /v1/models 里，未列入。
   evidence: https://poixe.com/products/free
   quote: 平台为所有用户提供免费模型调用，分为大杯和小杯两个组，各组配额独立，每日自动刷新，可用于测试与接入验证。
 - unit: requests
@@ -142,7 +142,7 @@ quotas:
   period: day
   scope: account
   models: CLI2API 免费资源（Claude Code / Anthropic Messages 协议）
-  note: 另限每分钟 10 次、每分钟 10 万 token、每天 200 万 token；页面未以文字列出包含的模型。
+  note: 另限每分钟 10 次、每分钟 10 万 token、每天 200 万 token。包含的模型（页面的数据接口，2026-12-22）：claude-sonnet-4-6、claude-haiku-4-5-20251001。
   evidence: https://poixe.com/products/free
   quote: 此外，平台还提供 CLI2API 免费资源，支持 Codex 和 Claude Code 工具协议调用。
 - unit: requests
@@ -150,7 +150,7 @@ quotas:
   period: day
   scope: account
   models: CLI2API 免费资源（Codex / OpenAI Responses 协议）
-  note: 另限每分钟 20 次、每分钟 20 万 token、每天 1000 万 token；页面未以文字列出包含的模型。
+  note: 另限每分钟 20 次、每分钟 20 万 token、每天 1000 万 token。包含的模型（页面的数据接口，2026-12-22）：gpt-5.4、gpt-5.4-mini。
   evidence: https://poixe.com/products/free
   quote: 此外，平台还提供 CLI2API 免费资源，支持 Codex 和 Claude Code 工具协议调用。
 overage: blocked
@@ -189,7 +189,7 @@ en:
   quotas:
   - models: Large-group free models
     condition: Accounts without a top-up (Level 0); 2 per minute; 4,000 input / 2,000 output tokens per request
-    note: The two groups have separate quotas and refresh daily; refresh time not stated; the page does not list in text which models are in the large group. The free page says 106 models can be called for free; the pricing page marks 80 as free, and free_models follows the pricing page.
+    note: 'The two groups have separate quotas and refresh daily; refresh time not stated; the page does not list in text which models are in the large group. The free page says 106 models can be called for free: the page''s data interface returns 106 names, of which 80 are in /v1/models and on the pricing page (marked free there), and free_models is those 80; the other 26 (Claude 3.x, DeepSeek, Kimi K2, Gemini 1.5 / 2.0, some preview versions and the like) are not in /v1/models and are not listed here.'
   - models: Large-group free models
     condition: Accounts that have topped up (Level 1-3); 2 per minute; 4,000 input / 2,000 output tokens per request
   - models: Small-group free models
@@ -197,9 +197,9 @@ en:
   - models: Small-group free models
     condition: Accounts that have topped up (Level 1-3); 20 per minute; 4,000 input / 4,000 output tokens per request
   - models: CLI2API free resource (Claude Code / Anthropic Messages)
-    note: Also 10 per minute, 100,000 tokens per minute, 2,000,000 tokens per day; the included models are not listed in text.
+    note: 'Also 10 per minute, 100,000 tokens per minute, 2,000,000 tokens per day. Included models (from the page''s data interface, 2026-12-22): claude-sonnet-4-6, claude-haiku-4-5-20251001.'
   - models: CLI2API free resource (Codex / OpenAI Responses)
-    note: Also 20 per minute, 200,000 tokens per minute, 10,000,000 tokens per day; the included models are not listed in text.
+    note: 'Also 20 per minute, 200,000 tokens per minute, 10,000,000 tokens per day. Included models (from the page''s data interface, 2026-12-22): gpt-5.4, gpt-5.4-mini.'
   terms:
   - Registering or controlling multiple accounts is strictly prohibited; accounts may be closed and balances forfeited (2.3)
   - Scraping or abusing the service with crawlers, bots or other automated means is prohibited (8)
