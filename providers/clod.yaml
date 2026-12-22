@@ -4,8 +4,8 @@ homepage: https://clod.io
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
-summary: OpenAI 兼容的模型网关，注册后不需要付款或绑卡，每天可免费调用 3 个开源模型，每个团队合计 50 次请求、20 万 tokens。原有的新用户充值 50% 赠送（最多 25 美元）已从价格页撤下。
+last_verified: '2026-12-22'
+summary: OpenAI 兼容的模型网关，注册后不需要付款或绑卡，每天可免费调用 3 个开源文本模型，每个团队合计 50 次请求、20 万 tokens；另有每位用户每天 3 个免费视频、5 张免费图片，以及累计 5 张免费高级图片。原有的新用户充值 50% 赠送（最多 25 美元）已从价格页撤下。
 api:
   protocol:
   - openai
@@ -61,6 +61,34 @@ quotas:
   new_users: true
   note: 原价格页横幅写明“50% Credit Match”，无需兑换码，24 小时内到账，需先自行充值才有赠送。2026-12-01 起价格页、首页、更新日志和博客都已不见这项活动，官方没有发结束公告，按页面撤下的日期标为已结束。
   ended: '2026-12-01'
+- unit: requests
+  amount: 3
+  period: day
+  reset: 00:00 UTC
+  scope: account
+  models: 免费视频模型
+  condition: 不需要付款或绑卡
+  evidence: https://clod.io/pricing
+  quote: 'Free video: 3 free videos per user per day'
+  note: 按用户计算，数量为视频个数。官方未写明具体是哪些视频模型。文档称更长、更大或超出额度的生成按正常价格计费，价格页则称免费请求不会扣费、达到上限会报错；使用前请先在控制台查看当天剩余额度。
+- unit: requests
+  amount: 5
+  period: day
+  reset: 00:00 UTC
+  scope: account
+  models: 免费图片模型
+  condition: 不需要付款或绑卡
+  evidence: https://clod.io/pricing
+  quote: 'Free images: 5 free images per user per day, plus 5 free premium images per user lifetime'
+  note: 按用户计算，数量为图片张数。官方未写明具体是哪些图片模型。文档称更大或超出额度的生成按正常价格计费，价格页则称免费请求不会扣费、达到上限会报错；使用前请先在控制台查看当天剩余额度。
+- unit: requests
+  amount: 5
+  period: one-time
+  scope: account
+  models: 高级图片模型
+  evidence: https://clod.io/pricing
+  quote: 'Free images: 5 free images per user per day, plus 5 free premium images per user lifetime'
+  note: 每位用户累计 5 张，用完不再刷新，与每天 5 张免费图片分开计算。官方未写明哪些模型属于高级图片模型。
 overage: blocked
 onboarding:
   level: L2
@@ -85,7 +113,7 @@ sources:
 - https://app.clod.io/llms.txt
 - https://clod.io/privacy
 en:
-  summary: OpenAI-compatible model gateway. With no payment or card, each team gets 50 free requests and 200,000 tokens per day across 3 open-source models. The former 50% new-user top-up match (up to $25) has been taken off the pricing page.
+  summary: OpenAI-compatible model gateway. With no payment or card, each team gets 50 free requests and 200,000 tokens per day across 3 open-source text models. Each user also gets 3 free videos and 5 free images per day, plus 5 free premium images in total. The former 50% new-user top-up match (up to $25) has been taken off the pricing page.
   signup_notes: Sign up with email, Google or Microsoft. Daily free usage needs no payment or card. The privacy policy says the service is not meant for anyone under 16.
   free_model_rule: 'Models marked Free on the models page and in models.json: Trinity Mini, Qwen 3.5 9B and Gemma 4.'
   tags:
@@ -104,6 +132,14 @@ en:
   - models: All models (shared account balance)
     condition: New users get 50% of their top-up added as bonus credit, up to $25
     note: The pricing page banner used to say "50% Credit Match" (no code needed, credited within 24 hours, top-up required first). Since 2026-12-01 the offer is gone from the pricing page, home page, changelog and blog. No end notice was posted, so it is marked ended on the date it disappeared.
+  - models: Free video models
+    condition: No payment or card needed
+    note: Counted per user, in videos. The site does not say which video models are covered. The docs say longer or larger runs and anything past the allowance are billed as normal, while the pricing page says free requests are never charged and you get an error at the limit. Check what is left today in the dashboard first.
+  - models: Free image models
+    condition: No payment or card needed
+    note: Counted per user, in images. The site does not say which image models are covered. The docs say larger runs and anything past the allowance are billed as normal, while the pricing page says free requests are never charged and you get an error at the limit. Check what is left today in the dashboard first.
+  - models: Premium image models
+    note: 5 images per user in total, with no refill, separate from the 5 free images per day. The site does not say which models count as premium.
   terms:
   - The privacy policy says inputs and outputs are not used to train or improve AI models
   - The service is not meant for anyone under 16
