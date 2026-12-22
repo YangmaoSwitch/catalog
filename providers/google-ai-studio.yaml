@@ -4,8 +4,8 @@ homepage: https://aistudio.google.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
-summary: Gemini API 免费档，按项目限速，免费档可用 Gemini Helium（2026-12-18 发布，接替 Gemini 4 Hydrogen）、Gemini 4 Hydrogen、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite 等模型，2026-12-16 起实时音视频模型 Gemini Live 1、Gemini Live Duplex 1 也有免费档；Gemini 4 Carbon/Neon 仅付费档可用（Gemini 4 Argon 已于 2026-12-15 弃用）；具体限额在 AI Studio 页面显示。
+last_verified: '2026-12-22'
+summary: Gemini API 免费档，按项目限速，免费档可用 Gemini Helium（2026-12-18 发布，接替 Gemini 4 Hydrogen）、Gemini 4 Hydrogen、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite 等模型，实时音视频模型 Gemini Live 1、Gemini Live Duplex 1，以及判断模型 Gemini Decision 2、转写模型 Gemini Transcribe 1 也有免费档；Gemini 4 Carbon/Neon 仅付费档可用（Gemini 4 Argon 已于 2026-12-15 弃用）；部分项目需先用手机扫码验证设备；文本模型的具体限额在 AI Studio 页面显示。
 api:
   protocol:
   - openai
@@ -19,6 +19,8 @@ api:
   - gemini-3.8-flash
   - gemini-3.6-flash
   - gemini-3.5-flash-lite
+  - gemini-3.1-flash-lite
+  - gemini-3-flash-preview
 signup:
   url: https://aistudio.google.com/app/apikey
   requires:
@@ -33,6 +35,7 @@ quotas:
   amount: null
   period: day
   scope: project
+  condition: 额外创建的项目或在 AI Studio 之外创建的项目，可能需先用手机扫码验证设备才能使用免费档
   evidence: https://aistudio.google.com/docs/rate-limits
   reset: 00:00 America/Los_Angeles
   note: 另有每分钟请求数、每分钟 token 数限制；具体数值按模型在 AI Studio 显示
@@ -46,6 +49,33 @@ quotas:
   evidence: https://aistudio.google.com/docs/rate-limits
   note: 免费档 Gemini Live 1 每分钟 5 次请求、每分钟 65,000 token、每天 20 次请求，并发会话上限 5 个；通过 Live API（WebSocket/WebRTC）调用，不走 OpenAI 兼容接口。2026-12-16 发布
   quote: alongside shared concurrent-session caps of 5 on the Free tier and 100 / 250 / 1,000 across Paid Tiers 1 to 3
+- unit: requests
+  amount: 5
+  period: day
+  scope: project
+  reset: 00:00 America/Los_Angeles
+  models: gemini-live-duplex-1
+  evidence: https://aistudio.google.com/docs/rate-limits
+  note: 免费档 Gemini Live Duplex 1 每分钟 5 次请求、每分钟 65,000 token、每天 5 次请求，并发会话上限 1 个；只能通过 Live Interactions API（WebRTC/WebSocket，v1beta）调用，不走 OpenAI 兼容接口。2026-12-16 发布
+  quote: '| Free | 1 | 5 | 65,000 | 5 |'
+- unit: requests
+  amount: 10000
+  period: day
+  scope: project
+  reset: 00:00 America/Los_Angeles
+  models: gemini-decision-2
+  evidence: https://aistudio.google.com/docs/rate-limits
+  note: 免费档 Gemini Decision 2 每分钟 200 次请求、每分钟 50,000 token、每天 10,000 次请求；只返回是非、单选、评分的概率，不生成文本，通过 Decisions API（v1beta）调用。2026-12-15 发布
+  quote: '| Free | 200 | 50,000 | 10,000 |'
+- unit: requests
+  amount: 300
+  period: day
+  scope: project
+  reset: 00:00 America/Los_Angeles
+  models: gemini-transcribe-1
+  evidence: https://aistudio.google.com/docs/rate-limits
+  note: 免费档 Gemini Transcribe 1（语音转文字）每分钟 30 次请求、每分钟 100,000 token、每天 300 次请求；通过 Interactions API 或 generateContent 调用。2026-12-10 发布
+  quote: '| Free | 30 | 100,000 | 300 |'
 overage: blocked
 onboarding:
   level: L2
@@ -60,14 +90,18 @@ tags:
 - 永久免费
 - 免费模型
 en:
-  summary: Free tier of the Gemini API, rate-limited per project; the free tier includes models such as Gemini Helium (released 2026-12-18, succeeding Gemini 4 Hydrogen), Gemini 4 Hydrogen, Gemini 3.8 Flash and Gemini 3.5 Flash-Lite, and since 2026-12-16 the real-time audio/video models Gemini Live 1 and Gemini Live Duplex 1 also have a free tier; Gemini 4 Carbon/Neon are paid only (Gemini 4 Argon was deprecated on 2026-12-15); the limits are shown in AI Studio.
-  signup_notes: Users in the EEA, the UK and Switzerland can only use the paid service
+  summary: Free tier of the Gemini API, rate-limited per project; the free tier includes models such as Gemini Helium (released 2026-12-18, succeeding Gemini 4 Hydrogen), Gemini 4 Hydrogen, Gemini 3.8 Flash and Gemini 3.5 Flash-Lite, and the real-time audio/video models Gemini Live 1 and Gemini Live Duplex 1, the decision model Gemini Decision 2 and the transcription model Gemini Transcribe 1 also have a free tier; Gemini 4 Carbon/Neon are paid only (Gemini 4 Argon was deprecated on 2026-12-15); some projects must first pass a device check by scanning a QR code with a phone; the limits for text models are shown in AI Studio.
+  signup_notes: Apps made available to users in the EEA, the UK or Switzerland may only use the paid service
   tags:
   - Always free
   - Free models
   quotas:
-  - note: Requests per minute and tokens per minute are also limited; AI Studio shows the values per model
+  - condition: Additional projects, or projects created outside AI Studio, may need mobile device verification (QR code scan) before they can use the free tier
+    note: Requests per minute and tokens per minute are also limited; AI Studio shows the values per model
   - note: Free tier for Gemini Live 1 is 5 RPM, 65,000 TPM and 20 requests per day, with up to 5 concurrent sessions; used through the Live API (WebSocket/WebRTC), not the OpenAI-compatible endpoint. Released 2026-12-16
+  - note: Free tier for Gemini Live Duplex 1 is 5 RPM, 65,000 TPM and 5 requests per day, with 1 concurrent session; used only through the Live Interactions API (WebRTC/WebSocket, v1beta), not the OpenAI-compatible endpoint. Released 2026-12-16
+  - note: Free tier for Gemini Decision 2 is 200 RPM, 50,000 TPM and 10,000 requests per day; it returns yes/no, choice and score probabilities and generates no text, through the Decisions API (v1beta). Released 2026-12-15
+  - note: Free tier for Gemini Transcribe 1 (speech to text) is 30 RPM, 100,000 TPM and 300 requests per day; used through the Interactions API or generateContent. Released 2026-12-10
   terms:
   - Free-tier inputs and outputs are used to improve the products
   - Limits must not be circumvented
