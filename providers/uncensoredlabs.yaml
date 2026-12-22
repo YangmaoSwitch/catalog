@@ -4,8 +4,8 @@ homepage: https://uncensoredlabs.dev/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
-summary: 托管 DeepSeek、GLM、Kimi、MiniMax、Qwen 原版及 abliterated（去拒答）版本的预付费 API，新账号一次性赠送 0.10 美元用量额度；Qwen4 35B A3B Abliterated 限时免费（余额为 0 时或使用 :free 模型 ID，10 RPM、2 并发，需验证邮箱），其余模型用完额度需用加密货币充值。
+last_verified: '2026-12-22'
+summary: 托管 DeepSeek、GLM、Kimi、MiniMax、Mistral、Qwen 模型（含原版及 abliterated 去拒答版本）的预付费 API，新账号一次性赠送 0.10 美元用量额度；Qwen4 35B A3B Abliterated 和 Mistral 5 Nano Abliterated 限时免费（余额为 0 时或使用 :free 模型 ID，10 RPM、2 并发，需验证邮箱），其余模型用完额度需用加密货币充值。
 api:
   protocol:
   - openai
@@ -15,7 +15,9 @@ api:
   free_models:
   - qwen4-35b-a3b-abliterated
   - qwen4-35b-a3b-abliterated:free
-  free_model_rule: 模型目录中标有 Free tier 的模型限时免费，目前只有 Qwen4 35B A3B Abliterated：余额为 0 时调用 qwen4-35b-a3b-abliterated，或任何时候调用 qwen4-35b-a3b-abliterated:free 均免费；免费档限 10 RPM、2 并发、256K 上下文、32K 最大输出，模型接口标注需已验证邮箱。有余额时调用基础 ID 按优先通道计费（1M 上下文、更高 RPM）。
+  - mistral-5-nano-abliterated
+  - mistral-5-nano-abliterated:free
+  free_model_rule: 模型目录中标有 Free tier 的模型限时免费，目前有 Qwen4 35B A3B Abliterated 和 Mistral 5 Nano Abliterated：余额为 0 时调用基础 ID（qwen4-35b-a3b-abliterated、mistral-5-nano-abliterated），或任何时候调用对应的 :free ID 均免费；免费档限 10 RPM、2 并发、256K 上下文、32K 最大输出，模型接口标注需已验证邮箱。有余额时调用基础 ID 按优先通道计费（1M 上下文、更高 RPM）。
 signup:
   url: https://uncensoredlabs.dev/signup
   requires: []
@@ -39,6 +41,15 @@ quotas:
   note: 限时免费，官方未公布截止日期；限 2 并发、256K 上下文、32K 最大输出；有余额时调用基础 ID 会按优先通道计费（1M 上下文、更高 RPM）
   evidence: https://uncensoredlabs.dev/pricing
   quote: 'Limited time: Free at $0 balance or via qwen4-35b-a3b-abliterated:free (10 RPM · 2 concurrent · 256K context · 32K max output).'
+- unit: requests
+  amount: 10
+  period: minute
+  scope: account
+  models: mistral-5-nano-abliterated（余额为 0 时）或 mistral-5-nano-abliterated:free
+  condition: 账号需完成邮箱验证（见 /v1/models 的 verified_email_required）
+  note: 限时免费，官方未公布截止日期，也未说明是否与其他免费模型共用限额；限 2 并发、256K 上下文、32K 最大输出；有余额时调用基础 ID 会按优先通道计费（1M 上下文、更高 RPM）
+  evidence: https://uncensoredlabs.dev/pricing
+  quote: 'Limited time: Free at $0 balance or via mistral-5-nano-abliterated:free (10 RPM · 2 concurrent · 256K context · 32K max output).'
 overage: blocked
 expires: null
 onboarding:
@@ -65,9 +76,9 @@ sources:
 - https://uncensoredlabs.dev/terms
 - https://uncensoredlabs.dev/acceptable-use
 en:
-  summary: Prepaid API hosting standard and abliterated (refusal-removed) DeepSeek, GLM, Kimi, MiniMax and Qwen models; new accounts get a one-time $0.10 usage credit, and Qwen4 35B A3B Abliterated is free for a limited time (at $0 balance or via the :free model ID, 10 RPM, 2 concurrent, verified email required); other models need crypto top-ups once the credit is used.
+  summary: Prepaid API hosting DeepSeek, GLM, Kimi, MiniMax, Mistral and Qwen models, in standard and abliterated (refusal-removed) variants; new accounts get a one-time $0.10 usage credit, and Qwen4 35B A3B Abliterated and Mistral 5 Nano Abliterated are free for a limited time (at $0 balance or via the :free model IDs, 10 RPM, 2 concurrent, verified email required); other models need crypto top-ups once the credit is used.
   signup_notes: Sign up with email or generate an anonymous 16-digit account key; top-ups are crypto only (via OxaPay).
-  free_model_rule: Models marked "Free tier" in the catalog are free for a limited time; currently only Qwen4 35B A3B Abliterated, free when calling qwen4-35b-a3b-abliterated at a $0 balance or qwen4-35b-a3b-abliterated:free at any time. The free tier is limited to 10 RPM, 2 concurrent requests, 256K context and 32K max output, and the models endpoint marks it as requiring a verified email. With prepaid credits, the base ID bills the priority lane (1M context, higher RPM).
+  free_model_rule: Models marked "Free tier" in the catalog are free for a limited time; currently Qwen4 35B A3B Abliterated and Mistral 5 Nano Abliterated, free when calling the base ID (qwen4-35b-a3b-abliterated, mistral-5-nano-abliterated) at a $0 balance or the matching :free ID at any time. The free tier is limited to 10 RPM, 2 concurrent requests, 256K context and 32K max output, and the models endpoint marks it as requiring a verified email. With prepaid credits, the base ID bills the priority lane (1M context, higher RPM).
   tags:
   - New-user credit
   - Trial
@@ -79,6 +90,9 @@ en:
   - models: qwen4-35b-a3b-abliterated (at $0 balance) or qwen4-35b-a3b-abliterated:free
     condition: Account must have a verified email (verified_email_required in /v1/models)
     note: Limited-time free with no announced end date; limited to 2 concurrent requests, 256K context and 32K max output; with prepaid credits the base ID bills the priority lane (1M context, higher RPM)
+  - models: mistral-5-nano-abliterated (at $0 balance) or mistral-5-nano-abliterated:free
+    condition: Account must have a verified email (verified_email_required in /v1/models)
+    note: Limited-time free with no announced end date; the provider does not say whether the limit is shared with other free models; limited to 2 concurrent requests, 256K context and 32K max output; with prepaid credits the base ID bills the priority lane (1M context, higher RPM)
   terms:
   - Do not bypass account limits or resell access without authorization
   - Lawful use only; accounts may be suspended for abuse or compromised keys
