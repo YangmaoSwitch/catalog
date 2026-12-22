@@ -4,8 +4,8 @@ homepage: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
-summary: 法国云厂商 OVHcloud 的模型服务，不带 Key 匿名调用全部模型免费，按 IP、按模型每分钟限 2 次；自研 Olala 系列 3 个模型在官方目录中标价为 0，带 Key 调用每分钟限 400 次；首次创建 Public Cloud 项目另有 200 美元试用额度，一个月内有效，需先添加支付方式，用完或到期后自动扣费。
+last_verified: '2026-12-22'
+summary: 法国云厂商 OVHcloud 的模型服务，不带 Key 匿名调用全部模型免费，按 IP、按模型每分钟限 2 次；自研 Olala 系列 3 个模型在官方目录中标价为 0，带 Key 调用每分钟限 400 次；Batch API 官方页面标注测试期间免费，但所写的 2 个月测试时长已过，使用前需确认计费；首次创建 Public Cloud 项目另有 200 美元试用额度，一个月内有效，需先添加支付方式，用完或到期后自动扣费。
 api:
   protocol:
   - openai
@@ -17,7 +17,7 @@ api:
   - Olala-v1.0-mini-7A1B
   - Olala-v1.0-summarise
   - Olala-v1.0-translate
-  free_model_rule: 匿名调用（不带 Key）全部模型免费；带 Key 调用时只有官方目录标价为 0 的模型不产生费用（目前为 Olala 系列 3 个模型），其余模型按量计费
+  free_model_rule: 匿名调用（不带 Key）全部模型免费；带 Key 实时调用时只有官方目录标价为 0 的模型不产生费用（目前为 Olala 系列 3 个模型），其余模型按量计费；Batch API 官方页面标注测试期间免费，使用前需确认计费
 signup:
   url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
   requires: []
@@ -63,6 +63,15 @@ quotas:
   ended: '2026-12-16'
   ended_quote: '"price_unit":"million_input_tokens","price_usd":0.12,"price_xof":65.6}'
   ended_evidence: https://catalog.endpoints.ai.ovh.net/rest/v1/models_v2?id=eq.qwen-guard-gen-8b
+- unit: requests
+  amount: null
+  period: one-time
+  scope: project
+  models: 支持 Batch API 的对话模型和向量模型
+  condition: 仅限 Batch API（/v1/batches）异步任务，不支持匿名调用；需要 API Key，Key 需要已绑定支付方式的 Public Cloud 项目
+  evidence: https://labs.ovhcloud.com/en/ai-endpoint-batch-api/
+  note: 官方 Labs 页面标注“Beta open”和“Free during the beta”，官方未公布免费用量总额。同页写测试时长 2 个月、发布日期 2026-05-15，按此计算已过期，但页面仍显示测试开放中；同页规格表又写价格为实时接口的 5 折，FAQ 写成功处理的请求会计费，官方博客也写便宜 50%，说法不一致。实际是否扣费未经确认，使用前请先在控制台或向官方核实。文档写明单个文件最大 200 MB、每批最多 50,000 条请求、最多同时处理 5 批
+  quote: Free during the beta
 overage: blocked
 onboarding:
   level: L1
@@ -70,14 +79,16 @@ tags:
 - 永久免费
 - 免费模型
 - 试用
+- 限时免费
 en:
-  summary: Model service of the French cloud provider OVHcloud. Anonymous calls without a key are free for every model, limited to 2 requests per minute per IP and per model; three OVHcloud Olala models are listed at price 0 in the official catalog and allow 400 requests per minute with a key. A first Public Cloud project also gets a US$ 200 trial credit valid for one month; a payment method must be added first, and usage after the credit is used up or expires is charged automatically.
+  summary: Model service of the French cloud provider OVHcloud. Anonymous calls without a key are free for every model, limited to 2 requests per minute per IP and per model; three OVHcloud Olala models are listed at price 0 in the official catalog and allow 400 requests per minute with a key. The Batch API is marked free during its beta, but the stated 2-month duration has passed, so confirm billing before use. A first Public Cloud project also gets a US$ 200 trial credit valid for one month; a payment method must be added first, and usage after the credit is used up or expires is charged automatically.
   signup_notes: Anonymous calls need no signup; creating an API key requires an OVHcloud account and a Public Cloud project with a payment method, and calls with a key are billed per use
-  free_model_rule: Anonymous calls (no key) are free for every model; with a key only the models listed at price 0 in the official catalog cost nothing (currently the three Olala models), the others are billed per use
+  free_model_rule: Anonymous calls (no key) are free for every model; for real-time calls with a key only the models listed at price 0 in the official catalog cost nothing (currently the three Olala models), the others are billed per use; the Batch API is marked free during its beta, confirm billing before use
   tags:
   - Always free
   - Free models
   - Trial
+  - Limited-time free
   quotas:
   - models: Counted separately for each model
     condition: Anonymous calls without an API key
@@ -90,3 +101,6 @@ en:
   - models: Qwen3Guard-Gen-0.6B, Qwen3Guard-Gen-8B, counted separately for each model
     condition: Calls with an API key; the key needs a Public Cloud project with a payment method
     note: The official catalog API lists input and output price 0 for these two models, marked beta (published 2026-01-21), and a keyed rate limit of 400 req/m; no end date is published and the pages do not use the word "free". Both are content-safety moderation models called through chat/completions; they only return a safety label (Safe / Controversial / Unsafe) and categories and cannot be used as general chat models. 429 when exceeded
+  - models: Chat and embedding models supported by the Batch API
+    condition: Only asynchronous jobs through the Batch API (/v1/batches), no anonymous access; needs an API key, and the key needs a Public Cloud project with a payment method
+    note: The official Labs page says "Beta open" and "Free during the beta"; no total free amount is published. The same page gives a duration of 2 months and a release date of 2026-05-15, which would have passed, yet it still shows the beta as open. Its specification table also lists a price of 50% off the real-time API, its FAQ says successfully processed requests are billed, and the official blog says 50% cheaper, so the statements conflict. Whether usage is actually charged is unconfirmed; check in the console or with OVHcloud before use. The docs state a maximum of 200 MB per file, 50,000 requests per batch and 5 batches in progress at once
