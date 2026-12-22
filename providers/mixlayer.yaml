@@ -4,7 +4,7 @@ homepage: https://www.mixlayer.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
+last_verified: '2026-12-22'
 summary: 开源模型推理平台，qwen/qwen3.5-4b-free 输入输出均为 0 元，免费模型不需要预付余额，其余模型按量付费。
 api:
   protocol:
@@ -29,7 +29,7 @@ quotas:
   models: qwen/qwen3.5-4b-free
   note: 按组织和模型限制每分钟请求数和 token 数，官方不公布固定数值，可从 x-ratelimit-* 响应头查看；超出返回 429
   evidence: https://docs.mixlayer.com/credits-and-limits
-  quote: Free models do not require prepaid credit.
+  quote: Mixlayer does not publish fixed limit values because limits can differ by organization and model.
 overage: blocked
 expires: null
 onboarding:
