@@ -51,6 +51,7 @@ quotas:
   evidence: https://platform.moss.cn/docs/models/moss-vl-1.0
   quote: 每日请求数（RPD）30,000 次
 overage: blocked
+ended: '2026-12-21'
 expires: null
 ends: '2026-12-21'
 onboarding:
