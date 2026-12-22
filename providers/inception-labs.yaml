@@ -5,7 +5,7 @@ homepage: https://www.inceptionlabs.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
+last_verified: '2026-12-22'
 summary: Mercury 扩散语言模型 API，新账号赠送 1 亿 token，无需付款信息；官方已宣布 API 于 2026-12-28 后停止服务。
 api:
   protocol:
@@ -14,6 +14,8 @@ api:
   models_access: quota
   models:
   - mercury-3
+  - mercury-2.5
+  - mercury-2
 signup:
   url: https://platform.inceptionlabs.ai
   requires:
@@ -25,7 +27,8 @@ quotas:
   period: one-time
   scope: account
   condition: 新用户注册
-  note: 赠送额度用完后需在 Billing 页添加付款方式才能继续使用；服务在 2026-12-28 后停止，届时额度一并失效
+  new_users: true
+  note: 额度由所有模型共用；赠送额度用完后需在 Billing 页添加付款方式才能继续使用；服务在 2026-12-28 后停止，届时额度一并失效
   evidence: https://docs.inceptionlabs.ai/get-started/get-started
   quote: Every new account includes 100 million free tokens — no payment details required.
 - unit: requests
@@ -69,7 +72,7 @@ en:
   - Limited-time free
   quotas:
   - condition: New users on signup
-    note: Add a payment method on the Billing page to continue after the free tokens run out; the service stops after 2026-12-28 and the tokens expire with it
+    note: The credit is shared across all models; add a payment method on the Billing page to continue after the free tokens run out; the service stops after 2026-12-28 and the tokens expire with it
   - condition: Free tier (also 1M input and 100K output tokens per minute)
   terms:
   - The Mercury API and dashboard are available only through 2026-12-28; after that requests stop being served and platform data becomes inaccessible
