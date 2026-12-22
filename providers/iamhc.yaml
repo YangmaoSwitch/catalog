@@ -5,14 +5,14 @@ homepage: https://api.iamhc.cn
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-21'
-summary: 新疆幻城网安科技运营的 API 中转站（New API 站），用户协议写明每天给注册用户一定免费调用额度，具体数额未公布；新用户注册送余额、钱包页每日签到送随机额度、小程序答题可领兑换码换余额；公告 step-5 正式版（12-01）限时对免费用户开放，qwen4-35b-a3b（12-13）对免费用户可用；MiniMax M4 公告已改为仅 SVIP 可用；付费 SVIP 有更多模型和更高速率。
+last_verified: '2026-12-22'
+summary: 新疆幻城网安科技运营的 API 中转站（New API 站），用户协议写明每天给注册用户一定免费调用额度，具体数额未公布；新用户注册送余额、钱包页每日签到送随机额度、小程序答题可领兑换码换余额；公告 step-5 正式版（12-01）限时对免费用户开放，qwen4-35b-a3b（12-13）对免费用户可用，较早公告还写有 step-5-preview（200k 上下文以内）和 MiMo-V2.6-Flash 0 元调用，目前是否仍对免费用户开放未确认；MiniMax M4 公告已改为仅 SVIP 可用；付费 SVIP 有更多模型和更高速率。
 api:
   protocol:
   - openai
   base_url: https://api.hcnsec.cn/v1
   models_access: quota
-  free_model_rule: 2026-12-01 公告：step-5 正式版（原内测模型 HungerG）限时免费；2026-12-13 公告：qwen4-35b-a3b 已上架，免费用户可用；MiniMax M4 公告现已改为只允许 SVIP 使用；结束时间均未公布，准确模型 ID 以登录后模型广场为准。
+  free_model_rule: 2026-12-01 公告：step-5 正式版（原内测模型 HungerG）限时免费；2026-12-13 公告：qwen4-35b-a3b 已上架，免费用户可用；2026-10-15 公告：step-5-preview 限时免费，200k 上下文以内 0 元调用；2026-09-24 公告：MiMo-V2.6-Flash 0 元；MiniMax M4 公告现已改为只允许 SVIP 使用；结束时间均未公布，准确模型 ID 和当前价格以登录后模型广场为准。
 signup:
   url: https://api.hcnsec.cn/sign-in
   requires:
@@ -35,7 +35,7 @@ quotas:
   evidence: https://api.hcnsec.cn/api/status
   quote: 微信扫码进入小程序，完成每日答题即可获得签到兑换码，回站内「钱包」页兑换，每天最高可获得一万额度！
   condition: 需在微信小程序答题获取兑换码，再到钱包页兑换
-  note: “一万额度”为站内额度单位，折合金额官方未写明，故不填数字。
+  note: “一万额度”为站内额度单位，折合金额官方未写明，故不填数字。FAQ 写明每个兑换码 1000 额度，一天最多答 10 次。余额另可在不定时开放的活动中兑换 1 天 SVIP（1 万额度）。
 - unit: requests
   amount: null
   period: day
@@ -82,6 +82,24 @@ quotas:
   quote: 每日签到：在「钱包管理」页点击签到即可获得随机额度（签到入口如临时调整，以钱包页和公告为准）；
   condition: 每天在钱包管理页手动签到
   note: 签到额度随机，官方未公布范围。
+- unit: requests
+  amount: null
+  period: day
+  scope: account
+  models: step-5-preview
+  evidence: https://api.hcnsec.cn/api/status
+  quote: step-5-preview限时补充用量，并且限时免费调用（200k上下文以内0元调用）
+  condition: 限时，单次 200k 上下文以内 0 元；结束时间未公布
+  note: 站内公告（2026-10-15）仍在展示，未公布用量上限和截止日期。该模型也列在 2026-11-13 的 SVIP 模型列表中，step-5 正式版已于 12-01 上线，目前是否仍对免费用户 0 元未确认，以登录后模型广场为准。
+- unit: requests
+  amount: null
+  period: day
+  scope: account
+  models: MiMo-V2.6-Flash
+  evidence: https://api.hcnsec.cn/api/status
+  quote: MiMo-V2.6-Flash模型已上架，限制0元，稳定性目前尚不清楚
+  condition: 公告写“限制0元”，具体限制和结束时间未公布
+  note: 站内公告（2026-09-24）仍在展示，未写明适用的用户分组和用量上限。该模型也列在 2026-11-13 的 SVIP 模型列表中，目前是否仍对免费用户 0 元未确认，以登录后模型广场为准。
 overage: blocked
 onboarding:
   level: L2
@@ -109,9 +127,9 @@ sources:
 - https://api.hcnsec.cn/api/privacy-policy
 - https://api.hcnsec.cn/api/about
 en:
-  summary: An API relay (New API site) run by Xinjiang Huancheng Wang'an Technology. Its user agreement says registered users get a certain free daily call allowance, amount not published; new users get a sign-up balance, a daily check-in on the wallet page gives a random amount, and codes from a quiz mini-program can be redeemed for balance. Announcements open step-5 (12-01) to free users for a limited time and qwen4-35b-a3b (12-13) to free users; the MiniMax M4 announcement now says SVIP only. Paid SVIP gets more models and higher speed.
+  summary: An API relay (New API site) run by Xinjiang Huancheng Wang'an Technology. Its user agreement says registered users get a certain free daily call allowance, amount not published; new users get a sign-up balance, a daily check-in on the wallet page gives a random amount, and codes from a quiz mini-program can be redeemed for balance. Announcements open step-5 (12-01) to free users for a limited time and qwen4-35b-a3b (12-13) to free users; older ones also list step-5-preview (within 200k context) and MiMo-V2.6-Flash at 0 yuan, though it is not confirmed that these are still open to free users. The MiniMax M4 announcement now says SVIP only. Paid SVIP gets more models and higher speed.
   signup_notes: Email sign-up only for gmail.com, 163.com, 126.com, qq.com, icloud.com, yahoo.com, foxmail.com; the user agreement requires real-name verification by phone number. The old domain api.iamhc.cn moved to api.hcnsec.cn and redirects there.
-  free_model_rule: 'Announcement of 2026-12-01: the official step-5 release (formerly the internal test model HungerG) is free for a limited time. Announcement of 2026-12-13: qwen4-35b-a3b is available to free users. The MiniMax M4 announcement now says it is SVIP-only. No end dates given; check exact model IDs in the model square after logging in.'
+  free_model_rule: 'Announcement of 2026-12-01: the official step-5 release (formerly the internal test model HungerG) is free for a limited time. Announcement of 2026-12-13: qwen4-35b-a3b is available to free users. Announcement of 2026-10-15: step-5-preview is free for a limited time, 0 yuan within 200k context. Announcement of 2026-09-24: MiMo-V2.6-Flash at 0 yuan. The MiniMax M4 announcement now says it is SVIP-only. No end dates given; check exact model IDs and current prices in the model square after logging in.'
   tags:
   - Daily credits
   - Sign-up bonus
@@ -120,7 +138,7 @@ en:
   quotas:
   - note: Amount not published. The site FAQ instead describes a default sign-up balance topped up by tasks or invitations, which does not fully match "daily"; treated as unconfirmed. The agreement says the free allowance may be changed, reduced or cancelled at any time. A 2026-12-08 announcement switched the plan credit unit to Credits.
   - condition: Answer quizzes in a WeChat mini-program to get a code, then redeem it on the wallet page
-    note: '"10,000 quota" is an internal unit; its money value is not stated, so no number is given.'
+    note: '"10,000 quota" is an internal unit; its money value is not stated, so no number is given. The FAQ says each code is worth 1000 quota, with up to 10 quizzes a day. Balance can also be exchanged for 1 day of SVIP (10,000 quota) when that event is open, at irregular times.'
   - models: step-5
     condition: Free for a limited time; end date not announced
     note: Site announcement (2026-12-01) says limited-time free; no usage cap or end date given. The exact model ID is only visible in the model square after logging in.
@@ -133,6 +151,12 @@ en:
   - note: The site FAQ says new users get a sign-up wallet balance that does not expire, but gives no amount. The FAQ also says inviter and invitee each get credit (currently ¥14599.99 each, subject to actual crediting), which must be moved to the wallet manually.
   - condition: Check in manually on the wallet page each day
     note: The check-in amount is random; no range is published.
+  - models: step-5-preview
+    condition: Limited time, 0 yuan within 200k context; end date not announced
+    note: The site announcement (2026-10-15) is still shown, with no usage cap or end date. The model is also in the SVIP model list of 2026-11-13 and the official step-5 release came out on 12-01, so it is not confirmed that it is still 0 yuan for free users; check the model square after logging in.
+  - models: MiMo-V2.6-Flash
+    condition: Announced as "limited, 0 yuan"; the exact limit and end date are not published
+    note: The site announcement (2026-09-24) is still shown but does not state the user group or a usage cap. The model is also in the SVIP model list of 2026-11-13, so it is not confirmed that it is still 0 yuan for free users; check the model square after logging in.
   terms:
   - No scripts or tools to farm API calls or free allowance
   - API keys must not be transferred, rented, lent, shared or published
