@@ -5,8 +5,8 @@ homepage: https://matrix.mzsjai.com
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-21'
-summary: 摩智视界的 Matrix 是模型 API 聚合平台，按量付费；完成实名认证后一次性发放奖励额度到钱包，通过邀请链接注册时邀请双方也有注册奖励，官方均未公布具体数额，免费套餐不含每月积分。赠送积分可调用 Qwen3.8-27B、Qwen3.6-35B-A3B、Unlimited-OCR 等模型，DeepSeek、Kimi、GLM 系列需付费积分。
+last_verified: '2026-12-22'
+summary: 摩智视界的 Matrix 是模型 API 聚合平台，按量付费；完成实名认证后一次性发放奖励额度到钱包，通过邀请链接注册时邀请双方也有注册奖励，反馈被采纳也送额度，官方均未公布具体数额，免费套餐不含每月积分。赠送积分可调用 Qwen3.8-27B、Qwen3.6-35B-A3B、Unlimited-OCR 等模型，DeepSeek、Kimi、GLM 系列需付费积分。
 api:
   protocol:
   - openai
@@ -43,6 +43,14 @@ quotas:
   note: 官方公告未公布注册奖励数额（第三方列表称 600 积分，官方页面未见）；奖励自动进入钱包余额，邀请人和被邀请人双方都有
   evidence: https://matrix.mzsjai.com/docs/announcements/subscription-cashback
   quote: 注册奖励：好友通过你的邀请链接完成注册即发放，双方都有
+- unit: credits
+  amount: null
+  period: one-time
+  scope: account
+  condition: 提交的反馈被官方采纳
+  note: 控制台侧栏的“反馈赢兑换码”活动，入口标注为服务群；未登录页面未公布数额、截止日期和详细规则
+  evidence: https://matrix.mzsjai.com/app/growth
+  quote: 采纳即送额度 · 服务群
 overage: blocked
 onboarding:
   level: L2
@@ -62,7 +70,7 @@ sources:
 - https://matrix.mzsjai.com/docs/matrix/developers/openai-compatible
 - https://matrix.mzsjai.com/api/billing/models
 en:
-  summary: Matrix by MoziaVision is a pay-as-you-go model API aggregator. Completing identity verification grants a one-time reward credited to the wallet, and signing up through an invite link gives both the inviter and the new user a registration reward. Neither amount is published. The free plan includes no monthly credits. Gifted credits can call models such as Qwen3.8-27B, Qwen3.6-35B-A3B and Unlimited-OCR; the DeepSeek, Kimi and GLM models need paid credits.
+  summary: Matrix by MoziaVision is a pay-as-you-go model API aggregator. Completing identity verification grants a one-time reward credited to the wallet, signing up through an invite link gives both the inviter and the new user a registration reward, and adopted feedback also earns credits. None of the amounts is published. The free plan includes no monthly credits. Gifted credits can call models such as Qwen3.8-27B, Qwen3.6-35B-A3B and Unlimited-OCR; the DeepSeek, Kimi and GLM models need paid credits.
   signup_notes: Sign up with phone or email; the verification reward requires real-name verification (personal ID check or company verification); since 2026-09-30 top-ups also require real-name verification
   tags:
   - New-user credits
@@ -71,6 +79,8 @@ en:
     note: Reward amount not published; credited to wallet balance, 1 credit = CNY 0.01; the official model list (/api/billing/models, 2026-12-18) marks gifted credits as usable for Qwen3.8-27B, Qwen3.6-35B-A3B, Qwen3-Embedding-8B, baidu/unlimited-ocr (OCR) and some image, video and audio models, while the DeepSeek, Kimi and GLM models need paid credits; deepseek/deepseek-v4-flash-w8a8, which the 2026-09-11 announcement said accepts gifted credits, is no longer listed
   - condition: Sign up through an existing user's invite link
     note: Registration reward amount not published officially (third-party lists claim 600 credits, not seen on official pages); credited automatically to the wallet, both inviter and invitee receive it
+  - condition: Submit feedback that the platform adopts
+    note: The "feedback for redemption codes" event in the console sidebar, labelled as run through the service group; the amount, end date and detailed rules are not shown without login
   terms:
   - The account is for your own or your company's use only; no transfer, renting, lending, sharing among several people, or serving third parties with it
   - No malicious bulk calls or abuse of compute resources
