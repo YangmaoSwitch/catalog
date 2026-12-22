@@ -1,0 +1,99 @@
+id: databricks
+name: Databricks
+homepage: https://www.databricks.com
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-22'
+summary: 数据与 AI 平台 Databricks 的试用账号最多有 400 美元额度，28 天内有效，注册无需信用卡，可用于按 Token 计费的模型调用；用个人邮箱注册的额度较少。另有仅限非商业用途的 Free Edition，每日用量有限，具体数值未公布。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://WORKSPACE_HOST.databricks.com/ai-gateway/mlflow/v1
+  anthropic_base_url: https://WORKSPACE_HOST.databricks.com/ai-gateway/anthropic
+  models_access: quota
+  free_models:
+  - system.ai.amazon-ergo-1-0
+  free_model_rule: Amazon Ergo 1.0 在上线推广期内输入和输出 Token 免费，未公布截止日期，可能另收 Unity Gateway 的其他费用
+signup:
+  url: https://login.databricks.com/signup
+  requires:
+  - email
+  notes: 从官网注册试用不需要信用卡或云账号，建议用工作邮箱，个人邮箱的额度较少且有其他限制。API 地址中的 WORKSPACE_HOST 要换成自己的工作区地址。Key 使用个人访问令牌（PAT），在工作区的 Settings » Developer » Access tokens 中生成；新账号创建令牌时不设有效期则 14 天后过期。
+quotas:
+- unit: usd
+  amount: 400
+  period: one-time
+  scope: account
+  new_users: true
+  expires_days: 28
+  condition: 注册试用账号（Databricks Trial）
+  note: 400 美元为上限，实际额度由官方在创建账号后决定；额度由计算和模型调用等共用，用完或到期试用即结束。从官网注册且未添加付款方式的，到期后暂停使用，不扣费；已添加付款方式或通过 AWS Marketplace 注册的，会自动转为按量付费
+  evidence: https://www.databricks.com/try-databricks
+  quote: Start your Databricks trial with up to $400 in free usage and unify your data, analytics and AI on any cloud.
+- unit: usd
+  amount: null
+  period: day
+  scope: account
+  condition: 注册 Free Edition，仅限非商业用途
+  note: 官方未公布具体额度；超出后计算资源当天停用，极端情况下当月停用；部分模型不可用，活跃端点数量有限制
+  evidence: https://docs.databricks.com/aws/en/getting-started/free-edition-limitations
+  quote: If you exceed your quota, your workspace's compute resources will be shut down and unavailable for the rest of the day (and in extreme cases, the rest of the month).
+- unit: tokens
+  amount: null
+  period: day
+  scope: account
+  models: Amazon Ergo 1.0
+  condition: 上线推广期内
+  note: 输入和输出 Token 免费，官方未公布免费用量上限和截止日期；可能另收 Unity Gateway 的其他费用
+  evidence: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+  quote: Input and output model tokens are free during the launch.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://login.databricks.com/
+terms:
+- point: 禁止用任何手段绕过用量限制，未经授权不得把服务提供给他人使用（试用版和付费版）
+  url: https://www.databricks.com/legal/acceptable-use-policy
+- point: Free Edition 每人最多注册两个账号，不论使用什么邮箱或姓名
+  url: https://www.databricks.com/legal/acceptable-use-policy-fe
+- point: Free Edition 仅限非商业用途，官方保留用用户数据训练的权利
+  url: https://www.databricks.com/try-databricks
+- point: 模型是否可用取决于工作区所在区域，部分区域需开启跨区域处理
+  url: https://docs.databricks.com/aws/en/resources/feature-region-support
+tags:
+- 新人赠送
+- 试用
+sources:
+- https://www.databricks.com/try-databricks
+- https://docs.databricks.com/aws/en/getting-started/express-setup
+- https://docs.databricks.com/aws/en/getting-started/free-edition-limitations
+- https://www.databricks.com/product/pricing
+- https://www.databricks.com/product/pricing/foundation-model-serving
+- https://docs.databricks.com/aws/en/large-language-models/llm-serving-intro
+- https://docs.databricks.com/aws/en/machine-learning/model-serving/query-chat-models
+- https://docs.databricks.com/aws/en/machine-learning/model-serving/query-anthropic-messages
+- https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models
+- https://docs.databricks.com/aws/en/dev-tools/auth/pat
+en:
+  summary: Trial accounts on the Databricks data and AI platform get up to $400 in credits, valid for 28 days, with no credit card needed to sign up; the credits can be used for pay-per-token model calls. Personal email sign-ups get fewer credits. There is also a Free Edition for non-commercial use only, with daily usage limits whose amounts are not published.
+  signup_notes: Signing up for the trial on the website needs no credit card or cloud account; a work email is recommended, as personal emails get fewer credits and other limits. Replace WORKSPACE_HOST in the API address with your own workspace address. The key is a personal access token (PAT), generated in the workspace under Settings » Developer » Access tokens; on new accounts, a token created without a lifetime expires after 14 days.
+  free_model_rule: Amazon Ergo 1.0 input and output tokens are free during its launch period, with no end date published; other Unity Gateway fees can apply
+  tags:
+  - New-user credits
+  - Trial
+  quotas:
+  - condition: Sign up for a trial account (Databricks Trial)
+    note: $400 is the maximum; Databricks decides the actual amount after the account is created. Credits are shared by compute, model calls and other usage, and the trial ends when they run out or expire. If you signed up on the website and added no payment method, access is then paused and nothing is charged; if you added a payment method or signed up through AWS Marketplace, the account switches to pay-as-you-go automatically
+  - condition: Sign up for Free Edition; non-commercial use only
+    note: No amounts are published; going over the quota shuts down compute for the rest of the day, or in extreme cases the rest of the month; some models are unavailable and the number of active endpoints is limited
+  - models: Amazon Ergo 1.0
+    condition: During the launch period
+    note: Input and output tokens are free; no usage cap or end date is published; other Unity Gateway fees can apply
+  terms:
+  - Bypassing usage limits by any means is prohibited, as is giving others access without authorization (trial and paid versions)
+  - Free Edition allows at most two accounts per person, regardless of the email address or name used
+  - Free Edition is for non-commercial use only, and Databricks reserves the right to train on user data
+  - Model availability depends on the workspace region; some regions need cross-geography processing turned on
