@@ -5,7 +5,7 @@ homepage: https://modelscope.cn
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
+last_verified: '2026-12-22'
 summary: 每天登录送魔粒，调用按模型档位扣减；首次完善资料另送长期魔粒。
 api:
   protocol:
@@ -26,9 +26,9 @@ quotas:
   amount: 200
   period: day
   scope: account
-  evidence: https://www.modelscope.cn/docs/model-service/API-Inference/limits.md
-  quote: 魔搭通过API-Inference，将开源模型服务化并通过API接口进行标准化，**免费**提供给广大开发者体验。
-  note: 绑定阿里云每天再送 50；当天有效不累积；每次调用扣 0.5/1/2
+  evidence: https://www.modelscope.cn/docs/magicube/intro.md
+  quote: '基础额度 | 注册并登录 | **200 魔粒/日**'
+  note: 绑定阿里云每天再送 50；当天有效不累积（官方另写自发放起 24 小时有效）；每次调用扣 0.5/1/2，图像、视频、音乐模型以模型页面为准；收藏或喜欢他人发布每次另得 2 魔粒，每天最多 10 次
 - unit: points
   amount: 150
   period: one-time
@@ -38,7 +38,7 @@ quotas:
   condition: 首次验证邮箱、编辑个人介绍、配置个人主页（各 50 魔粒）
   evidence: https://www.modelscope.cn/docs/magicube/intro.md
   quote: 魔粒体系支持 **短期魔粒** 和 **长期魔粒** ，短期魔粒生效时长 24 小时，长期魔粒生效时长 90 天。
-  note: 长期魔粒 90 天有效；通过邀请码注册另得 50 魔粒；使用魔粒前需完善个人信息并验证邮箱
+  note: 长期魔粒 90 天有效；通过邀请码注册另得 50 魔粒，邀请人每邀请一人得 20 魔粒（每月上限 50 人）；使用魔粒前需完善个人信息并验证邮箱
 overage: blocked
 onboarding:
   level: L1
@@ -53,6 +53,6 @@ en:
   - Daily credits
   - New-user gift
   quotas:
-  - note: 50 more a day after linking Alibaba Cloud; valid on the day only, no rollover; each call costs 0.5/1/2
-  - note: Long-term credits valid 90 days; 50 more when signing up with an invite code; a verified email is required before credits can be used
+  - note: 50 more a day after linking Alibaba Cloud; valid on the day only, no rollover (the page also says 24 hours from issue); each call costs 0.5/1/2, while image, video and music models cost what their model page shows; liking or favouriting others' posts earns 2 credits each, up to 10 times a day
+  - note: Long-term credits valid 90 days; 50 more when signing up with an invite code, and the inviter gets 20 per person (up to 50 people a month); a completed profile and verified email are required before credits can be used
     condition: First-time email verification, profile intro edit and profile homepage setup (50 credits each)
