@@ -4,14 +4,14 @@ homepage: https://anyapi.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
-summary: 聚合网关，免费计划每天赠送 10 万 AnyToken，UTC 零点重置，可调用免费模型和基础模型，无需信用卡。
+last_verified: '2026-12-22'
+summary: 聚合网关，免费计划每天赠送 10 万 AnyToken，UTC 零点重置，每分钟最多 100 次请求，可调用免费模型，无需信用卡；是否包含基础模型，官方页面说法不一。
 api:
   protocol:
   - openai
   base_url: https://api.anyapi.ai/v1
   models_access: paid
-  free_pattern: :free$
+  free_pattern: ':free$'
   free_models:
   - qwen/qwen3.8-27b:free
   - inclusionai/ling-3.0-flash-fin:free
@@ -29,10 +29,18 @@ quotas:
   period: day
   reset: 00:00 UTC
   scope: account
-  models: 免费计划可用的免费模型和基础模型
-  note: 单位为平台计费单位 AnyToken，不是模型 token；当天未用完不累积
+  models: 免费计划可用的免费模型
+  note: 单位为平台计费单位 AnyToken，不是模型 token；当天未用完不累积；可用模型范围官方说法不一：价格页只写全部免费模型，文档概览页写基础模型和免费模型
   evidence: https://anyapi.ai/terms-of-service
   quote: The Free plan provides Customer with up to 100,000 anyTokens per calendar day at no charge.
+- unit: requests
+  amount: 100
+  period: minute
+  scope: account
+  models: 免费计划可用的免费模型
+  note: 免费档速率限制；官方未说明按账号还是按 Key 计算，此处按账号填写；响应头 X-RateLimit-Remaining 返回当前窗口剩余次数
+  evidence: https://docs.anyapi.ai/get-started/quick-start.md
+  quote: '**Free Tier**: 100 requests per minute'
 overage: blocked
 expires: null
 onboarding:
@@ -59,7 +67,7 @@ sources:
 - https://docs.anyapi.ai/get-started/faq.md
 - https://anyapi.ai/terms-of-service
 en:
-  summary: Aggregator gateway; the free plan grants 100,000 AnyTokens a day, reset at 00:00 UTC, for free and basic models, no credit card needed.
+  summary: Aggregator gateway; the free plan grants 100,000 AnyTokens a day, reset at 00:00 UTC, with up to 100 requests a minute, for free models, no credit card needed; official pages disagree on whether basic models are included.
   signup_notes: The free plan needs no credit card
   free_model_rule: Models whose IDs end in :free are priced at 0; the list of free models changes over time. The price table also lists Google Gemma 3n 4B (free) at 0, but its model page gives inconsistent IDs (google/gemma-4-26b-a4b-it:free vs gemma-3n-e4b-it:free in the sample code)
   tags:
@@ -67,8 +75,10 @@ en:
   - Daily credits
   - Free model
   quotas:
-  - models: Free and basic models available on the free plan
-    note: The unit is the platform's billing unit AnyToken, not model tokens; unused allowance does not carry over
+  - models: Free models available on the free plan
+    note: The unit is the platform's billing unit AnyToken, not model tokens; unused allowance does not carry over; official pages disagree on model scope - the pricing page lists only all free models, the docs overview says basic and free models
+  - models: Free models available on the free plan
+    note: Free tier rate limit; the docs do not say whether it is counted per account or per key, account is assumed here; the X-RateLimit-Remaining header reports what is left in the current window
   terms:
   - The free plan is limited to one account per individual or legal entity; duplicate accounts are detected by device, payment, network and behavioural signals and lose their free credits (section 9)
   - Multiple accounts are prohibited, including via several emails, aliases, related entities or scripted sign-ups to get around the free plan or limits (section 13)
