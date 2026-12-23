@@ -4,8 +4,8 @@ homepage: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-22'
-summary: 法国云厂商 OVHcloud 的模型服务，不带 Key 匿名调用全部模型免费，按 IP、按模型每分钟限 2 次；自研 Olala 系列 3 个模型在官方目录中标价为 0，带 Key 调用每分钟限 400 次；Batch API 官方页面标注测试期间免费，但所写的 2 个月测试时长已过，使用前需确认计费；首次创建 Public Cloud 项目另有 200 美元试用额度，一个月内有效，需先添加支付方式，用完或到期后自动扣费。
+last_verified: '2026-12-23'
+summary: 法国云厂商 OVHcloud 的模型服务，不带 Key 匿名调用全部模型免费，按 IP、按模型每分钟限 2 次；自研 Olala 系列 3 个模型和 4 个 NVIDIA 语音合成模型在官方目录中标价为 0，带 Key 调用每分钟限 400 次；Batch API 官方页面标注测试期间免费，但所写的 2 个月测试时长已过，使用前需确认计费；首次创建 Public Cloud 项目另有 200 美元试用额度，一个月内有效，需先添加支付方式，用完或到期后自动扣费。
 api:
   protocol:
   - openai
@@ -17,7 +17,7 @@ api:
   - Olala-v1.0-mini-7A1B
   - Olala-v1.0-summarise
   - Olala-v1.0-translate
-  free_model_rule: 匿名调用（不带 Key）全部模型免费；带 Key 实时调用时只有官方目录标价为 0 的模型不产生费用（目前为 Olala 系列 3 个模型），其余模型按量计费；Batch API 官方页面标注测试期间免费，使用前需确认计费
+  free_model_rule: 匿名调用（不带 Key）全部模型免费；带 Key 实时调用时只有官方目录标价为 0 的模型不产生费用（文本模型目前为 Olala 系列 3 个，另有 4 个 nvr-tts 语音合成模型和即将下线的 stable-diffusion-xl-base-v10），其余模型按量计费；Batch API 官方页面标注测试期间免费，使用前需确认计费
 signup:
   url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
   requires: []
@@ -70,8 +70,17 @@ quotas:
   models: 支持 Batch API 的对话模型和向量模型
   condition: 仅限 Batch API（/v1/batches）异步任务，不支持匿名调用；需要 API Key，Key 需要已绑定支付方式的 Public Cloud 项目
   evidence: https://labs.ovhcloud.com/en/ai-endpoint-batch-api/
-  note: 官方 Labs 页面标注“Beta open”和“Free during the beta”，官方未公布免费用量总额。同页写测试时长 2 个月、发布日期 2026-05-15，按此计算已过期，但页面仍显示测试开放中；同页规格表又写价格为实时接口的 5 折，FAQ 写成功处理的请求会计费，官方博客也写便宜 50%，说法不一致。实际是否扣费未经确认，使用前请先在控制台或向官方核实。文档写明单个文件最大 200 MB、每批最多 50,000 条请求、最多同时处理 5 批
+  note: 官方 Labs 页面标注“Beta open”和“Free during the beta”，官方未公布免费用量总额。同页写测试时长 2 个月、发布日期 2026-05-15，按此计算已过期，但页面仍显示测试开放中；同页写正式发布（General Availability）时价格为实时接口的 5 折，但规格表在测试版一栏也列出 5 折，FAQ 写成功处理的请求会计费，官方博客也写便宜 50%，说法不一致。实际是否扣费未经确认，使用前请先在控制台或向官方核实。文档写明单个文件最大 200 MB、每批最多 50,000 条请求、最多同时处理 5 批
   quote: Free during the beta
+- unit: requests
+  amount: 400
+  period: minute
+  scope: project
+  models: nvr-tts-en-us、nvr-tts-de-de、nvr-tts-es-es、nvr-tts-it-it（语音合成），每个模型单独计算
+  condition: 带 API Key 调用；Key 需要已绑定支付方式的 Public Cloud 项目
+  evidence: https://catalog.endpoints.ai.ovh.net/rest/v1/models_v2?id=eq.nvr-tts-en-us
+  note: 官方目录接口中这 4 个 NVIDIA Riva 语音合成模型按输入字符计价，标价均为 0，同一接口写明带 Key 限速 400 req/m；官方未公布免费期限，页面没有使用“免费”字样。只能把文字转成语音，不能对话，使用各模型单独的接口地址，不走 chat/completions。图片模型 stable-diffusion-xl-base-v10 目前标价也为 0，但官方已公布 2027-02-10 下线。超出返回 429
+  quote: '"price_unit":"million_input_chars","price_usd":0,"price_xof":0}'
 overage: blocked
 onboarding:
   level: L1
@@ -81,9 +90,9 @@ tags:
 - 试用
 - 限时免费
 en:
-  summary: Model service of the French cloud provider OVHcloud. Anonymous calls without a key are free for every model, limited to 2 requests per minute per IP and per model; three OVHcloud Olala models are listed at price 0 in the official catalog and allow 400 requests per minute with a key. The Batch API is marked free during its beta, but the stated 2-month duration has passed, so confirm billing before use. A first Public Cloud project also gets a US$ 200 trial credit valid for one month; a payment method must be added first, and usage after the credit is used up or expires is charged automatically.
+  summary: Model service of the French cloud provider OVHcloud. Anonymous calls without a key are free for every model, limited to 2 requests per minute per IP and per model; three OVHcloud Olala models and four NVIDIA text-to-speech models are listed at price 0 in the official catalog and allow 400 requests per minute with a key. The Batch API is marked free during its beta, but the stated 2-month duration has passed, so confirm billing before use. A first Public Cloud project also gets a US$ 200 trial credit valid for one month; a payment method must be added first, and usage after the credit is used up or expires is charged automatically.
   signup_notes: Anonymous calls need no signup; creating an API key requires an OVHcloud account and a Public Cloud project with a payment method, and calls with a key are billed per use
-  free_model_rule: Anonymous calls (no key) are free for every model; for real-time calls with a key only the models listed at price 0 in the official catalog cost nothing (currently the three Olala models), the others are billed per use; the Batch API is marked free during its beta, confirm billing before use
+  free_model_rule: Anonymous calls (no key) are free for every model; for real-time calls with a key only the models listed at price 0 in the official catalog cost nothing (currently the three Olala text models, plus four nvr-tts text-to-speech models and stable-diffusion-xl-base-v10, which is being retired), the others are billed per use; the Batch API is marked free during its beta, confirm billing before use
   tags:
   - Always free
   - Free models
@@ -103,4 +112,7 @@ en:
     note: The official catalog API lists input and output price 0 for these two models, marked beta (published 2026-01-21), and a keyed rate limit of 400 req/m; no end date is published and the pages do not use the word "free". Both are content-safety moderation models called through chat/completions; they only return a safety label (Safe / Controversial / Unsafe) and categories and cannot be used as general chat models. 429 when exceeded
   - models: Chat and embedding models supported by the Batch API
     condition: Only asynchronous jobs through the Batch API (/v1/batches), no anonymous access; needs an API key, and the key needs a Public Cloud project with a payment method
-    note: The official Labs page says "Beta open" and "Free during the beta"; no total free amount is published. The same page gives a duration of 2 months and a release date of 2026-05-15, which would have passed, yet it still shows the beta as open. Its specification table also lists a price of 50% off the real-time API, its FAQ says successfully processed requests are billed, and the official blog says 50% cheaper, so the statements conflict. Whether usage is actually charged is unconfirmed; check in the console or with OVHcloud before use. The docs state a maximum of 200 MB per file, 50,000 requests per batch and 5 batches in progress at once
+    note: The official Labs page says "Beta open" and "Free during the beta"; no total free amount is published. The same page gives a duration of 2 months and a release date of 2026-05-15, which would have passed, yet it still shows the beta as open. It says the price is 50% of the real-time API at General Availability, but its specification table also lists 50% off in the beta column, its FAQ says successfully processed requests are billed, and the official blog says 50% cheaper, so the statements conflict. Whether usage is actually charged is unconfirmed; check in the console or with OVHcloud before use. The docs state a maximum of 200 MB per file, 50,000 requests per batch and 5 batches in progress at once
+  - models: nvr-tts-en-us, nvr-tts-de-de, nvr-tts-es-es, nvr-tts-it-it (text to speech), counted separately for each model
+    condition: Calls with an API key; the key needs a Public Cloud project with a payment method
+    note: The official catalog API prices these four NVIDIA Riva text-to-speech models per input character at 0 and lists a keyed rate limit of 400 req/m; no end date is published and the pages do not use the word "free". They only turn text into speech, cannot chat, and use their own endpoint addresses instead of chat/completions. The image model stable-diffusion-xl-base-v10 is currently also priced 0, but its removal on 2027-02-10 has been announced. 429 when exceeded
