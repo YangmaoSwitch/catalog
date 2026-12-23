@@ -1,0 +1,98 @@
+id: modular
+name: Modular Cloud
+homepage: https://www.modular.com
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-23'
+summary: Modular 的模型推理平台，新注册组织获得 20 美元免费额度，无需信用卡，仅可调用共享端点模型，每分钟最多 60 次请求；额度用完后需充值。
+api:
+  protocol:
+  - openai
+  base_url: https://api.modular.com/v1
+  models_access: quota
+  models:
+  - zai-org/glm-5.3
+  - deepseek/deepseek-v4.1-flash-1017
+  - deepseek/deepseek-v4.1-flash-1214
+  - google/gemma-4-31b-it
+  - MiniMaxAI/MiniMax-M3.1-Flash
+  - qwen/qwen3.8-27b
+signup:
+  url: https://console.modular.com/signup
+  requires:
+  - email
+  min_age: 18
+  notes: 官方快速入门写明使用工作邮箱注册；免费计划无需绑定信用卡。
+quotas:
+- unit: usd
+  amount: 20
+  period: one-time
+  scope: org
+  models: 共享端点模型
+  new_users: true
+  note: 1 credit 等于 1 美元，按各模型的 token 价格扣减；查阅的官方页面未见有效期说明。模型文档仍把 Nemotron 3.5 Lightning 和 Muse Glimmer 30B 标为有共享端点，但 2026-12-18 更新日志称这两个共享端点已弃用，因此未列入模型清单。
+  evidence: https://console.modular.com/signup
+  quote: Get $20 in free credits to start, no credit card required.
+- unit: requests
+  amount: 60
+  period: minute
+  scope: org
+  models: 全部模型合计
+  condition: 免费计划（Tier 1），需有剩余额度
+  note: 这是速率上限，不是额外赠送的用量；部分模型另有单独限制。
+  evidence: https://docs.modular.com/administration/rate-limits.md
+  quote: '| Tier 1 | 60 | 600,000 |'
+- unit: tokens
+  amount: 600000
+  period: minute
+  scope: org
+  models: 全部模型合计
+  condition: 免费计划（Tier 1），需有剩余额度
+  note: 这是速率上限，不是额外赠送的用量；部分模型另有单独限制。
+  evidence: https://docs.modular.com/administration/rate-limits.md
+  quote: '| Tier 1 | 60 | 600,000 |'
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://console.modular.com/api_keys
+terms:
+- point: 禁止用机器人或其他自动化方式注册账号（2.2(A)）
+  url: https://www.modular.com/legal/terms
+- point: 登录仅限一人使用，不得与他人共享账号（2.2(C)）
+  url: https://www.modular.com/legal/terms
+- point: 未经书面许可，不得转售、转授权、出租平台或提供给第三方使用（3.1(i)）
+  url: https://www.modular.com/legal/terms
+- point: 平台可根据用户提交的内容汇编汇总或匿名化的衍生数据，并用于任何合法目的（3.5）
+  url: https://www.modular.com/legal/terms
+tags:
+- 新人赠送
+sources:
+- https://console.modular.com/signup
+- https://www.modular.com/pricing
+- https://docs.modular.com/quickstart.md
+- https://docs.modular.com/administration/billing.md
+- https://docs.modular.com/administration/rate-limits.md
+- https://docs.modular.com/models.md
+- https://docs.modular.com/changelog.md
+- https://www.modular.com/legal/terms
+en:
+  summary: Modular's model inference platform; new organizations get $20 in free credits with no credit card, usable on shared endpoint models only, at up to 60 requests per minute. Once the credits run out, you need to buy more.
+  signup_notes: The official quickstart says to sign up with a work email; the Free plan needs no credit card.
+  tags:
+  - New-user credits
+  quotas:
+  - models: Shared endpoint models
+    note: One credit equals one US dollar, deducted at each model's token prices; no expiry was found on the official pages checked. The models page still marks Nemotron 3.5 Lightning and Muse Glimmer 30B as having shared endpoints, but the 2026-12-18 changelog says those shared endpoints are deprecated, so they are left out of the model list.
+  - models: All models combined
+    condition: Free plan (Tier 1), with credits remaining
+    note: This is a rate limit, not extra free usage; some models have their own limits as well.
+  - models: All models combined
+    condition: Free plan (Tier 1), with credits remaining
+    note: This is a rate limit, not extra free usage; some models have their own limits as well.
+  terms:
+  - Registering accounts with bots or other automated methods is not permitted (2.2(A))
+  - A login may be used by one person only and accounts may not be shared (2.2(C))
+  - Reselling, sublicensing, renting or making the platform available to third parties is prohibited without written permission (3.1(i))
+  - The platform may compile aggregated or anonymized derivative data from user-submitted content and use it for any lawful purpose (3.5)
