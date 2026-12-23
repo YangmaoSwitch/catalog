@@ -4,14 +4,14 @@ homepage: https://anyapi.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-22'
+last_verified: '2026-12-23'
 summary: 聚合网关，免费计划每天赠送 10 万 AnyToken，UTC 零点重置，每分钟最多 100 次请求，可调用免费模型，无需信用卡；是否包含基础模型，官方页面说法不一。
 api:
   protocol:
   - openai
   base_url: https://api.anyapi.ai/v1
   models_access: paid
-  free_pattern: ':free$'
+  free_pattern: :free$
   free_models:
   - qwen/qwen3.8-27b:free
   - inclusionai/ling-3.0-flash-fin:free
