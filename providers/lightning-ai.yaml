@@ -4,7 +4,7 @@ homepage: https://lightning.ai
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-22'
+last_verified: '2026-12-23'
 summary: AI 云平台，符合条件的免费计划用户可获得赠送额度，可用于模型推理、算力和存储；官方未公布赠送金额和具体资格，Model APIs 按 token 从额度中扣费。
 api:
   protocol:
