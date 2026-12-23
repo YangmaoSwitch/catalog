@@ -1,0 +1,88 @@
+id: digitalocean
+name: DigitalOcean Inference (formerly Gradient AI)
+homepage: https://www.digitalocean.com
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-23'
+summary: 云服务平台，创建首个团队时自动获得 5 美元注册赠送额度，90 天内有效，可用于 Serverless Inference 模型 API；需先添加有效付款方式，未预付的新账号不能调用 Anthropic 模型和除 gpt-oss-120b 外的 OpenAI 模型。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://inference.do-ai.run/v1
+  anthropic_base_url: https://inference.do-ai.run
+  models_access: paid
+  quota_models:
+  - deepseek-v4.1-flash-1214
+  - deepseek-v4.1-flash-1017
+  - deepseek-v4.1-flash
+  - deepseek-v4-pro-0813
+  - kimi-k3.1-pro
+  - kimi-k3
+  - kimi-k2.6
+  - glm-5.3
+  - glm-5.3-flash
+  - glm-5.2
+  - qwen3.8-max
+  - minimax-m3.1-flash
+  - reflection-beam
+  - nemotron-3.5-super-vl
+  - inkling-2-small
+  - openai-gpt-oss-120b
+signup:
+  url: https://cloud.digitalocean.com/registrations/new
+  requires:
+  - email
+  - card
+  min_age: 18
+  notes: 创建资源前需添加有效付款方式，支持银行卡、PayPal、Google Pay、Apple Pay 和支付宝等，不接受虚拟卡和预付卡；添加银行卡时可能有临时预授权，最多在账单上显示 7 天，不实际扣款。
+quotas:
+- unit: usd
+  amount: 5
+  period: one-time
+  scope: org
+  new_users: true
+  expires_days: 90
+  models: Serverless Inference 中账号等级可用的模型
+  condition: 创建首个团队，并添加有效付款方式
+  note: 无需优惠码，额度不能转给其他团队，也可用于 DigitalOcean 的其他产品（SaaS Add-Ons 除外），共用同一笔额度。赠送额度和预付余额都用完后，Serverless Inference 暂停；其他按量计费产品超出额度的部分会从付款方式扣费。
+  evidence: https://docs.digitalocean.com/platform/billing/signup-credit/
+  quote: When you create your first team, DigitalOcean automatically applies a $5 signup credit.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://cloud.digitalocean.com/model-studio/manage-keys
+terms:
+- point: 专为获取赠送额度而创建的账号，其额度作废；赠送额度不得出售或转让
+  url: https://www.digitalocean.com/legal/promotional-credit-discount-terms
+- point: Tier 1 和 Tier 2 账号不能调用 Anthropic 模型和除 gpt-oss-120b 外的 OpenAI 模型；Tier 1 每分钟最多 120 次请求、150 万 token，部分模型更低
+  url: https://docs.digitalocean.com/products/inference/details/limits/
+- point: 官方称默认不存储推理请求内容，也不用 DigitalOcean 托管模型的请求数据训练模型；第三方模型适用各提供方的政策
+  url: https://docs.digitalocean.com/products/inference/details/data-privacy/
+tags:
+- 新人赠送
+- 试用
+sources:
+- https://docs.digitalocean.com/platform/billing/signup-credit/
+- https://docs.digitalocean.com/platform/billing/manage-payment-methods/
+- https://docs.digitalocean.com/products/inference/details/pricing/
+- https://docs.digitalocean.com/products/inference/how-to/manage-serverless-inference-prepayment/
+- https://docs.digitalocean.com/products/inference/details/limits/
+- https://docs.digitalocean.com/platform/teams/how-to/view-resource-limits/
+- https://www.digitalocean.com/legal/terms-of-service-agreement
+en:
+  summary: Cloud platform; creating your first team automatically adds a $5 signup credit, valid for 90 days and usable on the Serverless Inference model API. A valid payment method is required first, and new accounts without a prepayment cannot call Anthropic models or OpenAI models other than gpt-oss-120b.
+  signup_notes: A valid payment method is required before creating resources; cards, PayPal, Google Pay, Apple Pay, Alipay and others are accepted, but not virtual or prepaid cards. Adding a card may trigger a temporary pre-authorization that can appear on the statement for up to 7 days without being charged.
+  tags:
+  - New-user credits
+  - Trial
+  quotas:
+  - models: Serverless Inference models available to the account's tier
+    condition: Create your first team and add a valid payment method
+    note: No promo code needed. The credit cannot be transferred to other teams and is shared with other DigitalOcean products (except SaaS Add-Ons). Serverless Inference is suspended once credits and prepaid balances run out; usage of other pay-as-you-go products beyond the credit is charged to the payment method.
+  terms:
+  - Credits on accounts created solely to obtain promotional credits are void; credits may not be sold or transferred
+  - Tier 1 and Tier 2 accounts cannot call Anthropic models or OpenAI models other than gpt-oss-120b; Tier 1 allows up to 120 requests and 1.5M tokens per minute, lower for some models
+  - DigitalOcean says it does not store inference request content by default or train models on requests to DigitalOcean-hosted models; third-party models follow each provider's own policies
