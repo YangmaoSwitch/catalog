@@ -4,8 +4,8 @@ homepage: https://developer.amd.com.cn/radeon/tokenfactory
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
-summary: 每天赠送积分，所有模型共用；新用户注册后 14 天内每天 5 积分。
+last_verified: '2026-12-23'
+summary: Token Factory 模型 API 免费，所有模型共用账号的每日用量上限（以 pts 计），北京时间 0 点重置；新用户活动期间额度更高。每日具体数值官方公开页面未公布。
 api:
   protocol:
   - openai
@@ -19,23 +19,26 @@ signup:
   requires:
   - email
   - phone
+  notes: 可用手机号或邮箱接收验证码登录，也可用魔搭、CSDN 或 GitHub 账号登录。部分新账号需审核通过后才能使用，审核前拿不到 API Key。
 quotas:
 - unit: points
-  amount: 1
+  amount: null
   period: day
   scope: account
   evidence: https://amd-aim.github.io/radeon-cloud-docs/api/rate-limits/
   reset: 00:00 Asia/Shanghai
   quote: Counted in Token Factory points (pts) over the calendar day in Beijing time; resets at 00:00 UTC+8
+  note: 官方公开页面未公布具体数值；文档写明不同账号的限额不同且会调整，以控制台或 GET /v1/usage 返回的数值为准。
 - unit: points
-  amount: 5
+  amount: null
   period: day
   scope: account
-  evidence: https://amd-aim.github.io/radeon-cloud-docs/api/rate-limits/
+  evidence: https://developer.amd.com.cn/radeon/static/redesign/locales/zh.json
   reset: 00:00 Asia/Shanghai
-  condition: 注册 14 天内
+  condition: 新用户活动期间
   new_users: true
-  quote: Counted in Token Factory points (pts) over the calendar day in Beijing time; resets at 00:00 UTC+8
+  note: 官方文档没有提到新用户额度；Token Factory 网页的界面文字写明新用户活动期间额度更高，到期后降为基础档（免费，额度和速率较低）。具体额度和期限未公布，以控制台显示为准。
+  quote: 新用户活动期间（到 {at}，北京时间）你的额度已高于兑换档，无需打开积分兑换。
 overage: blocked
 onboarding:
   level: L1
@@ -43,9 +46,11 @@ onboarding:
 tags:
 - 每日赠送
 en:
-  summary: Daily credits shared by all models; new users get 5 credits a day for the first 14 days.
+  summary: The Token Factory model API is free; all models share the account's daily usage cap, counted in points (pts) and reset at 00:00 Beijing time, and the allowance is higher during the new-user campaign. The public pages do not publish the daily amounts.
   tags:
   - Daily credits
   quotas:
-  - {}
-  - condition: Within 14 days of signing up
+  - note: The public pages give no figure; the docs say limits differ between accounts and change over time. Check the console or GET /v1/usage.
+  - condition: During the new-user campaign
+    note: The docs do not mention a new-user allowance; the interface text of the Token Factory web page says the allowance is higher during the new-user campaign and drops to the free base tier (lower allowance and rate) afterwards. Neither the amount nor the duration is published; check the console.
+  signup_notes: Sign in with a code sent to a mobile number or an email address, or with a ModelScope, CSDN or GitHub account. Some new accounts are reviewed before use and get no API key until approved.
