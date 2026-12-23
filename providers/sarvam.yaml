@@ -4,8 +4,8 @@ homepage: https://www.sarvam.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-22'
-summary: 印度 Sarvam AI 的模型 API，每个通过验证的新用户注册送 100 卢比额度，永不过期，可用于大模型对话及语音、翻译等全部接口。
+last_verified: '2026-12-23'
+summary: 印度 Sarvam AI 的模型 API，每个通过验证的新用户注册送 100 卢比额度，永不过期，可用于大模型对话及语音、翻译等全部接口；初创公司另可申请 Startup Program，通过审核后获得 API 额度，官方未公布金额。
 api:
   protocol:
   - openai
@@ -23,6 +23,7 @@ quotas:
   amount: 100
   period: one-time
   scope: account
+  new_users: true
   condition: 新注册且通过验证的用户
   note: 1 credit = ₹1（印度卢比），即赠送 ₹100，全部 API 通用，永不过期；用完后返回 402，需自行充值
   evidence: https://docs.sarvam.ai/api-reference-docs/getting-started/pricing
@@ -35,6 +36,14 @@ quotas:
   condition: 按量付费档（gemma4、glm5.3、glm5.3-flash、deepseekv4.1-flash-1017/-1017-interactive/-1214、deepseekv4-pro、kimi-k3.1-pro、qwen38-27b 为每分钟 50 次）
   evidence: https://docs.sarvam.ai/api-reference-docs/getting-started/rate-limits
   quote: Rate Limit60 req/min200 req/min1,000 req/min2,000 req/min
+- unit: credits
+  amount: null
+  period: one-time
+  scope: account
+  condition: 初创公司申请 Sarvam Startup Program 并通过审核
+  note: 官方未公布金额，按用途、阶段和预计规模确定；页面对时长说法不一，一处写提供 6–12 个月的额度，另一处写额度只在 3–6 个月的项目期内有效，未用完的不结转；参加者需在产品中展示“Powered by Sarvam”；已在使用 Sarvam API 的用户也可申请，额度用完后按标准价格计费
+  evidence: https://www.sarvam.ai/startup-program
+  quote: Approved startups receive 6–12 months of API credits tailored to their needs.
 overage: blocked
 expires: null
 onboarding:
@@ -61,7 +70,7 @@ sources:
 - https://docs.sarvam.ai/api/token-factory/chat-completions.md
 - https://www.sarvam.ai/terms-of-service
 en:
-  summary: Model API from India's Sarvam AI. Each verified new user gets ₹100 of credit on signup that never expires, usable for LLM chat and all other APIs such as speech and translation.
+  summary: Model API from India's Sarvam AI. Each verified new user gets ₹100 of credit on signup that never expires, usable for LLM chat and all other APIs such as speech and translation. Startups can also apply to the Startup Program and, if approved, get API credits; the amount is not published.
   signup_notes: After signing up to the Sarvam dashboard, create an API key manually; it is shown once. Credits go to "verified" users, but the verification method is not stated. Chat accepts the api-subscription-key header or Authorization Bearer; /v1 serves only the sarvam-105b models, while open-weight models such as GLM, Gemma and DeepSeek use /v2/chat/completions.
   tags:
   - New users
@@ -70,6 +79,8 @@ en:
     note: 1 credit = ₹1 (Indian rupee), so ₹100 in total, usable across all APIs and never expires; returns 402 when used up, top up yourself to continue
   - models: sarvam-105b and sarvam-105b-conversations
     condition: Pay-as-you-go plan (gemma4, glm5.3, glm5.3-flash, deepseekv4.1-flash-1017/-1017-interactive/-1214, deepseekv4-pro, kimi-k3.1-pro and qwen38-27b are 50 per minute)
+  - condition: Startups that apply to the Sarvam Startup Program and are approved
+    note: Amount not published; it depends on use case, stage and expected scale. The page is inconsistent on duration, saying 6–12 months of credits in one place and that credits are valid only for a 3–6 month program term in another; unused credits do not roll over. Participants must display "Powered by Sarvam" in their product. Existing Sarvam API users can apply too, and standard pricing applies once credits end
   terms:
   - Exceeding, circumventing or manipulating rate limits and quotas, or creating multiple accounts to exploit free plans, is prohibited (10.5(c))
   - Creating accounts in bulk or by automated means is prohibited (9(c))
