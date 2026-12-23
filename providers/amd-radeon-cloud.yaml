@@ -5,7 +5,7 @@ region: cn
 api_usable: true
 status: verified
 last_verified: '2026-12-23'
-summary: Token Factory 模型 API 免费，所有模型共用账号的每日用量上限（以 pts 计），北京时间 0 点重置；新用户活动期间额度更高；打开积分兑换后，当天第一次调用使用 1 积分，当天可用量翻倍。每日具体数值官方公开页面未公布。
+summary: Token Factory 模型 API 免费，所有模型共用账号的每日用量上限（以 pts 计），北京时间 0 点重置；新用户活动期间额度更高；打开积分兑换后，当天第一次调用使用 1 积分，当天可用量翻倍。加入 AMD AI 开发者计划默认发放 100 开发者积分，可按 1:1 兑换 Radeon Cloud 积分。每日具体数值官方公开页面未公布。
 api:
   protocol:
   - openai
@@ -46,22 +46,35 @@ quotas:
   reset: 00:00 Asia/Shanghai
   condition: 打开“积分兑换”，当天第一次调用使用 1 积分
   evidence: https://developer.amd.com.cn/radeon/static/redesign/locales/zh.json
-  note: 当天可用量为基础档的 2 倍，基础档数值未公布；积分不足时当天按基础档使用，请求不会被拒绝。积分用兑换码兑换，与 GPU 实例共用。官方文档尚未写到积分兑换。
+  note: 当天可用量为基础档的 2 倍，基础档数值未公布；积分不足时当天按基础档使用，请求不会被拒绝。积分用兑换码兑换（兑换码可用开发者积分换取），与 GPU 实例共用。官方文档尚未写到积分兑换。
   quote: 打开后每天第一次调用使用 1 积分，当天可用量翻倍，不调用不使用积分。
+- unit: points
+  amount: 100
+  period: one-time
+  scope: account
+  condition: 加入 AMD AI 开发者计划（免费）
+  new_users: true
+  evidence: https://developer.amd.com.cn/developer-program-intro
+  note: 这是开发者积分，不是 Token Factory 的 pts，不能直接抵扣模型用量；每 1 开发者积分可兑换 1 小时 Radeon Cloud 算力，每日最多兑换 20 积分，得到的卡券 30 天内有效，充值后成为 Radeon Cloud 积分，可用于 GPU 实例或 Token Factory 的“积分兑换”。官方文档写明充值后的积分 90 天有效。总兑换额度受平台供应限制。
+  quote: 开发者计划将为您发放默认 100 开发者积分。
 overage: blocked
 onboarding:
   level: L1
   key_page: https://developer.amd.com.cn/radeon/tokenfactory
 tags:
 - 每日赠送
+- 新人赠送
 en:
-  summary: The Token Factory model API is free; all models share the account's daily usage cap, counted in points (pts) and reset at 00:00 Beijing time, and the allowance is higher during the new-user campaign; with credit redemption on, the first call of a day uses 1 credit and doubles that day's allowance. The public pages do not publish the daily amounts.
+  summary: The Token Factory model API is free; all models share the account's daily usage cap, counted in points (pts) and reset at 00:00 Beijing time, and the allowance is higher during the new-user campaign; with credit redemption on, the first call of a day uses 1 credit and doubles that day's allowance. Joining the AMD AI Developer Program gives 100 developer points by default, exchangeable 1:1 for Radeon Cloud credits. The public pages do not publish the daily amounts.
   tags:
   - Daily credits
+  - New-user gift
   quotas:
   - note: The public pages give no figure; the docs say limits differ between accounts and change over time. Check the console or GET /v1/usage. This is the base tier; with credit redemption off, its allowance and rate may change with demand.
   - condition: During the new-user campaign
     note: The docs do not mention a new-user allowance; the interface text of the Token Factory web page says the allowance is higher during the new-user campaign and drops to the free base tier (lower allowance and rate) afterwards. Neither the amount nor the duration is published; check the console.
   - condition: With credit redemption on; the first call of the day uses 1 credit
-    note: Twice the base allowance for that day; the base figure is not published. If credits run short, the base tier applies and requests are not refused. Credits are redeemed with redemption codes and are shared with GPU instances. The docs do not mention credit redemption yet.
+    note: Twice the base allowance for that day; the base figure is not published. If credits run short, the base tier applies and requests are not refused. Credits are redeemed with redemption codes (which developer points can be exchanged for) and are shared with GPU instances. The docs do not mention credit redemption yet.
+  - condition: Join the AMD AI Developer Program (free)
+    note: These are developer points, not Token Factory pts, and cannot be spent on model usage directly. Each point buys 1 hour of Radeon Cloud compute, up to 20 points a day; the coupon you get is valid for 30 days and, once redeemed, becomes Radeon Cloud credits for GPU instances or Token Factory credit redemption. The docs say redeemed credits last 90 days. The total available for exchange depends on platform supply.
   signup_notes: Sign in with a code sent to a mobile number or an email address, or with a ModelScope, CSDN or GitHub account. Some new accounts are reviewed before use and get no API key until approved. The web interface text says credit must be redeemed once (any amount) on the Credits & Usage page before the first API key is created; existing key holders are not affected. The docs do not mention this step yet.
