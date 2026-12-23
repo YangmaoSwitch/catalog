@@ -5,7 +5,7 @@ region: cn
 api_usable: true
 status: verified
 last_verified: '2026-12-23'
-summary: Token Factory 模型 API 免费，所有模型共用账号的每日用量上限（以 pts 计），北京时间 0 点重置；新用户活动期间额度更高；打开积分兑换后，当天第一次调用使用 1 积分，当天可用量翻倍。加入 AMD AI 开发者计划默认发放 100 开发者积分，可按 1:1 兑换 Radeon Cloud 积分。每日具体数值官方公开页面未公布。
+summary: Token Factory 模型 API 免费，所有模型共用账号的每日用量上限（以 pts 计），北京时间 0 点重置；新用户活动期间额度更高；打开积分兑换后，当天第一次调用使用 1 积分，当天可用量翻倍。加入 AMD AI 开发者计划默认发放 100 开发者积分，每 1 分可兑换 1 小时 Radeon Cloud 算力（每天最多兑换 20 分）。每日具体数值官方公开页面未公布。
 api:
   protocol:
   - openai
@@ -65,7 +65,7 @@ tags:
 - 每日赠送
 - 新人赠送
 en:
-  summary: The Token Factory model API is free; all models share the account's daily usage cap, counted in points (pts) and reset at 00:00 Beijing time, and the allowance is higher during the new-user campaign; with credit redemption on, the first call of a day uses 1 credit and doubles that day's allowance. Joining the AMD AI Developer Program gives 100 developer points by default, exchangeable 1:1 for Radeon Cloud credits. The public pages do not publish the daily amounts.
+  summary: The Token Factory model API is free; all models share the account's daily usage cap, counted in points (pts) and reset at 00:00 Beijing time, and the allowance is higher during the new-user campaign; with credit redemption on, the first call of a day uses 1 credit and doubles that day's allowance. Joining the AMD AI Developer Program gives 100 developer points by default; each buys 1 hour of Radeon Cloud compute, up to 20 points a day. The public pages do not publish the daily amounts.
   tags:
   - Daily credits
   - New-user gift
