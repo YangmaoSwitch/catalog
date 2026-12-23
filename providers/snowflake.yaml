@@ -4,8 +4,8 @@ homepage: https://www.snowflake.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-22'
-summary: 云数据平台 Snowflake 的新试用账号有 30 天试用期和 400 美元额度，绑定信用卡后可用于 Cortex REST API 的模型调用；到期或额度用完即停用，不会自动转为付费；模型功能不在中国大陆提供。
+last_verified: '2026-12-23'
+summary: 云数据平台 Snowflake 的新试用账号有 30 天试用期和 400 美元额度，绑定信用卡后可用于 Cortex REST API 的模型调用；标准试用到期或额度用完即停用，不会自动转为付费；另有单独注册的 CoCo 试用，到期不取消会转为每月 20 美元的订阅；模型功能不在中国大陆提供。
 api:
   protocol:
   - openai
@@ -32,6 +32,16 @@ quotas:
   note: 额度由计算、存储和 AI 功能共用；30 天到期或额度用完（以先到者为准）试用结束，账号停用，未用额度作废；手动升级为付费账号后，剩余额度仍可用，超出部分按用量计费
   evidence: https://signup.snowflake.com/
   quote: Start your 30-day trial with $400 in free credits
+- unit: usd
+  amount: 360
+  period: one-time
+  scope: account
+  new_users: true
+  expires_days: 30
+  condition: 在 signup.snowflake.com/cortex-code 单独注册 Snowflake CoCo 试用
+  note: 与标准试用是不同的注册入口，官方未说明两者可叠加；试用共 400 美元，其中 360 美元用于计算、存储和其他 AI 功能，另外 40 美元只能用于 CoCo 编程助手（CLI、桌面端、网页）；页面未点名 Cortex REST API，也未说明是否需要绑卡；30 天到期或额度用完后，不取消会自动转为每月 20 美元的订阅
+  evidence: https://signup.snowflake.com/cortex-code
+  quote: Includes $40 USD for Snowflake CoCo inference credits (inclusive only of CLI, Desktop, and Web) and $360 for all other fees including compute or storage and usage of other AI features for the first 30 days of trial or until you have exhausted your credits, whichever is earlier.
 overage: blocked
 expires: null
 onboarding:
@@ -58,7 +68,7 @@ sources:
 - https://docs.snowflake.com/en/user-guide/programmatic-access-tokens
 - https://docs.snowflake.com/en/guides-overview-ai-features
 en:
-  summary: New trial accounts on the Snowflake cloud data platform get a 30-day trial with $400 in credits, usable for model calls through the Cortex REST API once a credit card is added; the account is suspended when the trial ends or the credits run out, and it does not turn into a paid account automatically. The model features are not available in mainland China.
+  summary: New trial accounts on the Snowflake cloud data platform get a 30-day trial with $400 in credits, usable for model calls through the Cortex REST API once a credit card is added; the standard trial account is suspended when the trial ends or the credits run out, and it does not turn into a paid account automatically. A separate CoCo trial with its own sign-up becomes a $20 monthly subscription unless cancelled. The model features are not available in mainland China.
   signup_notes: Sign-up needs no payment details; the form asks for a work email, company name and job title. AI features are off by default on self-service trial accounts until a credit card is added; adding a card does not upgrade the account or end the trial. Replace ACCOUNT_IDENTIFIER in the API address with your own account identifier. The key is a programmatic access token (PAT), generated in Snowsight under Governance & security » Users & roles; by default the user must be subject to a network policy to authenticate with a PAT, which can be bypassed temporarily after generating it. The Anthropic endpoint needs the PAT sent as a Bearer token.
   tags:
   - New-user credits
@@ -66,6 +76,8 @@ en:
   quotas:
   - condition: Sign up for a trial account; model calls require adding a credit card first
     note: Credits are shared by compute, storage and AI features; the trial ends after 30 days or when the credits run out, whichever comes first, and the account is then suspended and unused credits expire; after a manual upgrade to a paid account, remaining credits still apply and usage beyond them is billed
+  - condition: Sign up separately for the Snowflake CoCo trial at signup.snowflake.com/cortex-code
+    note: This is a different sign-up path from the standard trial, and Snowflake does not say the two can be combined. The trial totals $400, of which $360 covers compute, storage and other AI features; the other $40 is only for the CoCo coding agent (CLI, Desktop, Web). The page does not name the Cortex REST API or say whether a card is required. After 30 days or when the credits run out, it becomes a $20 monthly subscription unless cancelled
   terms:
   - Cortex AI model features are not available in mainland China
   - OpenAI models from GPT-5.6 onward are subject to model provider requirements and may not be available to some accounts
