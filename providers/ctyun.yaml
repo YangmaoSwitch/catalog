@@ -5,8 +5,8 @@ homepage: https://www.ctyun.cn/products/maas
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-22'
-summary: 天翼云星辰TokenHub 为部分模型提供免费量包（原“免费体验”），每个模型限领一次、额度因模型而异、有效期 14 天；官网模型市场另写明热门模型可免费领取 50 万 Tokens，限 2 周内使用。完成实名认证后可用 OpenAI 兼容接口调用；未开通按量计费的用户量包用完即停，已开通的默认转按量计费。
+last_verified: '2026-12-23'
+summary: 天翼云星辰TokenHub 为部分模型提供免费量包（原“免费体验”），每个模型限领一次、额度因模型而异、有效期 14 天；官网首页另有“星辰50万Tokens免费领取”入口，适用模型和有效期未写明。完成实名认证后可用 OpenAI 兼容接口调用；未开通按量计费的用户量包用完即停，已开通的默认转按量计费。
 api:
   protocol:
   - openai
@@ -24,11 +24,10 @@ quotas:
   amount: 500000
   period: one-time
   scope: account
-  expires_days: 14
-  models: 热门模型（官方未列出具体名单）
-  evidence: https://ctxirang.ctyun.cn/maasMarket/market
-  quote: 热门模型50万tokens免费领，使用期限时2周
-  note: 模型市场页写明热门模型可免费领取 50 万 Tokens、使用期限 2 周，官网首页也有“星辰50万Tokens免费领取”入口；具体模型名单、按模型还是按账号计算以及领取条件页面未写明，可能与下方免费量包为同一权益
+  models: 官方未写明适用模型
+  evidence: https://www.ctyun.cn
+  quote: 星辰50万Tokens免费领取
+  note: 官网首页有“星辰50万Tokens免费领取”入口，大模型专项活动页也有“50万免费tokens”栏目；适用模型、有效期、按模型还是按账号计算以及领取条件页面均未写明，可能与下方免费量包为同一权益（免费量包有效期为 14 天）；模型市场页原有的“热门模型”“2 周”说明现已不再显示
 - unit: tokens
   amount: null
   period: one-time
@@ -58,13 +57,13 @@ sources:
 - https://www.ctyun.cn/document/11061839/11062267
 - https://www.ctyun.cn/document/11061839/11062312
 en:
-  summary: China Telecom eSurfing Cloud's TokenHub offers a free token pack (formerly the "free trial") for some models. Each pack can be claimed once per model, its size varies by model, and it lasts 14 days. The model market page also says 500,000 free tokens can be claimed for popular models, to be used within 2 weeks. After identity verification the models can be called through an OpenAI-compatible API. Users without pay-as-you-go are stopped when the pack runs out, while users with pay-as-you-go switch to it by default.
+  summary: China Telecom eSurfing Cloud's TokenHub offers a free token pack (formerly the "free trial") for some models. Each pack can be claimed once per model, its size varies by model, and it lasts 14 days. The homepage also links to a 500,000 free token offer without stating the models or validity. After identity verification the models can be called through an OpenAI-compatible API. Users without pay-as-you-go are stopped when the pack runs out, while users with pay-as-you-go switch to it by default.
   signup_notes: Personal or company identity verification is required; the main account must enable the service under Online Inference and create a service group under APP Key management to get an App Key
   tags:
   - Trial
   quotas:
-  - models: Popular models (the provider does not list them)
-    note: The model market page says 500,000 tokens can be claimed for free for popular models and used within 2 weeks, and the homepage also links to a 500,000 free token offer. The model list, whether the amount is per model or per account, and the claim conditions are not stated. It may be the same benefit as the free token pack below.
+  - models: Not stated by the provider
+    note: The homepage links to a 500,000 free token offer, and the AI promotion page also has a "500,000 free tokens" section. The eligible models, validity, whether the amount is per model or per account, and the claim conditions are not stated. It may be the same benefit as the free token pack below, which lasts 14 days. The model market page no longer shows its earlier "popular models" and "2 weeks" wording.
   - models: Some models (those with a "claim free pack" button under Online Inference in the console)
     note: The former "free trial" is now a "free token pack", which the provider says is the same benefit. Claim it under Online Inference with a 0 CNY order, once per model. Per-model amounts are not published as a whole. The pack is shared by the main and sub-accounts, and packs cannot be moved between models. It covers online real-time inference only, not the coding Token Plan or the enterprise Token Plan. Users without pay-as-you-go have the service stopped when the pack runs out or expires; users with pay-as-you-go and no auto-stop are billed per use. Free-trial quotas claimed before 2026-11-03 can still be used.
   terms:
