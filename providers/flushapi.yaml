@@ -4,8 +4,8 @@ homepage: https://flushapi.fun
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-22'
-summary: 基于 New API 的模型中转站，用 GitHub 新注册的账号自动获得 15 美元余额，按量从余额扣费；上游来源未公开。
+last_verified: '2026-12-23'
+summary: 基于 New API 的模型中转站，用 GitHub 新注册的账号自动获得 15 美元余额，按量从余额扣费；站点状态接口显示已开启签到功能，额度未公布；上游来源未公开。
 api:
   protocol:
   - openai
@@ -26,9 +26,17 @@ quotas:
   scope: account
   new_users: true
   condition: 首次注册的新账号
-  note: 余额按各模型价格扣费，用完需用 ЮKassa 充值；通过邀请链接注册为 22.5 美元。官方未公布有效期。
+  note: 余额按各模型价格扣费，用完需用 ЮKassa 充值；通过邀请链接注册为 22.5 美元。官方未公布有效期。2026-12-23 模型广场共 7 个模型，其中 5 个的说明写明只对 Super 分组开放，未作此标注的是 claude-sonnet-5 和 gpt-5.6-luna；但价格接口显示 7 个模型都包含 default 分组，两处说法不一致，以实际调用为准。
   evidence: https://flushapi.fun/docs
   quote: Every new account gets $15 credit automatically.
+- unit: usd
+  amount: null
+  period: day
+  scope: account
+  condition: 需登录后手动签到
+  note: 依据仅为站点状态接口中的签到开关为开启状态；官方文档未介绍签到，也未公布额度和规则。按 New API 签到功能的通常做法（每日一次、发放余额）填写，待登录后确认。
+  evidence: https://flushapi.fun/api/status
+  quote: '"checkin_enabled":true'
 overage: blocked
 expires: null
 onboarding:
@@ -52,14 +60,16 @@ sources:
 - https://flushapi.fun/api/pricing
 - https://flushapi.fun/about
 en:
-  summary: Model relay built on New API; new accounts signed up with GitHub get a $15 balance automatically, charged per use; the upstream sources are not disclosed.
+  summary: Model relay built on New API; new accounts signed up with GitHub get a $15 balance automatically, charged per use; the site status endpoint shows check-in is enabled, with no amount published; the upstream sources are not disclosed.
   signup_notes: Sign-up is GitHub-only; password registration is disabled. Signing up through a referral link gives $22.5 instead of $15. Some models are marked as available only to the admin-assigned Super group.
   tags:
   - Aggregator
   - New-user credit
   quotas:
   - condition: New accounts on first sign-up
-    note: The balance is charged at each model's price; top-ups go through YooKassa. Referral sign-ups get $22.5. No expiry is published.
+    note: The balance is charged at each model's price; top-ups go through YooKassa. Referral sign-ups get $22.5. No expiry is published. On 2026-12-23 the model page listed 7 models, 5 of them described as Super-group only; claude-sonnet-5 and gpt-5.6-luna carry no such mark. The pricing endpoint, however, lists the default group for all 7, so the two disagree; check with an actual call.
+  - condition: Manual check-in after logging in
+    note: The only evidence is that the check-in switch is on in the site status endpoint; the docs do not describe check-in, and no amount or rules are published. Entered as New API check-in usually works (once a day, adds balance); to be confirmed after logging in.
   terms:
   - One account per user; multiple accounts to farm sign-up or referral bonuses lead to all linked accounts being banned without refund (2.2)
   - Automated mass account registration is prohibited (section 5)
