@@ -27,7 +27,7 @@ signup:
   requires:
   - github
   - google
-  notes: 用 GitHub 或 Google 账号登录即自动注册；标为 Free 的模型不按次扣费，但 2026-12-14 起要求账户里有正的 Quest 余额或充值余额；Quest 余额只能用于常规模型，标为 paid_only 的模型（如全部视频模型，以及除两个免费 Sandflow 模型以外的 3D 模型）需要充值余额。
+  notes: 用 GitHub 或 Google 账号登录即自动注册；标为 Free 的模型不按次扣费，但 2026-12-14 起要求账户里有正的 Quest 余额或充值余额；Quest 余额只能用于常规模型，标为 paid_only 的模型（如全部视频模型，以及除两个免费 Sandflow 模型以外的 3D 模型）需要充值余额。官方仓库的 APIDOCS.md 另写有不用注册、不用 Key 的 Classic 文本接口（https://text.pollinations.ai，按 IP 每天 100 次回复）；2026-12-23 用新的提问实测两次，都返回模型名无效的错误（HTTP 400），暂未列为额度。
 quotas:
 - unit: usd
   amount: 0.25
@@ -249,7 +249,7 @@ sources:
 - https://github.com/pollinations/pollinations/blob/main/BRING_YOUR_OWN_POLLEN.md
 en:
   summary: Community-run open-source generation platform. Completing official quests earns Quest balance that pays for regular text, image and other models; a few models are marked free (the official classification model Span-01 Lite, plus community models such as GPT 6 Luna (FREE), MiniMax M3.1 Flash (FREE), Nemotron 3.5 Lightning, Mistral Large 4 and qwen3.8-27b:free, most of which were marked Down at the re-check). All free models share a limit of 20 requests per minute and 2,000 in any 24 hours per account, and the account must hold a positive Quest or paid balance.
-  signup_notes: Signing in with GitHub or Google creates the account. Models marked Free are not charged per request, but since 2026-12-14 the account must hold a positive Quest or paid balance; Quest balance only pays for regular models; models marked paid_only (such as all video models and every 3D model except the two free Sandflow ones) need a paid balance.
+  signup_notes: Signing in with GitHub or Google creates the account. Models marked Free are not charged per request, but since 2026-12-14 the account must hold a positive Quest or paid balance; Quest balance only pays for regular models; models marked paid_only (such as all video models and every 3D model except the two free Sandflow ones) need a paid balance. The repository's APIDOCS.md also describes a Classic text API that needs no account or key (https://text.pollinations.ai, 100 replies a day per IP); two requests with new prompts on 2026-12-23 both failed with an invalid model name (HTTP 400), so it is not listed as a quota.
   tags:
   - New user credits
   - Free models
