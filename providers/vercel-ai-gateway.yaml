@@ -4,7 +4,7 @@ homepage: https://vercel.com/ai-gateway
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-22'
+last_verified: '2026-12-23'
 summary: 聚合网关，每个 Vercel 团队免费档每月含 5 美元额度，只能调用标为 Free Tier 的模型；另有部分模型标价为 0（recursive/flint-v1.1、reflection/beam-contributor、stealth/glyph-cluster、nvidia/nemotron-3.5-lightning-free、scaledown/toolcall）；另向获批的 dearCC 成员（应届毕业生）赠送 AI Gateway 额度，每人数额未公布。
 api:
   protocol:
@@ -42,7 +42,7 @@ quotas:
   scope: model
   note: 免费档按模型限速，低于付费档，超出返回 429；官方不公布具体数值
   evidence: https://vercel.com/docs/ai-gateway/rate-limits
-  quote: On the free tier, AI Gateway enforces a lower limit per model, and exceeding it rejects further requests to that model until your request rate drops.
+  quote: The free tier has lower per-model limits.
 - unit: usd
   amount: null
   period: one-time
