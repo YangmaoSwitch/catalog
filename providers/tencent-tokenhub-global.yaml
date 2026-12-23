@@ -5,7 +5,7 @@ homepage: https://www.tencentcloud.com/products/tokenhub
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-22'
+last_verified: '2026-12-23'
 summary: 腾讯云国际站的大模型服务平台，首次开通的主账号可领 100 万 Token 免费体验额度，按 90 天有效期计；领取时每个模型会冻结 10 或 30 美元账户余额，余额不足无法领取，活动截至 2026-12-31。
 api:
   protocol:
@@ -15,16 +15,41 @@ api:
   anthropic_base_url: https://tokenhub-intl.tencentcloudmaas.com
   models_access: quota
   models:
+  - hy4-flash
+  - hy4
   - hy3
-  - deepseek-v4-flash-202605
+  - deepseek/deepseek-flash
+  - deepseek-v4.1-flash-1214
+  - deepseek-v4.1-flash-1017
+  - deepseek-v4.1-flash
   - deepseek-v4-pro-202606
+  - deepseek-v4-pro-0813
   - deepseek-v4-pro
   - deepseek-v3.2
+  - glm-5.4
+  - glm-5.3
+  - glm-5.3-flash
+  - glm-5.3-flashx
   - glm-5.2
+  - kimi-k3.1-pro-highspeed
+  - kimi-k3.1-pro
+  - kimi-k3
+  - kimi-k2.8-preview
+  - kimi-k2.7-code-highspeed
+  - kimi-k2.7-code
   - kimi-k2.6
   - kimi-k2.5
+  - minimax-m4-highspeed
+  - minimax-m4
+  - minimax-m3.1-flash
   - minimax-m3
+  - hy-mt3-pro
+  - hy-mt3-plus
+  - hy-mt3-lite
   - hy-mt2-plus
+  - mimo-v2.6-pro
+  - mimo-v2.6-flash
+  - step-5
 signup:
   url: https://www.tencentcloud.com/account/register
   requires:
@@ -43,7 +68,7 @@ quotas:
   condition: 首次开通 TokenHub 的主账号，每个模型限领一次；每领取一个模型，混元语言模型冻结 30 美元、其他语言模型冻结 10 美元账户余额，余额或信用额度不足则领取失败
   expires_days: 90
   new_users: true
-  note: 官方说法不一致：活动页写每个主账号 100 万 Token、有效期 90 天，同页表格又按模型各列 100 万；计费文档写所有语言模型均提供 100 万 Token、有效期 1 年，并写同一账号下所有模型共享额度。此处按较保守的填写，以控制台显示为准。冻结金额在删除该模型的全部推理服务后退回；未开启后付费时用完即停，开启后按量扣费
+  note: 官方说法不一致：活动页写每个主账号 100 万 Token、有效期 90 天，同页表格又按模型各列 100 万，免费试用页也写每个模型 100 万、有效期 90 天；计费文档写所有语言模型均提供 100 万 Token、有效期 1 年，并写同一账号下所有模型共享额度。此处按较保守的填写，以控制台显示为准。冻结金额在删除该模型的全部推理服务后退回；未开启后付费时用完即停，开启后按量扣费。Hy3 将于 2026-12-30（北京时间）下线；DeepSeek-V3.2 与 Kimi-K2.5 曾公告下线，但仍在当前模型列表和价格页中
   evidence: https://www.tencentcloud.com/techpedia/144120
   quote: 'TokenHub''s free tier solves this: 1 million tokens per primary account, covering nearly all mainstream language models.'
 overage: blocked
@@ -84,7 +109,7 @@ en:
   quotas:
   - models: Language models (check the console for which ones can be claimed)
     condition: Main accounts activating TokenHub for the first time, one claim per model; each claim freezes USD 30 of account balance for Hunyuan language models or USD 10 for other language models, and fails if the balance or credit limit is insufficient
-    note: Official pages disagree. The campaign page says 1M tokens per main account, valid for 90 days, while its table lists 1M for each model; the billing doc says all language models provide 1M tokens, valid for 1 year, and that all models under one account share the quota. The more conservative reading is used here; check the console. The frozen amount is returned after all inference services of the model are deleted. Calls stop when the quota is used up unless postpaid billing is on, in which case usage is charged
+    note: Official pages disagree. The campaign page says 1M tokens per main account, valid for 90 days, while its table lists 1M for each model, and the free tier page also says 1M per model, valid for 90 days; the billing doc says all language models provide 1M tokens, valid for 1 year, and that all models under one account share the quota. The more conservative reading is used here; check the console. The frozen amount is returned after all inference services of the model are deleted. Calls stop when the quota is used up unless postpaid billing is on, in which case usage is charged. Hy3 will be retired on 2026-12-30 (Beijing time); DeepSeek-V3.2 and Kimi-K2.5 were announced as retired earlier but are still on the current model list and price page
   terms:
   - The free quota applies per main account and cannot be transferred, stacked or exchanged for cash
   - One person's identity can verify at most 3 main accounts; users who only hold a Chinese Resident Identity Card must use the Tencent Cloud China site
