@@ -1,0 +1,99 @@
+id: modelbest
+name: ModelBest
+name_zh: 面壁智能
+homepage: https://platform.modelbest.cn/
+region: cn
+api_usable: true
+status: verified
+last_verified: '2026-12-23'
+summary: 面壁智能 MiniCPM 系列模型的官方开放平台，新用户注册送 100 积分；两款 MiniCPM-V-4.7 视觉模型和两款 OCR 模型目前限时免费，默认限速分别为每分钟 30 次和 120 次，官方未公布截止日期。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://api.modelbest.cn/v1
+  anthropic_base_url: https://api.modelbest.cn
+  models_access: quota
+  free_models:
+  - MiniCPM-V-4.7-1B
+  - MiniCPM-V-4.7-35B-A3B
+  - minicpm-v-ocr-1.0
+  - minicpm-v-ocr-jev
+  free_model_rule: 价格表中标为“限时免费”的模型，未公布截止日期，官方称价格变动会提前一周公告；minicpm-v-ocr-1.0 用于文档解析和信息抽取，minicpm-v-ocr-jev 用于 OCR 结果评分，均不是通用对话模型
+signup:
+  url: https://platform.modelbest.cn/console/keys
+  requires:
+  - phone
+  notes: 登录页提供手机号、邮箱和账号密码三种方式；用户协议写明用手机号注册，必要时可能要求核验身份信息
+quotas:
+- unit: points
+  amount: 100
+  period: one-time
+  scope: account
+  models: 按积分计费的模型
+  new_users: true
+  note: 登录页称可免费体验千万级 Tokens；所查看的公开页面未写明积分有效期
+  evidence: https://platform.modelbest.cn/
+  quote: 新用户注册即送 100 积分
+- unit: requests
+  amount: 30
+  period: minute
+  scope: model
+  models: MiniCPM-V-4.7-1B、MiniCPM-V-4.7-35B-A3B（限时免费）
+  note: 默认限速，另限每分钟 1 亿 Token；按用户或项目计数，具体以控制台为准；公开页面未写明每日上限
+  evidence: https://platform.modelbest.cn/console/docs/token-usage
+  quote: MiniCPM-V-4.7-35B-A3B | 30 | 100000000
+- unit: requests
+  amount: 120
+  period: minute
+  scope: model
+  models: minicpm-v-ocr-1.0、minicpm-v-ocr-jev（限时免费）
+  note: 默认限速，另限每分钟 1 亿 Token；异步 OCR 任务还受活动任务数限制，具体以控制台为准
+  evidence: https://platform.modelbest.cn/console/docs/token-usage
+  quote: MiniCPM-V-OCR-Jev（minicpm-v-ocr-jev） | 120 | 100000000
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://platform.modelbest.cn/console/keys
+terms:
+- point: 禁止以批量注册账号、外挂、爬虫等方式影响平台正常经营（4.3）
+  url: https://platform.modelbest.cn/console/legal/terms
+- point: 账号不得转让、借用、出售或出租给他人，API Key 不得向无关第三方共享或公开（2.5、2.6）
+  url: https://platform.modelbest.cn/console/legal/terms
+- point: 输入和交互数据默认不用于模型训练，需用户在账号设置中主动开启授权
+  url: https://platform.modelbest.cn/console/legal/privacy
+- point: “限时免费”属于动态活动信息，模型与价格变动会提前一周发布公告
+  url: https://platform.modelbest.cn/console/docs/models
+tags:
+- 新人赠送
+- 限时免费
+- 免费模型
+sources:
+- https://platform.modelbest.cn/
+- https://platform.modelbest.cn/console/docs/models
+- https://platform.modelbest.cn/console/docs/token-usage
+- https://platform.modelbest.cn/console/docs/api/chat
+- https://platform.modelbest.cn/console/docs/errors
+- https://platform.modelbest.cn/console/legal/terms
+- https://platform.modelbest.cn/console/legal/privacy
+en:
+  summary: ModelBest's official platform for its MiniCPM models. New users get 100 points on sign-up; two MiniCPM-V-4.7 vision models and two OCR models are currently free for a limited time, with default limits of 30 and 120 requests per minute respectively and no end date announced.
+  signup_notes: The login page offers phone, email and password sign-in; the terms describe registration with a phone number, and identity details may be requested when necessary
+  free_model_rule: Models marked as free for a limited time in the price table; no end date is announced, and the platform says price changes are announced one week ahead. minicpm-v-ocr-1.0 is for document parsing and information extraction and minicpm-v-ocr-jev scores OCR results; neither is a general chat model
+  tags:
+  - New-user credits
+  - Limited-time free
+  - Free models
+  quotas:
+  - models: Models billed in points
+    note: The login page says this is enough to try tens of millions of tokens; the public pages checked do not state when the points expire
+  - models: MiniCPM-V-4.7-1B, MiniCPM-V-4.7-35B-A3B (free for a limited time)
+    note: Default rate limit, plus 100 million tokens per minute; counted per user or project, and the console has the final figures; no daily cap is stated on the public pages
+  - models: minicpm-v-ocr-1.0, minicpm-v-ocr-jev (free for a limited time)
+    note: Default rate limit, plus 100 million tokens per minute; asynchronous OCR jobs also have an active-job limit, and the console has the final figures
+  terms:
+  - Bulk account registration, cheating plug-ins, crawlers and similar means that disrupt the platform are prohibited (4.3)
+  - Accounts may not be transferred, lent, sold or rented to others, and API keys may not be shared with unrelated third parties or made public (2.5, 2.6)
+  - Inputs and interaction data are not used for model training by default; users must opt in through the account settings
+  - Limited-time free pricing may change; model and price changes are announced one week ahead
