@@ -1,0 +1,100 @@
+id: azure
+name: Microsoft Azure (Foundry / Azure OpenAI)
+name_zh: 微软 Azure
+homepage: https://azure.microsoft.com
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-23'
+summary: 微软云平台 Azure 的新客户注册免费账号可得 200 美元额度，30 天内有效，需手机号和银行卡验证，可用于 Azure 直售模型的调用；用完或到期即停用，不会自动扣费。免费账号的模型配额为最低档，部分模型不可用。全日制大学生另有 100 美元额度，初创公司另有创业额度。
+api:
+  protocol:
+  - openai
+  base_url: https://YOUR-RESOURCE-NAME.openai.azure.com/openai/v1
+  models_access: quota
+signup:
+  url: https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account
+  requires:
+  - email
+  - phone
+  - card
+  notes: 使用微软账号或 GitHub 账号注册，需要手机号和信用卡或借记卡（不支持预付卡，香港和巴西只接受信用卡），验证时可能临时预授权 1 美元。学生额度不需要银行卡，需年满 18 岁并用学校邮箱验证。API 地址中的 YOUR-RESOURCE-NAME 要换成自己的资源名称；调用前需先创建 Foundry 或 Azure OpenAI 资源并部署模型，请求中的 model 填部署名称。
+quotas:
+- unit: usd
+  amount: 200
+  period: one-time
+  scope: account
+  new_users: true
+  expires_days: 30
+  condition: Azure 新客户注册免费账号，每位客户限一个
+  note: 额度由大多数 Azure 服务共用，不能用于第三方品牌产品和 Azure Marketplace 商品；用完或满 30 天后订阅停用，需手动升级为按量付费才能继续使用。免费账号的模型配额限于 Free Tier（Tier 0），不能申请提高，部分模型在该档的配额为 0（如 Grok 4.7）
+  evidence: https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0044p
+  quote: With the Azure free account, eligible customers receive $200 in credits which can be used within the first 30 days on most Azure services.
+- unit: usd
+  amount: 100
+  period: one-time
+  scope: account
+  expires_days: 365
+  condition: 年满 18 岁的全日制大学生，用学校邮箱验证，不需要银行卡
+  note: 12 个月内有效，在校期间可每年续期；额度用完后订阅停用；名额有限，送完为止；模型配额同样限于 Free Tier（Tier 0）
+  evidence: https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p
+  quote: With Azure for Students, eligible customers receive $100 in credits, which can be used within 12 months on most Azure products.
+- unit: usd
+  amount: 1000
+  period: one-time
+  scope: account
+  new_users: true
+  expires_days: 90
+  condition: 初创公司使用 Azure for Startups，仅限 Azure 新客户，需绑定信用卡
+  note: 完成企业验证后总额最高 5,000 美元，验证后的额度 180 天内有效；Azure 页面写无需申请，Microsoft for Startups 文档写需提交申请并审核，并称额度可随使用情况逐步增至最高 150,000 美元。额度不能用于第三方模型（包括 Anthropic）；用完后自动转为按量付费
+  evidence: https://azure.microsoft.com/en-us/free/students/
+  quote: $1,000 in Azure credits instantly—no application required
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://portal.azure.com/
+terms:
+- point: 每位符合条件的客户只能有一个 Azure 免费账号，不能与其他优惠叠加
+  url: https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0044p
+- point: 禁止用于加密货币挖矿、拒绝服务攻击、垃圾信息和违法活动
+  url: https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0044p
+- point: 免费账号和学生账号的模型配额限于 Tier 0，要提高需改用按量付费订阅
+  url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/quotas-limits
+- point: 创业额度用完后，订阅自动转为按量付费
+  url: https://learn.microsoft.com/en-us/startups/build/getting-started/use-startup-credits
+- point: 官方称未经用户许可或指示，不会用 Azure 直售模型的输入输出训练生成式基础模型
+  url: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy
+tags:
+- 新人赠送
+- 试用
+sources:
+- https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account
+- https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0044p
+- https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p
+- https://azure.microsoft.com/en-us/free/students/
+- https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/avoid-charges-free-account
+- https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle
+- https://learn.microsoft.com/en-us/azure/ai-foundry/openai/quotas-limits
+- https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/quotas-limits
+- https://learn.microsoft.com/en-us/azure/signups/overview
+- https://learn.microsoft.com/en-us/startups/build/getting-started/use-startup-credits
+en:
+  summary: New customers of Microsoft's Azure cloud platform get $200 in credits with a free account, valid for 30 days, with phone and card verification; the credits can be used for calls to models sold by Azure. The subscription is disabled when the credits run out or expire, with no automatic charge. Free accounts are on the lowest model quota tier and some models are unavailable. Full-time university students can get $100 in credits, and startups have separate startup credits.
+  signup_notes: Sign up with a Microsoft or GitHub account; a phone number and a credit or debit card are needed (no prepaid cards; credit cards only in Hong Kong and Brazil), and a temporary $1 authorization may be placed on the card. The student credit needs no card, but requires being 18 or older and verifying a school email. Replace YOUR-RESOURCE-NAME in the API address with your own resource name; before calling, create a Foundry or Azure OpenAI resource and deploy a model, then use the deployment name as the model.
+  tags:
+  - New-user credits
+  - Trial
+  quotas:
+  - condition: New Azure customers signing up for a free account, one per customer
+    note: Credits are shared by most Azure services and cannot be used for third-party branded products or Azure Marketplace products; the subscription is disabled when the credits run out or after 30 days, and continuing requires a manual upgrade to pay-as-you-go. Free accounts are limited to the Free Tier (Tier 0) model quota and cannot request more; some models have a quota of 0 on that tier (such as Grok 4.7)
+  - condition: Full-time university students aged 18 or older, verified with a school email; no card needed
+    note: Valid for 12 months and renewable yearly while a student; the subscription is disabled when the credits run out; activations are limited and available while supplies last; model quota is also limited to the Free Tier (Tier 0)
+  - condition: Startups using Azure for Startups; new Azure customers only, credit card required
+    note: Up to $5,000 in total after business verification, with post-verification credits valid for 180 days. The Azure page says no application is required, while the Microsoft for Startups docs say startups must apply and be approved, and that credits can grow to as much as $150,000 with usage. Credits do not cover third-party models (including Anthropic); the subscription switches to pay-as-you-go automatically when they run out
+  terms:
+  - One Azure free account per eligible customer; it cannot be combined with other offers
+  - Cryptocurrency mining, denial of service attacks, spamming and illegal activity are prohibited
+  - Free and student accounts are limited to Tier 0 model quota; getting more requires a pay-as-you-go subscription
+  - When startup credits run out, the subscription switches to pay-as-you-go automatically
+  - Microsoft says inputs and outputs of models sold by Azure are not used to train generative AI foundation models without the user's permission or instruction
