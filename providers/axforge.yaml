@@ -4,7 +4,7 @@ homepage: https://axforge.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
+last_verified: '2026-12-23'
 summary: 欧盟自建 GPU 的模型推理服务，新账号每 30 天赠送 300 万 token，需先验卡解锁（不扣费）；单次充值满 25 欧元另送 10 至 80 欧元赠金。
 api:
   protocol:
@@ -27,13 +27,13 @@ signup:
   requires:
   - email
   - card
-  notes: 在控制台注册后自动生成 API Key，Key 绑定斯德哥尔摩区域；免费额度要先在 Stripe 页面验卡解锁，不扣费，每张卡 12 个月内只能解锁一次，预付卡不行；充值也通过 Stripe 刷卡。
+  notes: 在控制台注册后自动生成 API Key，Key 绑定斯德哥尔摩和马拉加两个欧盟区域；免费额度要先在 Stripe 页面验卡解锁，不扣费，每张卡 12 个月内只能解锁一次，预付卡不行；充值也通过 Stripe 刷卡。
 quotas:
 - unit: tokens
   amount: 3000000
   period: month
   scope: account
-  models: 全部 serverless 模型
+  models: 10 个开放对话模型（见模型列表）
   condition: 新账号，验卡后解锁；每张卡 12 个月内只能解锁一次，预付卡不行
   note: 每 30 天发放一次；属于上线优惠，调整会在价格页提前公告；从未付费的免费账号同时只能跑 1 个请求，每个对话模型上所有免费账号共用 8 个并发席位，忙时直接返回 429，且排在付费请求之后
   evidence: https://axforge.ai/pricing/
@@ -66,17 +66,18 @@ tags:
 sources:
 - https://axforge.ai/
 - https://axforge.ai/pricing/
+- https://axforge.ai/free-llm-api/
 - https://dev.axforge.ai/docs/quickstart/
 - https://dev.axforge.ai/docs/chat/
 - https://dev.axforge.ai/docs/errors-limits/
 - https://axforge.ai/terms.html
 en:
   summary: EU inference service on its own GPUs. New accounts get 3M free tokens every 30 days after a card check (nothing charged); a single top-up of €25 or more adds €10 to €80 of bonus credit.
-  signup_notes: An API key is created when you sign up in the console and is pinned to the Stockholm region. The free allowance is unlocked by a card check on Stripe (nothing charged); each card unlocks it once in 12 months and prepaid cards cannot. Top-ups are paid by card through Stripe.
+  signup_notes: An API key is created when you sign up in the console and is pinned to the Stockholm and Málaga regions (both in the EU). The free allowance is unlocked by a card check on Stripe (nothing charged); each card unlocks it once in 12 months and prepaid cards cannot. Top-ups are paid by card through Stripe.
   tags:
   - Monthly credits
   quotas:
-  - models: All serverless models
+  - models: The 10 open chat models (see the model list)
     condition: New accounts, after a card check; each card unlocks it once in 12 months, prepaid cards cannot
     note: Granted every 30 days; it is a launch offer and changes are announced on the pricing page; an account that never paid runs 1 call at a time, all free accounts share 8 seats per chat model so busy models return 429 at once, and free calls wait behind paying ones
   - models: Everything the balance pays for (model calls, console chat, GPU rentals)
