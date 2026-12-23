@@ -1,0 +1,103 @@
+id: ohmygpt
+name: OhMyGPT
+homepage: https://www.ohmygpt.com
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-23'
+summary: 聚合平台，GLM-4.7-Flash 和 GLM-4.6V-Flash 两个模型输入、输出标价为免费；但 API Key 需账户首次充值后才能使用，最低充值 4 美元，未见注册赠送额度。
+api:
+  protocol:
+  - openai
+  - anthropic
+  - gemini
+  base_url: https://api.ohmygpt.com/v1
+  anthropic_base_url: https://api.ohmygpt.com
+  models_url: https://api.ohmygpt.com/v1/models
+  models_access: paid
+  free_models:
+  - zhipu/glm-4.7-flash
+  - zhipu/glm-4.6v-flash
+  free_model_rule: 所列模型输入、输出标价均为免费，但账户需先充值一次，API Key 才能使用；另有免费的 ohmygpt/mock，只返回固定测试回复，不是真实模型，未列入
+signup:
+  url: https://www.ohmygpt.com/keys
+  requires:
+  - email
+  min_age: 13
+  notes: 可用邮箱、Google 或 GitHub 账号登录；API Key 需首次充值后才生效，最低充值 4 美元（到账 3.78 美元）；未满 18 岁需家长或监护人同意
+quotas:
+- unit: requests
+  amount: null
+  period: day
+  scope: account
+  models: zhipu/glm-4.7-flash
+  condition: 账户需先充值至少一次
+  note: 官方未公布免费模型的每日调用上限；单次最多输出 4K tokens
+  evidence: https://www.ohmygpt.com/models/zhipu/glm-4.7-flash.md
+  quote: Free-tier flash model from Z.ai for basic tasks and experimentation.
+- unit: requests
+  amount: null
+  period: day
+  scope: account
+  models: zhipu/glm-4.6v-flash
+  condition: 账户需先充值至少一次
+  note: 官方未公布免费模型的每日调用上限；支持图片输入，单次最多输出 4K tokens
+  evidence: https://www.ohmygpt.com/models/zhipu/glm-4.6v-flash.md
+  quote: Free vision model from Z.ai for basic image understanding tasks.
+- unit: requests
+  amount: 1000
+  period: minute
+  scope: account
+  models: 全部模型合计（账户总限速）
+  condition: 累计到账 3 美元及以上；最低充值 4 美元到账 3.78 美元，即可达到
+  note: 这是账户级限速，不是免费模型的专属额度；累计到账低于 3 美元时为每分钟 60 次，40 美元及以上为每分钟 10000 次
+  evidence: https://www.ohmygpt.com/docs/api-keys.md
+  quote: the minimum $4 top-up credits $3.78 and reaches the second tier on its own
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://www.ohmygpt.com/keys
+terms:
+- point: API Key 在账户首次充值后才能使用
+  url: https://www.ohmygpt.com/docs/quickstart.md
+- point: 需保持余额为正才能继续使用服务
+  url: https://www.ohmygpt.com/tos
+- point: 不得共享、转让、出售或滥用账号
+  url: https://www.ohmygpt.com/tos
+- point: GLM-4.7-Flash 由智谱提供，模型页标注上游会用数据训练
+  url: https://www.ohmygpt.com/models/zhipu/glm-4.7-flash.md
+- point: GLM-4.6V-Flash 由智谱提供，模型页标注上游会用数据训练
+  url: https://www.ohmygpt.com/models/zhipu/glm-4.6v-flash.md
+tags:
+- 聚合
+- 免费模型
+sources:
+- https://www.ohmygpt.com/docs/quickstart.md
+- https://www.ohmygpt.com/docs/api-keys.md
+- https://api.ohmygpt.com/skill.md
+- https://www.ohmygpt.com/tos
+- https://www.ohmygpt.com/privacy
+en:
+  summary: Aggregator; GLM-4.7-Flash and GLM-4.6V-Flash are priced as free for input and output, but API keys only work after the account's first top-up (minimum $4). No sign-up credit was found.
+  signup_notes: Sign in with email, Google or GitHub; API keys start working after the first top-up, minimum $4 ($3.78 credited); users under 18 need permission from a parent or guardian
+  free_model_rule: The listed models are priced as free for input and output, but the account must be topped up once before its API keys work; the free ohmygpt/mock only returns fixed test replies, is not a real model and is not listed
+  tags:
+  - Aggregator
+  - Free models
+  quotas:
+  - models: zhipu/glm-4.7-flash
+    condition: The account must have been topped up at least once
+    note: No daily call limit is published for the free models; output is limited to 4K tokens per request
+  - models: zhipu/glm-4.6v-flash
+    condition: The account must have been topped up at least once
+    note: No daily call limit is published for the free models; accepts images; output is limited to 4K tokens per request
+  - models: All models combined (account rate limit)
+    condition: $3 or more credited in total; the minimum $4 top-up credits $3.78, which is enough
+    note: This is an account-wide rate limit, not an allowance for the free models; it is 60 per minute below $3 credited and 10,000 per minute from $40
+  terms:
+  - API keys only work after the account's first top-up
+  - A positive balance is needed to keep using the service
+  - Accounts may not be shared, transferred, sold or abused
+  - GLM-4.7-Flash is served by Zhipu, and the model page says the provider trains on your data
+  - GLM-4.6V-Flash is served by Zhipu, and the model page says the provider trains on your data
