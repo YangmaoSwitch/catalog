@@ -4,7 +4,7 @@ homepage: https://munito.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-22'
+last_verified: '2026-12-23'
 summary: 面向欧洲的开放模型推理平台，验证手机号后可使用免费档：每个组织对每个对话模型每天可用 100 万或 400 万 token，运行在空闲算力上，优先级低于付费流量。
 api:
   protocol:
@@ -39,7 +39,7 @@ quotas:
   scope: model
   models: 其余每个对话模型
   condition: 组织处于免费档（已验证手机号、无余额）
-  note: 按组织、按模型分别计算，输入（含缓存读取）和输出 token 都计入；免费档使用空闲算力，官方说明视可用容量而定。其中 thinkingmachines/inkling-2-mini 和 google/gemma-4-12b 已弃用，2027-01-05 起改为 deepseek-v4.1-flash-1214 的别名。
+  note: 按组织、按模型分别计算，输入（含缓存读取）和输出 token 都计入；免费档使用空闲算力，官方说明视可用容量而定。按目前的模型列表，这一档只剩 thinkingmachines/inkling-2-mini 和 google/gemma-4-12b，两者均已弃用，2027-01-05 起改为 deepseek-v4.1-flash-1214 的别名。
   evidence: https://docs.munito.ai/rate-limits
   quote: 'Each other chat model: 4,000,000 tokens a day.'
 - unit: requests
@@ -48,7 +48,7 @@ quotas:
   scope: model
   models: deepseek-ai/deepseek-v4-flash、zai-org/glm-5.3-flash
   condition: 组织处于免费档
-  note: 同时限每分钟输入 150,000 token、输出 15,000 token。其他对话模型的免费档每分钟请求数为 1.5 至 200 次不等，各有每分钟输入和输出 token 限制，见该页各模型的表格；免费档限额不会自动提高。这两个模型已弃用，将分别改为其他模型的别名（见第一条）。
+  note: 同时限每分钟输入 150,000 token、输出 15,000 token。其他对话模型的免费档每分钟请求数为 2.5 至 200 次不等，各有每分钟输入和输出 token 限制，见该页各模型的表格；其中 deepseek-v4.1-flash-1214 为每分钟 2.5 次请求、输入 250,000 token、输出 2,000 token。免费档限额不会自动提高。deepseek-v4-flash 和 glm-5.3-flash 已弃用，将分别改为其他模型的别名（见第一条）。
   evidence: https://docs.munito.ai/rate-limits.md
   quote: '| Free | 10 | 150,000 | 15,000 |'
 overage: blocked
@@ -93,10 +93,10 @@ en:
     note: Counted per organization and per model; input tokens (cache reads included) and output tokens count. At the limit that model returns 429 and the other models keep working. Lowered to 1 million on 2026-12-22 (previously 4 million for deepseek-v4.1-flash-1214 and 2 million for the other three). munito/deepseek-v4.1-flash-1017-abliterated has no free tier; a free-tier request gets 403 (paid_tier_required). deepseek-v4-flash, glm-5.3-flash and deepseek-v4.1-flash-1017 are deprecated; the deprecations page says they become aliases of deepseek-v4.1-flash-1214 on 2026-12-26, 2026-12-29 and 2027-01-05 respectively (the 2026-12-12 changelog entry says deepseek-v4-flash becomes an alias of deepseek-v4.1-flash-1017). On the free tier a request can use at most 256,000 tokens, prompt and output together.
   - models: Each other chat model
     condition: Organization on the free tier (verified phone number, no credit balance)
-    note: Counted per organization and per model; input tokens (cache reads included) and output tokens count. The free tier runs on spare capacity and is subject to available capacity. Of these, thinkingmachines/inkling-2-mini and google/gemma-4-12b are deprecated and become aliases of deepseek-v4.1-flash-1214 on 2027-01-05.
+    note: Counted per organization and per model; input tokens (cache reads included) and output tokens count. The free tier runs on spare capacity and is subject to available capacity. In the current model list only thinkingmachines/inkling-2-mini and google/gemma-4-12b remain in this group; both are deprecated and become aliases of deepseek-v4.1-flash-1214 on 2027-01-05.
   - models: deepseek-ai/deepseek-v4-flash, zai-org/glm-5.3-flash
     condition: Organization on the free tier
-    note: Also 150,000 input tokens and 15,000 output tokens per minute. Other chat models have free-tier limits from 1.5 to 200 requests per minute, each with its own per-minute input and output token limits; see the per-model tables on that page. Free limits do not rise automatically. Both models are deprecated and will become aliases of other models (see the first quota).
+    note: Also 150,000 input tokens and 15,000 output tokens per minute. Other chat models have free-tier limits from 2.5 to 200 requests per minute, each with its own per-minute input and output token limits; see the per-model tables on that page. deepseek-v4.1-flash-1214 has 2.5 requests, 250,000 input tokens and 2,000 output tokens per minute. Free limits do not rise automatically. deepseek-v4-flash and glm-5.3-flash are deprecated and will become aliases of other models (see the first quota).
   terms:
   - Do not bypass usage limits or use another person's credentials without authorization (section 5)
   - Do not share your password or publish API keys in client code (section 3)
