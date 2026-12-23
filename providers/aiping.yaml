@@ -1,0 +1,97 @@
+id: aiping
+name: AI Ping (Qingcheng.AI)
+name_zh: AI Ping（清程极智）
+homepage: https://aiping.cn/
+region: cn
+api_usable: true
+status: verified
+last_verified: '2026-12-23'
+summary: 清程极智旗下的大模型 API 聚合平台，Qwen3-8B、GLM-4-9B-0414 等部分模型标价为 0，可用 API Key 调用；未实名且累计充值不足 10 元的账号每分钟限 20 次请求，其余模型按量付费。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://aiping.cn/api/v1
+  anthropic_base_url: https://aiping.cn/api/v1/anthropic
+  models_url: https://aiping.cn/api/v1/models
+  models_access: paid
+  free_models:
+  - Qwen3-8B
+  - GLM-4-9B-0414
+  - DeepSeek-R1-Distill-Qwen-14B
+  - DeepSeek-OCR
+  - DeepSeek-OCR-2
+  free_model_rule: 所列文本、视觉模型在官方模型列表接口中输入、输出标价均为 0；图片、视频生成模型未列入，清单可能不完整，以接口为准
+signup:
+  url: https://central.qc-ai.cn/login?fromUrl=https://aiping.cn
+  requires:
+  - phone
+  notes: 手机验证码登录即注册，系统会默认创建一个 API Key；完成实名认证后速率上限提高
+quotas:
+- unit: requests
+  amount: null
+  period: day
+  scope: account
+  models: 标价为 0 的模型（见免费模型列表）
+  note: 在已读到的官方页面上未见每日调用次数上限和免费期限；错误码文档写明余额不足报错（402）只针对付费模型
+  evidence: https://aiping.cn/api/v1/models
+  quote: '{"id":"Qwen3-8B","object":"model","created":1753760675,"owned_by":"system","status":true,"price":{"input_price_range":[0,0],"output_price_range":[0,0]}'
+- unit: requests
+  amount: 20
+  period: minute
+  scope: account
+  condition: 未完成实名认证且累计充值不足 10 元（L1）
+  note: 平台通用的速率限制（试行版），不单独针对免费模型；超出返回 429
+  evidence: https://aiping.cn/docs/UserGuide/rate-limits
+  quote: API 速率限制：20 RPM
+- unit: requests
+  amount: 100
+  period: minute
+  scope: account
+  condition: 完成个人实名认证，或累计实付充值满 10 元（L2）
+  note: 平台通用的速率限制（试行版），不单独针对免费模型；赠送的体验金不计入累计充值
+  evidence: https://aiping.cn/docs/UserGuide/rate-limits
+  quote: API 速率限制：100 RPM
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+terms:
+- point: 禁止频繁、批量注册账号，禁止将账号出租、出借给他人使用（5.1.2）
+  url: https://central.qc-ai.cn/agreement
+- point: 用户使用平台生成的内容，授权平台用于修改、改进和提高人工智能模型等用途（6.2.2）
+  url: https://central.qc-ai.cn/agreement
+- point: 平台可能记录并存储输入和输出，并以匿名形式许可这些内容（2.2.4）
+  url: https://central.qc-ai.cn/privacy
+- point: 免费服务以后可能开始收费，会通过平台页面通知或公示（10）
+  url: https://central.qc-ai.cn/agreement
+tags:
+- 聚合
+- 免费模型
+sources:
+- https://aiping.cn/api/v1/models
+- https://aiping.cn/docs/API/API-Key
+- https://aiping.cn/docs/API/error-handling
+- https://aiping.cn/docs/UserGuide/rate-limits
+- https://aiping.cn/docs/UserGuide/quickstart
+- https://central.qc-ai.cn/agreement
+- https://central.qc-ai.cn/privacy
+en:
+  summary: LLM API aggregator run by Qingcheng.AI; some models such as Qwen3-8B and GLM-4-9B-0414 are priced at 0 and can be called with an API key. Accounts without identity verification and with less than 10 CNY topped up are limited to 20 requests per minute; other models are pay-as-you-go.
+  signup_notes: Signing in with a phone verification code creates the account, and a default API key is created for you; identity verification raises the rate limit
+  free_model_rule: The listed text and vision models are priced at 0 for input and output in the official model list endpoint; image and video generation models are not listed, and the list may be incomplete, so check the endpoint
+  tags:
+  - Aggregator
+  - Free models
+  quotas:
+  - models: Models priced at 0 (see the free model list)
+    note: No daily call limit or end date was found on the official pages that could be read; the error code docs say the insufficient balance error (402) applies only to paid models
+  - condition: No identity verification and less than 10 CNY topped up in total (L1)
+    note: Platform-wide rate limit (trial version), not specific to the free models; requests over the limit return 429
+  - condition: Personal identity verification completed, or at least 10 CNY actually paid in top-ups (L2)
+    note: Platform-wide rate limit (trial version), not specific to the free models; gifted credit does not count towards the top-up total
+  terms:
+  - Frequent or bulk account registration, and renting or lending accounts to others, are prohibited (5.1.2)
+  - You license content generated on the platform to the company for uses including modifying and improving AI models (6.2.2)
+  - The platform may record and store inputs and outputs, and may license them in anonymous form (2.2.4)
+  - Free services may become paid later; this will be announced on the platform's pages (10)
