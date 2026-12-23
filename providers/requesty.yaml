@@ -4,14 +4,14 @@ homepage: https://www.requesty.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
+last_verified: '2026-12-23'
 summary: 聚合网关，免费计划可调用官方列出的免费模型，每个组织每天 200 次请求，无需信用卡；免费模型清单随上游增减。
 api:
   protocol:
   - openai
   - anthropic
   base_url: https://router.requesty.ai/v1
-  anthropic_base_url: https://router.requesty.ai/anthropic
+  anthropic_base_url: https://router.requesty.ai
   models_url: https://router.requesty.ai/v1/models
   models_access: paid
   free_models:
