@@ -5,25 +5,21 @@ homepage: https://www.stepfun.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-11-23'
-summary: StepAudio 3 系列预览模型限时免费，官方未公布具体额度上限，限免至 2026-11-23 上午 11:59:59（北京时间）结束。
+last_verified: '2026-12-23'
+summary: StepAudio 3 系列预览模型的限时免费已于 2026-11-23 结束。现有两类需审核的赠送额度：Step 5 企业尝鲜计划（企业报名，至 2026-12-31；新注册并完成企业认证的账号可得 100 元代金券，另评选 10 家发放 1000–5000 元代金券）和 Builder Program（个人即可申请模型资源与开发额度，数额未公布）。
 api:
   protocol:
   - openai
   base_url: https://api.stepfun.com/v1
-  free_models:
-  - stepaudio-3-gen-preview
-  - stepaudio-3-music-preview
-  - stepaudio-3-realtime-preview
-  - stepaudio-3-chat-preview
   models_access: paid
 signup:
   url: https://account.stepfun.com/login
   requires:
   - phone_cn
   - email
+  - real_name
   min_age: 18
-  notes: 支持手机号或邮箱注册，需阅读并同意用户协议与隐私条款。
+  notes: 支持手机号或邮箱注册，需阅读并同意用户协议与隐私条款。使用模型前需完成实名认证（个人实名通过支付宝做人脸识别），同一实名身份最多认证 2 个账号。
 quotas:
 - unit: tokens
   amount: null
@@ -31,42 +27,77 @@ quotas:
   scope: account
   models: stepaudio-3-gen-preview, stepaudio-3-music-preview, stepaudio-3-realtime-preview, stepaudio-3-chat-preview
   evidence: https://platform.stepfun.com/docs/zh/guides/pricing/details.md
-  quote: 适用限时免费政策的模型限免至北京时间 2026 年 11 月 23 日上午11:59:59
-  note: 官方未公布具体额度上限，仅说明限免期内免费；限免到期后预览版本下线并新增正式付费版本。
+  quote: 自北京时间 2026 年 11 月 23 日中午 12:00:00 起，StepAudio 3 系列模型及相关服务已按下表价格正式计费，限时免费政策已结束。
+  note: 限时免费已结束：北京时间 2026-11-23 中午 12:00 起按价格表计费。4 个 Preview ID 目前仍可调用，将于 2026-12-31 失效，请改用正式版 ID。限免期间官方未公布额度上限。
+  ended: '2026-11-23'
+  ended_quote: 自北京时间 2026 年 11 月 23 日中午 12:00:00 起，StepAudio 3 系列模型及相关服务已按下表价格正式计费，限时免费政策已结束。
+  ended_evidence: https://platform.stepfun.com/docs/zh/guides/pricing/details.md
+- unit: cny
+  amount: 100
+  period: one-time
+  scope: account
+  evidence: https://platform.stepfun.com/enterprise-program
+  condition: 活动期内（2026-12-07 至 12-31）新注册、完成企业认证并报名的企业账号，经人工审核后发放
+  new_users: true
+  note: Step 5 企业尝鲜计划的新账号赠送，与名额评选分开。代金券只能抵扣平台的模型 API 费用，不可提现，适用产品和有效期以券详情为准；活动开始前已完成企业认证的账号不享受；同一实名主体、手机号、设备、支付账户或 IP 视为同一企业。
+  quote: 凡是报名本次活动、完成企业认证的新用户，可获得100元API代金券
+- unit: cny
+  amount: 5000
+  period: one-time
+  scope: account
+  evidence: https://platform.stepfun.com/enterprise-program
+  condition: 企业账号报名（2026-12-31 截止），经评估择优发放，共 10 个名额，2027-01-10 通知结果
+  note: Step 5 企业尝鲜计划的名额：5000 元 2 个、3000 元 3 个、1000 元 5 个，以平台代金券发放，并非报名即得。可完成企业认证后在平台报名（入选权重加 10%），或登录后填指定表单报名。
+  quote: 首批开放 10 个名额，单家企业最高可获 5000 元模型 API 额度。
+- unit: credits
+  amount: null
+  period: one-time
+  scope: account
+  evidence: https://platform.stepfun.com/builder-program
+  condition: 需提交申请表，运营确认方向后通过邮件告知结果和模型使用方式；个人即可申请，不需要公司或完整项目
+  note: StepFun Builder Program 的支持含模型 API、Step Plan、AI Studio 与开发额度；官方未公布额度、有效期和适用模型。按季度招募；申请表要填姓名、邮箱、手机号或微信号、开放平台 UID 和项目信息。
+  quote: 获得模型 API、Step Plan、AI Studio 与开发额度支持
 overage: blocked
-ended: '2026-11-23'
-ends: '2026-11-23'
 onboarding:
   level: L2
   key_page: https://platform.stepfun.com/interface-key
 terms:
-- point: 禁止用提示词和输出训练 AI 模型（模型抓取）（2.2.3(3)）
+- point: 未经授权，不得用服务或其输出研发与平台竞争的模型或服务，包括训练 AI 模型（2.2.3(3)）
   url: https://platform.stepfun.com/docs/zh/agreement/userservice
-- point: 禁止绕过安全或隐私过滤机制（2.2.3(9)）
+- point: 不得规避平台的安全设置或网络系统（2.2.3(9)）
   url: https://platform.stepfun.com/docs/zh/agreement/userservice
-- point: 部分服务需完成实名认证，未认证可能限制使用（1.2.1）
+- point: 使用模型前需完成实名认证，未完成认证可能被限制使用服务或权益（1.2.2）
   url: https://platform.stepfun.com/docs/zh/agreement/userservice
-- point: 需年满 18 岁（1.1.1）
-  url: https://platform.stepfun.com/docs/zh/agreement/userservice
+- point: 不面向未成年人，未成年人请勿注册、使用（隐私政策第七节）
+  url: https://platform.stepfun.com/docs/zh/agreement/userprivacy
 tags:
-- 限时免费
-- 语音模型
+- 新人赠送
+- 试用
 sources:
+- https://platform.stepfun.com/enterprise-program
+- https://platform.stepfun.com/builder-program
 - https://platform.stepfun.com/docs/zh/guides/pricing/details.md
-- https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-gen.md
-- https://platform.stepfun.com/docs/zh/guides/models/stepaudio-3-music.md
+- https://platform.stepfun.com/docs/zh/quickstart/overview.md
+- https://platform.stepfun.com/docs/zh/announcements/stepaudio-3-release.md
 - https://platform.stepfun.com/docs/zh/agreement/userservice
+- https://platform.stepfun.com/docs/zh/agreement/userprivacy
 en:
-  summary: StepAudio 3 series preview models are free for a limited time; the official pages do not state a specific quota, and the free period ends at 11:59:59 AM Beijing time on 2026-11-23.
-  signup_notes: Sign up with a phone number or email; you must read and agree to the user agreement and privacy policy.
+  summary: 'The limited-time free period of the StepAudio 3 preview models ended on 2026-11-23. Two reviewed offers are open now: the Step 5 enterprise try-out (enterprise sign-up until 2026-12-31: a CNY 100 voucher for new accounts that complete enterprise verification, and CNY 1,000–5,000 vouchers for 10 selected enterprises) and the Builder Program (individuals can apply for model resources and development quota; no amount is published).'
+  signup_notes: Sign up with a phone number or email; you must read and agree to the user agreement and privacy policy. Real-name verification is required before using models (individuals verify by face recognition through Alipay); one identity can verify at most two accounts.
   tags:
-  - Limited-time free
-  - Voice models
+  - New-user credits
+  - Trial
   quotas:
   - models: stepaudio-3-gen-preview, stepaudio-3-music-preview, stepaudio-3-realtime-preview, stepaudio-3-chat-preview
-    note: No specific quota is published; the official pages only state the models are free during the limited-time period. After the free period ends, the preview versions are retired and formal paid versions are added.
+    note: 'The limited-time free period is over: billed by the price list since 12:00 noon Beijing time on 2026-11-23. The four preview IDs can still be called until they stop on 2026-12-31; switch to the release IDs. No quota cap was published during the free period.'
+  - condition: Enterprise accounts newly registered during the event (2026-12-07 to 12-31) that complete enterprise verification and sign up; issued after manual review
+    note: The new-account gift of the Step 5 enterprise try-out, separate from the selection. The voucher only pays the platform's model API charges and cannot be cashed out; eligible products and validity are shown on the voucher. Accounts verified before the event do not get it. The same verified entity, phone number, device, payment account or IP counts as one enterprise.
+  - condition: Enterprise accounts sign up by 2026-12-31; 10 places awarded after evaluation, results on 2027-01-10
+    note: 'Places in the Step 5 enterprise try-out: two CNY 5,000, three CNY 3,000 and five CNY 1,000 vouchers; signing up does not guarantee one. Sign up on the platform after enterprise verification (10% higher weight), or log in and fill in the form.'
+  - condition: Apply with a form; after the team confirms the direction, the result and how to use the models are sent by email. Individuals can apply; no company or finished project needed
+    note: StepFun Builder Program support covers model API, Step Plan, AI Studio and development quota; the amount, validity and eligible models are not published. It recruits each quarter; the form asks for name, email, phone or WeChat, platform UID and project details.
   terms:
-  - Do not use prompts and outputs to train AI models (model scraping) (2.2.3(3))
-  - Do not bypass safety or privacy filters (2.2.3(9))
-  - Some services require real-name verification; failing it may restrict use (1.2.1)
-  - You must be at least 18 years old (1.1.1)
+  - Without authorization, do not use the service or its outputs to develop models or services that compete with the platform, including training AI models (2.2.3(3))
+  - Do not circumvent the platform's security settings or network systems (2.2.3(9))
+  - Real-name verification is required before using models; unverified users may be restricted from services or benefits (1.2.2)
+  - The platform is not for minors; minors must not register or use it (privacy policy, section 7)
