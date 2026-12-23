@@ -4,8 +4,8 @@ homepage: https://vaaya.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
-summary: 面向 AI 代理的预付费钱包和模型聚合接口；4 个开放权重模型免费，每个账号每天 20 万 token、每分钟 30 次请求，邀请他人可再加额度（每天最多 100 万 token）；同一 Key 另有每天 5000 字符语音合成、30 分钟语音转写和 100 万 token 向量嵌入免费，无需信用卡，需绑定注册满 90 天的 GitHub 账号（较新账号一次性付 1 美元或 99 卢比后可用）。
+last_verified: '2026-12-23'
+summary: 面向 AI 代理的预付费钱包和模型聚合接口；4 个开放权重模型免费，每个账号每天 20 万 token、每分钟 30 次请求，邀请他人可再加额度（每天最多 100 万 token）；同一 Key 另有每天 5000 字符语音合成、30 分钟语音转写和 100 万 token 向量嵌入免费，无需信用卡，需绑定注册满 90 天的 GitHub 账号（较新账号一次性付 1 美元或 99 卢比后可用）。官方条款写明免费模型不向中国大陆提供。
 api:
   protocol:
   - openai
@@ -26,7 +26,9 @@ signup:
   url: https://vaaya.ai/free-llm-api/key
   requires:
   - github
-  notes: 可用 GitHub、Google 或邮箱登录链接注册；领取免费 Key 需绑定注册满 90 天的 GitHub 账号，无需信用卡。价格页另写个人账号有 1 美元欢迎额度（受注册审核影响），但官方博客写付费模型需先充值，欢迎额度能否用于付费模型官方未写明，本条目不计入额度。
+  regions_blocked:
+  - CN
+  notes: 可用 GitHub、Google 或邮箱登录链接注册；领取免费 Key 需绑定注册满 90 天的 GitHub 账号，无需信用卡。价格页另写个人账号有 1 美元欢迎额度（受注册审核影响）；官方 LLM API 页写明仅凭这笔额度只能用于工具，不能调用付费模型（首次充值后才开通），本条目不计入额度。
 quotas:
 - unit: tokens
   amount: 200000
@@ -35,7 +37,7 @@ quotas:
   scope: account
   models: 4 个免费模型，按账号计
   condition: 需绑定注册满 90 天的 GitHub 账号（较新账号一次性付 99 卢比或 1 美元后可用，该款项留作付费模型余额），每个 GitHub 账号一个免费 Key
-  note: 官方原文为 midnight IST（印度标准时间）重置；用完后免费调用返回 HTTP 429，直到重置。官方写明“在负担得起期间免费”，限额变动会先发邮件通知。
+  note: 官方原文为 midnight IST（印度标准时间）重置；用完后免费调用返回 HTTP 429，直到重置。官方写明“在负担得起期间免费”，限额变动会先发邮件通知。条款另写明，可不经通知暂停免费调用至 IST 午夜（例如为制止滥用）。
   evidence: https://vaaya.ai/free-llm-api
   quote: 200,000 tokens a day and 30 requests a minute. The count resets at midnight IST.
 - unit: requests
@@ -73,8 +75,12 @@ onboarding:
   key_page: https://vaaya.ai/free-llm-api/key
   key_pattern: ^vaaya_sk_
 terms:
+- point: 免费模型不向中国大陆提供（第 11 条）
+  url: https://vaaya.ai/terms
 - point: 每个 GitHub 账号只能领一个免费 Key，GitHub 账号需注册满 90 天
   url: https://vaaya.ai/free-llm-api
+- point: 不得用多个账号获取更多额度、转售或共享免费额度，或用自动化方式注册账号；发现后终止相关账号的免费额度，并可能停用账号（第 11 条）
+  url: https://vaaya.ai/terms
 - point: 提示词不用于训练模型，运行免费模型的上游公司不保留；Vaaya 保留每次请求的简短指纹和 token 数，用于防滥用和计量
   url: https://vaaya.ai/free-llm-api
 - point: 免费模型不承诺可用性；官方称适合原型、内部工具和小型应用，生产环境建议充值后用付费模型
@@ -90,14 +96,15 @@ tags:
 sources:
 - https://vaaya.ai/free-llm-api
 - https://vaaya.ai/pricing
+- https://vaaya.ai/llm-api
 - https://vaaya.ai/llms.txt
 - https://vaaya.ai/api/llm/v1/models
 - https://vaaya.ai/blog/free-llm-api
 - https://vaaya.ai/privacy
 - https://vaaya.ai/terms
 en:
-  summary: Prepaid wallet for AI agents with an aggregated model endpoint; 4 open-weight models are free, 200,000 tokens a day and 30 requests a minute per account, with more for invites (up to 1,000,000 tokens a day); the same key also gets 5,000 characters of speech, 30 minutes of transcription and 1,000,000 embedding tokens a day free; no card needed; requires a GitHub account at least 90 days old (a newer one works after a one-time $1 or ₹99 payment).
-  signup_notes: Sign up with GitHub, Google or an email sign-in link; the free key requires connecting a GitHub account at least 90 days old, no card needed. The pricing page also mentions a $1 welcome credit for personal accounts (subject to signup checks), but the official blog says paid models need a recharge, and whether the welcome credit covers paid models is not stated, so it is not counted as a quota here.
+  summary: Prepaid wallet for AI agents with an aggregated model endpoint; 4 open-weight models are free, 200,000 tokens a day and 30 requests a minute per account, with more for invites (up to 1,000,000 tokens a day); the same key also gets 5,000 characters of speech, 30 minutes of transcription and 1,000,000 embedding tokens a day free; no card needed; requires a GitHub account at least 90 days old (a newer one works after a one-time $1 or ₹99 payment). The terms say the free models are not available in mainland China.
+  signup_notes: Sign up with GitHub, Google or an email sign-in link; the free key requires connecting a GitHub account at least 90 days old, no card needed. The pricing page also mentions a $1 welcome credit for personal accounts (subject to signup checks); the official LLM API page says this credit on its own covers tools, not models (paid models turn on after the first payment), so it is not counted as a quota here.
   free_model_rule: The 4 listed chat models whose IDs end in :free are free; vaaya/free is an alias for the default, DeepSeek V4.1 Flash. The same key also gets Kokoro 82M text to speech (5,000 characters a day), Whisper Large v3 Turbo transcription (30 minutes of audio a day) and Qwen3 Embedding 8B embeddings (1,000,000 tokens a day) free, without using the free tokens. A GitHub account younger than 90 days can get the key after a one-time payment of ₹99 by UPI or $1 by card, kept as credit for paid models. Other models are billed per token and need a recharge first.
   tags:
   - Aggregator
@@ -106,7 +113,7 @@ en:
   quotas:
   - models: The 4 free models, counted per account
     condition: Requires connecting a GitHub account at least 90 days old (a newer one works after a one-time ₹99 or $1 payment, kept as credit for paid models); one free key per GitHub account
-    note: The page says the count resets at midnight IST (India Standard Time); at the limit free calls return HTTP 429 until the reset. The provider says it is "free while we can afford it" and will email before limits change.
+    note: The page says the count resets at midnight IST (India Standard Time); at the limit free calls return HTTP 429 until the reset. The provider says it is "free while we can afford it" and will email before limits change. The terms also say free calls may be paused until midnight IST without notice, for example to stop abuse.
   - models: The 4 free models, counted per account
     condition: Requires connecting a GitHub account at least 90 days old (a newer one works after a one-time ₹99 or $1 payment, kept as credit for paid models); one free key per GitHub account
   - models: The 4 free models, added to the daily free tokens
@@ -116,7 +123,9 @@ en:
     condition: Same key as the free chat models; does not use the free daily tokens
     note: Embeddings only (/api/llm/v1/embeddings), not a chat model; the same key also gets 5,000 characters of speech and 30 minutes of transcription a day. Reset at midnight IST assumed from the daily count stated on the page.
   terms:
+  - Free models are not available in mainland China (section 11)
   - One free key per GitHub account; the GitHub account must be at least 90 days old
+  - Using more than one account to get more allowance, reselling or sharing the free allowance, and creating accounts by automated means are not allowed; the free allowance is ended for the accounts involved and they may be suspended (section 11)
   - Prompts are not used to train models and the company running the free models does not keep them; Vaaya keeps a short fingerprint of each request and its token count for abuse prevention and metering
   - No uptime promise on the free models; described as suitable for prototypes, internal tools and small apps, with paid models recommended for production
   - Free while the provider can afford it; an email is sent before limits change
