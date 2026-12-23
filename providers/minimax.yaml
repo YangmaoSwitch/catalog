@@ -1,0 +1,68 @@
+id: minimax
+name: MiniMax
+name_zh: 稀宇科技
+homepage: https://www.minimax.io
+region: global
+api_usable: true
+status: unconfirmed
+last_verified: '2026-12-23'
+summary: MiniMax 国际站开放平台，官方教程写明未订阅的新用户可用按量计费的免费额度试用；额度数量、有效期和适用模型均未公布，价格页也未提及。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://api.minimax.io/v1
+  anthropic_base_url: https://api.minimax.io/anthropic
+  models:
+  - MiniMax-M4
+  - MiniMax-M4-Highspeed
+  - MiniMax-M3.1-Flash
+  - MiniMax-M3
+  - DeepSeek-Flash
+  models_access: quota
+signup:
+  url: https://platform.minimax.io/login
+  requires:
+  - email
+  notes: 也可用 Google 或 GitHub 账号登录；服务条款要求按平台流程完成实名认证。
+quotas:
+- unit: usd
+  amount: null
+  period: one-time
+  scope: account
+  new_users: true
+  condition: 未订阅套餐的新用户，使用按量计费 API Key
+  note: 官方未公布数量、发放形式、有效期和适用模型，此处按美元计费余额归类；说法出自 2026-01-23 的官方教程，当前价格页未提及，实际是否到账以控制台余额为准。国内站速率限制页目前仍单列“免费用户”，国际站同类页面只提到 free tier，未说明内容。
+  evidence: https://platform.minimax.io/docs/solutions/eigent.md
+  quote: New users without subscription can try the free quota from
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://platform.minimax.io/user-center/basic-information/interface-key
+terms:
+- point: 账号应仅由本人使用（第二条第 5 款）
+  url: https://platform.minimax.io/docs/guides/terms-of-service.md
+- point: 须按平台流程完成实名认证（第二条第 6 款）
+  url: https://platform.minimax.io/docs/guides/terms-of-service.md
+tags:
+- 新人赠送
+sources:
+- https://platform.minimax.io/docs/solutions/eigent.md
+- https://platform.minimax.io/docs/pricing/overview
+- https://platform.minimax.io/docs/guides/rate-limits.md
+- https://platform.minimaxi.com/docs/guides/rate-limits.md
+- https://platform.minimax.io/docs/guides/quickstart-preparation.md
+- https://platform.minimax.io/docs/api-reference/text-openai-api.md
+- https://platform.minimax.io/docs/guides/terms-of-service.md
+en:
+  summary: MiniMax's international API platform. An official tutorial says new users without a subscription can try a free pay-as-you-go quota; the amount, validity and covered models are not published, and the pricing page does not mention it.
+  signup_notes: Google or GitHub sign-in also works; the terms of service require real-name authentication under the platform's procedures.
+  tags:
+  - New-user credits
+  quotas:
+  - condition: New users without a subscription, using a pay-as-you-go API key
+    note: The amount, form, validity and covered models are not published; filed here under the USD pay-as-you-go balance. The statement comes from an official tutorial dated 2026-01-23 and the current pricing page does not mention it, so check the console balance for what is actually granted. The China site's rate-limit page still lists free users separately; the international page only mentions a free tier without describing it.
+  terms:
+  - The account should be used solely by you (II.5)
+  - Real-name authentication must be completed under the platform's procedures (II.6)
