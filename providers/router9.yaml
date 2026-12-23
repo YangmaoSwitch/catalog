@@ -4,21 +4,21 @@ homepage: https://www.router9.com
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-21'
-summary: 订阅制模型网关，免费计划每月 10,000 积分（约 1 美元），每 4 小时限 5 次请求，只能调用标为免费档的模型；2026-12-09 官方模型目录把全部模型都标为免费计划不可用，免费账号目前可能调不了任何模型，按待确认处理。
+last_verified: '2026-12-23'
+summary: 订阅制模型网关，免费计划每月 10,000 积分（约 1 美元），每 4 小时限 5 次请求，只能调用标为免费档的模型；2026-12-23 官方模型目录仍把全部模型都标为免费计划不可用，免费账号目前可能调不了任何模型，按待确认处理。
 api:
   protocol:
   - openai
   base_url: https://api.router9.com/v1
   models_url: https://api.router9.com/v1/models
   models_access: paid
-  free_model_rule: 免费账号只能调用后台标为免费档（free-tier）的模型，调用其他模型返回 403 model_requires_upgrade。官方模型目录页（/models）有 Free Tier 一栏和“Free tier only”筛选；2026-12-09 该栏对页面上全部 39 个模型（包括 13 个文本模型）都显示“—”，页面代码里对应的说明是“Not available on Free”，即目前没有模型可在免费计划下调用。官方没有说明免费计划已取消，价格页仍写每月 10,000 积分。
+  free_model_rule: 免费账号只能调用后台标为免费档（free-tier）的模型，调用其他模型返回 403 model_requires_upgrade。官方模型目录页（/models）有 Free Tier 一栏和“Free tier only”筛选；2026-12-23 该栏对页面上全部 39 个模型（包括 13 个文本模型）仍都显示“—”（2026-12-09 查看时页面代码里对应的说明是“Not available on Free”），按这一栏，目前没有模型可在免费计划下调用。计费页则写全部 Skill（语音、视觉理解、图像生成）各档计划都可用、从同一份积分额度扣减，与目录页不一致，这里按较严的目录页理解。官方没有说明免费计划已取消，价格页仍写每月 10,000 积分。
 signup:
   url: https://www.router9.com
   requires:
   - email
   min_age: 16
-  notes: 用 Google 账号或邮箱一次性验证码登录；条款规定一人一个账号。
+  notes: 用 Google 账号或邮箱一次性验证码登录；快速开始文档写明新账号需要管理员审核通过后才能进入控制台；条款规定一人一个账号。
 quotas:
 - unit: credits
   amount: 10000
@@ -55,10 +55,11 @@ sources:
 - https://www.router9.com/docs/api-reference/models
 - https://www.router9.com/terms
 - https://www.router9.com/models
+- https://www.router9.com/docs/quickstart
 en:
-  summary: Subscription model gateway; the Free plan gives 10,000 credits (about $1) per month, 5 requests per 4 hours, and only models flagged as free-tier; on 2026-12-09 the official model catalog marked every model as not available on Free, so a free account may not be able to call any model at present, and this is kept as unconfirmed.
-  signup_notes: Sign in with Google or a one-time code sent by email; the terms allow one account per person.
-  free_model_rule: Free accounts can only call models flagged free-tier by the admins; other models return 403 model_requires_upgrade. The official model catalog page (/models) has a Free Tier column and a "Free tier only" filter; on 2026-12-09 that column showed "—" for all 39 models on the page, including the 13 text models, and the page markup labels it "Not available on Free", so no model can currently be called on the Free plan. Router9 has not said the Free plan is withdrawn, and the pricing page still lists 10,000 credits a month.
+  summary: Subscription model gateway; the Free plan gives 10,000 credits (about $1) per month, 5 requests per 4 hours, and only models flagged as free-tier; on 2026-12-23 the official model catalog still marked every model as not available on Free, so a free account may not be able to call any model at present, and this is kept as unconfirmed.
+  signup_notes: Sign in with Google or a one-time code sent by email; the quick start says new accounts need admin approval before they can access the dashboard; the terms allow one account per person.
+  free_model_rule: Free accounts can only call models flagged free-tier by the admins; other models return 403 model_requires_upgrade. The official model catalog page (/models) has a Free Tier column and a "Free tier only" filter; on 2026-12-23 that column still showed "—" for all 39 models on the page, including the 13 text models (on 2026-12-09 the page markup labelled it "Not available on Free"), so going by this column no model can currently be called on the Free plan. The billing page, however, says all Skills (audio, vision, image generation) are available on every tier and draw on the same credit allowance; the two pages disagree, and the stricter reading of the catalog page is followed here. Router9 has not said the Free plan is withdrawn, and the pricing page still lists 10,000 credits a month.
   tags:
   - Aggregator
   - Monthly credits
