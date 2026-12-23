@@ -1,0 +1,76 @@
+id: youdao
+name: Youdao TokenPlan
+name_zh: 有道 TokenPlan
+homepage: https://tokenplan.youdao.com
+region: cn
+api_usable: true
+status: unconfirmed
+last_verified: '2026-12-23'
+summary: 网易有道的大模型聚合平台，新用户注册送 5 元优惠券；官方页面未写明优惠券能否直接抵扣 API 调用，也未写明有效期。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://openapi.youdao.com/llmgateway/api/v1
+  anthropic_base_url: https://openapi.youdao.com/llmgateway/anthropic
+  models_access: quota
+  models:
+  - deepseek-flash
+  - deepseek-v4-pro
+  - glm-5.4
+  - glm-5.3
+  - glm-5.3-flash
+  - hy4
+  - kimi-k3.1-pro
+  - mimo-v2.5-pro
+  - minimax-m4
+  - qwen4-max
+  - qwen3.8-max
+  - qwen3.8-flash
+  - qwen3.7-flash
+signup:
+  url: https://tokenplan.youdao.com/auth
+  requires:
+  - phone
+  notes: TokenPlan 登录页显示使用微信公众号登录；有道智云主站使用手机验证码登录或注册。服务条款要求使用部分功能时完成实名认证
+quotas:
+- unit: cny
+  amount: 5
+  period: one-time
+  scope: account
+  new_users: true
+  note: 形式为优惠券；官方未写明能否直接抵扣调用费用、是否需要先充值或订阅，也未公布有效期。有道智云另送的体验金不能用于大模型调用
+  evidence: https://tokenplan.youdao.com/
+  quote: 注册送 5 元优惠券
+overage: blocked
+onboarding:
+  level: L2
+  key_page: https://tokenplan.youdao.com/console/api-keys
+terms:
+- point: 禁止恶意注册账号，包括频繁注册、批量注册（3.5）
+  url: https://ai.youdao.com/DOCSIRMA/html/agreement/terms/ydzyfwkt/index.html
+- point: 账号仅限本人使用，未经书面同意不得赠与、借用、出租、转让或售卖（3.6）
+  url: https://ai.youdao.com/DOCSIRMA/html/agreement/terms/ydzyfwkt/index.html
+- point: TokenPlan 文档写明不存储请求数据，也不用于模型训练
+  url: https://tokenplan.youdao.com/docs
+- point: 有道智云服务条款写明，去标识化后的输入和输出可能用于服务优化和统计分析（9.6）
+  url: https://ai.youdao.com/DOCSIRMA/html/agreement/terms/ydzyfwkt/index.html
+tags:
+- 新人赠送
+sources:
+- https://tokenplan.youdao.com/
+- https://tokenplan.youdao.com/docs/quick-start
+- https://tokenplan.youdao.com/docs/billing
+- https://ai.youdao.com/new/token
+en:
+  summary: NetEase Youdao's LLM aggregator platform. New users get a CNY 5 coupon on sign-up; the official pages do not say whether it can be applied directly to API calls or when it expires.
+  signup_notes: The TokenPlan sign-in page shows sign-in through a WeChat official account; the main Youdao Zhiyun site uses a phone verification code. The terms require real-name verification for some features
+  tags:
+  - New-user credits
+  quotas:
+  - note: Given as a coupon; the official pages do not say whether it directly covers call charges, whether a top-up or subscription is needed first, or when it expires. The separate Youdao Zhiyun trial credit cannot be used for LLM calls
+  terms:
+  - Malicious account registration, including frequent or bulk registration, is prohibited (3.5)
+  - The account is for your own use only and may not be given, lent, rented, transferred or sold without written consent (3.6)
+  - The TokenPlan docs say request data is not stored or used for model training
+  - The Youdao Zhiyun terms say de-identified inputs and outputs may be used for service improvement and statistical analysis (9.6)
