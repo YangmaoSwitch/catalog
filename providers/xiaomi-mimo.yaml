@@ -5,8 +5,8 @@ homepage: https://mimo.mi.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-22'
-summary: 中国大陆新用户在注册 3 天内绑定好友邀请码，可获得 ¥10 赠金，用于抵扣 MiMo 模型 API 费用，到账后 40 天内有效；另有语音合成模型限时免费，对话模型没有长期免费额度。
+last_verified: '2026-12-23'
+summary: 中国大陆新用户在注册 3 天内绑定好友邀请码，可获得 ¥10 赠金，用于抵扣 MiMo 模型 API 费用，到账后 40 天内有效；海外用户首次充值任意金额可额外获得 $0.72 赠金；另有语音合成模型限时免费，对话模型没有长期免费额度。
 api:
   protocol:
   - openai
@@ -56,6 +56,15 @@ quotas:
   note: 语音合成模型限时免费，官方未公布截止日期和每日上限；限速页列明每个模型每分钟 100 次请求、10M tokens。
   evidence: https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go
   quote: 限时免费：mimo-v2.5-tts、mimo-v2.5-tts-voiceclone、mimo-v2.5-tts-voicedesign
+- unit: usd
+  amount: 0.72
+  period: one-time
+  scope: account
+  expires_days: 40
+  condition: 海外用户首次账户充值，金额不限
+  note: 需先付费充值，充值成功后实时到账；金额固定，不随充值金额变化，每个账号仅限一次，用于抵扣 MiMo 模型 API 调用费用。活动无固定结束时间，平台可调整、暂停或下线。
+  evidence: https://mimo.mi.com/docs/zh-CN/quick-start/promotions/Welcome%20Bonus
+  quote: 首次充值任意金额，即可额外获得 $0.72 赠金，实时到账。
 overage: blocked
 expires: null
 onboarding:
@@ -78,7 +87,7 @@ sources:
 - https://mimo.mi.com/docs/zh-CN/quick-start/faq/account
 - https://mimo.mi.com/docs/zh-CN/quick-start/faq/payment
 en:
-  summary: New users in mainland China who bind a friend's invite code within 3 days of sign-up get a ¥10 credit for MiMo model API charges, valid for 40 days after it arrives; speech synthesis models are also free for a limited time, and chat models have no ongoing free quota.
+  summary: New users in mainland China who bind a friend's invite code within 3 days of sign-up get a ¥10 credit for MiMo model API charges, valid for 40 days after it arrives; overseas users get an extra $0.72 credit on their first top-up of any amount; speech synthesis models are also free for a limited time, and chat models have no ongoing free quota.
   signup_notes: Sign in with a Xiaomi account; mainland China users can register with a phone number. Individual or company verification is required before topping up or buying a plan.
   free_model_rule: The listed models are all speech synthesis models, marked free for a limited time on the pricing page with no end date announced; chat models are pay-as-you-go and can be paid for with the credit
   tags:
@@ -91,6 +100,8 @@ en:
     note: No amount is published. The promotions FAQ still says new user registration gives credit, but the former new-user promotion page now redirects to the welcome page, so check the console to see whether it is still given.
   - models: mimo-v2.5-tts, mimo-v2.5-tts-voiceclone, mimo-v2.5-tts-voicedesign
     note: The speech synthesis models are free for a limited time; no end date or daily cap is published. The rate limit page lists 100 requests and 10M tokens per minute for each model.
+  - condition: First account top-up by an overseas user, any amount
+    note: Requires a paid top-up first; credited immediately after it succeeds. The amount is fixed regardless of the top-up amount, once per account, and covers MiMo model API charges. The offer has no fixed end date; the platform may change, pause or withdraw it.
   terms:
   - You may not invite your own other accounts; rewards are withheld or taken back for bulk registration, bots or virtual phone numbers
   - The referral offer has no fixed end date; the platform may change, pause or withdraw it
