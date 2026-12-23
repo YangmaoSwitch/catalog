@@ -1,0 +1,70 @@
+id: atlascloud
+name: Atlas Cloud
+homepage: https://www.atlascloud.ai
+region: global
+api_usable: true
+status: unconfirmed
+last_verified: '2026-12-23'
+summary: 聚合平台，模型页写明新用户注册并完成验证后可获得免费额度，但未公布金额和有效期；文档常见问题未提到注册赠送，快速开始要求先充值，最低 25 美元。
+api:
+  protocol:
+  - openai
+  - anthropic
+  - gemini
+  base_url: https://api.atlascloud.ai/v1
+  anthropic_base_url: https://api.atlascloud.ai
+  models_access: quota
+signup:
+  url: https://www.atlascloud.ai/login
+  requires:
+  - email
+  notes: 可用邮箱、Google 或 GitHub 注册；邮箱注册需要填写验证码。
+quotas:
+- unit: usd
+  amount: null
+  period: one-time
+  scope: account
+  new_users: true
+  condition: 新用户注册并完成验证
+  note: 官方未公布金额、有效期和适用模型。模型页写新用户可获得免费额度；文档常见问题回答注册赠送时只提到不定期的充值活动和推荐奖励，快速开始把充值（最低 25 美元）列为调用前的步骤。是否到账以控制台余额为准。
+  evidence: https://www.atlascloud.ai/models/tencent-hy4
+  quote: New users receive free credits to explore the platform and test models.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://www.atlascloud.ai/console/api-keys
+terms:
+- point: 禁止创建虚假账号、自我推荐或滥用推荐奖励，违者取消奖励并可能停用账号
+  url: https://www.atlascloud.ai/docs/billing/credits.md
+- point: 禁止把 API 直接暴露给最终用户，也禁止简单包装后转售；不得共享账号凭据
+  url: https://www.atlascloud.ai/acceptable-use
+- point: 受美国全面制裁的国家的居民或位于当地的用户不得使用
+  url: https://www.atlascloud.ai/acceptable-use
+- point: 官方称未经书面授权，不会用提交的内容训练其托管的模型
+  url: https://www.atlascloud.ai/docs/faq.md
+tags:
+- 聚合
+- 新人赠送
+sources:
+- https://www.atlascloud.ai/models/tencent-hy4
+- https://www.atlascloud.ai/docs/faq.md
+- https://www.atlascloud.ai/docs/get-started.md
+- https://www.atlascloud.ai/docs/billing/credits.md
+- https://www.atlascloud.ai/docs/llm-protocols.md
+- https://www.atlascloud.ai/docs/account/sign-in.md
+- https://www.atlascloud.ai/acceptable-use
+en:
+  summary: Aggregator platform; model pages say new users receive free credits after sign-up and verification, but no amount or validity is published. The docs FAQ does not mention a sign-up credit, and the quick start asks for a top-up first (minimum $25).
+  signup_notes: Sign up with email, Google or GitHub; email sign-up needs a verification code.
+  tags:
+  - Aggregator
+  - New-user credit
+  quotas:
+  - condition: New users who sign up and complete verification
+    note: The amount, validity and eligible models are not published. Model pages say new users receive free credits; the docs FAQ, asked about sign-up bonuses, mentions only occasional top-up promotions and referral rewards, and the quick start lists adding funds (minimum $25) as a step before the first call. Check the console balance to see whether credits were granted.
+  terms:
+  - Fake accounts, self-referrals and abuse of the referral program are prohibited; rewards are cancelled and the account may be suspended
+  - Exposing the APIs directly to end users and thin-wrapper resale are prohibited; account credentials may not be shared
+  - Not available to residents of, or users located in, countries under comprehensive US sanctions
+  - The provider says submitted content is not used to train its hosted models without written authorization
