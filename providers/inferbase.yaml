@@ -4,7 +4,7 @@ homepage: https://inferbase.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
+last_verified: '2026-12-23'
 summary: 印度班加罗尔的模型网关，免费计划每月最多 5000 次请求、无需信用卡；托管模型中输出价不超过每百万 token 2 美元的对话、嵌入和重排模型每天免费 50 次、合计 0.5 美元以内，仅限组织创建后前 10 天，充值一次 10 美元及以上后长期保留。
 api:
   protocol:
@@ -85,7 +85,7 @@ terms:
   url: https://inferbase.ai/terms
 - point: 不出售内容、不用于训练模型（服务条款 4.2）
   url: https://inferbase.ai/terms
-- point: 请求内容目前默认保存 30 天，可随时关闭或删除；自 2026-12-21 起最长保存 90 天，只有“成熟账号”（所有者邮箱已验证、使用满 90 天、没有未结的滥用审查，或经申请提前获批）才能按组织或 Key 关闭保存，12-21 之前已关闭的保持关闭（隐私政策 2.4）
+- point: 请求内容默认保存，最长 90 天（2026-12-21 之前保存的为 30 天）；只有“成熟账号”（所有者邮箱已验证、使用满 90 天、没有未结的滥用审查，或经申请提前获批）才能按组织或 Key 关闭保存、随时删除已存内容，其他账号需说明理由申请提前删除；12-21 之前已关闭的保持关闭；删除账号或组织后，12-21 起保存的内容仍可连同账号邮箱保留到 90 天期满，仅用于安全和法律目的（隐私政策 2.4）
   url: https://inferbase.ai/privacy
 tags:
 - 试用
@@ -128,4 +128,4 @@ en:
   - Managed inference on the free plan is a trial that is the same for every organization and may be changed, with the current figures on the pricing page; requests on your own provider keys and cloud accounts are not part of the trial (section 4)
   - Requests are refused once a plan limit is reached, until it resets or you upgrade (7.3)
   - Content is not sold or used to train models (Terms 4.2)
-  - Request content is currently stored for 30 days by default and can be turned off or deleted at any time; from 2026-12-21 it is kept up to 90 days, and storage can only be turned off, per organization or key, by an Established Account (owner email verified, in use for at least 90 days, no unresolved abuse review, or approved earlier on request); storage turned off before 2026-12-21 stays off (Privacy Policy 2.4)
+  - Request content is stored by default for up to 90 days (30 days if captured before 2026-12-21); only an Established Account (owner email verified, in use for at least 90 days, no unresolved abuse review, or approved earlier on request) can turn storage off per organization or key, or delete stored content at any time, and other accounts must request earlier deletion with a reason; storage turned off before 2026-12-21 stays off; content captured from 2026-12-21 may be kept, with the account email, for the rest of its 90 days after the account or organization is deleted, for security, safety and legal purposes only (Privacy Policy 2.4)
