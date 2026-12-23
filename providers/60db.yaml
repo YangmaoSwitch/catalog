@@ -4,7 +4,7 @@ homepage: https://60db.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-22'
+last_verified: '2026-12-23'
 summary: 语音 AI 平台，另提供 OpenAI 兼容的对话接口（自研小模型 vyas）；免费计划每月 3,000 积分，语音、对话、记忆等服务共用，无需信用卡；对话按 1M tokens 扣 25,000 积分计。另有 60db Coding（编程模型）新客户 1 个席位的试用，需绑卡，到期自动转为每席位每月 200 美元；文档写试用免费，官网首页写 1 天 1 美元、含 20M tokens，以结账页为准。
 api:
   protocol:
@@ -24,7 +24,7 @@ quotas:
   period: month
   scope: account
   models: 所有 60db 服务共用（含 vyas 对话）
-  note: 积分属于工作区；每月续期，未用完不结转。对话按 1M tokens 扣 25,000 积分（输入输出同价），1 积分 = 1 个 TTS 字符。用完后免费计划不能充值，需升级或等下月续期。60db Coding 模型按价格页和文档只能在控制台 Playground 里用积分，API 调用需要席位；官网首页则写可按 tokens 从积分扣费调用。
+  note: 积分属于工作区；每月续期，未用完不结转。对话按 1M tokens 扣 25,000 积分（输入输出同价），1 积分 = 1 个 TTS 字符。用完后免费计划不能充值，需升级或等下月续期。60db Coding 模型按价格页和文档只能在控制台 Playground 里用积分，API 调用需要席位；官网首页、Inference 页和各模型价格页则写可按 tokens 从积分扣费。
   evidence: https://60db.ai/pricing
   quote: The Free plan includes 3,000 credits each month across all 60db services, with no credit card required.
 - unit: requests
@@ -46,9 +46,9 @@ quotas:
   amount: null
   period: one-time
   scope: account
-  models: 60db Coding 模型（文档列出 60db-glm-5.3-flash、60db-deepseek-v4.1-flash），不含网络安全模型
+  models: 60db Coding 已上线模型（官网首页列出 60db-deepseek-V4.1-Flash-1214、60db-glm-5.3-flash、60db-inkling-2-mini、60db-muse-glimmer-1.5-30b），不含网络安全模型
   condition: 新客户，60db Coding 1 个席位的试用；需绑卡（Dodo 验卡），结账页要求填手机号
-  note: 官方页面说法不一：文档写试用免费，到期前不收费，未写天数和 tokens；官网首页写首个席位试用 1 天、收 1 美元、含 20M tokens。是否收费以结账页为准。试用到期或 tokens 用完后自动按每席位每月 200 美元扣费，到期前在 Coding → Seats & billing 取消则不转为付费。席位每个 2 个并发、每分钟 60 次请求。60db-deepseek-v4.1-flash 在文档中已上线，在 Token Factory 页仍标为即将推出。
+  note: 官方页面说法不一：文档写试用免费，到期前不收费，未写天数和 tokens；官网首页写首个席位试用 1 天、收 1 美元、含 20M tokens。是否收费以结账页为准。试用到期或 tokens 用完后自动按每席位每月 200 美元扣费，到期前在 Coding → Seats & billing 取消则不转为付费。席位每个 2 个并发、每分钟 60 次请求。模型列表各页也不一致：文档只列 60db-glm-5.3-flash 和 60db-deepseek-v4.1-flash，价格页只列 60db-glm-5.3-flash，Token Factory 页仍把 60db-inkling-2-mini 和 60db-deepseek-v4.1-flash 标为即将推出；以 Key 调用 GET /v1/models 返回的列表为准。
   new_users: true
   evidence: https://docs.60db.ai/features/coding
   quote: 'New customers can start with a free trial of one seat: Dodo checks your card and charges nothing until the trial ends (after its days, or sooner if its tokens are used up), then the monthly price.'
@@ -74,10 +74,10 @@ en:
   - Trial
   quotas:
   - models: Shared by all 60db services (including vyas chat)
-    note: Credits belong to the workspace; they renew monthly and do not roll over. Chat costs 25,000 credits per 1M tokens (input and output alike); 1 credit = 1 TTS character. When used up, the Free plan cannot top up; upgrade or wait for the monthly renewal. Per the pricing page and docs, credits pay for 60db Coding models only in the dashboard Playground and API calls need a seat; the homepage instead says they can be called per token from credits.
+    note: Credits belong to the workspace; they renew monthly and do not roll over. Chat costs 25,000 credits per 1M tokens (input and output alike); 1 credit = 1 TTS character. When used up, the Free plan cannot top up; upgrade or wait for the monthly renewal. Per the pricing page and docs, credits pay for 60db Coding models only in the dashboard Playground and API calls need a seat; the homepage, the Inference page and the model pricing pages instead say they can be paid per token from credits.
   - condition: Free plan
     note: The docs rate-limit table lists 10 requests per minute and 1,000 per day for the Free plan.
   - condition: Free plan
-  - models: 60db Coding models (the docs list 60db-glm-5.3-flash and 60db-deepseek-v4.1-flash), not the cyber security models
+  - models: Live 60db Coding models (the homepage lists 60db-deepseek-V4.1-Flash-1214, 60db-glm-5.3-flash, 60db-inkling-2-mini and 60db-muse-glimmer-1.5-30b), not the cyber security models
     condition: New customers, trial of one 60db Coding seat; card required (checked by Dodo), and checkout asks for a phone number
-    note: Official pages disagree. The docs say the trial is free, with nothing charged until it ends, and give no length or token amount; the homepage says the first seat starts with a 1-day $1 trial that includes 20M tokens. Check the checkout page for any charge. When the trial ends or its tokens run out it renews automatically at $200 per seat a month unless cancelled before then in Coding → Seats & billing. Each seat allows 2 parallel requests and 60 requests per minute. 60db-deepseek-v4.1-flash is live in the docs but still marked as coming soon on the Token Factory page.
+    note: Official pages disagree. The docs say the trial is free, with nothing charged until it ends, and give no length or token amount; the homepage says the first seat starts with a 1-day $1 trial that includes 20M tokens. Check the checkout page for any charge. When the trial ends or its tokens run out it renews automatically at $200 per seat a month unless cancelled before then in Coding → Seats & billing. Each seat allows 2 parallel requests and 60 requests per minute. The model lists differ too. The docs list only 60db-glm-5.3-flash and 60db-deepseek-v4.1-flash, the pricing page lists only 60db-glm-5.3-flash, and the Token Factory page still marks 60db-inkling-2-mini and 60db-deepseek-v4.1-flash as coming soon; go by what GET /v1/models returns for your key.
