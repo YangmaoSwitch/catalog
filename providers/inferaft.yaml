@@ -4,9 +4,9 @@ homepage: https://inferaft.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-22'
+last_verified: '2026-12-23'
 ends: '2027-03-30'
-summary: 韩国公司运营的编程智能体开源模型推理服务。没有订阅套餐、没有绑卡的工作区每天可以免费用 DeepSeek V4.1 Flash 500 万 token（输入加输出合计，00:00 UTC 重置），官方写明到 2027-03-30 为止；其他模型和加速通道要订阅套餐或预付额度，首次购买预付额度翻倍（付 5 美元得 10 美元额度，付 10 美元得 20 美元额度，每个账号一次，要先付费）。首页和定价页的横幅写的是用 Google 登录后每天免费，定价页的问答和 llms.txt 没有提登录方式，官方没有说明用邮箱和密码注册的账号有没有这项免费用量，这里按需要用 Google 登录记录。此前（2026-11-27 至 12-17）因官方写明没有免费档而标为已下线。
+summary: 韩国公司运营的编程智能体开源模型推理服务。没有订阅套餐、没有绑卡的工作区每天可以免费用 DeepSeek V4.1 Flash 500 万 token（输入加输出合计，00:00 UTC 重置），任意 5 小时内最多 200 万 token，官方写明到 2027-03-30 为止；其他模型和加速通道要订阅套餐或预付额度，首次购买预付额度翻倍（付 5 美元得 10 美元额度，付 10 美元得 20 美元额度，每个账号一次，要先付费）。首页和定价页的横幅写的是用 Google 登录后每天免费，定价页的问答和 llms.txt 没有提登录方式，官方没有说明用邮箱和密码注册的账号有没有这项免费用量，这里按需要用 Google 登录记录。此前（2026-11-27 至 12-17）因官方写明没有免费档而标为已下线。
 api:
   protocol:
   - openai
@@ -20,7 +20,7 @@ signup:
   url: https://inferaft.com/signup
   requires:
   - google
-  notes: 首页和定价页的横幅写的是用 Google 登录后每天免费（首页：Free every day with Google sign-in；定价页横幅：On DeepSeek V4.1 Flash with Google sign-in. No card needed.）；定价页的问答和 llms.txt 只写没有套餐、没有绑卡的工作区可用，没有提登录方式。官方页面没有说明用邮箱和密码注册的账号有没有这项免费用量，这里按需要用 Google 登录记录。注册页写明注册时不收费；抓取时页面上没有显示注册方式（2026-12-18 核对时是姓名、邮箱和密码的表单），登录页有邮箱和密码的输入框。免费用量不需要套餐，也不用绑卡。付费套餐和预付额度通过 Paddle 购买。
+  notes: 首页和定价页的横幅写的是用 Google 登录后每天免费（首页：Free every day with Google sign-in；定价页横幅：On DeepSeek V4.1 Flash with Google sign-in. No card needed.）；定价页的问答和 llms.txt 只写没有套餐、没有绑卡的工作区可用，没有提登录方式。官方页面没有说明用邮箱和密码注册的账号有没有这项免费用量，这里按需要用 Google 登录记录。注册页写明注册时不收费；抓取时页面上没有显示注册方式（2026-12-18 核对时是姓名、邮箱和密码的表单），登录页有邮箱和密码的输入框。免费用量不需要套餐，也不用绑卡。付费套餐和预付额度可以通过 Paddle 付款，也可以用加密货币（USDC 或 USDT）支付；加密货币付款不退款。
 quotas:
 - unit: tokens
   amount: 5000000
@@ -28,17 +28,17 @@ quotas:
   reset: 00:00 UTC
   scope: account
   models: deepseek-v4.1-flash
-  condition: 用 Google 登录（首页和定价页横幅的说法）；工作区没有订阅套餐、没有绑卡；官方写明到 2027-03-30 为止
-  note: '输入加输出合计。其他模型和 DeepSeek V4.1 Flash 的加速通道（deepseek-v4.1-flash-speed）不在免费范围内，要订阅套餐或预付额度。用免费的每日 token 时每个账号同时最多 2 个请求，付费请求优先，模型繁忙时一个请求最多排队等 120 秒；定价页原文：“Requests at a time: 2 per account on the free daily tokens, up to 64 on a plan or credits. Paying requests go first, and when a model is busy a request waits up to 120 seconds for a slot.”文档、条款和 llms.txt 写的是每个工作区最多 10 个进行中的请求、排队最多 45 秒，和定价页的数字不一样，免费用量按较严的 2 个记录。条款写明免费的每日 token 每人限一个账号。各官方页面对登录方式的说法不完全一致：首页写“Free every day with Google sign-in: 5M tokens on DeepSeek V4.1 Flash. No card needed.”，定价页的横幅写“On DeepSeek V4.1 Flash with Google sign-in. No card needed.”；定价页的问答和 llms.txt 只写没有套餐、没有绑卡的工作区可用，没有提 Google 登录；官方页面也没有说明用邮箱和密码注册的账号有没有这项免费用量。这里按较严的说法记为需要用 Google 登录。'
+  condition: 用 Google 登录（首页和定价页横幅的说法）；工作区没有订阅套餐、没有绑卡；任意 5 小时内最多 200 万 token；官方写明到 2027-03-30 为止
+  note: '输入加输出合计；在每天 500 万的总量内，任意 5 小时最多用 200 万 token。其他模型和 DeepSeek V4.1 Flash 的加速通道（deepseek-v4.1-flash-speed）不在免费范围内，要订阅套餐或预付额度。用免费的每日 token 时每个账号同时最多 2 个请求，付费请求优先，模型繁忙时一个请求最多排队等 120 秒；定价页原文：“Requests at a time: 2 per account on the free daily tokens, up to 64 on a plan or credits. Paying requests go first, and when a model is busy a request waits up to 120 seconds for a slot.”文档、条款和 llms.txt 写的是每个工作区最多 10 个进行中的请求、排队最多 45 秒，和定价页的数字不一样，免费用量按较严的 2 个记录。条款写明免费的每日 token 每人限一个账号。各官方页面对登录方式的说法不完全一致：首页写“Free every day with Google sign-in: 5M tokens on DeepSeek V4.1 Flash. No card needed.”，定价页的横幅写“On DeepSeek V4.1 Flash with Google sign-in. No card needed.”；定价页的问答和 llms.txt 只写没有套餐、没有绑卡的工作区可用，没有提 Google 登录；官方页面也没有说明用邮箱和密码注册的账号有没有这项免费用量。这里按较严的说法记为需要用 Google 登录。'
   evidence: https://inferaft.com/pricing
-  quote: Without a plan or a card you can use DeepSeek V4.1 Flash free, up to 5M tokens a day (input plus output, reset at 00:00 UTC), until March 30, 2027.
+  quote: Without a plan or a card you can use DeepSeek V4.1 Flash free, up to 5M tokens a day (input plus output, reset at 00:00 UTC) and up to 2M in any 5 hours, until March 30, 2027.
 - unit: usd
   amount: 10
   period: one-time
   scope: account
   models: 所有文本模型
-  condition: 首次购买预付额度，每个账号一次：买 10 美元的额度包送 10 美元，买 5 美元的额度包送 5 美元（通过 Paddle 刷卡付款）；20 和 50 美元的额度包在定价页上没有标赠送
-  note: '要先付费充值，不是免费赠送。这里的 10 美元是最多能拿到的赠送。定价页和首页写首次充值翻倍：“Pay $5, get $10. Pay $10, get $20. Once per account, no subscription.”；定价页的额度包列表里，5 美元包标“First top-up: +$5 bonus”，10 美元包标“First top-up: +$10 bonus”，20 和 50 美元包只写“$20 of credits, no subscription”和“$50 of credits, no subscription”，没有标赠送。赠送额度按预付额度使用，所有文本模型都能用（生成图片要订阅套餐），整个余额在最近一次充值 12 个月后过期。条款写明促销赠送的额度不能退款，购买退款或拒付时赠送额度一并扣除。条款里另有邀请奖励：被邀请的朋友付费后，双方在一段时间内各得其每笔付款的一定比例作为预付额度（比例和期限显示在邀请链接旁）；要有人付费才有，不是免费额度，这里不单列。'
+  condition: 首次购买预付额度，每个账号一次：买 10 美元的额度包送 10 美元，买 5 美元的额度包送 5 美元（通过 Paddle 刷卡，或登录账户后用加密货币付款）；20 和 50 美元的额度包在定价页上没有标赠送
+  note: '要先付费充值，不是免费赠送。这里的 10 美元是最多能拿到的赠送。定价页和首页写首次充值翻倍：“Pay $5, get $10. Pay $10, get $20. By card or crypto. Once per account, no subscription.”；定价页的额度包列表里，5 美元包标“First top-up: +$5 bonus”，10 美元包标“First top-up: +$10 bonus”，20 和 50 美元包只写“$20 of credits, no subscription”和“$50 of credits, no subscription”，没有标赠送。加密货币支付页（https://inferaft.com/crypto）写明：登录账户后用加密货币买的首个 5 或 10 美元额度包同样翻倍，不登录账户、直接从钱包付款的没有赠送；加密货币付款不退款。赠送额度按预付额度使用，所有文本模型都能用（生成图片要订阅套餐），整个余额在最近一次充值 12 个月后过期。条款写明促销赠送的额度不能退款，购买退款或拒付时赠送额度一并扣除。条款里另有邀请奖励：被邀请的朋友付费后，双方在一段时间内各得其每笔付款的一定比例作为预付额度（比例和期限显示在邀请链接旁）；要有人付费才有，不是免费额度，这里不单列。'
   evidence: https://inferaft.com/pricing
   quote: 'First top-up: +$10 bonus'
 overage: blocked
@@ -51,7 +51,7 @@ terms:
   url: https://inferaft.com/terms
 - point: 不要为绕过限额额外开 API Key，所有 Key 共享工作区的并发上限
   url: https://inferaft.com/docs
-- point: 免费预览访问在控制台显示的时间结束；订阅购买不退款，未用完的预付额度在购买后 14 天内可以申请退款
+- point: 免费预览访问在控制台显示的时间结束；订阅购买不退款；预付额度未用完的部分在购买后 14 天内可以申请退款，但用加密货币购买的额度包不退款
   url: https://inferaft.com/terms
 - point: 只存请求元数据和 token 数，不保存提示词和回复正文
   url: https://inferaft.com/docs
@@ -69,24 +69,25 @@ sources:
 - https://inferaft.com/llms.txt
 - https://inferaft.com/signup
 - https://inferaft.com/login
+- https://inferaft.com/crypto
 en:
-  summary: Open-model inference service for coding agents run by a Korean company. A workspace without a plan or a card can use DeepSeek V4.1 Flash free, up to 5M tokens a day (input plus output, reset at 00:00 UTC); the provider says this runs until 2027-03-30. Every other model and the speed lane need a plan or prepaid credits, and the first credit top-up is doubled (pay $5 and get $10 of credits, pay $10 and get $20; once per account; it needs a payment). The home page and the banner on the pricing page say the daily tokens are free with Google sign-in, while the pricing FAQ and llms.txt do not mention how you sign in, and no page says whether an account made with an email address and a password gets them; this entry follows the stricter reading and lists Google sign-in as required. From 2026-11-27 to 12-17 the entry was marked ended, when the provider said there was no free tier.
-  signup_notes: 'The home page and the banner on the pricing page say the free daily tokens come with Google sign-in (home page: "Free every day with Google sign-in"; pricing banner: "On DeepSeek V4.1 Flash with Google sign-in. No card needed."); the pricing FAQ and llms.txt only say a workspace without a plan or a card can use them and do not mention how you sign in. No page says whether an account made with an email address and a password gets the free tokens, so Google sign-in is listed as required here. The sign-up page says no charge is made at signup; as fetched it shows no sign-up method (on 2026-12-18 it showed a form asking for a name, an email address and a password), and the sign-in page has email address and password fields. The free usage needs no plan and no card. Paid plans and prepaid credits are bought through Paddle.'
+  summary: Open-model inference service for coding agents run by a Korean company. A workspace without a plan or a card can use DeepSeek V4.1 Flash free, up to 5M tokens a day (input plus output, reset at 00:00 UTC) and up to 2M tokens in any 5 hours; the provider says this runs until 2027-03-30. Every other model and the speed lane need a plan or prepaid credits, and the first credit top-up is doubled (pay $5 and get $10 of credits, pay $10 and get $20; once per account; it needs a payment). The home page and the banner on the pricing page say the daily tokens are free with Google sign-in, while the pricing FAQ and llms.txt do not mention how you sign in, and no page says whether an account made with an email address and a password gets them; this entry follows the stricter reading and lists Google sign-in as required. From 2026-11-27 to 12-17 the entry was marked ended, when the provider said there was no free tier.
+  signup_notes: 'The home page and the banner on the pricing page say the free daily tokens come with Google sign-in (home page: "Free every day with Google sign-in"; pricing banner: "On DeepSeek V4.1 Flash with Google sign-in. No card needed."); the pricing FAQ and llms.txt only say a workspace without a plan or a card can use them and do not mention how you sign in. No page says whether an account made with an email address and a password gets the free tokens, so Google sign-in is listed as required here. The sign-up page says no charge is made at signup; as fetched it shows no sign-up method (on 2026-12-18 it showed a form asking for a name, an email address and a password), and the sign-in page has email address and password fields. The free usage needs no plan and no card. Paid plans and prepaid credits can be paid for through Paddle or with crypto (USDC or USDT); coin payments are not refundable.'
   tags:
   - Daily credits
   - Limited-time free
   quotas:
   - models: deepseek-v4.1-flash
-    condition: Google sign-in (per the home page and the banner on the pricing page); workspace with no plan and no card; until 2027-03-30 according to the provider
-    note: 'Input plus output. Other models and the DeepSeek V4.1 Flash speed lane (deepseek-v4.1-flash-speed) are not covered and need a plan or prepaid credits. On the free daily tokens an account can run 2 requests at a time, paying requests go first, and when a model is busy a request waits up to 120 seconds for a slot; the pricing page says: "Requests at a time: 2 per account on the free daily tokens, up to 64 on a plan or credits. Paying requests go first, and when a model is busy a request waits up to 120 seconds for a slot." The docs, the terms and llms.txt give other figures (up to 10 in-flight requests per workspace, up to 45 seconds in the queue); the stricter figure of 2 is followed for the free tokens. The terms say the free daily tokens are for one account per person. The provider''s pages do not fully agree on sign-in: the home page says "Free every day with Google sign-in: 5M tokens on DeepSeek V4.1 Flash. No card needed." and the banner on the pricing page says "On DeepSeek
-      V4.1 Flash with Google sign-in. No card needed."; the pricing FAQ and llms.txt state the free daily tokens for a workspace without a plan or a card and do not mention Google sign-in; no page says whether an account made with an email address and a password gets them. The stricter reading is followed here: Google sign-in is needed.'
+    condition: Google sign-in (per the home page and the banner on the pricing page); workspace with no plan and no card; up to 2M tokens in any 5 hours; until 2027-03-30 according to the provider
+    note: 'Input plus output; within the 5M a day, no more than 2M tokens can be used in any 5 hours. Other models and the DeepSeek V4.1 Flash speed lane (deepseek-v4.1-flash-speed) are not covered and need a plan or prepaid credits. On the free daily tokens an account can run 2 requests at a time, paying requests go first, and when a model is busy a request waits up to 120 seconds for a slot; the pricing page says: "Requests at a time: 2 per account on the free daily tokens, up to 64 on a plan or credits. Paying requests go first, and when a model is busy a request waits up to 120 seconds for a slot." The docs, the terms and llms.txt give other figures (up to 10 in-flight requests per workspace, up to 45 seconds in the queue); the stricter figure of 2 is followed for the free tokens. The terms say the free daily tokens are for one account per person. The provider''s pages do not fully agree on sign-in: the home page says "Free every day with Google sign-in: 5M tokens on DeepSeek V4.1 Flash.
+      No card needed." and the banner on the pricing page says "On DeepSeek V4.1 Flash with Google sign-in. No card needed."; the pricing FAQ and llms.txt state the free daily tokens for a workspace without a plan or a card and do not mention Google sign-in; no page says whether an account made with an email address and a password gets them. The stricter reading is followed here: Google sign-in is needed.'
   - models: Every text model
-    condition: 'First prepaid credit purchase, once per account: the $10 pack comes with a $10 bonus and the $5 pack with a $5 bonus (paid by card through Paddle); the pricing page shows no bonus on the $20 and $50 packs'
-    note: 'Needs a paid top-up first; it is not a free gift. The $10 listed here is the largest bonus. The pricing page and the home page say the first top-up is doubled: "Pay $5, get $10. Pay $10, get $20. Once per account, no subscription."; in the list of credit packs on the pricing page the $5 pack shows "First top-up: +$5 bonus" and the $10 pack "First top-up: +$10 bonus", while the $20 and $50 packs show only "$20 of credits, no subscription" and "$50 of credits, no subscription", with no bonus. The bonus works like prepaid credits on every text model (image generation needs a plan), and the whole balance expires 12 months after the latest top-up. The terms say promotional bonus credits cannot be refunded and are removed if the purchase that earned them is refunded or charged back. The terms also describe referral credits: when a friend you invited pays, each of you receives a share of each of their payments as prepaid credits for a limited period (the share and the period are shown
-      with the invite link); they depend on someone paying, so they are not a free quota and are not listed separately.'
+    condition: 'First prepaid credit purchase, once per account: the $10 pack comes with a $10 bonus and the $5 pack with a $5 bonus (paid by card through Paddle, or with crypto while signed in); the pricing page shows no bonus on the $20 and $50 packs'
+    note: 'Needs a paid top-up first; it is not a free gift. The $10 listed here is the largest bonus. The pricing page and the home page say the first top-up is doubled: "Pay $5, get $10. Pay $10, get $20. By card or crypto. Once per account, no subscription."; in the list of credit packs on the pricing page the $5 pack shows "First top-up: +$5 bonus" and the $10 pack "First top-up: +$10 bonus", while the $20 and $50 packs show only "$20 of credits, no subscription" and "$50 of credits, no subscription", with no bonus. The crypto page (https://inferaft.com/crypto) says a signed-in account''s first $5 or $10 pack is doubled when paid with coins too, paying from a wallet with no account earns no bonus, and coin payments cannot be refunded. The bonus works like prepaid credits on every text model (image generation needs a plan), and the whole balance expires 12 months after the latest top-up. The terms say promotional bonus credits cannot be refunded and are removed if the purchase that earned
+      them is refunded or charged back. The terms also describe referral credits: when a friend you invited pays, each of you receives a share of each of their payments as prepaid credits for a limited period (the share and the period are shown with the invite link); they depend on someone paying, so they are not a free quota and are not listed separately.'
   terms:
   - One account per person; do not bypass shared limits
   - Do not open extra API keys to get around limits; all keys share the workspace concurrency cap
-  - Free preview access ends at the time shown in your console; subscription purchases are final, and unused prepaid credits can be refunded on request within 14 days of purchase
+  - Free preview access ends at the time shown in your console; subscription purchases are final, and unused prepaid credits can be refunded on request within 14 days of purchase, except credit packs paid with cryptocurrency, which are not refundable
   - Only request metadata and token counts are stored, not prompt or completion bodies
   - Free daily tokens are for one account per person; when many accounts are created from the same network or email domain, or by automated means, the provider may refuse new sign-ups or stop free tokens on those accounts
