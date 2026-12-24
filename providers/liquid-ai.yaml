@@ -4,7 +4,7 @@ homepage: https://www.liquid.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
+last_verified: '2026-12-24'
 summary: LFM 系列模型的官方 API，新用户的个人工作区一次性赠送 2 美元额度，364 天内有效，使用期间无需绑卡；额度用完或到期后，未绑卡则暂停调用。
 api:
   protocol:
