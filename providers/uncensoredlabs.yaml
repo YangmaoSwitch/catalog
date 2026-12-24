@@ -4,7 +4,7 @@ homepage: https://uncensoredlabs.dev/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
+last_verified: '2026-12-24'
 summary: 托管 DeepSeek、GLM、Kimi、MiniMax、Mistral、Qwen 模型（含原版及 abliterated 去拒答版本）的预付费 API，新账号一次性赠送 0.10 美元用量额度；Qwen4 35B A3B Abliterated 和 Mistral 5 Nano Abliterated 限时免费（余额为 0 时或使用 :free 模型 ID，10 RPM、2 并发，需验证邮箱），其余模型用完额度需用加密货币充值。
 api:
   protocol:
