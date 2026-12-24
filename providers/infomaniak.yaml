@@ -1,0 +1,74 @@
+id: infomaniak
+name: Infomaniak AI Services
+homepage: https://www.infomaniak.com/en/hosting/ai-services
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-24'
+summary: 瑞士云厂商 Infomaniak 的开源模型 API，开通后赠送 100 万 credits，可试用一个月；使用 API 需绑定信用卡，赠送之外的用量按量计费，月底出账。
+api:
+  protocol:
+  - openai
+  base_url: https://api.infomaniak.com/2/ai/PRODUCT_ID/openai/v1
+  models_access: quota
+  models:
+  - moonshotai/Kimi-K2.6
+  - Qwen/Qwen3.5-397B-A17B-FP8
+  - Qwen/Qwen3.8-27B-FP8
+  - mistralai/Mistral-Small-4-119B-2603
+  - mistralai/Ministral-3-14B-Instruct-2512
+  - swiss-ai/Apertus-v1.5-70B
+  - google/gemma-4-31B-it
+  - zai-org/GLM-5.3-Flash
+signup:
+  url: https://welcome.infomaniak.com/signup
+  requires:
+  - email
+  - card
+  notes: 使用 API 需绑定信用卡，用于确认身份和防欺诈；开通 AI Services 后创建 API token，并把接口地址中的 PRODUCT_ID 换成自己的产品 ID。
+quotas:
+- unit: credits
+  amount: 1000000
+  period: one-time
+  scope: org
+  condition: 开通 AI Services 产品并绑定信用卡；每个组织只能有一个该产品
+  expires_days: 30
+  new_users: true
+  note: 有效期官方写为一个月，此处按 30 天填写；官方说明每次请求消耗一个 credit 或 LLM token，未写明各模型如何折算；赠送之外的用量按量计费，可设置消费上限
+  evidence: https://www.infomaniak.com/en/support/faq/2845/getting-started-guide-ai-tools-sovereign-ai-services
+  quote: One million free credits allow you to test the service without commitment for one month.
+overage: auto_paid
+expires: null
+onboarding:
+  level: L2
+  key_page: https://manager.infomaniak.com/v3/ng/profile/user/token/list
+terms:
+- point: 官方说明请求内容不会被记录，也不会用于训练模型或改进服务
+  url: https://www.infomaniak.com/en/hosting/ai-services
+- point: 账单未支付会导致服务暂停
+  url: https://www.infomaniak.com/en/support/faq/2845/getting-started-guide-ai-tools-sovereign-ai-services
+- point: Infomaniak API 通用限制为每分钟 60 次请求，不能提高；页面未单独说明 AI Services 是否另有限制
+  url: https://faq.infomaniak.com/2581
+tags:
+- 试用
+- 新人赠送
+sources:
+- https://www.infomaniak.com/en/support/faq/2845/getting-started-guide-ai-tools-sovereign-ai-services
+- https://www.infomaniak.com/en/hosting/ai-services
+- https://www.infomaniak.com/en/hosting/ai-services/prices
+- https://www.infomaniak.com/en/hosting/ai-services/open-source-models
+- https://developer.infomaniak.com/openapi.json
+- https://faq.infomaniak.com/2581
+en:
+  summary: Open-source model API from Swiss cloud provider Infomaniak. Activating it gives 1 million free credits to try for one month; the API requires a credit card, and usage beyond the free credits is pay-as-you-go, billed at the end of the month.
+  signup_notes: The API requires a credit card, used to confirm identity and prevent fraud. After activating AI Services, create an API token and replace PRODUCT_ID in the API address with your own product ID.
+  tags:
+  - Trial
+  - New-user credits
+  quotas:
+  - condition: Requires activating the AI Services product and adding a credit card; each organization can have only one such product
+    note: The official validity is one month, entered here as 30 days. The provider says each request consumes one credit or LLM token and does not state how credits convert for each model. Usage beyond the free credits is pay-as-you-go; a spending limit can be set
+  terms:
+  - The provider states that queries are not recorded or used to train models or improve its services
+  - An unpaid invoice results in service suspension
+  - The general Infomaniak API limit is 60 requests per minute and cannot be raised; the page does not say whether AI Services has a separate limit
