@@ -4,8 +4,8 @@ homepage: https://telnyx.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
-summary: 通信云平台，提供 OpenAI 兼容的推理 API（GLM、Kimi、DeepSeek、Qwen 等开源模型）；试用账号赠送 5 美元测试额度，可用于推理，用完需付费充值；官网对比页另写每月 100 万免费 token，但价格页和文档未列出该额度。
+last_verified: '2026-12-24'
+summary: 通信云平台，提供 OpenAI 兼容的推理 API（GLM、Kimi、DeepSeek、Qwen 等开源模型）；试用账号赠送 5 美元测试额度，可用于推理，用完需付费充值；官网对比页另写每月 100 万免费 token，但价格页和文档未列出该额度；做语音 AI 的初创公司另可申请 Startups Program，通过审核后最高得 2 万美元 AI 额度。
 api:
   protocol:
   - openai
@@ -34,6 +34,15 @@ quotas:
   note: 仅见于官网的对比落地页（Together、Fireworks、Baseten 对比页），写明每月 100 万免费 token、无需信用卡；推理价格页和开发者文档的价格页没有提到这项额度，价格页写的是按量付费、需绑定支付方式。官方未说明适用的模型、账号等级和重置时间，实际是否生效以账号内账单为准。
   evidence: https://telnyx.com/the-best-together-alternative
   quote: Start with 1M free tokens per month.
+- unit: usd
+  amount: 20000
+  period: one-time
+  scope: account
+  models: Telnyx 自有基础设施上的开源模型
+  condition: 初创公司申请 Telnyx Startups Program 并通过审核；产品须围绕语音 AI agent，已融资 50 万美元以上（页面另写近期融资或已有生产用户收入），并能展示可用原型或明确的上线计划
+  note: 2 万美元为上限（页面写 up to $20k），由语音 AI agent、推理 API（语音识别、语音合成、大模型）、向量和云存储共用，不含一般呼叫控制和非 AI 服务，也不含外接的第三方专有模型。额度自批准起 6 个月有效，未用完的不结转；用完后按标准价格计费。需用公司邮箱申请，官方称 48 小时内审核，无申请截止日期。
+  evidence: https://telnyx.com/startups
+  quote: A program providing $20,000 in AI credits, dedicated engineering support, and co-marketing opportunities to early-stage startups building voice AI products.
 overage: unknown
 onboarding:
   level: L2
@@ -60,7 +69,7 @@ sources:
 - https://developers.telnyx.com/docs/account-setup/account-upgrade.md
 - https://telnyx.com/agent-signup.md
 en:
-  summary: Communications cloud with an OpenAI-compatible inference API (open models such as GLM, Kimi, DeepSeek, Qwen); trial accounts get $5 in testing credit usable for inference, after which paid top-up is needed; Telnyx's comparison pages also state 1M free tokens per month, but the pricing page and docs do not list that allowance.
+  summary: Communications cloud with an OpenAI-compatible inference API (open models such as GLM, Kimi, DeepSeek, Qwen); trial accounts get $5 in testing credit usable for inference, after which paid top-up is needed; Telnyx's comparison pages also state 1M free tokens per month, but the pricing page and docs do not list that allowance. Startups building voice AI can also apply to the Startups Program and, if approved, get up to $20,000 in AI credits.
   signup_notes: Sign-up requires a verified email and passes trust and safety checks (domain, IP reputation, reCAPTCHA, etc.); some sign-ups must verify a mobile number or pass KYC. Pretrial accounts cannot use Inference; moving to Trial requires passing a fraud review (LinkedIn/GitHub verification or AI agent evaluation).
   tags:
   - New-user credits
@@ -70,6 +79,9 @@ en:
   - condition: Trial accounts; per the developer docs the $25 pretrial AI credit cannot be used for Inference
     note: The testing credit is shared with SMS, voice and other products; charged at each model's published per-million-token price. The terms say granted credits unused within six months may be withdrawn. Official pages disagree on the $25 pretrial AI credit. The developer docs say pretrial accounts cannot use Inference, while the help center article says the credit covers Telnyx Inference; the conservative reading is used here. The help center says that after upgrade the $25 AI credit is replaced by a $5 credit for all products, not added to it.
   - note: Stated only on Telnyx's comparison landing pages (Together, Fireworks and Baseten comparisons), which say 1M free tokens per month with no credit card; the inference pricing page and the docs pricing page do not mention this allowance, and the pricing page describes pay as you go with a card on file. Telnyx does not say which models or account levels it applies to or when it resets; whether it applies is shown by the account's own billing.
+  - models: Open-source models running on Telnyx infrastructure
+    condition: Startups that apply to the Telnyx Startups Program and are approved; the product must be built around a voice AI agent, the company must have raised $500k+ (the page also mentions having recently raised or earning revenue from production users), and it must show a working prototype or a clear path to launch
+    note: $20,000 is the cap (the page says up to $20k), shared by voice AI agents, inference APIs (STT, TTS, LLM), embeddings and cloud storage; general call control, non-AI services and external proprietary models are not covered. Credits last 6 months from approval and unused credits do not roll over; standard pricing applies afterwards. Apply with a company email; Telnyx says it reviews within 48 hours and there is no application deadline.
   terms:
   - Trial accounts may hold only 1 API key at a time; Telnyx may change limits without notice
   - Every sign-up goes through checks on domain, IP reputation, signup origin and more; failing any one blocks the sign-up
