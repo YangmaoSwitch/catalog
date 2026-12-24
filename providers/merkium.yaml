@@ -4,7 +4,7 @@ homepage: https://www.merkium.nl
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
+last_verified: '2026-12-24'
 summary: 葡萄牙个人运营的独立 AI 实验室，API 文档列出 Charon 1.2、Charon 1.2 RP 和 Neptune 1.1 免费，每个 Key 每分钟 30 次请求，无需信用卡；Ceres 1.2 按 token 从账户余额扣费，旗舰 Proximus Preview 为付费模型，目前暂停提供。
 api:
   protocol:
