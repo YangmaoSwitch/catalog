@@ -4,8 +4,8 @@ homepage: https://synap402.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
-summary: 开源模型 API 平台，用 Google 或邮箱登录后可免费调用 qwen3-coder-30b，第一天 10 万 token、50 次请求，之后每天 3 万 token、25 次请求，无需信用卡；条款另列有月付套餐 3 天免费试用（需绑卡，不取消会自动续订），但官方登录页目前写明免费试用暂停。
+last_verified: '2026-12-24'
+summary: 开源模型 API 平台，用 Google、GitHub 或邮箱登录后可免费调用 qwen3-coder-30b，第一天 10 万 token、50 次请求，之后每天 3 万 token、25 次请求，无需信用卡；另有月付套餐 3 天免费试用（需绑卡，不取消会自动续订）。
 api:
   protocol:
   - openai
@@ -80,10 +80,10 @@ quotas:
   period: one-time
   scope: account
   models: 套餐内所有可用模型
-  condition: 订阅月付套餐（Start、Pro、Developer、Max）时的 3 天免费试用，需绑卡；官方登录页目前写明免费试用暂停
+  condition: 订阅月付套餐（Start、Pro、Developer、Max）时的 3 天免费试用，需绑卡
   expires_days: 3
   new_users: true
-  note: 官方登录页（start.html）写明免费试用暂时停止，未给出恢复时间；条款和首页仍列出该试用，能否开通以结账页为准。试用额度官方页面未公布具体数字（结账时按所选套餐显示）；不在试用结束前取消会按月价自动续订；试用额度用完即暂停，不会提前扣费；首页常见问题另写用 Google 登录即可试用所有可用模型、无需绑卡，与条款（试用需绑卡）不一致，本条目以条款为准
+  note: 首页和条款列出该试用，能否开通以结账页为准。试用额度官方页面未公布具体数字（结账时按所选套餐显示）；不在试用结束前取消会按月价自动续订；试用额度用完即暂停，不会提前扣费；首页常见问题另写用 Google 登录即可试用所有可用模型、无需绑卡，Qwen4 页面常见问题提到无余额账号有 5 条免费消息（未写明周期和适用范围），均与免费档页面（免费 Key 只能调用 qwen3-coder-30b）和条款（试用需绑卡）不一致，本条目以免费档页面和条款为准
   evidence: https://synap402.com/terms.html
   quote: The 3-day free trial has no trial fee.
 - unit: usd
@@ -123,7 +123,7 @@ sources:
 - https://synap402.com/api/account/free-tier
 - https://synap402.com/terms.html
 en:
-  summary: Open-model API platform; after signing in with Google or email you can call qwen3-coder-30b for free, 100K tokens and 50 requests on the first day, then 30K tokens and 25 requests a day, no credit card needed. The terms also list a 3-day free trial of the monthly plans (card required, renews automatically unless cancelled), but the official sign-in page currently says free trials are paused.
+  summary: Open-model API platform; after signing in with Google, GitHub or email you can call qwen3-coder-30b for free, 100K tokens and 50 requests on the first day, then 30K tokens and 25 requests a day, no credit card needed. There is also a 3-day free trial of the monthly plans (card required, renews automatically unless cancelled).
   signup_notes: Sign in with a Google account or email, no credit card; create a key on the account page, keys start with sk-pool-
   tags:
   - Free model
@@ -143,8 +143,8 @@ en:
   - models: qwen3-coder-30b
     note: The same network address is also limited to 150 requests a day; whichever of the account or network allowance runs out first applies; total free capacity across all users is also capped daily
   - models: All available models in the plan
-    condition: 3-day free trial when subscribing to a monthly plan (Start, Pro, Developer, Max); card required; the official sign-in page currently says free trials are paused
-    note: The official sign-in page (start.html) says free trials are temporarily paused and gives no resume date; the terms and homepage still list the trial, so check at checkout whether it can be started. The trial quota is not published on the official pages (shown at checkout for the chosen plan); renews automatically at the monthly price unless cancelled before the trial ends; usage pauses when trial credits run out, with no early charge; the homepage FAQ says signing in with Google lets you try every available model with no card, which differs from the terms (a card is required), so the terms are followed here
+    condition: 3-day free trial when subscribing to a monthly plan (Start, Pro, Developer, Max); card required
+    note: The homepage and terms list the trial; check at checkout whether it can be started. The trial quota is not published on the official pages (shown at checkout for the chosen plan); renews automatically at the monthly price unless cancelled before the trial ends; usage pauses when trial credits run out, with no early charge. The homepage FAQ says signing in with Google lets you try every available model with no card, and the Qwen4 page FAQ mentions five free messages for an account without credit (no period or scope given); both differ from the free tier page (a free key covers qwen3-coder-30b only) and the terms (the trial needs a card), so the free tier page and terms are followed here
   - condition: Given after the first payment to users who sign up through someone's referral link
     note: Requires a payment first; the payment card must not have been used for another referral bonus; the referral page does not state an expiry or which models it covers
   terms:
