@@ -1,0 +1,75 @@
+id: maritaca-ai
+name: Maritaca AI
+homepage: https://www.maritaca.ai
+region: global
+api_usable: true
+status: unconfirmed
+last_verified: '2026-12-24'
+summary: 巴西葡萄牙语模型厂商，官方文档提到账号有免费初始额度，但未写明金额和领取条件；官方 GitHub 说明称需绑定信用卡或首次充值；原免费模型 S5-free 已于 2026-11-18 停用。
+api:
+  protocol:
+  - openai
+  base_url: https://chat.maritaca.ai/api
+  models_access: quota
+  models:
+  - S5
+  - S5-br-sp
+  - S5-nano
+  - sabia-4-thinking
+  - sabia-4-thinking-br-sp
+  - sabia-4
+  - sabia-4-br-sp
+  - sabiazinho-4
+  - sabiazinho-4-br-sp
+signup:
+  url: https://plataforma.maritaca.ai/
+  requires:
+  - card
+  min_age: 18
+  notes: 官方 GitHub 说明称，领取赠送额度需绑定信用卡，或完成首次充值（最低 R$5）；注册页内容无法读取，其他注册要求未确认。
+quotas:
+- unit: credits
+  amount: null
+  period: one-time
+  scope: account
+  new_users: true
+  condition: 据官方 GitHub 说明，新用户需绑定信用卡，或完成首次充值（最低 R$5）
+  note: 官网和文档未公布金额；官方 GitHub 说明（github.com/maritaca-ai/maritalk-api）写的是 R$20（巴西雷亚尔），是否仍按此发放未确认。有效期和适用模型范围未公布。未充值账号为 Tier 0，S5 每分钟限 60 次请求、128k 输入 token、10k 输出 token。
+  evidence: https://docs.maritaca.ai/en/rate-limits
+  quote: Free initial credits and coupons do not count towards tier upgrades; only credit purchases do.
+overage: unknown
+expires: null
+onboarding:
+  level: L2
+  key_page: https://plataforma.maritaca.ai/chaves-de-api
+terms:
+- point: 不得共享或转让账号凭据（1）
+  url: https://www.maritaca.ai/termos-e-condicoes
+- point: 禁止与第三方买卖或转让 API Key（2(g)）
+  url: https://www.maritaca.ai/termos-e-condicoes
+- point: 禁止绕过速率限制或其他限制（2(h)）
+  url: https://www.maritaca.ai/termos-e-condicoes
+- point: API 输入输出最多保存 30 天，不用于训练模型（4）
+  url: https://www.maritaca.ai/termos-e-condicoes
+tags:
+- 新人赠送
+sources:
+- https://docs.maritaca.ai/en/rate-limits
+- https://docs.maritaca.ai/en/models
+- https://docs.maritaca.ai/en/precos
+- https://docs.maritaca.ai/en/s5-quick-start
+- https://www.maritaca.ai/termos-e-condicoes
+- https://github.com/maritaca-ai/maritalk-api
+en:
+  summary: Brazilian Portuguese model developer; the official docs mention free initial credits but give no amount or conditions; the official GitHub README says they require adding a credit card or making a first top-up. The former free model S5-free was shut down on 2026-11-18.
+  signup_notes: The official GitHub README says the credits require adding a credit card or making a first top-up (minimum R$5); the sign-up page could not be read, so other sign-up requirements are unconfirmed.
+  tags:
+  - New-user credits
+  quotas:
+  - condition: Per the official GitHub README, new users must add a credit card or make a first top-up (minimum R$5)
+    note: The website and docs publish no amount; the official GitHub README (github.com/maritaca-ai/maritalk-api) says R$20 (Brazilian reais), and whether this is still granted is unconfirmed. Expiry and model coverage are not published. Accounts with no purchases are Tier 0, with S5 limited to 60 requests, 128k input tokens and 10k output tokens per minute.
+  terms:
+  - Account credentials may not be shared or transferred (1)
+  - Buying, selling or transferring API keys with third parties is prohibited (2(g))
+  - Getting around rate limits or other restrictions is prohibited (2(h))
+  - API inputs and outputs are stored for up to 30 days and are not used to train models (4)
