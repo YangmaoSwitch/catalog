@@ -4,7 +4,10 @@ homepage: https://inferaft.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
+last_verified: '2026-12-24'
+ended: '2026-12-24'
+ended_quote: No. Choose a plan, starting with Lite at $10 for 30 days, or buy credits and pay as you go.
+ended_evidence: https://inferaft.com/pricing
 ends: '2027-03-30'
 summary: 韩国公司运营的编程智能体开源模型推理服务。没有订阅套餐、没有绑卡的工作区每天可以免费用 DeepSeek V4.1 Flash 500 万 token（输入加输出合计，00:00 UTC 重置），任意 5 小时内最多 200 万 token，官方写明到 2027-03-30 为止；其他模型和加速通道要订阅套餐或预付额度，首次购买预付额度翻倍（付 5 美元得 10 美元额度，付 10 美元得 20 美元额度，每个账号一次，要先付费）。首页和定价页的横幅写的是用 Google 登录后每天免费，定价页的问答和 llms.txt 没有提登录方式，官方没有说明用邮箱和密码注册的账号有没有这项免费用量，这里按需要用 Google 登录记录。此前（2026-11-27 至 12-17）因官方写明没有免费档而标为已下线。
 api:
