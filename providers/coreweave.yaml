@@ -4,8 +4,8 @@ homepage: https://coreweave.com/forge
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
-summary: CoreWeave Forge 免费档提供 Serverless Inference 的 OpenAI 兼容 API，含一定 Inference 额度（官方未公布具体数值和是否按月发放），用尽后停止调用，需开启按量付费或升级。
+last_verified: '2026-12-24'
+summary: CoreWeave Forge 免费档提供 Serverless Inference 的 OpenAI 兼容 API，含一定 Inference 额度（官方未公布具体数值和是否按月发放），用尽后停止调用，需升级到 Pro 才能继续（已有 Inference 按量付费订阅的组织除外）。
 api:
   protocol:
   - openai
@@ -23,8 +23,8 @@ quotas:
   period: one-time
   scope: org
   evidence: https://docs.coreweave.com/products/inference/serverless/usage-limits.md
-  note: 官方未公布免费档 Inference 额度的具体数值，也未说明是否按月发放，这里按一次性保守填写；实际额度以 Forge 的 Billing 页面为准。官方页面说法不一：文档称每个档位都含 Inference 额度，免费档用尽后可开启按量付费或升级；价格页对比表的免费档 Inference 一栏只写“Upgrade to Pro”，推理价格页 FAQ 称新的免费档用户额度用尽后需升级到 Pro。
-  quote: On Free and Academic plans, activate pay-as-you-go for Inference to keep using Serverless Inference after you use up the included allowance.
+  note: 官方未公布免费档 Inference 额度的具体数值，也未说明是否按月发放，这里按一次性保守填写；实际额度以 Forge 的 Billing 页面为准。额度用尽后，没有有效 Inference 按量付费订阅的免费档组织需升级到 Pro；已有该订阅的组织可继续使用并按月计费。文档另列免费档默认硬上限为每月 100 美元用量，这是用量上限，不是赠送金额。官方页面说法不一：文档称每个档位都含 Inference 额度，价格页对比表的免费档 Inference 一栏只写“Upgrade to Pro”，每月 5 美元的限时赠送额度只列在付费的 Pro 档。
+  quote: 'Each Forge plan includes an Inference *allowance*, also called Inference credits on the [pricing page](https://coreweave.com/forge-pricing).'
 overage: blocked
 onboarding:
   level: L2
@@ -45,12 +45,12 @@ sources:
 - https://docs.coreweave.com/products/inference/serverless/api-reference.md
 - https://docs.coreweave.com/policies/terms-of-service
 en:
-  summary: CoreWeave Forge's free plan provides an OpenAI-compatible Serverless Inference API with an included inference allowance (the amount, and whether it renews monthly, are not published); once it is used up, inference stops until you enable pay-as-you-go or upgrade.
+  summary: CoreWeave Forge's free plan provides an OpenAI-compatible Serverless Inference API with an included inference allowance (the amount, and whether it renews monthly, are not published); once it is used up, inference stops until you upgrade to Pro, unless the organization already has an Inference pay-as-you-go subscription.
   signup_notes: Sign up with email; Serverless Inference is only available from supported geographic locations, other regions get a 403.
   tags:
   - Free model
   quotas:
-  - note: The amount of the free-plan inference allowance is not published, nor is whether it renews monthly, so it is conservatively listed as one-time; check the Billing page in Forge for the actual allowance. Official pages differ. The docs say every plan includes an inference allowance and that Free users can enable pay-as-you-go or upgrade once it is used up; the pricing comparison table shows only "Upgrade to Pro" for inference on Free, and the inference pricing FAQ says new Free users must upgrade to Pro when their credits run out.
+  - note: The amount of the free-plan inference allowance is not published, nor is whether it renews monthly, so it is conservatively listed as one-time; check the Billing page in Forge for the actual allowance. Once it is used up, Free organizations without an active Inference pay-as-you-go subscription must upgrade to Pro; those that already have one can continue and are billed monthly. The docs also list a default hard limit of $100/month of usage on Free, which is a usage cap, not a free amount. Official pages differ. The docs say every plan includes an inference allowance, while the pricing comparison table shows only "Upgrade to Pro" for inference on Free and lists a limited-time $5/month free credit only on the paid Pro plan.
   terms:
   - Users must be at least 18 years old
   - Serverless Inference is only available from supported geographic locations, subject to US trade controls and other compliance requirements; other regions get a 403
