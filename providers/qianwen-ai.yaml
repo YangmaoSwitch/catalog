@@ -1,0 +1,67 @@
+id: qianwen-ai
+name: Alibaba Cloud (Qwen AI Platform)
+name_zh: 千问AI平台
+homepage: https://www.qianwenai.com
+region: cn
+api_usable: true
+status: verified
+last_verified: '2026-12-24'
+summary: 新用户完成实名认证并首次开通后，北京地域的部分模型各有一份独立免费额度，通常为 100 万 Token，有效期通常为 90 天；用完或到期后默认按量计费，可手动开启用尽即停。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://cn-beijing.maas.qianwenaiapi.com/compatible-mode/v1
+  anthropic_base_url: https://cn-beijing.maas.qianwenaiapi.com/apps/anthropic
+  models_access: quota
+  free_model_rule: 只有部分模型有免费额度，具体以登录后的权益页面显示为准
+signup:
+  url: https://platform.qianwenai.com/
+  requires:
+  - phone
+  - real_name
+  notes: 使用阿里云账号登录，手机号未关联阿里云账号时会自动注册；也可用支付宝或千问账号登录。需完成个人或企业实名认证，免费额度才会发放。
+quotas:
+- unit: tokens
+  amount: 1000000
+  period: one-time
+  scope: model
+  models: 北京地域的部分模型，以权益页面显示为准
+  condition: 新用户完成实名认证并首次开通平台；须使用北京地域的接入地址和按量付费 API Key
+  expires_days: 90
+  new_users: true
+  note: 官方写明“通常为 100 万 Token”，各模型实际额度以权益页面为准；每个模型（含不同快照版本）单独一份，不能合并或转移。有效期从账号开通之日起算，开通后新上线的模型从发布之日起算。只抵扣实时推理，不抵扣批量调用、内置工具、模型微调和部署。官方未说明与阿里云百炼的新人额度是否分开计算。
+  evidence: https://platform.qianwenai.com/docs/resources/free-quota
+  quote: 支持免费试用的模型各有独立的免费额度（通常为 100 万 Token），不能跨模型合并或转移使用。
+overage: auto_paid
+onboarding:
+  level: L2
+  key_page: https://platform.qianwenai.com/home/api-keys
+terms:
+- point: “免费额度用尽即停”默认关闭，需在权益页面手动开启，否则用完后按量扣费
+  url: https://platform.qianwenai.com/docs/resources/free-quota
+- point: 同一用户只能领取一次新人免费额度，平台会按证件、手机号、邮箱等关联信息判断多个账号是否属于同一用户
+  url: https://platform.qianwenai.com/docs/resources/free-quota
+- point: 官方说明不会使用用户数据进行模型训练
+  url: https://platform.qianwenai.com/docs/resources/faq-account.md
+tags:
+- 新人赠送
+sources:
+- https://platform.qianwenai.com/docs/resources/free-quota
+- https://platform.qianwenai.com/docs/developer-guides/getting-started/regions.md
+- https://platform.qianwenai.com/docs/developer-guides/getting-started/pricing.md
+- https://platform.qianwenai.com/docs/resources/faq-account.md
+en:
+  summary: After real-name verification and first activation, new users get a separate free quota for each of some models in the Beijing region, usually 1M tokens per model and usually valid for 90 days. Once it is used up or expires, calls are billed by default; a stop-when-used-up switch can be turned on manually.
+  signup_notes: Sign in with an Alibaba Cloud account; a phone number not yet linked to one is registered automatically. Alipay and Qwen account sign-in also work. The free quota is granted only after personal or company real-name verification.
+  free_model_rule: Only some models have a free quota; the benefits page shown after sign-in is authoritative
+  tags:
+  - New-user gift
+  quotas:
+  - models: Some models in the Beijing region, as shown on the benefits page
+    condition: New users who complete real-name verification and activate the platform for the first time; requires the Beijing endpoint and a pay-as-you-go API key
+    note: The docs say "usually 1 million tokens"; the benefits page shows the actual amount for each model. Each model (including each snapshot version) has its own quota, which cannot be merged or transferred. Validity starts on the account activation date, or on the release date for models launched later. Covers real-time inference only, not batch calls, built-in tools, fine-tuning or deployment. The docs do not say whether this is separate from the new-user quota of Alibaba Cloud Model Studio (Bailian).
+  terms:
+  - The stop-when-used-up switch is off by default and must be turned on in the benefits page; otherwise usage beyond the quota is billed
+  - Each user can claim the new-user quota only once; the platform uses linked details such as ID, phone number and email to decide whether several accounts belong to the same user
+  - The provider states that it does not use customer data for model training
