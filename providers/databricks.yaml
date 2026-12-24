@@ -4,7 +4,7 @@ homepage: https://www.databricks.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
+last_verified: '2026-12-24'
 summary: 数据与 AI 平台 Databricks 的试用账号最多有 400 美元额度，28 天内有效，注册无需信用卡，可用于按 Token 计费的模型调用；用个人邮箱注册的额度较少。另有仅限非商业用途的 Free Edition，每日用量有限，具体数值未公布。
 api:
   protocol:
