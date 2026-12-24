@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-24'
-summary: 按能耗计费的推理平台，新账号添加付款方式后获得试用额度，不扣款，30 天内有效；金额官方页面不一致，快速开始、价格页和 FAQ 写 5 美元，限速页写 1 美元。
+summary: 按能耗计费的推理平台，新账号添加付款方式后获得试用额度，不扣款，30 天内有效；金额官方页面不一致，快速开始、价格页和 FAQ 写 5 美元，限速页写 1 美元。初创公司另可申请创业计划，通过审核后获得 500 美元起的额度。
 api:
   protocol:
   - openai
@@ -41,6 +41,31 @@ quotas:
   note: 只计未命中缓存的输入 token，按 60 秒滚动窗口计算；同时最多 2 个并发请求；预览模型和决策模型另有限制。
   evidence: https://docs.neuralwatt.com/guides/rate-limits.md
   quote: For chat and other generative models, the limit is 75,000 cold-prefill tokens per 60 seconds on Trial and 1,000,000 on every level above Trial.
+- unit: usd
+  amount: 500
+  period: one-time
+  scope: org
+  condition: 初创公司申请 Spark 计划并通过审核；需有公司邮箱、已上线的网站或产品，团队不超过 50 人
+  expires_days: 90
+  note: 不接受个人邮箱申请，公司网站须与邮箱域名一致；审核最长可能需 30 天；额度按公开价格抵扣，发放 90 天后过期；每个公司域名只能获得一次创业计划额度。
+  evidence: https://neuralwatt.com/startups
+  quote: $500 in AI requests, 90 days
+- unit: usd
+  amount: 2500
+  period: one-time
+  scope: org
+  condition: 初创公司申请 Launch 计划并通过审核；需成立不超过 5 年、融资低于 1,000 万美元、至少 2 名工程师且有产品在 Neuralwatt 上运行，或由合作基金、加速器推荐
+  note: 分两笔在 6 个月内发放；同页的计划条款写额度发放 90 天后过期；官方优先审核 Spark 申请；每个公司域名只能获得一次创业计划额度。
+  evidence: https://neuralwatt.com/startups
+  quote: $2,500 over six months, in two halves
+- unit: usd
+  amount: 10000
+  period: one-time
+  scope: org
+  condition: 申请 Scale 计划并通过审核；面向合作基金或加速器支持的公司，或每月已使用 100 kWh 以上的初创公司
+  note: 10,000 美元为上限，实际金额逐案确定；计划为期 6 个月，同页的计划条款写额度发放 90 天后过期；每个公司域名只能获得一次创业计划额度。
+  evidence: https://neuralwatt.com/startups
+  quote: Up to $10,000 case by case
 overage: blocked
 expires: null
 onboarding:
@@ -64,7 +89,7 @@ sources:
 - https://docs.neuralwatt.com/guides/rate-limits.md
 - https://docs.neuralwatt.com/api/overview.md
 en:
-  summary: Inference platform billed by energy use; new accounts get trial credit after adding a payment method, with no charge, valid for 30 days. Official pages disagree on the amount - the quickstart, pricing page and FAQ say 5 USD, the rate limits page says 1 USD.
+  summary: Inference platform billed by energy use; new accounts get trial credit after adding a payment method, with no charge, valid for 30 days. Official pages disagree on the amount - the quickstart, pricing page and FAQ say 5 USD, the rate limits page says 1 USD. Startups can also apply to the startup program and, if approved, get credits starting at 500 USD.
   signup_notes: Sign up with email, Google or GitHub; new accounts start at a zero balance, and the trial credit is only granted after adding a payment method under Dashboard > Billing. The provider states that no charge is taken.
   tags:
   - New-user credits
@@ -74,6 +99,12 @@ en:
     note: Official pages disagree - the rate limits page says 1 USD, while the quickstart, pricing page and FAQ say 5 USD; the lower figure is used here. The 30-day validity is stated in the quickstart and FAQ.
   - condition: Trial accounts (nothing paid yet)
     note: Counts only input tokens not served from cache, over a rolling 60-second window; at most 2 concurrent requests; preview and decision models have separate limits.
+  - condition: Startups that apply to the Spark program and are approved; requires a company email, a live website or product, and 50 people or fewer
+    note: Personal email addresses are not accepted and the company website must match the email domain; a decision can take up to 30 days; credits are used at public rates and expire 90 days after they are granted; one startup program grant per company domain, ever.
+  - condition: Startups that apply to the Launch program and are approved; must be 5 years old or younger with under 10M USD raised, 2 or more engineers and a live product on Neuralwatt, or be referred by a partner fund or accelerator
+    note: Given in two halves over six months, while the program terms on the same page say credits expire 90 days after they are granted; Spark applications are reviewed first; one startup program grant per company domain, ever.
+  - condition: Applicants to the Scale program that are approved; for companies backed by a partner fund or accelerator, or startups already using 100 kWh or more a month
+    note: 10,000 USD is the cap and the actual amount is decided case by case; the program runs six months, while the program terms on the same page say credits expire 90 days after they are granted; one startup program grant per company domain, ever.
   terms:
   - Circumventing rate limits, usage restrictions or billing mechanisms is prohibited (section 5)
   - API inputs and outputs are not used to train models
