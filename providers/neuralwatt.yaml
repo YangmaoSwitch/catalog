@@ -1,0 +1,80 @@
+id: neuralwatt
+name: Neuralwatt
+homepage: https://neuralwatt.com
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-24'
+summary: 按能耗计费的推理平台，新账号添加付款方式后获得试用额度，不扣款，30 天内有效；金额官方页面不一致，快速开始、价格页和 FAQ 写 5 美元，限速页写 1 美元。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://api.neuralwatt.com/v1
+  anthropic_base_url: https://api.neuralwatt.com
+  models_url: https://api.neuralwatt.com/v1/models
+  models_access: quota
+signup:
+  url: https://portal.neuralwatt.com/auth/register
+  requires:
+  - email
+  - card
+  min_age: 16
+  notes: 可用邮箱、Google 或 GitHub 注册；新账号余额为 0，需在 Dashboard 的 Billing 页添加付款方式才会发放试用额度，官方说明不扣款。
+quotas:
+- unit: usd
+  amount: 1
+  period: one-time
+  scope: account
+  condition: 新账号添加付款方式后发放
+  expires_days: 30
+  new_users: true
+  note: 官方页面金额不一致：限速页写 1 美元，快速开始、价格页和 FAQ 写 5 美元，此处按较低的填写；30 天有效期见快速开始和 FAQ。
+  evidence: https://docs.neuralwatt.com/guides/rate-limits.md
+  quote: 'Sign up for a free account and add a payment method to move to the Trial level (higher caps, \$1 in trial credit — no charge required).'
+- unit: input_tokens
+  amount: 75000
+  period: minute
+  reset: rolling
+  scope: model
+  condition: 试用账号（尚未付款）
+  note: 只计未命中缓存的输入 token，按 60 秒滚动窗口计算；同时最多 2 个并发请求；预览模型和决策模型另有限制。
+  evidence: https://docs.neuralwatt.com/guides/rate-limits.md
+  quote: For chat and other generative models, the limit is 75,000 cold-prefill tokens per 60 seconds on Trial and 1,000,000 on every level above Trial.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://portal.neuralwatt.com/dashboard/keys
+  quota_api: https://api.neuralwatt.com/v1/quota
+terms:
+- point: 禁止绕过速率限制、用量限制或计费机制（第 5 条）
+  url: https://neuralwatt.com/terms
+- point: 不使用 API 的输入和输出训练模型
+  url: https://portal.neuralwatt.com/privacy
+- point: 服务不面向 16 岁以下人群
+  url: https://portal.neuralwatt.com/privacy
+tags:
+- 新人赠送
+- 试用
+sources:
+- https://docs.neuralwatt.com/quickstart.md
+- https://neuralwatt.com/pricing
+- https://portal.neuralwatt.com/faq
+- https://docs.neuralwatt.com/guides/rate-limits.md
+- https://docs.neuralwatt.com/api/overview.md
+en:
+  summary: Inference platform billed by energy use; new accounts get trial credit after adding a payment method, with no charge, valid for 30 days. Official pages disagree on the amount - the quickstart, pricing page and FAQ say 5 USD, the rate limits page says 1 USD.
+  signup_notes: Sign up with email, Google or GitHub; new accounts start at a zero balance, and the trial credit is only granted after adding a payment method under Dashboard > Billing. The provider states that no charge is taken.
+  tags:
+  - New-user credits
+  - Trial
+  quotas:
+  - condition: Granted after a new account adds a payment method
+    note: Official pages disagree - the rate limits page says 1 USD, while the quickstart, pricing page and FAQ say 5 USD; the lower figure is used here. The 30-day validity is stated in the quickstart and FAQ.
+  - condition: Trial accounts (nothing paid yet)
+    note: Counts only input tokens not served from cache, over a rolling 60-second window; at most 2 concurrent requests; preview and decision models have separate limits.
+  terms:
+  - Circumventing rate limits, usage restrictions or billing mechanisms is prohibited (section 5)
+  - API inputs and outputs are not used to train models
+  - The service is not intended for people under 16
