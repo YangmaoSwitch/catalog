@@ -5,7 +5,7 @@ homepage: https://www.minimax.io
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-23'
+last_verified: '2026-12-24'
 summary: MiniMax 国际站开放平台，官方教程写明未订阅的新用户可用按量计费的免费额度试用；额度数量、有效期和适用模型均未公布，价格页也未提及。
 api:
   protocol:
