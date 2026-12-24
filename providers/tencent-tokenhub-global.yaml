@@ -5,7 +5,7 @@ homepage: https://www.tencentcloud.com/products/tokenhub
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
+last_verified: '2026-12-24'
 summary: 腾讯云国际站的大模型服务平台，首次开通的主账号可领 100 万 Token 免费体验额度，按 90 天有效期计；领取时每个模型会冻结 10 或 30 美元账户余额，余额不足无法领取，活动截至 2026-12-31。
 api:
   protocol:
