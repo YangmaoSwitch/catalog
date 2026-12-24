@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-24'
-summary: 斯洛文尼亚公司运营的开源模型推理平台，新用户可领 10 美元一次性赠送额度；需绑定银行卡验证，激活账号后 7 天内领取，领取后 14 天内未充值则剩余额度失效。
+summary: 斯洛文尼亚公司运营的开源模型推理平台，新用户可领 10 美元一次性赠送额度；需绑定银行卡验证，激活账号后 7 天内领取，领取后 14 天内未充值则剩余额度失效。另有 OpenClaw 包月套餐可免费试用 3 天，需绑卡，到期前不取消会自动转为付费。
 api:
   protocol:
   - openai
@@ -30,6 +30,16 @@ quotas:
   note: 价格页写明新用户送 10 美元；领取条件和有效期来自服务条款中的“绑卡赠送额度”，条款未写金额。领取后 14 天到期，期间完成付费充值则不再到期。并非所有国家或账号都能领取，平台可拒绝发放。
   evidence: https://entrim.ai/pricing
   quote: New users get $10 in free credits
+- unit: tokens
+  amount: null
+  period: one-time
+  scope: account
+  models: OpenClaw 包月套餐所选的模型
+  condition: 订阅 OpenClaw 包月套餐并绑定银行卡，每位客户限一次；试用到期前不取消会自动转为付费套餐
+  expires_days: 3
+  note: 试用期 3 天，期间不扣费，开通时会临时预授权 1 美元，验证后释放。到期自动转为付费并按月续订，在试用期内取消则不收费。套餐按并发和吞吐量设每日 token 额度，条款未写具体数字，以结账页和控制台显示为准。与 10 美元赠送额度是两项不同的优惠。
+  evidence: https://openclaw.entrim.ai/terms-of-service
+  quote: New subscriptions begin with a free trial (currently 3 days).
 overage: blocked
 expires: null
 onboarding:
@@ -46,19 +56,24 @@ terms:
   url: https://entrim.ai/terms-of-service
 tags:
 - 新人赠送
+- 试用
 sources:
 - https://entrim.ai/pricing
 - https://entrim.ai/terms-of-service
 - https://docs.entrim.ai/model-api/
 - https://docs.entrim.ai/model-api/api-keys
 en:
-  summary: Open-model inference platform run by a Slovenian company; new users can claim a one-time $10 credit. A bank card must be verified, the credit must be claimed within 7 days of account activation, and any unused part expires 14 days after it is granted unless you top up.
+  summary: Open-model inference platform run by a Slovenian company; new users can claim a one-time $10 credit. A bank card must be verified, the credit must be claimed within 7 days of account activation, and any unused part expires 14 days after it is granted unless you top up. The monthly OpenClaw plans also have a 3-day free trial, which needs a card and converts to a paid plan unless cancelled before it ends.
   signup_notes: Sign up with email, Google or GitHub; claiming the credit places a temporary $1 authorization hold on the card, which is released after verification and is not a charge.
   tags:
   - New-user credits
+  - Trial
   quotas:
   - condition: Verify a bank card and claim within 7 days of account activation (email verification)
     note: The pricing page states $10 for new users; the claim conditions and expiry come from the "card-setup credits" section of the terms, which does not state the amount. The credit expires 14 days after it is granted unless a paid top-up is completed. It is not available in every country or to every account, and the platform may refuse it.
+  - models: The model of the chosen OpenClaw monthly plan
+    condition: Subscribe to an OpenClaw monthly plan with a bank card, one trial per customer; it converts to a paid plan unless cancelled before the trial ends
+    note: The trial lasts 3 days with no charge; a temporary $1 authorization hold is placed on the card and then released. It then converts to a paid plan that renews monthly; cancelling during the trial means no charge. Plans have a daily token allowance based on concurrency and throughput; the terms give no figure and refer to checkout and the dashboard. This offer is separate from the $10 credit.
   terms:
   - One account per person or organization; creating more accounts to obtain free credits is prohibited and such accounts are blocked (section 4)
   - API keys may be used within your organization but may not be shared publicly or given to third parties (section 4)
