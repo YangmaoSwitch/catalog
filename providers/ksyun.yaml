@@ -1,0 +1,71 @@
+id: ksyun
+name: Kingsoft Cloud (StarFlow)
+name_zh: 金山云 星流模型服务
+homepage: https://www.ksyun.com/nv/product/KSP.html
+region: cn
+api_usable: true
+status: verified
+last_verified: '2026-12-24'
+summary: 金山云星流模型服务在开通后自动发放免费额度，每个文本模型和视觉理解模型各 100 万 Tokens；需先完成实名认证，额度用完后默认按量计费，可在控制台开启“免费额度用尽自动禁用”。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://kspmas.ksyun.com/v1
+  anthropic_base_url: https://kspmas.ksyun.com
+  models_access: quota
+signup:
+  url: https://passport.ksyun.com/register.html
+  requires:
+  - email
+  - real_name
+  notes: 注册后需通过邮件激活账号，主账号需完成实名认证；首次使用需在控制台“API Key管理”页开通服务，并在“额度及开通管理”页开通要用的模型
+quotas:
+- unit: tokens
+  amount: 1000000
+  period: one-time
+  scope: model
+  models: 每个文本模型和视觉理解模型（各自单独计算）
+  condition: 完成实名认证并开通模型服务
+  note: 额度按主账号下每个模型计算；视频生成、图片生成等其他类型模型暂不提供免费额度；所查页面未写明有效期；账户欠费后，即使其他模型还有免费额度也无法调用
+  evidence: https://docs.ksyun.com/documents/45801
+  quote: 用户在开通模型API服务后，平台会自动发放免费额度，每个文本模型及视觉理解模型额度为100万Tokens，视频生成及图片生成模型暂不提供免费额度。
+overage: auto_paid
+onboarding:
+  level: L2
+  key_page: https://starflow.console.ksyun.com/#/apiKey
+terms:
+- point: 免费额度用完后继续调用会按标准计费；可在“额度及开通管理”页手动开启“免费额度用尽自动禁用”，避免产生费用
+  url: https://docs.ksyun.com/documents/45809
+- point: 个人账号：一个人只能实名认证一个金山云账号
+  url: https://docs.ksyun.com/documents/6810
+- point: 不得将服务及账号以转售、转租、转借、转让等方式单独提供给第三方
+  url: https://docs.ksyun.com/documents/44866
+- point: 输入内容会在协议约定范围（包括提供、优化服务等）内被使用，官方提示谨慎输入个人信息或商业秘密
+  url: https://docs.ksyun.com/documents/44866
+tags:
+- 新人赠送
+sources:
+- https://docs.ksyun.com/documents/45801
+- https://docs.ksyun.com/documents/45809
+- https://docs.ksyun.com/documents/45802
+- https://docs.ksyun.com/documents/45803
+- https://docs.ksyun.com/documents/45804
+- https://docs.ksyun.com/documents/45830
+- https://docs.ksyun.com/documents/44866
+- https://docs.ksyun.com/documents/6810
+- https://passport.ksyun.com/register.html
+en:
+  summary: Kingsoft Cloud's StarFlow model service grants a free quota on activation, 1 million tokens for each text model and each vision-understanding model. Identity verification is required first. Usage beyond the quota is billed by default, and the console has a switch that disables a model when its free quota runs out.
+  signup_notes: The account is activated by email, and the main account must complete identity verification. On first use, activate the service on the API Key page of the console, then enable the models you want on the quota and activation page.
+  tags:
+  - New-user bonus
+  quotas:
+  - models: Each text model and each vision-understanding model (counted separately)
+    condition: Identity verification completed and the model service activated
+    note: The quota is counted per model under the main account. Video generation, image generation and other model types have no free quota. The pages checked do not state a validity period. If the account is in arrears, calls fail even when other models still have free quota.
+  terms:
+  - Calls beyond the free quota are billed at standard rates; turn on "disable automatically when the free quota is used up" on the quota and activation page to avoid charges
+  - "Personal accounts: one person can verify only one Kingsoft Cloud account"
+  - The service and account may not be provided separately to third parties, including by resale, sublease, lending or transfer
+  - Inputs are used within the scope of the agreement (including providing and optimizing the service); the provider advises caution when entering personal information or trade secrets
