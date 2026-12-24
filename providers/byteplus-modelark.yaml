@@ -1,0 +1,60 @@
+id: byteplus-modelark
+name: BytePlus ModelArk
+homepage: https://www.byteplus.com/en/product/modelark
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-24'
+summary: 字节跳动海外云平台 BytePlus 的大模型服务，新用户每个大语言模型送 50 万 Token，各模型分别计算；官方称额度不过期，但可能调整，且仅限符合条件的客户。
+api:
+  protocol:
+  - openai
+  base_url: https://ark.ap-southeast.bytepluses.com/api/v3
+  models_access: quota
+signup:
+  url: https://console.byteplus.com/ark/region:ark+ap-southeast-1/model?vendor=Bytedance&view=DEFAULT_VIEW
+  requires:
+  - email
+  - card
+  notes: 服务条款要求账号关联有效邮箱和有效付款方式，未写明付款方式是否必须为银行卡，也未写明只用免费额度时能否不绑定。
+quotas:
+- unit: tokens
+  amount: 500000
+  period: one-time
+  scope: model
+  new_users: true
+  models: 大语言模型，如 Dola-Seed-2.0-pro、DeepSeek-V4-pro、DeepSeek-V4-flash（各模型分别计算）
+  condition: BytePlus 新用户，且为符合条件的客户
+  note: 活动页写明额度不过期，但可能调整。产品页的额度表中 Dola-Seed-2.1-turbo 写为 500 tokens，与同页“每个大语言模型 50 万”的说法不一致，以控制台显示为准。
+  evidence: https://www.byteplus.com/en/product/modelark
+  quote: Get started with 500,000 free tokens for every Large Language Model and 2,000,000 free tokens for every vision model.
+overage: unknown
+expires: null
+onboarding:
+  level: L2
+terms:
+- point: 除条款明确允许外，每个邮箱只能创建一个账号（第 2 条）
+  url: https://docs.byteplus.com/en/legal/docs/terms-of-service
+- point: 除另有约定外，用户授权 BytePlus 及其关联公司为运营和提供服务的目的使用其上传或产生的数据（第 4 条）
+  url: https://docs.byteplus.com/en/legal/docs/terms-of-service
+tags:
+- 新人赠送
+sources:
+- https://www.byteplus.com/activity/free
+- https://www.byteplus.com/en/product/modelark
+- https://docs.byteplus.com/en/docs/ModelArk/1399514
+- https://docs.byteplus.com/en/docs/ModelArk/1330626
+- https://raw.githubusercontent.com/byteplus-sdk/byteplus-python-sdk-v2/main/byteplussdkarkruntime/_constants.py
+- https://docs.byteplus.com/en/legal/docs/terms-of-service
+en:
+  summary: The model service of BytePlus, ByteDance's overseas cloud. New users get 500K free tokens for each large language model, counted separately per model; BytePlus says the quota does not expire but may change, and is only for eligible customers.
+  signup_notes: The terms of service require an account to have a valid email address and a valid form of payment; they do not say whether that must be a bank card, or whether it can be skipped when using only the free quota.
+  tags:
+  - New-user credits
+  quotas:
+  - models: Large language models, such as Dola-Seed-2.0-pro, DeepSeek-V4-pro and DeepSeek-V4-flash (counted separately per model)
+    condition: New BytePlus users who are eligible customers
+    note: The activity page says the quota does not expire but may change. The quota table on the product page lists 500 tokens for Dola-Seed-2.1-turbo, which conflicts with the 500K per large language model stated on the same page; go by what the console shows.
+  terms:
+  - Only one account per email address unless the terms explicitly permit otherwise (section 2)
+  - Unless otherwise agreed, you license BytePlus and its affiliates to use data you upload or generate for operating and providing the services (section 4)
