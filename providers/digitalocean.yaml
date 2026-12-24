@@ -4,7 +4,7 @@ homepage: https://www.digitalocean.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
+last_verified: '2026-12-24'
 summary: 云服务平台，创建首个团队时自动获得 5 美元注册赠送额度，90 天内有效，可用于 Serverless Inference 模型 API；需先添加有效付款方式，未预付的新账号不能调用 Anthropic 模型和除 gpt-oss-120b 外的 OpenAI 模型。
 api:
   protocol:
