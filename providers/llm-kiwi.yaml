@@ -4,13 +4,16 @@ homepage: https://llm.kiwi
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
-summary: 免费的 OpenAI 兼容接口，提供自动路由模型 auto 和克罗地亚语模型 hrllm，模型列表接口另列出 Nemotron 3、MiniMax 等模型，无需信用卡，受限速和合理使用限制。
+last_verified: '2026-12-24'
+summary: 免费的 OpenAI 兼容接口，免费计划可用自动路由模型 auto 和克罗地亚语模型 hrllm，无需信用卡，受限速和合理使用限制；直接指定其他模型需要 Pro 计划。
 api:
   protocol:
   - openai
   base_url: https://api.llm.kiwi/v1
-  models_access: free
+  models_access: paid
+  free_models:
+  - auto
+  - hrllm
   models:
   - auto
   - hrllm
@@ -18,7 +21,7 @@ api:
   - nemotron-3-super
   - minimax-m2.5
   - minimax-m3
-  free_model_rule: 官方文档的免费访问说明以 GET /v1/models 返回的列表为准；价格页只点名免费计划可用 auto 和 hrllm，未逐一说明其他模型。hrllm 目前不在该接口的公开返回结果中，但价格页和文档仍列出
+  free_model_rule: 免费 API Key 可用 auto 和 hrllm；官方 OpenAPI 文件说明直接调用其他模型需要 Pro 计划，价格页的免费计划也只点名这两个。文档的免费访问说明则只写可用模型以 GET /v1/models 为准，这里按较保守的说法填写
 signup:
   url: https://llm.kiwi/login
   requires:
@@ -33,6 +36,14 @@ quotas:
   note: 官方只说明有按分钟的速率限制，未公布具体数值；超出返回 429
   evidence: https://docs.llm.kiwi/limits.md
   quote: LLM.kiwi is currently free to use without a credit card.
+- unit: requests
+  amount: 40
+  period: hour
+  scope: account
+  models: hrllm
+  note: 数值来自官网 llms-full.txt（标注的内容更新日期为 2026-07-23），价格页和文档未写这个数字；官方未说明按账号还是按 Key 计算，这里按账号填写
+  evidence: https://llm.kiwi/llms-full.txt
+  quote: Free API keys can call hrLLM at 40 requests per hour
 overage: blocked
 expires: null
 onboarding:
@@ -58,13 +69,15 @@ sources:
 - https://llm.kiwi/login
 - https://llm.kiwi/terms-of-service
 en:
-  summary: Free OpenAI-compatible API with the auto router model and the Croatian-focused hrllm model; the model list endpoint also lists Nemotron 3 and MiniMax models. No credit card, subject to rate limits and fair use.
+  summary: Free OpenAI-compatible API; the free plan covers the auto router model and the Croatian-focused hrllm model. No credit card, subject to rate limits and fair use. Calling other models directly requires the Pro plan.
   signup_notes: Sign in with Google or GitHub (either one); the account is created automatically on first sign-in, with no password and no separate registration; no credit card needed. Up to 3 active API keys on the free plan
-  free_model_rule: The docs' free access section refers to GET /v1/models for current availability; the pricing page names only auto and hrllm for the free plan and does not address the other models individually. hrllm is currently missing from the endpoint's public response, but the pricing page and docs still list it
+  free_model_rule: Free API keys can use auto and hrllm. The official OpenAPI file says direct access to the other models requires Pro, and the pricing page names only these two for the free plan. The docs' free access section only refers to GET /v1/models for current availability; the more conservative statement is used here
   tags:
   - Always free
   quotas:
   - note: Only per-minute rate limits are mentioned, without published numbers; 429 when exceeded
+  - models: hrllm
+    note: The number comes from the site's llms-full.txt (content update dated 2026-07-23); the pricing page and docs do not state it. The provider does not say whether it applies per account or per key; listed per account here
   terms:
   - Do not create many API keys to evade limits; this may lead to access restrictions
   - Circumventing rate limits, safety systems or account restrictions is prohibited (section 5)
