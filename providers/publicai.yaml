@@ -1,0 +1,70 @@
+id: publicai
+name: Public AI Inference Utility
+homepage: https://publicai.co
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-24'
+summary: 非营利机构 Metagov 运营的开源模型推理平台，新账号获赠 2 美元额度，按各模型单价抵扣 API 调用；免费档每个 API Key 每分钟限 100 次请求。
+api:
+  protocol:
+  - openai
+  base_url: https://api.publicai.co/v1
+  models_url: https://api.publicai.co/v1/models
+  models_access: quota
+signup:
+  url: https://platform.publicai.co/signup
+  requires:
+  - email
+  min_age: 18
+  notes: 可用 Google 账号登录；调用 API 时须带 User-Agent 请求头。官方页面未说明领取赠送额度是否需要绑卡，仅写明额度用完后可添加付款方式充值。
+quotas:
+- unit: usd
+  amount: 2
+  period: one-time
+  scope: account
+  new_users: true
+  note: 按各模型每百万 token 单价抵扣；官方未公布有效期。
+  evidence: https://platform.publicai.co/plans
+  quote: Every new user account receives $2 of free starter credit.
+- unit: requests
+  amount: 100
+  period: minute
+  scope: key
+  condition: 免费档（新建 API Key 的默认档位）
+  note: 这是速率上限，不是免费调用次数；token 用量仍从账户额度中扣费。
+  evidence: https://platform.publicai.co/plans
+  quote: Free100 requests/minuteDefault when you create an API key
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://platform.publicai.co/settings/api-keys
+terms:
+- point: 禁止用机器人或其他自动化方式注册账号（1.2）
+  url: https://publicai.co/tc
+- point: 可能向经审核的学术研究者提供对话数据，其中可能含用户名、邮箱和对话内容；可发邮件申请退出（2.4）
+  url: https://publicai.co/tc
+- point: 输入会发送给外部模型供应商，平台不控制其数据留存和训练用途（1.5）
+  url: https://publicai.co/tc
+tags:
+- 新人赠送
+sources:
+- https://platform.publicai.co/plans
+- https://platform.publicai.co/docs
+- https://platform.publicai.co/models
+- https://platform.publicai.co/api
+- https://publicai.co/tc
+en:
+  summary: Open-model inference platform run by the nonprofit Metagov; new accounts get $2 of credit, spent on API calls at per-model prices; the Free tier is limited to 100 requests per minute per API key.
+  signup_notes: Google sign-in is available; API calls must include a User-Agent header. The official pages do not say whether a card is needed to receive the starter credit, only that you can add a payment method and top up after it is used.
+  tags:
+  - New-user credits
+  quotas:
+  - note: Spent at each model's price per million tokens; no expiry is published.
+  - condition: Free tier (the default for new API keys)
+    note: This is a rate limit, not a number of free calls; token usage is still charged to the account credit.
+  terms:
+  - Registering accounts with bots or other automated methods is not permitted (1.2)
+  - Conversation data, which may include usernames, emails and conversation content, may be shared with vetted academic researchers; you can opt out by email (2.4)
+  - Inputs are sent to external model providers, and the platform does not control their data retention or training use (1.5)
