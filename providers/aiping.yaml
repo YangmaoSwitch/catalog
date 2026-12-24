@@ -5,7 +5,7 @@ homepage: https://aiping.cn/
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
+last_verified: '2026-12-24'
 summary: 清程极智旗下的大模型 API 聚合平台，Qwen3-8B、GLM-4-9B-0414 等部分模型标价为 0，可用 API Key 调用；未实名且累计充值不足 10 元的账号每分钟限 20 次请求，其余模型按量付费。
 api:
   protocol:
