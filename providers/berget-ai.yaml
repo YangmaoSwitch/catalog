@@ -1,0 +1,83 @@
+id: berget-ai
+name: Berget AI
+homepage: https://berget.ai
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-24'
+summary: 瑞典公司 Berget AI 的模型推理服务，Trial 套餐月费为 0，一次性送 5 欧元起始额度，可用全部目录模型，每分钟限 75 次请求；创建账号需要绑卡，额度用完后需订阅每月 25 欧元起的套餐才能继续调用。
+api:
+  protocol:
+  - openai
+  base_url: https://api.berget.ai/v1
+  models_url: https://api.berget.ai/v1/models
+  models_access: quota
+signup:
+  url: https://console.berget.ai/auth
+  requires:
+  - card
+  notes: 官方文档写明创建账号时需要绑卡以防滥用，Trial 套餐不扣费；服务条款写明服务面向企业、机构和个体经营者，不面向个人消费者。2026-12-24 核实时注册页显示维护中，其他注册要求未能确认。
+quotas:
+- unit: credits
+  amount: 5
+  period: one-time
+  scope: account
+  new_users: true
+  models: 全部目录模型，按各模型标价扣减
+  condition: Trial 套餐，创建账号需要绑卡
+  note: 金额单位为欧元，即 5 欧元额度。Trial 套餐不支持充值；额度用完后需订阅每月 25 欧元起的套餐才能继续使用 API。官方未单独写明起始额度的有效期。
+  evidence: https://berget.ai/pricing
+  quote: The Trial plan includes €5 in starting credits so you can try the API without a subscription.
+- unit: requests
+  amount: 75
+  period: minute
+  reset: rolling
+  scope: account
+  condition: Trial 套餐，需有剩余额度
+  note: 账号下所有 API Key 共用，按 60 秒滚动窗口计算，超出返回 429；向量接口和 System One 接口另有单独限速。
+  evidence: https://docs.berget.ai/quotas
+  quote: Trial (€0)                      | 75
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://console.berget.ai
+terms:
+- point: 服务面向企业、机构和个体经营者的业务用途，不面向个人消费者（Scope）
+  url: https://berget.ai/terms
+- point: 官方可自行决定试用资格，并可随时撤回或修改试用；条款保留试用到期后按公开价格收费的权利（13.1、13.2），文档则写明 Trial 套餐不扣费
+  url: https://berget.ai/terms
+- point: 不得绕过用量控制、地区限制等服务限制（15.1）
+  url: https://berget.ai/terms
+- point: 转售 API 需要与官方签订合作协议（1.9）
+  url: https://berget.ai/acceptable-use
+- point: 官方称不存储提示词和模型输出，也不用客户数据训练模型
+  url: https://berget.ai/pricing
+tags:
+- 新人赠送
+- 试用
+sources:
+- https://berget.ai/pricing
+- https://docs.berget.ai/quotas
+- https://docs.berget.ai/quickstart
+- https://api.berget.ai
+- https://berget.ai/terms
+- https://berget.ai/acceptable-use
+en:
+  summary: Inference service from the Swedish company Berget AI. The Trial plan costs €0 per month and includes a one-time €5 starting credit for the full model catalogue, limited to 75 requests per minute. A card is required to create an account; once the credit is used up, a plan from €25 per month is needed to keep calling the API.
+  signup_notes: The docs say a card is required when you create the account to prevent abuse, and nothing is charged on Trial. The terms say the service is for businesses, organisations and private entrepreneurs, not consumers. The sign-up page was under maintenance when checked on 2026-12-24, so other sign-up requirements are unconfirmed.
+  tags:
+  - New-user credit
+  - Trial
+  quotas:
+  - models: Full model catalogue, deducted at each model's list price
+    condition: Trial plan; a card is required to create the account
+    note: The amount is in euros (€5). Top-ups are not available on Trial; after the credit is used up, a plan from €25 per month is needed for continued API access. No separate validity period is stated for the starting credit.
+  - condition: Trial plan, with credit remaining
+    note: Shared by all API keys on the account over a rolling 60-second window; 429 when exceeded. The embeddings and System One endpoints have separate limits.
+  terms:
+  - The service is for business and professional use by entities, organisations and private entrepreneurs, not for consumers (Scope)
+  - Berget decides trial eligibility and may withdraw or modify a trial at any time; the terms reserve the right to charge list prices after a trial expires (13.1, 13.2), while the docs say nothing is charged on Trial
+  - Circumventing usage controls, geographical restrictions or similar limits is prohibited (15.1)
+  - Reselling the API requires a partnership agreement (1.9)
+  - The provider says prompts and outputs are never stored and customer data is never used for training
