@@ -5,8 +5,8 @@ homepage: https://www.stepfun.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
-summary: StepAudio 3 系列预览模型的限时免费已于 2026-11-23 结束。现有两类需审核的赠送额度：Step 5 企业尝鲜计划（企业报名，至 2026-12-31；新注册并完成企业认证的账号可得 100 元代金券，另评选 10 家发放 1000–5000 元代金券）和 Builder Program（个人即可申请模型资源与开发额度，数额未公布）。
+last_verified: '2026-12-24'
+summary: StepAudio 3 系列预览模型的限时免费已于 2026-11-23 结束。现有两类需审核的赠送额度：Step 5 企业尝鲜计划（企业报名，至 2026-12-31；新注册并完成企业认证的账号可得 100 元代金券，另评选 10 家发放 1000–5000 元代金券）和 Builder Program（个人即可申请模型资源与开发额度，数额未公布）。另有 Step Code 桌面端的新用户首调奖励：绑定邀请码并完成首次成功调用后可领取活动额度，数额和适用范围未公布。
 api:
   protocol:
   - openai
@@ -55,8 +55,17 @@ quotas:
   scope: account
   evidence: https://platform.stepfun.com/builder-program
   condition: 需提交申请表，运营确认方向后通过邮件告知结果和模型使用方式；个人即可申请，不需要公司或完整项目
-  note: StepFun Builder Program 的支持含模型 API、Step Plan、AI Studio 与开发额度；官方未公布额度、有效期和适用模型。按季度招募；申请表要填姓名、邮箱、手机号或微信号、开放平台 UID 和项目信息。
+  note: StepFun Builder Program 的支持含模型 API、Step Plan、AI Studio 与开发额度；官方未公布额度、有效期和适用模型。按季度招募；申请表要填姓名、邮箱、手机号或微信号、开放平台 UID 和项目信息。页面另有教育认证入口（需学信网验证材料），未说明对应权益。
   quote: 获得模型 API、Step Plan、AI Studio 与开发额度支持
+- unit: credits
+  amount: null
+  period: one-time
+  scope: account
+  evidence: https://platform.stepfun.com/docs/zh/step-code/desktop/release-notes.md
+  condition: 新用户在 Step Code 桌面端绑定邀请码，并完成首次成功调用后手动领取
+  new_users: true
+  note: Step Code 桌面端 v1.1.1（2026-12-24）上线的邀请好友与首调奖励，从侧栏活动卡进入。官方文档未公布奖励数额、有效期、截止日期、适用模型和邀请人的奖励，也未说明活动额度能否在 Step Code 以外通过 API Key 使用，以客户端内活动规则为准。
+  quote: 新用户绑码并完成首次成功调用后可手动领奖，用量卡逐笔展示活动额度，结束后仍可查看已领额度。
 overage: blocked
 onboarding:
   level: L2
@@ -82,7 +91,7 @@ sources:
 - https://platform.stepfun.com/docs/zh/agreement/userservice
 - https://platform.stepfun.com/docs/zh/agreement/userprivacy
 en:
-  summary: 'The limited-time free period of the StepAudio 3 preview models ended on 2026-11-23. Two reviewed offers are open now: the Step 5 enterprise try-out (enterprise sign-up until 2026-12-31: a CNY 100 voucher for new accounts that complete enterprise verification, and CNY 1,000–5,000 vouchers for 10 selected enterprises) and the Builder Program (individuals can apply for model resources and development quota; no amount is published).'
+  summary: 'The limited-time free period of the StepAudio 3 preview models ended on 2026-11-23. Two reviewed offers are open now: the Step 5 enterprise try-out (enterprise sign-up until 2026-12-31: a CNY 100 voucher for new accounts that complete enterprise verification, and CNY 1,000–5,000 vouchers for 10 selected enterprises) and the Builder Program (individuals can apply for model resources and development quota; no amount is published). The Step Code desktop app also has a first-call reward for new users: bind an invite code and make a first successful call to claim activity quota; its amount and scope are not published.'
   signup_notes: Sign up with a phone number or email; you must read and agree to the user agreement and privacy policy. Real-name verification is required before using models (individuals verify by face recognition through Alipay); one identity can verify at most two accounts.
   tags:
   - New-user credits
@@ -95,7 +104,9 @@ en:
   - condition: Enterprise accounts sign up by 2026-12-31; 10 places awarded after evaluation, results on 2027-01-10
     note: 'Places in the Step 5 enterprise try-out: two CNY 5,000, three CNY 3,000 and five CNY 1,000 vouchers; signing up does not guarantee one. Sign up on the platform after enterprise verification (10% higher weight), or log in and fill in the form.'
   - condition: Apply with a form; after the team confirms the direction, the result and how to use the models are sent by email. Individuals can apply; no company or finished project needed
-    note: StepFun Builder Program support covers model API, Step Plan, AI Studio and development quota; the amount, validity and eligible models are not published. It recruits each quarter; the form asks for name, email, phone or WeChat, platform UID and project details.
+    note: StepFun Builder Program support covers model API, Step Plan, AI Studio and development quota; the amount, validity and eligible models are not published. It recruits each quarter; the form asks for name, email, phone or WeChat, platform UID and project details. The page also has an education verification form (needs a CHSI verification report) but does not say what it gives.
+  - condition: New users bind an invite code in the Step Code desktop app, make a first successful call, then claim the reward manually
+    note: The invite and first-call reward added in Step Code desktop v1.1.1 (2026-12-24), opened from the activity card in the sidebar. The docs do not publish the amount, validity, end date, eligible models or the inviter's reward, and do not say whether the activity quota works through an API key outside Step Code; check the rules in the app.
   terms:
   - Without authorization, do not use the service or its outputs to develop models or services that compete with the platform, including training AI models (2.2.3(3))
   - Do not circumvent the platform's security settings or network systems (2.2.3(9))
