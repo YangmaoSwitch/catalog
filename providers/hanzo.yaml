@@ -4,8 +4,8 @@ homepage: https://hanzo.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
-summary: 美国 Hanzo AI 的模型平台，免费计划无需信用卡；官方文档写个人免费计划每天 50 次对话请求和 50 次 Kai 决策，可用默认路由 enso-auto 以及 zen-free、hanzo/zen、zen-vl 等免费模型，官方模型页另有 Gemma 4、Nemotron 等标价免费的第三方模型；免费调用来自所有免费用户共用的池；用钱包签名注册的账号只有少量试用额度，官方未公布次数。
+last_verified: '2026-12-24'
+summary: 美国 Hanzo AI 的模型平台，免费计划无需信用卡；官方文档写个人免费计划每天 50 次对话请求和 50 次 Kai 决策，可用默认路由 enso-auto 以及 zen-free、zen6-free、hanzo/zen、zen-vl 等免费模型，官方模型页另有 Gemma 4、Nemotron、Dots3-Note、Flint 等标价免费的第三方模型；免费调用来自所有免费用户共用的池；用钱包签名注册的账号只有少量试用额度，官方未公布次数；模型页另给出一个无需注册的访客 Key，限额未公布。
 api:
   protocol:
   - openai
@@ -16,6 +16,7 @@ api:
   models_access: paid
   free_models:
   - zen-free
+  - zen6-free
   - hanzo/zen
   - zen-vl
   - openrouter/free
@@ -27,6 +28,8 @@ api:
   - nvidia/nemotron-3.5-lightning:free
   - nvidia/nemotron-3.5-super-vl:free
   - liquid/lfm-2.5-2.6b:free
+  - dots-studio/dots-3-note-preview:free
+  - recursive/flint-v1.0:free
   quota_models:
   - enso-auto
 signup:
@@ -40,9 +43,9 @@ quotas:
   amount: 50
   period: day
   scope: account
-  models: Enso Free、Zen Free（官方 /agents 页示例模型 ID 为 zen-free）、hanzo/zen、zen-vl，默认路由 enso-auto，以及官方模型页标价免费的第三方模型（openrouter/free、Gemma 4、North Mini Code、Nemotron 3 / 3.5、LFM2.5 的 :free 版本）
+  models: Enso Free、Zen Free（官方 /agents 页示例模型 ID 为 zen-free）、zen6-free、hanzo/zen、zen-vl，默认路由 enso-auto，以及官方模型页标价免费的第三方模型（openrouter/free、Gemma 4、North Mini Code、Nemotron 3 / 3.5、LFM2.5、Dots3-Note Preview、Flint 的 :free 版本）
   condition: 个人账号的免费计划
-  note: 次数出自官方文档（免费计划每天 50 次，文档写经 enso-auto）；hanzo.ai/agents 页只写有每日额度、未写次数。第三方免费模型在 hanzo.ai/models 的各模型页标为输入输出免费，官方未单独公布它们的次数，价格页只写每日额度覆盖免费模型和 Kai。用钱包签名注册的账号，文档只写有少量免费试用额度、未公布次数，以 GET /v1/allowance 返回为准。用完返回 429（free_plan_cap），到窗口重置为止；GET /v1/billing/tier 和 GET /v1/allowance 可查剩余。hanzo.ai/agents 的示例模型是 zen-free；2026-12-22 公开模型列表查不到 zen-free，hanzo/zen 和 zen-vl 标为免费，enso-auto 标为非免费，但其说明写无人付费时走不收费的线路。重置时间官方说法不一：文档写每天 50 次，额度接口文档写个人免费用户的窗口是从首次调用起算的 5 小时会话，实际以接口返回的 window 和 resets 为准。免费调用来自所有免费用户共用的池，池忙或用尽时可能暂时不可用。
+  note: 次数出自官方文档（免费计划每天 50 次，文档写经 enso-auto）；hanzo.ai/agents 页只写有每日额度、未写次数。第三方免费模型在 hanzo.ai/models 的各模型页标为输入输出免费，官方未单独公布它们的次数，价格页只写每日额度覆盖免费模型和 Kai。用钱包签名注册的账号，文档只写有少量免费试用额度、未公布次数，以 GET /v1/allowance 返回为准。用完返回 429（free_plan_cap），到窗口重置为止；GET /v1/billing/tier 和 GET /v1/allowance 可查剩余。hanzo.ai/agents 的示例模型是 zen-free；2026-12-22 公开模型列表查不到 zen-free，hanzo/zen 和 zen-vl 标为免费，enso-auto 标为非免费，但其说明写无人付费时走不收费的线路；2026-12-24 官方模型页把 zen-free 和 zen6-free 标为输入输出免费。zen5、zen5-coder、zen5-flash、zen5-mini、zen5-pro 在官方模型页也标为免费，但快速入门文档写调用 zen5 会消耗余额，说法不一，未列入免费模型。重置时间官方说法不一：文档写每天 50 次，额度接口文档写个人免费用户的窗口是从首次调用起算的 5 小时会话，实际以接口返回的 window 和 resets 为准。免费调用来自所有免费用户共用的池，池忙或用尽时可能暂时不可用。
   evidence: https://docs.hanzo.ai/docs/agents.md
   quote: 'A person on the Free plan: 50 requests a day through `enso-auto`, the default, and 50 Kai decisions a day.'
 - unit: requests
@@ -54,6 +57,15 @@ quotas:
   evidence: https://docs.hanzo.ai/docs/agents.md
   quote: 'A person on the Free plan: 50 requests a day through `enso-auto`, the default, and 50 Kai decisions a day.'
   note: 次数出自官方文档；价格页只写 Daily allowance across free models and Kai。用钱包签名注册的账号未公布次数，以 GET /v1/allowance 返回为准。
+- unit: requests
+  amount: null
+  period: day
+  scope: key
+  models: 官方示例使用 enso-auto，其他可用模型未说明
+  condition: 使用官方模型页公开的访客 Key（guest_temp_key），无需注册
+  note: 官方未公布次数、周期、计量范围和有效期，这里的“每天”和“按 Key”只是占位。官方模型页写无需账号即可在终端试用；该 Key 未经实际调用验证，适合临时试用。
+  evidence: https://hanzo.ai/models/hanzo
+  quote: 'Test right now from your terminal. No credentials needed:'
 overage: blocked
 expires: null
 onboarding:
@@ -88,19 +100,22 @@ sources:
 - https://api.hanzo.ai/v1/billing/plans
 - https://hanzo.ai/terms
 en:
-  summary: Model platform from Hanzo AI in the US. The free plan needs no card; the official docs give a person on the Free plan 50 chat requests a day and 50 Kai decisions a day, usable through the default router enso-auto and free models such as zen-free, hanzo/zen and zen-vl. The official model pages also price some third-party models, such as Gemma 4 and Nemotron variants, as free. Free calls are served from one pool shared by all free users. Accounts registered by signing with a wallet get only a small trial allowance, with no published number.
+  summary: Model platform from Hanzo AI in the US. The free plan needs no card; the official docs give a person on the Free plan 50 chat requests a day and 50 Kai decisions a day, usable through the default router enso-auto and free models such as zen-free, zen6-free, hanzo/zen and zen-vl. The official model pages also price some third-party models, such as Gemma 4, Nemotron, Dots3-Note and Flint variants, as free. Free calls are served from one pool shared by all free users. Accounts registered by signing with a wallet get only a small trial allowance, with no published number. The model pages also show a guest key that needs no sign-up, with no published limit.
   signup_notes: Sign in with an email code, Google or GitHub, or register by signing with a wallet; neither sign-up nor creating a key needs a card.
   tags:
   - Always free
   - Daily credits
   - Free models
   quotas:
-  - models: Enso Free, Zen Free (the official /agents page uses model ID zen-free), hanzo/zen, zen-vl, the default router enso-auto, and third-party models the official model pages price as free (openrouter/free and the :free versions of Gemma 4, North Mini Code, Nemotron 3 / 3.5 and LFM2.5)
+  - models: Enso Free, Zen Free (the official /agents page uses model ID zen-free), zen6-free, hanzo/zen, zen-vl, the default router enso-auto, and third-party models the official model pages price as free (openrouter/free and the :free versions of Gemma 4, North Mini Code, Nemotron 3 / 3.5, LFM2.5, Dots3-Note Preview and Flint)
     condition: Free plan of a personal account
-    note: The number comes from the official docs (50 a day on the Free plan; the docs say through enso-auto); the hanzo.ai/agents page only says there is a daily allowance. The third-party free models are shown as free in and free out on their pages under hanzo.ai/models; no separate number is published for them, and the pricing page only says the daily allowance covers free models and Kai. For accounts registered with a wallet the docs only promise a small free allowance and publish no number, so go by what GET /v1/allowance returns. Past the allowance you get 429 (free_plan_cap) until the window resets; GET /v1/billing/tier and GET /v1/allowance show what is left. The example model on hanzo.ai/agents is zen-free; on 2026-12-22 the public model list did not return zen-free, marked hanzo/zen and zen-vl as free, and marked enso-auto as not free, though its description said it answers at no charge when nothing pays for a tier. Official pages disagree on the reset; the docs say 50 a day, while the allowance API doc says a Free person's window is a five-hour session that opens at the first call, so go by the window and resets values the API returns. Free calls come from one pool shared by all free users, which can be busy or exhausted for a while.
+    note: The number comes from the official docs (50 a day on the Free plan; the docs say through enso-auto); the hanzo.ai/agents page only says there is a daily allowance. The third-party free models are shown as free in and free out on their pages under hanzo.ai/models; no separate number is published for them, and the pricing page only says the daily allowance covers free models and Kai. For accounts registered with a wallet the docs only promise a small free allowance and publish no number, so go by what GET /v1/allowance returns. Past the allowance you get 429 (free_plan_cap) until the window resets; GET /v1/billing/tier and GET /v1/allowance show what is left. The example model on hanzo.ai/agents is zen-free; on 2026-12-22 the public model list did not return zen-free, marked hanzo/zen and zen-vl as free, and marked enso-auto as not free, though its description said it answers at no charge when nothing pays for a tier; on 2026-12-24 the official model pages showed zen-free and zen6-free as free in and free out. The model pages also show zen5, zen5-coder, zen5-flash, zen5-mini and zen5-pro as free, but the quickstart says a zen5 call draws down credit, so they are not listed as free models here. Official pages disagree on the reset; the docs say 50 a day, while the allowance API doc says a Free person's window is a five-hour session that opens at the first call, so go by the window and resets values the API returns. Free calls come from one pool shared by all free users, which can be busy or exhausted for a while.
   - models: kai (the /v1/decisions endpoint, not chat)
     condition: Free plan of a personal account
     note: The number comes from the official docs; the pricing page only says Daily allowance across free models and Kai. No number is published for accounts registered with a wallet, so go by what GET /v1/allowance returns.
+  - models: The official example uses enso-auto; other usable models are not stated
+    condition: Uses the guest key shown on the official model pages (guest_temp_key), no sign-up
+    note: No request count, period, scope or validity is published; "per day" and "per key" here are only placeholders. The official model pages say it can be tried from a terminal without an account. The key has not been tested with a real call and suits short trials only.
   terms:
   - One person, one account; accounts must not be opened to get around a limit, suspension or price (section 2)
   - Passwords and API keys must not be shared, and nobody else may use your account (section 2)
