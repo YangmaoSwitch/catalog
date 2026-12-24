@@ -5,7 +5,7 @@ homepage: https://siliconflow.cn
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
+last_verified: '2026-12-24'
 summary: 部分模型长期免费（按模型限速）；实名认证送 16 元代金券，邀请好友实名双方各得 16 元（活动至 2026-12-31）；快速决策接口 systemone（测试阶段）目前免费。Xing4.1-Preview 的限时免费已于 2026-12-15 结束。
 api:
   protocol:
