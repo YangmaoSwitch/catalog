@@ -4,7 +4,7 @@ homepage: https://developer.amd.com.cn/radeon/tokenfactory
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
+last_verified: '2026-12-24'
 summary: Token Factory 模型 API 免费，所有模型共用账号的每日用量上限（以 pts 计），北京时间 0 点重置；新用户活动期间额度更高；打开积分兑换后，当天第一次调用使用 1 积分，当天可用量翻倍。加入 AMD AI 开发者计划默认发放 100 开发者积分，按计划介绍页每 5 分可兑换 1 小时 Radeon Cloud 算力（每天最多兑换 100 分）。每日具体数值官方公开页面未公布。
 api:
   protocol:
@@ -37,7 +37,7 @@ quotas:
   reset: 00:00 Asia/Shanghai
   condition: 新用户活动期间
   new_users: true
-  note: 官方文档没有提到新用户额度；Token Factory 网页的界面文字写明新用户活动期间额度更高，到期后降为基础档（免费，额度和速率较低）。具体额度和期限未公布，以控制台显示为准。
+  note: 官方文档没有提到新用户额度；Token Factory 网页的界面文字写明新用户活动期间额度高于兑换档，活动有截止时间。基础档的说明是免费，额度和速率可能调整。具体额度和期限未公布，以控制台显示为准。
   quote: 新用户活动期间（到 {at}，北京时间）你的额度已高于兑换档，无需打开积分兑换。
 - unit: points
   amount: null
@@ -54,9 +54,9 @@ quotas:
   scope: account
   condition: 加入 AMD AI 开发者计划（免费）
   new_users: true
-  evidence: https://developer.amd.com.cn/developer-program-intro
+  evidence: https://amd-aim.github.io/radeon-cloud-docs/zh-cn/guides/developer-program/
   note: 这是开发者积分，不是 Token Factory 的 pts，不能直接抵扣模型用量。计划介绍页写明每 5 开发者积分可兑换 1 小时 Radeon Cloud 算力，每日最多兑换 100 开发者积分；Radeon Cloud 文档仍写 1 积分兑换 1 小时、每日最多 20 积分，并注明不一致时以介绍页为准；兑换页写明每日最多兑换 20 小时，比例以实际显示为准。兑换前需先激活 Radeon 开发者云账号；兑换页写明算力直接入账，90 天有效，介绍页则写兑换得到的卡券 30 天内有效。入账后成为 Radeon Cloud 积分，可用于 GPU 实例或 Token Factory 的“积分兑换”。总兑换额度受平台供应限制。
-  quote: 开发者计划将为您发放默认 100 开发者积分。
+  quote: 按计划的说明，新成员默认有 100 开发者积分。
 overage: blocked
 onboarding:
   level: L1
@@ -72,7 +72,7 @@ en:
   quotas:
   - note: The public pages give no figure; the docs say limits differ between accounts and change over time. Check the console or GET /v1/usage. This is the base tier; with credit redemption off, its allowance and rate may change with demand.
   - condition: During the new-user campaign
-    note: The docs do not mention a new-user allowance; the interface text of the Token Factory web page says the allowance is higher during the new-user campaign and drops to the free base tier (lower allowance and rate) afterwards. Neither the amount nor the duration is published; check the console.
+    note: The docs do not mention a new-user allowance; the interface text of the Token Factory web page says the allowance during the new-user campaign is higher than the redemption tier, and that the campaign has an end time. The base tier is described as free, with an allowance and rate that may change. Neither the amount nor the duration is published; check the console.
   - condition: With credit redemption on; the first call of the day uses 1 credit
     note: Twice the base allowance for that day; the base figure is not published. If credits run short, the base tier applies and requests are not refused. These are Radeon Cloud credits, shared with GPU instances and obtained with redemption codes or developer points. The docs do not mention credit redemption yet.
   - condition: Join the AMD AI Developer Program (free)
