@@ -66,6 +66,6 @@ en:
     note: The quota is counted per model under the main account. Video generation, image generation and other model types have no free quota. The pages checked do not state a validity period. If the account is in arrears, calls fail even when other models still have free quota.
   terms:
   - Calls beyond the free quota are billed at standard rates; turn on "disable automatically when the free quota is used up" on the quota and activation page to avoid charges
-  - "Personal accounts: one person can verify only one Kingsoft Cloud account"
+  - 'Personal accounts: one person can verify only one Kingsoft Cloud account'
   - The service and account may not be provided separately to third parties, including by resale, sublease, lending or transfer
   - Inputs are used within the scope of the agreement (including providing and optimizing the service); the provider advises caution when entering personal information or trade secrets
