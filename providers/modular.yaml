@@ -4,7 +4,7 @@ homepage: https://www.modular.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
+last_verified: '2026-12-24'
 summary: Modular 的模型推理平台，新注册组织获得 20 美元免费额度，无需信用卡，仅可调用共享端点模型，每分钟最多 60 次请求；额度用完后需充值。
 api:
   protocol:
@@ -31,9 +31,9 @@ quotas:
   scope: org
   models: 共享端点模型
   new_users: true
-  note: 1 credit 等于 1 美元，按各模型的 token 价格扣减；查阅的官方页面未见有效期说明。模型文档仍把 Nemotron 3.5 Lightning 和 Muse Glimmer 30B 标为有共享端点，但 2026-12-18 更新日志称这两个共享端点已弃用，因此未列入模型清单。
-  evidence: https://console.modular.com/signup
-  quote: Get $20 in free credits to start, no credit card required.
+  note: 金额见官网首页；计费文档写明新组织以免费计划开始并获得免费额度，无需绑卡，仅限共享端点。1 credit 等于 1 美元，按各模型的 token 价格扣减；查阅的官方页面未见有效期说明。模型文档仍把 Nemotron 3.5 Lightning 和 Muse Glimmer 30B 标为有共享端点，但 2026-12-18 更新日志称这两个共享端点已弃用，因此未列入模型清单。
+  evidence: https://www.modular.com/
+  quote: Get $20 in credits to start now
 - unit: requests
   amount: 60
   period: minute
@@ -84,7 +84,7 @@ en:
   - New-user credits
   quotas:
   - models: Shared endpoint models
-    note: One credit equals one US dollar, deducted at each model's token prices; no expiry was found on the official pages checked. The models page still marks Nemotron 3.5 Lightning and Muse Glimmer 30B as having shared endpoints, but the 2026-12-18 changelog says those shared endpoints are deprecated, so they are left out of the model list.
+    note: The amount is stated on the official homepage; the billing docs say new organizations start on the Free plan with free credits, no card required, shared endpoints only. One credit equals one US dollar, deducted at each model's token prices; no expiry was found on the official pages checked. The models page still marks Nemotron 3.5 Lightning and Muse Glimmer 30B as having shared endpoints, but the 2026-12-18 changelog says those shared endpoints are deprecated, so they are left out of the model list.
   - models: All models combined
     condition: Free plan (Tier 1), with credits remaining
     note: This is a rate limit, not extra free usage; some models have their own limits as well.
