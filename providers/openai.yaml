@@ -4,8 +4,8 @@ homepage: https://platform.openai.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-22'
-summary: OpenAI API 的两类免费内容：一是数据共享计划，符合资格的组织开启“与 OpenAI 共享流量”后，每天在指定模型上获得免费 Token（00:00 UTC 重置），账户余额须为正，共享的提示词和回复会提供给 OpenAI，超出部分按原价扣费；二是付费 ChatGPT Pro 或 Business 订阅的所有者可把订阅关联到自己的 API 组织，每月领取最多 500 美元 API 额度，当期未用完即作废。
+last_verified: '2026-12-25'
+summary: OpenAI API 的三类免费内容：一是数据共享计划，符合资格的组织开启“与 OpenAI 共享流量”后，每天在指定模型上获得免费 Token（00:00 UTC 重置），账户余额须为正，共享的提示词和回复会提供给 OpenAI，超出部分按原价扣费；二是付费 ChatGPT Pro 或 Business 订阅的所有者可把订阅关联到自己的 API 组织，每月领取最多 500 美元 API 额度，当期未用完即作废；三是开源项目维护者可申请 Codex for Open Source，入选者可能获得 API 额度（金额未公布）。
 api:
   protocol:
   - openai
@@ -34,8 +34,9 @@ signup:
   url: https://platform.openai.com/settings/organization/data-controls/sharing
   requires:
   - email
+  - phone
   - card
-  notes: 只有组织所有者能在数据共享设置页开启；页面显示“You're eligible for free daily usage on traffic shared with OpenAI”才有资格，开启后显示“You’re enrolled for complimentary daily tokens”。账户余额须为正才能使用
+  notes: 只有组织所有者能在数据共享设置页开启；页面显示“You're eligible for free daily usage on traffic shared with OpenAI”才有资格，开启后显示“You’re enrolled for complimentary daily tokens”。账户余额须为正才能使用；首次创建 API Key 须验证手机号（短信验证码，部分国家可改用 WhatsApp），不支持座机、VoIP、Google Voice 和高资费号码
 quotas:
 - unit: tokens
   amount: 250000
@@ -66,6 +67,15 @@ quotas:
   note: 订阅续费时自动发放，首次按剩余天数折算；未用完的额度在当期账单周期结束时作废，不累计；按年预付的 Business 工作区一次性发放全年额度（每个年度周期最多 6000 美元），年度周期结束时作废；免费额度先于已购额度使用，用完且无已购额度时请求返回 429；不需要 API 付款方式
   evidence: https://developers.openai.com/api/docs/guides/chatgpt-api-credits.md
   quote: Business API Credits are pooled and capped at $500 per workspace per month.
+- unit: usd
+  amount: null
+  period: one-time
+  scope: account
+  models: 项目中使用 Codex 的 PR 审查、维护自动化、发布流程等核心开源工作所用的 API 额度
+  condition: 活跃开源项目的主要或核心维护者申请 Codex for Open Source（需公开仓库和 ChatGPT 账号），滚动审核，由 OpenAI 决定是否入选
+  note: 入选者不一定都能拿到 API 额度，可能需另行审核；金额和有效期官方未公布（Codex 开源基金总额 100 万美元）。入选者另可获 6 个月 ChatGPT Pro，赠送的订阅不能用来领取上面的订阅 API 额度。权益仅限本人使用、不可转让，OpenAI 可随时修改或停止该计划
+  evidence: https://openai.com/form/codex-for-oss/
+  quote: Selected maintainers may receive API credits for projects using Codex in pull request review, maintainer automation, release workflows, or other core OSS work.
 overage: auto_paid
 onboarding:
   level: L2
@@ -83,8 +93,8 @@ tags:
 sources:
 - https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai
 en:
-  summary: 'OpenAI API has two free offers. First, a data sharing program: eligible organizations that turn on sharing traffic with OpenAI get free daily tokens on listed models (reset at 00:00 UTC); the account balance must be positive, shared prompts and completions go to OpenAI, and usage beyond the limit is charged at normal rates. Second, owners of a paid ChatGPT Pro or Business subscription can link it to an API organization they own and claim up to $500 per month in API credits, which expire at the end of each billing cycle.'
-  signup_notes: Only organization owners can turn it on in the data sharing settings; you qualify only if the page shows "You're eligible for free daily usage on traffic shared with OpenAI", and after enabling it shows "You're enrolled for complimentary daily tokens". A positive account balance is required
+  summary: 'OpenAI API has three free offers. First, a data sharing program: eligible organizations that turn on sharing traffic with OpenAI get free daily tokens on listed models (reset at 00:00 UTC); the account balance must be positive, shared prompts and completions go to OpenAI, and usage beyond the limit is charged at normal rates. Second, owners of a paid ChatGPT Pro or Business subscription can link it to an API organization they own and claim up to $500 per month in API credits, which expire at the end of each billing cycle. Third, open-source maintainers can apply to Codex for Open Source; selected maintainers may receive API credits (amount not published).'
+  signup_notes: Only organization owners can turn it on in the data sharing settings; you qualify only if the page shows "You're eligible for free daily usage on traffic shared with OpenAI", and after enabling it shows "You're enrolled for complimentary daily tokens". A positive account balance is required. Creating the first API key requires phone verification (SMS, or WhatsApp in some countries); landline, VoIP, Google Voice and premium numbers are not supported
   tags:
   - Daily credits
   - Monthly credits
@@ -98,6 +108,9 @@ en:
   - models: Paid API usage of the linked organization (Responses, Agents, Decisions, GPT-Live/Realtime, Images, built-in tools and more); Codex usage through API keys is not covered
     condition: Requires a paid ChatGPT Pro or Business subscription at least seven days old (free trials and complimentary subscriptions don't qualify), and you must own both the subscription and the receiving API organization with the same email; Pro $100/$200/$500 tiers get $100/$200/$500 per month, Business gets $20 per paid Standard seat and $100 per paid Premium seat, capped at $500 per workspace per month
     note: Granted automatically on renewal, the first grant is prorated; unused credits expire at the end of the billing cycle and don't roll over; Business workspaces that prepay annually get the full year's credits at once (up to $6,000 per annual cycle), expiring at the end of the annual cycle; free credits are used before purchased credits, and with no credits left requests fail with HTTP 429; no API payment method required
+  - models: API credits for core open-source work in projects using Codex, such as pull request review, maintainer automation and release workflows
+    condition: Primary or core maintainers of active open-source projects apply to Codex for Open Source (public repository and ChatGPT account required); applications are reviewed on a rolling basis and OpenAI decides who is selected
+    note: Selected maintainers are not guaranteed API credits, which may need a separate review; neither the amount nor the validity period is published (the Codex Open Source Fund totals $1 million). Selected maintainers can also get six months of ChatGPT Pro; a complimentary subscription does not qualify for the subscription API credits above. Benefits are personal and non-transferable, and OpenAI may change or end the program at any time
   terms:
   - Free tokens only apply to traffic shared with OpenAI; inputs and outputs of those requests are provided to OpenAI
   - A positive account balance is required to use the models and the free tokens
