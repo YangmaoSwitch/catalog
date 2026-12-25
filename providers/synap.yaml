@@ -4,7 +4,7 @@ homepage: https://synap402.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: 开源模型 API 平台，用 Google、GitHub 或邮箱登录后可免费调用 qwen3-coder-30b，第一天 10 万 token、50 次请求，之后每天 3 万 token、25 次请求，无需信用卡；另有月付套餐 3 天免费试用（需绑卡，不取消会自动续订）。
 api:
   protocol:
