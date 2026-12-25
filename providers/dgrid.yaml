@@ -4,8 +4,8 @@ homepage: https://dgrid.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
-summary: 去中心化 AI 网关，免费模型路由 dgridai/free 不收费，未充值账号每天 100 次、每分钟 10 次；累计充值满 5 美元后为每天 1000 次、每分钟 20 次。另有 3 个标价免费的固定模型（限额未公布），开发者可申请资助额度，需审核。
+last_verified: '2026-12-25'
+summary: 去中心化 AI 网关，免费模型路由 dgridai/free 不收费，未充值账号每天 100 次、每分钟 10 次；累计充值满 5 美元后为每天 1000 次、每分钟 20 次。另有 3 个标价免费的固定模型（限额未公布），开发者可申请 50 至 50,000 美元的资助额度，需审核，有效期 6 或 12 个月。
 api:
   protocol:
   - openai
@@ -31,7 +31,7 @@ quotas:
   condition: 累计有效充值不足 5 美元的账号
   note: 免费路由会把请求转到不同的后端模型，具体模型不固定；重置时间未写明
   evidence: https://docs.dgrid.ai/ai-gateway/free-models-router.md
-  quote: Limits are enforced per account.
+  quote: '| Standard access | Account has not completed at least `$5` in qualifying top-ups | 10 | 100 |'
 - unit: requests
   amount: 10
   period: minute
@@ -39,7 +39,7 @@ quotas:
   models: dgridai/free
   condition: 累计有效充值不足 5 美元的账号
   evidence: https://docs.dgrid.ai/ai-gateway/free-models-router.md
-  quote: Limits are enforced per account.
+  quote: '| Standard access | Account has not completed at least `$5` in qualifying top-ups | 10 | 100 |'
 - unit: requests
   amount: 1000
   period: day
@@ -47,7 +47,7 @@ quotas:
   models: dgridai/free
   condition: 累计有效充值满 5 美元的账号（另限每分钟 20 次）
   evidence: https://docs.dgrid.ai/ai-gateway/free-models-router.md
-  quote: A qualifying top-up is a direct addition of funds to the account balance and is used to determine whether the account meets the `$5` threshold.
+  quote: '| Increased access | Account has completed at least `$5` in qualifying top-ups | 20 | 1,000 |'
 - unit: requests
   amount: null
   period: day
@@ -61,9 +61,9 @@ quotas:
   period: one-time
   scope: account
   condition: 开发者资助计划，需填写申请表并经官方审核
-  note: 官方博客写明资助额度从 50 美元到 50,000 美元不等，按项目评估，不是自动发放；未公布截止时间，是否仍在发放以官方回复为准
-  evidence: https://blog.dgrid.ai/posts/2026-01-23/
-  quote: Then allocates a granted credit package in your DGrid account.
+  note: 资助额度从 50 美元到 50,000 美元不等，按项目评估：早期项目 50 至 5,000 美元，有效期 6 个月；规模化产品 5,000 至 50,000 美元，有效期 12 个月。官方页面写明团队评估项目并在 48 小时内联系申请人，同时又写小额资助即时批准；未公布截止时间
+  evidence: https://dgrid.ai/grants
+  quote: We are offering credit grants from $50 to $50,000 to offset inference costs
 overage: blocked
 expires: null
 onboarding:
@@ -89,7 +89,7 @@ sources:
 - https://docs.dgrid.ai/ai-gateway/terms-of-service.md
 - https://docs.dgrid.ai/ai-gateway/supported-regions.md
 en:
-  summary: Decentralized AI gateway; the free models router dgridai/free costs nothing, 100 requests per day and 10 per minute for accounts without top-ups, 1,000 per day and 20 per minute after $5 in total top-ups. Three fixed models are also priced as free (limits not published), and developers can apply for grant credits, subject to review.
+  summary: Decentralized AI gateway; the free models router dgridai/free costs nothing, 100 requests per day and 10 per minute for accounts without top-ups, 1,000 per day and 20 per minute after $5 in total top-ups. Three fixed models are also priced as free (limits not published), and developers can apply for grant credits of $50 to $50,000, subject to review and valid for 6 or 12 months.
   signup_notes: The official blog's key guide says you sign in by connecting a crypto wallet; the official list of supported countries and regions for commercial API access does not include mainland China.
   tags:
   - Aggregator
@@ -105,7 +105,7 @@ en:
   - models: openai/gpt-oss-120b:free, google/gemma-3-12b-it:free, meta-llama/llama-3.3-70b-instruct:free
     note: Each model's official page lists the price as Free; request limits for these models are not published
   - condition: Developer Grant Program; requires an application form and official review
-    note: The official blog says grants range from $50 to $50,000, sized per project and not issued automatically; no deadline is published, so whether grants are still being issued depends on the official reply
+    note: 'Grants range from $50 to $50,000, sized per project: $50 to $5,000 for early builders, valid for 6 months; $5,000 to $50,000 for scaling products, valid for 12 months. The official page says the team evaluates projects and contacts applicants within 48 hours, and also says small grants get instant approval; no deadline is published'
   terms:
   - Bypassing rate limits, access controls or geographic restrictions is prohibited
   - API credentials must not be shared, exposed or resold; reselling or giving third parties access needs written permission
