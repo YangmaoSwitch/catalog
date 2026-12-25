@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-25'
-summary: OpenAI API 的五类免费内容：一是数据共享计划，符合资格的组织开启“与 OpenAI 共享流量”后，每天在指定模型上获得免费 Token（00:00 UTC 重置），账户余额须为正，共享的提示词和回复会提供给 OpenAI，超出部分按原价扣费；二是付费 ChatGPT Pro 或 Business 订阅的所有者可把订阅关联到自己的 API 组织，每月领取最多 500 美元 API 额度，当期未用完即作废；三是开源项目维护者可申请 Codex for Open Source，入选者可能获得 API 额度（金额未公布）；四是研究人员可申请 Researcher Access Program，最多 1000 美元 API 额度，有效期 12 个月；五是合作风投所投的初创公司可能获得免费 API 额度（金额未公布）。后三类都需申请，由 OpenAI 审核。
+summary: OpenAI API 的七类免费内容：一是数据共享计划，符合资格的组织开启“与 OpenAI 共享流量”后，每天在指定模型上获得免费 Token（00:00 UTC 重置），账户余额须为正，共享的提示词和回复会提供给 OpenAI，超出部分按原价扣费；二是付费 ChatGPT Pro 或 Business 订阅的所有者可把订阅关联到自己的 API 组织，每月领取最多 500 美元 API 额度，当期未用完即作废；三是开源项目维护者可申请 Codex for Open Source，入选者可能获得 API 额度（金额未公布）；四是研究人员可申请 Researcher Access Program，最多 1000 美元 API 额度，有效期 12 个月；五是合作风投所投的初创公司可能获得免费 API 额度（金额未公布）；六是社区黑客松主办方可为活动申请 API 额度（金额未公布）；七是防御性网络安全项目可申请 Cybersecurity Grant Program，资助形式包括 API 额度。后五类都需申请，由 OpenAI 审核。
 api:
   protocol:
   - openai
@@ -95,6 +95,24 @@ quotas:
   note: 官方只说可能有资格，金额和有效期未公布，需向所属风投咨询；额度用完后自动转为标准计费
   evidence: https://openai.com/business/why-openai/startups/
   quote: If they are, your startup may be eligible for benefits like free API credits, rate limit upgrades, and time with our solutions engineers or other technical team members.
+- unit: usd
+  amount: null
+  period: one-time
+  scope: org
+  models: OpenAI API 用量（申请表未列出适用模型）
+  condition: 社区黑客松的主办方提交申请，需填写企业邮箱、活动介绍、起止日期、形式（线下/混合或线上）和预计人数；可为参赛者申请 API 额度，也可申请 API 额度作为获奖者奖品
+  note: 申请表未公布金额和有效期，支持内容按活动而定；详细资格要求见 developers.openai.com/hackathons，本次未能读到该页正文
+  evidence: https://openai.com/form/hackathon-support/
+  quote: Get OpenAI API credits, Codex access, prizes, materials, and expert support – tailored to your event.
+- unit: usd
+  amount: null
+  period: one-time
+  scope: account
+  models: OpenAI API 用量（官方未列出适用模型，申请时须说明想用的模型）
+  condition: 申请 Cybersecurity Grant Program，需提交防御性网络安全方向的项目方案、时间表和所需资助；可只申请 API 额度；不资助进攻性安全项目，成果应以公共利益最大化的方式授权或分发
+  note: 公告称以 1 万美元为单位资助（基金总额 100 万美元），形式为 API 额度、直接资金和/或等价物，其中 API 额度的具体金额和有效期未公布；滚动审核，由 OpenAI 决定，不会逐一回复。2026-02-05 更新称该计划转向大规模部署模型以加速网络防御，并承诺投入 1000 万美元 API 额度
+  evidence: https://openai.com/index/openai-cybersecurity-grant-program/
+  quote: We will grant in increments of $10,000 USD from a fund of $1M USD, in the form of API credits, direct funding and/or equivalents.
 overage: auto_paid
 onboarding:
   level: L2
@@ -112,7 +130,7 @@ tags:
 sources:
 - https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai
 en:
-  summary: 'OpenAI API has five free offers. First, a data sharing program: eligible organizations that turn on sharing traffic with OpenAI get free daily tokens on listed models (reset at 00:00 UTC); the account balance must be positive, shared prompts and completions go to OpenAI, and usage beyond the limit is charged at normal rates. Second, owners of a paid ChatGPT Pro or Business subscription can link it to an API organization they own and claim up to $500 per month in API credits, which expire at the end of each billing cycle. Third, open-source maintainers can apply to Codex for Open Source; selected maintainers may receive API credits (amount not published). Fourth, researchers can apply to the Researcher Access Program for up to $1,000 in API credits, valid for 12 months. Fifth, startups backed by a partner VC may get free API credits (amount not published). The last three require an application that OpenAI reviews.'
+  summary: 'OpenAI API has seven free offers. First, a data sharing program: eligible organizations that turn on sharing traffic with OpenAI get free daily tokens on listed models (reset at 00:00 UTC); the account balance must be positive, shared prompts and completions go to OpenAI, and usage beyond the limit is charged at normal rates. Second, owners of a paid ChatGPT Pro or Business subscription can link it to an API organization they own and claim up to $500 per month in API credits, which expire at the end of each billing cycle. Third, open-source maintainers can apply to Codex for Open Source; selected maintainers may receive API credits (amount not published). Fourth, researchers can apply to the Researcher Access Program for up to $1,000 in API credits, valid for 12 months. Fifth, startups backed by a partner VC may get free API credits (amount not published). Sixth, organizers of community-led hackathons can request API credits for their event (amount not published). Seventh, defensive cybersecurity projects can apply to the Cybersecurity Grant Program, whose support can include API credits. The last five require an application that OpenAI reviews.'
   signup_notes: Only organization owners can turn it on in the data sharing settings; you qualify only if the page shows "You're eligible for free daily usage on traffic shared with OpenAI", and after enabling it shows "You're enrolled for complimentary daily tokens". A positive account balance is required. Creating the first API key requires phone verification (SMS, or WhatsApp in some countries); landline, VoIP, Google Voice and premium numbers are not supported
   tags:
   - Daily credits
@@ -136,6 +154,12 @@ en:
   - models: OpenAI API usage (eligible models are not listed)
     condition: Startups backed by a VC in OpenAI's partner network (OpenAI names Thrive Capital, Sequoia, a16z, Kleiner Perkins and Conviction Partners as examples); applying requires a unique referral code from the VC, a description of the product and planned API use, company name, a business email and basic funding details
     note: OpenAI only says startups may be eligible; neither the amount nor the validity period is published, so ask your VC; once credits run out, usage switches automatically to standard billing
+  - models: OpenAI API usage (the application form does not list eligible models)
+    condition: Organizers of community-led hackathons apply with a business email, event description, start and end dates, format (in-person/hybrid or remote) and expected number of participants; API credits can be requested for participants or as prizes for top winners
+    note: The application form gives neither the amount nor the validity period, and support is tailored to each event; detailed eligibility is on developers.openai.com/hackathons, whose main text could not be read in this check
+  - models: OpenAI API usage (eligible models are not listed; applicants say which models they want to use)
+    condition: Apply to the Cybersecurity Grant Program with a defensive cybersecurity project proposal, a timeline and the support needed; you can request API credits only; offensive-security projects are not funded, and results should be licensed or distributed for maximal public benefit
+    note: The announcement says grants come in increments of $10,000 (from a $1M fund) as API credits, direct funding and/or equivalents; the API credit amount and validity period are not published; applications are reviewed on a rolling basis, OpenAI decides, and not everyone gets a reply. An update on 2026-02-05 says the program is shifting to large-scale deployment of models for cyber defense, with $10M in API credits committed
   terms:
   - Free tokens only apply to traffic shared with OpenAI; inputs and outputs of those requests are provided to OpenAI
   - A positive account balance is required to use the models and the free tokens
