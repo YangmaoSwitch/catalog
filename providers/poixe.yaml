@@ -4,7 +4,7 @@ homepage: https://poixe.com/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
+last_verified: '2026-12-24'
 summary: API 聚合平台，所有用户可在模型名后加 :free 免费调用部分模型；大杯组未充值每天 5 次、小杯组每天 50 次，充值后分别为 20 次和 1000 次，每次请求输入限 4000 token，每日刷新。
 api:
   protocol:
