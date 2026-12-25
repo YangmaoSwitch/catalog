@@ -4,7 +4,7 @@ homepage: https://aistudio.google.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: Gemini API 免费档，按项目限速，免费档可用 Gemini Helium（2026-12-18 发布，接替 Gemini 4 Hydrogen）、Gemini 4 Hydrogen、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite 等模型，实时音视频模型 Gemini Live 1、Gemini Live Duplex 1、Gemini 4 Live，实时翻译模型 Gemini 4 Live Translate，判断模型 Gemini Decision 2 和 Decision 1，以及转写模型 Gemini Transcribe 1 和 Transcribe Live 1 也有免费档；Gemini 4 Carbon/Neon 仅付费档可用（Gemini 4 Argon 已于 2026-12-15 弃用）；部分项目需先用手机扫码验证设备；文本模型的具体限额在 AI Studio 页面显示。
 api:
   protocol:
