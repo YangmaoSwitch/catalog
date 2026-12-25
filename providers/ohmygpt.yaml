@@ -4,7 +4,7 @@ homepage: https://www.ohmygpt.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: 聚合平台，GLM-4.7-Flash 和 GLM-4.6V-Flash 两个模型输入、输出标价为免费；但 API Key 需账户首次充值后才能使用，最低充值 4 美元，未见注册赠送额度。
 api:
   protocol:
