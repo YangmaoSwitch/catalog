@@ -4,8 +4,8 @@ homepage: https://aihubmix.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
-summary: 聚合平台，免费模型页列出 42 个以 -free 结尾的模型（2026-12-22 更新）；新账户有 10 次试用调用，一次性充值 1 美元后每日 100 次请求、100 万 token，每日重置。
+last_verified: '2026-12-25'
+summary: 聚合平台，免费模型页列出 42 个以 -free 结尾的模型（2026-12-24 更新）；新账户有 10 次试用调用，一次性充值 1 美元后每日 100 次请求、100 万 token，每日重置。
 api:
   protocol:
   - openai
@@ -63,7 +63,7 @@ tags:
 - 免费模型
 - 每日赠送
 en:
-  summary: Aggregator whose free models page lists 42 models with IDs ending in -free (updated 2026-12-22); new accounts get 10 trial calls, and a one-time $1 top-up unlocks 100 requests and 1M tokens per day, reset daily.
+  summary: Aggregator whose free models page lists 42 models with IDs ending in -free (updated 2026-12-24); new accounts get 10 trial calls, and a one-time $1 top-up unlocks 100 requests and 1M tokens per day, reset daily.
   tags:
   - Aggregator
   - Always free
