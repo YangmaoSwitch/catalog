@@ -4,8 +4,8 @@ homepage: https://dgrid.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
-summary: 去中心化 AI 网关，免费模型路由 dgridai/free 不收费，未充值账号每天 100 次、每分钟 10 次；累计充值满 5 美元后为每天 1000 次、每分钟 20 次。另有 4 个标价免费的固定模型（限额未公布），开发者可申请资助额度，需审核。
+last_verified: '2026-12-24'
+summary: 去中心化 AI 网关，免费模型路由 dgridai/free 不收费，未充值账号每天 100 次、每分钟 10 次；累计充值满 5 美元后为每天 1000 次、每分钟 20 次。另有 3 个标价免费的固定模型（限额未公布），开发者可申请资助额度，需审核。
 api:
   protocol:
   - openai
@@ -15,7 +15,6 @@ api:
   models_access: paid
   free_models:
   - dgridai/free
-  - openai/gpt-oss-20b:free
   - openai/gpt-oss-120b:free
   - google/gemma-3-12b-it:free
   - meta-llama/llama-3.3-70b-instruct:free
@@ -53,9 +52,9 @@ quotas:
   amount: null
   period: day
   scope: account
-  models: openai/gpt-oss-20b:free、openai/gpt-oss-120b:free、google/gemma-3-12b-it:free、meta-llama/llama-3.3-70b-instruct:free
-  note: 四个模型各自的官方模型页均标价 Free；官方未公布这些模型的请求限额
-  evidence: https://dgrid.ai/models/openai/gpt-oss-20b:free
+  models: openai/gpt-oss-120b:free、google/gemma-3-12b-it:free、meta-llama/llama-3.3-70b-instruct:free
+  note: 三个模型各自的官方模型页均标价 Free；官方未公布这些模型的请求限额
+  evidence: https://dgrid.ai/models/openai/gpt-oss-120b:free
   quote: 'Default](https://dgrid.ai/provider/1) | Free |'
 - unit: usd
   amount: null
@@ -90,7 +89,7 @@ sources:
 - https://docs.dgrid.ai/ai-gateway/terms-of-service.md
 - https://docs.dgrid.ai/ai-gateway/supported-regions.md
 en:
-  summary: Decentralized AI gateway; the free models router dgridai/free costs nothing, 100 requests per day and 10 per minute for accounts without top-ups, 1,000 per day and 20 per minute after $5 in total top-ups. Four fixed models are also priced as free (limits not published), and developers can apply for grant credits, subject to review.
+  summary: Decentralized AI gateway; the free models router dgridai/free costs nothing, 100 requests per day and 10 per minute for accounts without top-ups, 1,000 per day and 20 per minute after $5 in total top-ups. Three fixed models are also priced as free (limits not published), and developers can apply for grant credits, subject to review.
   signup_notes: The official blog's key guide says you sign in by connecting a crypto wallet; the official list of supported countries and regions for commercial API access does not include mainland China.
   tags:
   - Aggregator
@@ -103,7 +102,7 @@ en:
     condition: Accounts with less than $5 in qualifying top-ups
   - models: dgridai/free
     condition: Accounts with at least $5 in qualifying top-ups (also 20 per minute)
-  - models: openai/gpt-oss-20b:free, openai/gpt-oss-120b:free, google/gemma-3-12b-it:free, meta-llama/llama-3.3-70b-instruct:free
+  - models: openai/gpt-oss-120b:free, google/gemma-3-12b-it:free, meta-llama/llama-3.3-70b-instruct:free
     note: Each model's official page lists the price as Free; request limits for these models are not published
   - condition: Developer Grant Program; requires an application form and official review
     note: The official blog says grants range from $50 to $50,000, sized per project and not issued automatically; no deadline is published, so whether grants are still being issued depends on the official reply
