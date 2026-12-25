@@ -5,7 +5,7 @@ homepage: https://www.qianwenai.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: 新用户完成实名认证并首次开通后，北京地域的部分模型各有一份独立免费额度，通常为 100 万 Token，有效期通常为 90 天；用完或到期后默认按量计费，可手动开启用尽即停。
 api:
   protocol:
