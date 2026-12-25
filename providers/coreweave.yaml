@@ -4,7 +4,7 @@ homepage: https://coreweave.com/forge
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: CoreWeave Forge 免费档提供 Serverless Inference 的 OpenAI 兼容 API，含一定 Inference 额度（官方未公布具体数值和是否按月发放），用尽后停止调用，需升级到 Pro 才能继续（已有 Inference 按量付费订阅的组织除外）。
 api:
   protocol:
@@ -24,7 +24,7 @@ quotas:
   scope: org
   evidence: https://docs.coreweave.com/products/inference/serverless/usage-limits.md
   note: 官方未公布免费档 Inference 额度的具体数值，也未说明是否按月发放，这里按一次性保守填写；实际额度以 Forge 的 Billing 页面为准。额度用尽后，没有有效 Inference 按量付费订阅的免费档组织需升级到 Pro；已有该订阅的组织可继续使用并按月计费。文档另列免费档默认硬上限为每月 100 美元用量，这是用量上限，不是赠送金额。官方页面说法不一：文档称每个档位都含 Inference 额度，价格页对比表的免费档 Inference 一栏只写“Upgrade to Pro”，每月 5 美元的限时赠送额度只列在付费的 Pro 档。
-  quote: 'Each Forge plan includes an Inference *allowance*, also called Inference credits on the [pricing page](https://coreweave.com/forge-pricing).'
+  quote: Each Forge plan includes an Inference *allowance*, also called Inference credits on the [pricing page](https://coreweave.com/forge-pricing).
 overage: blocked
 onboarding:
   level: L2
