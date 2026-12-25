@@ -4,7 +4,7 @@ homepage: https://llmtr.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
+last_verified: '2026-12-24'
 summary: 土耳其的模型聚合网关，目录中标为免费的模型（如 Nemotron 3 Ultra、Nemotron 3.5 Super VL Free、Inkling 2 Mini Free、预览期免费的 North Alpha 1、OpenRouter Auto Router，以及限时免费的 Heabsy Qwen3.8 27B Free 到 2026-12-30、LFM3-1.7B Free 到 2026-12-30、Parallel Free 到 2027-01-04）调用不扣余额，按每日配额或用量额度限量，邮箱验证码注册即可使用。
 api:
   protocol:
@@ -155,9 +155,9 @@ quotas:
   period: one-time
   scope: account
   models: parallel/parallel-free（Parallel 免费版，联网检索回答）
-  note: 限时免费到 2027-01-04 23:59（土耳其时间），免费配额提前用完会提前关闭；目录写明 2027-01-05 退役，之后请求返回 410 model_retired；每个账号的免费用量有限，reasoning_effort 越高消耗越多；官方未公布具体数量和是否重置，这里的周期只是占位
-  evidence: https://llmtr.com/models/parallel/parallel-free
-  quote: Parallel (Ücretsiz), soruyu canlı web'de araştırıp kaynaklarıyla yanıtlayan modelin 4 Ocak 2027 23:59'a (TSİ) kadar ücretsiz sunulan sürümüdür; ücretsiz kullanım için ayrılan kota daha önce biterse o tarihten önce kapanır.
+  note: 限时免费到 2027-01-04 23:59（土耳其时间），免费配额提前用完会提前关闭；目录写明 2027-01-05 退役，之后请求返回 410 model_retired；每个账号的免费用量有限，与 parallel/search-free 共用同一份额度，reasoning_effort 越高消耗越多；文档写明本期额度用完返回 402 insufficient_quota，每日额度用完或超过速率限制返回 429；官方未公布具体数量和每日重置时区
+  evidence: https://llmtr.com/docs/gateway/parallel/
+  quote: Hesap başına ücretsiz kullanım sınırlıdır ve iki model aynı hakkı paylaşır.
 - unit: tokens
   amount: null
   period: day
@@ -226,7 +226,7 @@ en:
   - models: liquid/lfm3-1.7b-free (LFM3-1.7B free version)
     note: Free for a limited time until 2026-12-30 23:59 Turkey time, or earlier if the free quota runs out; the catalog says it retires on 2026-12-31, after which requests return 410 model_retired and the paid liquid/lfm3-1.7b can be used. Free use is a single allowance counting input and output together that does not renew within the period; the exact amount is not published
   - models: parallel/parallel-free (Parallel free version, web-researched answers)
-    note: Free for a limited time until 2027-01-04 23:59 Turkey time, or earlier if the free quota runs out; the catalog says it retires on 2027-01-05, after which requests return 410 model_retired. Free use per account is limited and higher reasoning_effort uses more of it; the exact amount and whether it resets are not published, so the period here is a placeholder
+    note: Free for a limited time until 2027-01-04 23:59 Turkey time, or earlier if the free quota runs out; the catalog says it retires on 2027-01-05, after which requests return 410 model_retired. Free use per account is limited and shares one allowance with parallel/search-free; higher reasoning_effort uses more of it. The docs say requests return 402 insufficient_quota once the allowance for the period is used up, and 429 once the daily allowance is used up or the rate limit is exceeded. The exact amounts and the daily reset time zone are not published
   - models: heabsy/qwen3.8-27b-heabsy-free (Qwen3.8 27B free version, served by Heabsy)
     condition: Consent to transfer data to Heabsy must first be given in Settings, otherwise requests return 403 provider_consent_required
     note: Free for a limited time until 2026-12-30 07:31 Turkey time, after which requests return 410 model_retired and the paid heabsy/qwen3.8-27b-heabsy can be used. Daily use per account is limited and requests return 429 once the limit is reached; the exact limit, its unit and the reset time zone are not published. 1M context, text input only, with tool calling and JSON output
