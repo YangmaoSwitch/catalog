@@ -28,6 +28,13 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml jsonschema
       - run: python scripts/build.py
+      # The last published models.json, read from the dist branch with git: its raw.githubusercontent.com address
+      # refuses now and then (429 on 12-24, 503 twice on 12-25), and without the file nothing is published.
+      - name: Read the last published models.json
+        run: |
+          if git fetch -q --depth=1 origin dist && git show FETCH_HEAD:models.json > "$RUNNER_TEMP/previous.json"; then
+            echo "PREVIOUS_FILE=$RUNNER_TEMP/previous.json" >> "$GITHUB_ENV"
+          fi
       - run: python scripts/build_models.py
       - name: Publish catalog.json to the dist branch
         if: github.event_name != 'pull_request'
