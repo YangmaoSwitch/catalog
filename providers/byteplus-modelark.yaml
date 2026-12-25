@@ -4,7 +4,7 @@ homepage: https://www.byteplus.com/en/product/modelark
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: 字节跳动海外云平台 BytePlus 的大模型服务，新用户每个大语言模型送 50 万 Token，各模型分别计算；官方称额度不过期，但可能调整，且仅限符合条件的客户。另有数据协作奖励计划，实名认证并授权平台使用输入输出数据后，每日最多送 500 万 Token，参与资格的官方说法前后不一致。
 api:
   protocol:
