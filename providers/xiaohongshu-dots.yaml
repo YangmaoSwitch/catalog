@@ -1,0 +1,67 @@
+id: xiaohongshu-dots
+name: Xiaohongshu dots
+name_zh: 小红书 dots 开放平台
+homepage: https://dots.ai/platform/docs
+region: cn
+api_usable: true
+status: verified
+last_verified: '2026-12-25'
+summary: 小红书 dots 开放平台的 dots3-note-prev 模型当前免费体验、暂不收费，每个 API Key 默认限每分钟 60 次请求、150 万 Token；官方称恢复收费前会提前告知。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://note3-prev-api.askdiandian.com/v1
+  free_models:
+  - dots3-note-prev
+  free_model_rule: 当前免费体验，未公布截止日期；标价为每百万 Token 输入 0.14 美元、输出 0.28 美元，恢复收费前官方会提前告知
+signup:
+  url: https://dots.ai/platform/login?redirect=/apikeys
+  requires:
+  - phone_cn
+  notes: 用 +86 手机号验证码登录，或用小红书扫码登录，新用户可直接登录；调用时 API Key 放在 api-key 请求头中，不是常见的 Authorization 请求头
+quotas:
+- unit: requests
+  amount: 60
+  period: minute
+  scope: key
+  models: dots3-note-prev
+  note: 免费体验期间的默认限流值；文档的限流部分未列出每日或总量上限，也未公布免费截止日期
+  evidence: https://dots.ai/platform/docs
+  quote: 当前免费体验，暂不收费。恢复收费前将通过官网及 API 页面提前告知。
+- unit: tokens
+  amount: 1500000
+  period: minute
+  scope: key
+  models: dots3-note-prev
+  note: 免费体验期间的默认限流值
+  evidence: https://dots.ai/platform/docs
+  quote: 1,500,000 Tokens/分钟
+overage: unknown
+expires: null
+onboarding:
+  level: L2
+  key_page: https://dots.ai/platform/apikeys
+terms:
+- point: 当前免费体验，暂不收费；恢复收费前将通过官网及 API 页面提前告知
+  url: https://dots.ai/platform/docs
+tags:
+- 限时免费
+- 免费模型
+sources:
+- https://dots.ai/platform/docs
+- https://dots.ai/platform/login?redirect=/apikeys
+en:
+  summary: The dots3-note-prev model on Xiaohongshu's dots open platform is currently free to try, with default limits of 60 requests and 1.5 million tokens per minute per API key; the provider says it will give notice before billing resumes.
+  signup_notes: Sign in with a +86 phone number and SMS code, or by scanning a QR code with Xiaohongshu; new users can sign in directly. The API key goes in the api-key request header, not the usual Authorization header
+  free_model_rule: Currently free to try, with no end date announced; list price is $0.14 input and $0.28 output per million tokens, and the provider will give notice before billing resumes
+  tags:
+  - Limited-time free
+  - Free models
+  quotas:
+  - models: dots3-note-prev
+    note: Default rate limit during the free trial; the rate-limit section of the docs lists no daily or total cap, and no end date for the free trial is announced
+  - models: dots3-note-prev
+    note: Default rate limit during the free trial
+  terms:
+  - Currently free of charge; the provider will announce it in advance on the website and API pages before billing resumes
