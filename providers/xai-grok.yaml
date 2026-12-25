@@ -1,0 +1,61 @@
+id: xai-grok
+name: Grok API (xAI / SpaceXSI)
+homepage: https://grok.com
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-25'
+summary: Grok API 按量付费，官方价格页没有列出免费档；初创公司可申请 Grok for Startups，经人工审核通过后获得一笔免费额度，可用于 Grok API、Grok、Grok Build 和 Grok Bot，金额未公布，默认到账 6 个月后作废。个人免费版 Grok 不含 API。
+api:
+  protocol:
+  - openai
+  base_url: https://api.grok.com/v1
+  models_access: quota
+  models:
+  - grok-4.7
+  - grok-4.6
+  - grok-4.5
+  - grok-4.3
+signup:
+  url: https://grok.com/startups/apply
+  requires:
+  - email
+  - company
+  min_age: 18
+  notes: 需以公司名义申请，填写与公司网站同域名的工作邮箱、公司信息、团队 ID、每月 AI 支出和年收入等；不要求有外部融资。官方逐份人工审核，提交申请不代表一定获批。
+quotas:
+- unit: usd
+  amount: null
+  period: one-time
+  scope: org
+  models: Grok API 用量，与 Grok、Grok Build、Grok Bot 共用一个余额
+  condition: 初创公司申请 Grok for Startups 并获批；每个公司集团只能获得一次
+  expires_days: 180
+  note: 金额官方未公布，以批准邮件为准，可能分批发放。计划条款（spacexsi.com/legal/startup-program-terms）写明：默认到账 6 个月后作废，批准邮件另有说明的除外；不得新建实体或账号来获取更多额度；额度不得出售、转让或共享；位于受美国全面制裁国家或地区的公司不符合资格；超出额度的用量按适用条款计费。API 账单文档则写明，后付费上限为默认的 0 美元时，预付额度用完后请求会被拒绝。
+  evidence: https://grok.com/startups
+  quote: Accepted startups receive a credit grant that works across every Grok product, and access to a team of ex-founders and specialists.
+overage: auto_paid
+expires: null
+onboarding:
+  level: L2
+  key_page: https://console.x.ai/team/default/api-keys
+terms:
+- point: 未经明确许可，不会用 API 的输入和输出训练模型；默认保存 30 天后删除
+  url: https://docs.grok.com/developers/faq/security.md
+sources:
+- https://grok.com/startups
+- https://grok.com/startups/apply
+- https://spacexsi.com/legal/startup-program-terms
+- https://grok.com/pricing
+- https://docs.grok.com/developers/pricing
+- https://docs.grok.com/developers/quickstart
+- https://docs.grok.com/console/billing.md
+en:
+  summary: The Grok API is pay-as-you-go and the official pricing pages list no free API tier. Startups can apply to Grok for Startups; if approved after manual review, they get free credits usable on the Grok API, Grok, Grok Build and Grok Bot. The amount is not published, and credits expire 6 months after they are applied by default. The free Grok plan for individuals does not include API access.
+  signup_notes: Apply as a company with a work email on the company website's domain, company details, team ID, monthly AI spend and annual revenue; outside funding is not required. Each application is reviewed by hand, and applying does not mean approval.
+  quotas:
+  - models: Grok API usage, sharing one balance with Grok, Grok Build and Grok Bot
+    condition: Startups approved for Grok for Startups; one grant per company group
+    note: The amount is not published and is stated in the approval email; it may be released in stages. The program terms (spacexsi.com/legal/startup-program-terms) say credits expire 6 months after they are applied unless the approval email says otherwise; new entities or accounts may not be created to get more credits; credits may not be sold, transferred or shared; companies in countries or territories under comprehensive US sanctions are not eligible; and usage beyond the credits is billed under the applicable terms. The API billing docs say that with the default $0 invoiced billing limit, requests are rejected once prepaid credits run out.
+  terms:
+  - API inputs and outputs are not used for training without explicit permission; they are deleted after 30 days by default
