@@ -4,7 +4,7 @@ homepage: https://www.snowflake.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: 云数据平台 Snowflake 的新试用账号有 30 天试用期和 400 美元额度，绑定信用卡后可用于 Cortex REST API 的模型调用；标准试用到期或额度用完即停用，不会自动转为付费；另有单独注册的 CoCo 试用，到期不取消会转为每月 20 美元的订阅；模型功能不在中国大陆提供。
 api:
   protocol:
