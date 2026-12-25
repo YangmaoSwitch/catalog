@@ -4,7 +4,7 @@ homepage: https://www.scaleway.com/en/generative-apis/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
+last_verified: '2026-12-25'
 summary: 法国云厂商 Scaleway 的模型服务，免费档可免费处理 100 万 token，超出后自动按量计费，需绑定支付方式。
 api:
   protocol:
@@ -27,6 +27,7 @@ quotas:
   evidence: https://www.scaleway.com/en/docs/generative-apis/faq/
   note: 优先抵扣单价最高的 token；官方未写明是否按月重置；另含 60 分钟音频转写
   quote: 1,000,000 tokens for models billed by tokens
+  new_users: true
 overage: auto_paid
 expires: null
 onboarding:
@@ -35,10 +36,10 @@ onboarding:
   - x-ratelimit-remaining-requests
   - x-ratelimit-remaining-tokens
 terms:
-- point: 超出免费档后按 token 自动计费，目前无法设置用量封顶，只能设置账单提醒
+- point: 超出免费档后按 token 自动计费；账单层面无法设置超额即停，只能设账单提醒；可在控制台给单个 API Key 或最终用户设每日、每月用量预算
   url: https://www.scaleway.com/en/docs/generative-apis/faq/
 - point: 默认零数据保留，输入输出不用于训练；仅在请求引发异常错误或疑似恶意时临时保存最多两周
-  url: https://www.scaleway.com/en/docs/generative-apis/reference-content/data-privacy/
+  url: https://www.scaleway.com/en/docs/generative-apis/security/data-privacy/
 tags:
 - 新人
 sources:
@@ -47,7 +48,7 @@ sources:
 - https://www.scaleway.com/en/docs/generative-apis/quickstart/
 - https://www.scaleway.com/en/docs/generative-apis/reference-content/rate-limits/
 - https://www.scaleway.com/en/docs/organizations-and-projects/organization/organization-quotas/
-- https://www.scaleway.com/en/docs/generative-apis/reference-content/data-privacy/
+- https://www.scaleway.com/en/docs/generative-apis/security/data-privacy/
 en:
   summary: Model service of the French cloud provider Scaleway. The free tier covers 1M tokens; usage beyond it is billed automatically, and a payment method is required.
   signup_notes: The organization needs a valid payment method to get the base Generative APIs quotas, which rise after identity verification; models are hosted in Paris, France.
@@ -57,5 +58,5 @@ en:
   - models: Models billed by tokens
     note: Applied to the most expensive tokens first; the page does not say whether it renews monthly; also includes 60 minutes of audio transcription
   terms:
-  - Usage beyond the free tier is billed per token automatically; there is no hard spending cap yet, only billing alerts
+  - Usage beyond the free tier is billed per token automatically; no account-wide threshold that blocks usage can be set, only billing alerts, but daily or monthly usage budgets can be set per API key or end user in the console
   - Zero data retention by default and no training on inputs or outputs; request content may be kept for up to two weeks only when it causes abnormal errors or looks malicious
