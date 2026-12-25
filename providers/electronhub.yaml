@@ -4,8 +4,8 @@ homepage: https://www.electronhub.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
-summary: 聚合网关，免费计划每周补到 0.25 美元额度，另有每天 10 次免费模型（:free 后缀）请求，看广告最多可增至每天 200 次；免费计划调用免费模型需先验证 Discord 账号，每分钟 5 次请求。
+last_verified: '2026-12-25'
+summary: 聚合网关，免费计划每周补到 0.25 美元额度，另有每天 10 次免费模型（:free 后缀）请求（部分模型每次调用按多次计），看广告最多可增至每天 200 次；免费计划调用免费模型需先验证 Discord 账号，每分钟 5 次请求。
 api:
   protocol:
   - openai
@@ -20,7 +20,7 @@ signup:
   requires:
   - google
   min_age: 18
-  notes: 用 Google 或 Discord 账号登录；部分功能需验证邮箱、手机号或 Discord 账号；免费计划不需要信用卡。
+  notes: 用 Google 或 Discord 账号登录；部分功能需验证邮箱或 Discord 账号；免费计划不需要信用卡。
 quotas:
 - unit: usd
   amount: 0.25
@@ -38,7 +38,7 @@ quotas:
   scope: account
   models: 以 :free 结尾的免费模型
   condition: 免费计划需先在设置中验证 Discord 账号，否则请求返回 403
-  note: 以 Neutrinos 计，每次请求 1 个；未用完不结转；官方不承诺免费模型可用，提供方可能用提示词训练
+  note: 以 Neutrinos 计，部分模型每次调用扣多个：官方模型列表接口（api.electronhub.ai/v1/models）里 :free 模型的按次系数为 1～10（2026-12-25 的 29 个中 15 个为 1，deepseek-v4.1-flash:free 为 3，glm-5.2:free 为 10），实际可用调用次数会更少；请求失败是否退回，官方说法不一：额度文档写收到任何输出前就失败的请求会退回，服务专项条款 2.1 写受理后失败或取消的请求不退回（服务条款写两者冲突时以专项条款为准），按不退回理解；未用完不结转；官方不承诺免费模型可用，提供方可能用提示词训练
   evidence: https://docs.electronhub.ai/billing/credits.md
   quote: All users get **10 Neutrinos per day** (resets at 21:00 UTC)
 - unit: requests
@@ -74,9 +74,13 @@ sources:
 - https://docs.electronhub.ai/billing/model-access.md
 - https://docs.electronhub.ai/getting-started/rate-limits.md
 - https://tos.electronhub.ai/
+- https://tos.electronhub.ai/privacy
+- https://tos.electronhub.ai/service-terms
+- https://docs.electronhub.ai/getting-started/errors.md
+- https://api.electronhub.ai/v1/models
 en:
-  summary: Aggregator gateway; the free plan is topped up to $0.25 of credits each week, plus 10 free-model (:free suffix) requests a day, up to 200 a day by watching ads; on the free plan, free models need a verified Discord account and the limit is 5 requests per minute.
-  signup_notes: Sign in with Google or Discord; some features need a verified email, phone number or Discord account; no credit card for the free plan.
+  summary: Aggregator gateway; the free plan is topped up to $0.25 of credits each week, plus 10 free-model (:free suffix) requests a day (some models count each call as several), up to 200 a day by watching ads; on the free plan, free models need a verified Discord account and the limit is 5 requests per minute.
+  signup_notes: Sign in with Google or Discord; some features need a verified email or Discord account; no credit card for the free plan.
   free_model_rule: Models ending in :free use Neutrinos instead of credits, and on the free plan need a verified Discord account; the $0.25 weekly credit works on freemium models that need no subscription; Pro models need a paid plan or pay-as-you-go credits.
   tags:
   - Aggregator
@@ -87,7 +91,7 @@ en:
     note: Topped up to $0.25 every Sunday, not added on top; on the Free plan, OpenAI models and Claude models are each also capped at 100K tokens a month; the announced January 3, 2027 pricing change leaves the Free plan's $0.25 a week unchanged
   - models: Free models ending in :free
     condition: On the free plan, a Discord account must first be verified in the settings; otherwise requests return 403
-    note: Counted in Neutrinos, one per request; unused ones do not carry over; free models have no uptime commitment and their providers may train on prompts
+    note: 'Counted in Neutrinos, and some models take several per call: in the official model list (api.electronhub.ai/v1/models) the per-call coefficient of :free models runs from 1 to 10 (on 2026-12-25, 15 of the 29 had 1; deepseek-v4.1-flash:free 3, glm-5.2:free 10), so the actual number of calls can be lower. The official pages disagree on failed requests: the credits doc says Neutrinos are given back if a request fails before any output, while Service-Specific Terms 2.1 says they are not returned if the request later fails or is cancelled (the Terms say the Service-Specific Terms prevail in a conflict), so treat them as not returned. Unused ones do not carry over; free models have no uptime commitment and their providers may train on prompts'
   - models: Free models ending in :free
     condition: On the free plan, with a verified Discord account and by watching up to 3 ads a day (10 → 40 → 100 → 200)
   terms:
