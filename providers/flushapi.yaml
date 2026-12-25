@@ -4,7 +4,7 @@ homepage: https://flushapi.fun
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: 基于 New API 的模型中转站，用 GitHub 新注册的账号自动获得 15 美元余额，按量从余额扣费；站点状态接口显示已开启签到功能，额度未公布；上游来源未公开。
 api:
   protocol:
@@ -26,7 +26,7 @@ quotas:
   scope: account
   new_users: true
   condition: 首次注册的新账号
-  note: 余额按各模型价格扣费，用完需用 ЮKassa 充值。用户协议 3.2 写明通过邀请链接注册另有奖励，具体金额以控制台显示为准；此前文档页写的是共 22.5 美元，2026-12-24 复查时未能读到文档页正文。所读页面未公布有效期。2026-12-24 价格接口共 7 个模型，其中 5 个的说明写明只对 Super 分组开放，未作此标注的是 claude-sonnet-5 和 gpt-5.6-luna；但同一接口显示 7 个模型都包含 default 分组，两处说法不一致，以实际调用为准。
+  note: 余额按各模型价格扣费，用完需用 ЮKassa 充值。文档页写明通过邀请链接注册得 22.5 美元而不是 15 美元；用户协议 3.2 写明邀请奖励的具体金额以控制台显示为准，可能调整。所读页面未公布有效期。2026-12-25 价格接口共 7 个模型，其中 5 个的说明写明只对 Super 分组开放，未作此标注的是 claude-sonnet-5 和 gpt-5.6-luna；但同一接口显示 7 个模型都包含 default 分组，两处说法不一致，以实际调用为准。文档页列出的 GLM-5.3-Flash 和 SenseNova-6.8-Flash-Lite 不在价格接口的模型列表中。
   evidence: https://flushapi.fun/api/user-agreement
   quote: При первой регистрации новому пользователю начисляется приветственный баланс в размере 15 (пятнадцати) долларов США в квоте Сервиса.
 - unit: usd
@@ -67,7 +67,7 @@ en:
   - New-user credit
   quotas:
   - condition: New accounts on first sign-up
-    note: The balance is charged at each model's price; top-ups go through YooKassa. Section 3.2 of the user agreement says referral sign-ups get an additional bonus, with exact amounts shown in the dashboard; the docs page previously gave a total of $22.5, but its text could not be read in the 2026-12-24 re-check. No expiry is published on the pages read. On 2026-12-24 the pricing endpoint listed 7 models, 5 of them described as Super-group only; claude-sonnet-5 and gpt-5.6-luna carry no such mark. The same endpoint, however, lists the default group for all 7, so the two disagree; check with an actual call.
+    note: The balance is charged at each model's price; top-ups go through YooKassa. The docs page says signing up through a referral link gives $22.5 instead of $15; section 3.2 of the user agreement says exact referral amounts are shown in the dashboard and may change. No expiry is published on the pages read. On 2026-12-25 the pricing endpoint listed 7 models, 5 of them described as Super-group only; claude-sonnet-5 and gpt-5.6-luna carry no such mark. The same endpoint, however, lists the default group for all 7, so the two disagree; check with an actual call. GLM-5.3-Flash and SenseNova-6.8-Flash-Lite, shown on the docs page, are not in the pricing endpoint's model list.
   - condition: Manual check-in after logging in
     note: The only evidence is that the check-in switch is on in the site status endpoint; the docs do not describe check-in, and no amount or rules are published. Entered as New API check-in usually works (once a day, adds balance); to be confirmed after logging in.
   terms:
