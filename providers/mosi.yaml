@@ -5,8 +5,8 @@ homepage: https://mosi.cn
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-21'
-summary: 模思智能的 MOSS API 平台，图片与视频理解模型 moss-vl-1.0 限时免费（扣 0 积分），同一用户每分钟 70 次、每天 30,000 次请求；官网公告 MOSS-VL 系列将于 2026-12-21 15:00 恢复计费，实时音视频模型 moss-live-1.1 预计也限免至同一时间；对话模型 nex-n2.6 按量收费。
+last_verified: '2026-12-25'
+summary: 模思智能的 MOSS API 平台。原先限时免费的图片与视频理解模型 moss-vl-1.0 已随 MOSS-VL 系列于 2026-12-21 15:00 恢复计费；实时音视频模型 moss-live-1.1 和对话模型 nex-n2.6 也按量收费。官网模型列表现在标限时免费的只有视频生成模型 moss-mova-1.1，它只能走视频生成接口，不是对话模型，本条目仍按已下线处理。
 api:
   protocol:
   - openai
@@ -16,7 +16,7 @@ api:
   models_access: paid
   free_models:
   - moss-vl-1.0
-  free_model_rule: moss-vl-1.0 只支持 POST /v1/responses，每次请求须同时带文本指令和 1～5 张图片或 1 个视频，不支持 /v1/chat/completions。moss-vl-realtime-1.0 和 moss-live-1.1 也标为限时免费，但只能通过 WebSocket /v1/realtime 调用。官网公告写 MOSS-VL 系列模型将于 12 月 21 日 15:00 恢复计费，moss-live-1.1 预计限免至 12 月 21 日 15:00。
+  free_model_rule: moss-vl-1.0 的限时免费已结束：官网公告 MOSS-VL 系列模型于 12 月 21 日 15:00 恢复计费，moss-vl-1.0 现价每百万 token 输入 ¥1、输出 ¥6；它只支持 POST /v1/responses，每次请求须同时带文本指令和 1～5 张图片或 1 个视频。moss-vl-realtime-1.0 和 moss-live-1.1 也已按量收费。视频生成模型 moss-mova-1.1 限时免费（收费安排另行公告），只能走视频生成接口（POST /v1/videos/generations 创建任务，GET /v1/generations/{task_id} 查结果），不支持对话接口。
   models:
   - nex-n2.6
   - moss-vl-1.0
@@ -31,9 +31,12 @@ quotas:
   period: one-time
   scope: account
   models: moss-vl-1.0
-  note: 官方只写限时免费、扣 0 积分，未公布用量上限；官网公告 MOSS-VL 系列将于 12 月 21 日 15:00 恢复计费；另受下面两条请求频率限制
+  note: 限时免费已结束：官网公告 MOSS-VL 系列模型于 12 月 21 日 15:00 恢复计费，现价每百万 token 输入 ¥1、输出 ¥6
   evidence: https://platform.moss.cn/docs/models/moss-vl-1.0
-  quote: 限时免费。
+  quote: MOSS-VL 系列模型于 12 月 21 日 15:00 恢复计费。
+  ended: '2026-12-21'
+  ended_quote: MOSS-VL 系列模型于 12 月 21 日 15:00 恢复计费。
+  ended_evidence: https://platform.moss.cn/docs/models/moss-vl-1.0
 - unit: requests
   amount: 70
   period: minute
@@ -42,6 +45,9 @@ quotas:
   note: 同一用户调用除 MOSS-Live-1.0 和 Nex-N2.6 外的所有模型接口时共享；该模型并发上限 4 个
   evidence: https://platform.moss.cn/docs/models/moss-vl-1.0
   quote: 每分钟请求数（RPM）70 次
+  ended: '2026-12-21'
+  ended_quote: MOSS-VL 系列模型于 12 月 21 日 15:00 恢复计费。
+  ended_evidence: https://platform.moss.cn/docs/models/moss-vl-1.0
 - unit: requests
   amount: 30000
   period: day
@@ -50,8 +56,13 @@ quotas:
   note: 同一用户调用除 MOSS-Live-1.0 和 Nex-N2.6 外的所有模型接口时共享；重置时间未写明
   evidence: https://platform.moss.cn/docs/models/moss-vl-1.0
   quote: 每日请求数（RPD）30,000 次
+  ended: '2026-12-21'
+  ended_quote: MOSS-VL 系列模型于 12 月 21 日 15:00 恢复计费。
+  ended_evidence: https://platform.moss.cn/docs/models/moss-vl-1.0
 overage: blocked
 ended: '2026-12-21'
+ended_quote: MOSS-VL 系列模型于 12 月 21 日 15:00 恢复计费。
+ended_evidence: https://platform.moss.cn/docs/models/moss-vl-1.0
 expires: null
 ends: '2026-12-21'
 onboarding:
@@ -78,21 +89,22 @@ sources:
 - https://platform.moss.cn/pricing
 - https://platform.moss.cn/docs/models
 - https://platform.moss.cn/docs/models/moss-vl-1.0
+- https://platform.moss.cn/docs/models/moss-mova-1.1
 - https://platform.moss.cn/docs/models/nex-n2.6
 - https://platform.moss.cn/docs/reference
 - https://platform.moss.cn/docs/reference/responses
 - https://platform.moss.cn/docs/errors-and-limits/limits
 - https://create.moss.cn/service-agreement
 en:
-  summary: MOSS API platform by MOSI Intelligence; the image and video understanding model moss-vl-1.0 is free for a limited time (0 credits deducted), with 70 requests per minute and 30,000 requests per day per user. The site banner says the MOSS-VL series resumes billing on 2026-12-21 15:00, and the real-time audio/video model moss-live-1.1 is expected to stay free until the same time. The chat model nex-n2.6 is billed by usage.
+  summary: MOSS API platform by MOSI Intelligence. The image and video understanding model moss-vl-1.0, previously free for a limited time, resumed billing with the MOSS-VL series on 2026-12-21 15:00; the real-time audio/video model moss-live-1.1 and the chat model nex-n2.6 are billed by usage too. The only model the official model list now marks free for a limited time is the video generation model moss-mova-1.1; it serves only the video generation endpoint and is not a chat model, so the entry stays marked as ended.
   signup_notes: Log in with a phone number or email; an account is created automatically for an unregistered phone number or email. The official pages state no sign-up credits and do not say whether the free models can be called with a zero balance.
-  free_model_rule: moss-vl-1.0 only supports POST /v1/responses; every request must include a text instruction plus 1-5 images or 1 video, and /v1/chat/completions is not supported. moss-vl-realtime-1.0 and moss-live-1.1 are also marked free for a limited time but can only be called over WebSocket /v1/realtime. The site banner says the MOSS-VL series resumes billing on 21 Dec 15:00 and moss-live-1.1 is expected to stay free until 21 Dec 15:00.
+  free_model_rule: 'The limited-time free offer for moss-vl-1.0 has ended: the site banner says the MOSS-VL series resumed billing on 21 Dec 15:00, and moss-vl-1.0 now costs ¥1 per million input tokens and ¥6 per million output tokens; it only supports POST /v1/responses, and every request must include a text instruction plus 1-5 images or 1 video. moss-vl-realtime-1.0 and moss-live-1.1 are billed now too. The video generation model moss-mova-1.1 is free for a limited time (pricing to be announced); it is served only by the video generation endpoints (create a task with POST /v1/videos/generations, read the result with GET /v1/generations/{task_id}), not the chat endpoints.'
   tags:
   - Limited-time free
   - Free model
   quotas:
   - models: moss-vl-1.0
-    note: The official page only says free for a limited time with 0 credits deducted; no usage cap is published. The site banner says the MOSS-VL series resumes billing on 21 Dec 15:00. The two request limits below also apply
+    note: 'The limited-time free offer has ended: the site banner says the MOSS-VL series resumed billing on 21 Dec 15:00; the current price per million tokens is ¥1 input and ¥6 output'
   - models: moss-vl-1.0
     note: Shared across all model endpoints except MOSS-Live-1.0 and Nex-N2.6 for the same user; concurrency on this model is capped at 4
   - models: moss-vl-1.0
