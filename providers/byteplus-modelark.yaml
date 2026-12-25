@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-24'
-summary: 字节跳动海外云平台 BytePlus 的大模型服务，新用户每个大语言模型送 50 万 Token，各模型分别计算；官方称额度不过期，但可能调整，且仅限符合条件的客户。
+summary: 字节跳动海外云平台 BytePlus 的大模型服务，新用户每个大语言模型送 50 万 Token，各模型分别计算；官方称额度不过期，但可能调整，且仅限符合条件的客户。另有数据协作奖励计划，实名认证并授权平台使用输入输出数据后，每日最多送 500 万 Token，参与资格的官方说法前后不一致。
 api:
   protocol:
   - openai
@@ -25,9 +25,20 @@ quotas:
   new_users: true
   models: 大语言模型，如 Dola-Seed-2.0-pro、DeepSeek-V4-pro、DeepSeek-V4-flash（各模型分别计算）
   condition: BytePlus 新用户，且为符合条件的客户
-  note: 活动页写明额度不过期，但可能调整。产品页的额度表中 Dola-Seed-2.1-turbo 写为 500 tokens，与同页“每个大语言模型 50 万”的说法不一致，以控制台显示为准。
+  note: 活动页写明额度不过期，但可能调整。产品页的额度表中 Dola-Seed-2.1-turbo 写为 500 tokens，与同页“每个大语言模型 50 万”的说法不一致，以控制台显示为准。未开通模型服务时，额度用完后调用会失败；已开通且未启用 Free Tokens Only 模式时，超出部分按用量计费。
   evidence: https://www.byteplus.com/en/product/modelark
   quote: Get started with 500,000 free tokens for every Large Language Model and 2,000,000 free tokens for every vision model.
+- unit: tokens
+  amount: 5000000
+  period: day
+  reset: 10:00 Asia/Shanghai
+  scope: account
+  expires_days: 30
+  models: 数据协作奖励计划内的模型，以控制台活动页为准；Dola-Seed-2.0-pro / lite / mini、DeepSeek-V4-Pro-GA、DeepSeek-V4-Flash-GA、DeepSeek-V3.2 等 18 个模型已于 2026-10-08 起退出
+  condition: 完成实名认证、开通模型服务、关闭 Free Tokens Only 模式，并授权平台使用所选接入点的输入输出数据
+  note: 每日发放的资源包等于前一日该模型的实际用量，不超过每日上限，首日不发，有效期 30 天，只抵扣在线推理的按量费用，超出部分按用量计费。授权数据会被永久用于改进模型服务，撤回授权后已给出的许可仍然有效。页面开头称这是面向企业和个人开发者的长期计划，但同页条款写明需受邀并提交企业信息，截止日期为 2025-11-30，两处说法不一致；500 万是否按模型分别计算也未写清，以控制台显示为准。
+  evidence: https://ai.byteplus.com/ark/region:ap-southeast-1/docs/ModelArk/1391869
+  quote: You can then start enjoying a free daily quota of 5 million tokens through the plan!
 overage: unknown
 expires: null
 onboarding:
@@ -39,6 +50,7 @@ terms:
   url: https://docs.byteplus.com/en/legal/docs/terms-of-service
 tags:
 - 新人赠送
+- 每日赠送
 sources:
 - https://www.byteplus.com/activity/free
 - https://www.byteplus.com/en/product/modelark
@@ -47,14 +59,18 @@ sources:
 - https://raw.githubusercontent.com/byteplus-sdk/byteplus-python-sdk-v2/main/byteplussdkarkruntime/_constants.py
 - https://docs.byteplus.com/en/legal/docs/terms-of-service
 en:
-  summary: The model service of BytePlus, ByteDance's overseas cloud. New users get 500K free tokens for each large language model, counted separately per model; BytePlus says the quota does not expire but may change, and is only for eligible customers.
+  summary: The model service of BytePlus, ByteDance's overseas cloud. New users get 500K free tokens for each large language model, counted separately per model; BytePlus says the quota does not expire but may change, and is only for eligible customers. A separate data collaboration program gives up to 5M free tokens a day after real-name verification and authorizing the platform to use your input and output data; the official page is inconsistent about who can join.
   signup_notes: The terms of service require an account to have a valid email address and a valid form of payment; they do not say whether that must be a bank card, or whether it can be skipped when using only the free quota.
   tags:
   - New-user credits
+  - Daily credits
   quotas:
   - models: Large language models, such as Dola-Seed-2.0-pro, DeepSeek-V4-pro and DeepSeek-V4-flash (counted separately per model)
     condition: New BytePlus users who are eligible customers
-    note: The activity page says the quota does not expire but may change. The quota table on the product page lists 500 tokens for Dola-Seed-2.1-turbo, which conflicts with the 500K per large language model stated on the same page; go by what the console shows.
+    note: The activity page says the quota does not expire but may change. The quota table on the product page lists 500 tokens for Dola-Seed-2.1-turbo, which conflicts with the 500K per large language model stated on the same page; go by what the console shows. If the model service is not activated, calls fail once the quota is used up; if it is activated and Free Tokens Only mode is off, further usage is billed.
+  - models: Models in the data collaboration program, as shown on the campaign page in the console; 18 models, including Dola-Seed-2.0-pro / lite / mini, DeepSeek-V4-Pro-GA, DeepSeek-V4-Flash-GA and DeepSeek-V3.2, left the program from 2026-10-08
+    condition: Complete real-name verification, activate the model service, turn off Free Tokens Only mode, and authorize the platform to use the input and output data of the selected endpoints
+    note: Each daily pack equals the previous day's actual usage of that model, up to the daily cap; none is issued on the first day. Packs are valid for 30 days and only offset pay-as-you-go online inference; usage beyond them is billed. Authorized data is used permanently to improve the model services, and the licence already granted continues after you withdraw. The top of the page calls this a long-term program for enterprises and individual developers, but the terms on the same page require an invitation and enterprise information and give an expiration date of 2025-11-30. It is also unclear whether the 5M applies per model; go by what the console shows.
   terms:
   - Only one account per email address unless the terms explicitly permit otherwise (section 2)
   - Unless otherwise agreed, you license BytePlus and its affiliates to use data you upload or generate for operating and providing the services (section 4)
