@@ -4,7 +4,7 @@ homepage: https://build.nvidia.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
+last_verified: '2026-12-24'
 summary: build.nvidia.com 的免费档用于原型开发，按速率限制计算，大多数模型每分钟最多 40 次请求，不按 token 计费；免费托管端点只在模型页标有 Free Endpoint 的模型上提供。生成 API Key 前要验证账号，包括手机号。
 api:
   protocol:
