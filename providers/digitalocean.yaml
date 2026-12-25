@@ -4,7 +4,7 @@ homepage: https://www.digitalocean.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: 云服务平台，创建首个团队时自动获得 5 美元注册赠送额度，90 天内有效，可用于 Serverless Inference 模型 API；需先添加有效付款方式，未预付的新账号不能调用 Anthropic 模型和除 gpt-oss-120b 外的 OpenAI 模型。
 api:
   protocol:
@@ -26,6 +26,8 @@ api:
   - glm-5.2
   - qwen3.8-max
   - minimax-m3.1-flash
+  - minimax-m2.5
+  - mistral-3-14B
   - reflection-beam
   - nemotron-3.5-super-vl
   - inkling-2-small
@@ -46,7 +48,7 @@ quotas:
   expires_days: 90
   models: Serverless Inference 中账号等级可用的模型
   condition: 创建首个团队，并添加有效付款方式
-  note: 无需优惠码，额度不能转给其他团队，也可用于 DigitalOcean 的其他产品（SaaS Add-Ons 除外），共用同一笔额度。赠送额度和预付余额都用完后，Serverless Inference 暂停；其他按量计费产品超出额度的部分会从付款方式扣费。
+  note: 无需优惠码，额度不能转给其他团队，也可用于 DigitalOcean 的其他产品（SaaS Add-Ons 除外），共用同一笔额度。Managed Agents 页面也标注新客户有 5 美元额度，官方未说明是否为另一笔，这里不重复计算。赠送额度和预付余额都用完后，Serverless Inference 暂停；其他按量计费产品超出额度的部分会从付款方式扣费。
   evidence: https://docs.digitalocean.com/platform/billing/signup-credit/
   quote: When you create your first team, DigitalOcean automatically applies a $5 signup credit.
 overage: blocked
@@ -81,7 +83,7 @@ en:
   quotas:
   - models: Serverless Inference models available to the account's tier
     condition: Create your first team and add a valid payment method
-    note: No promo code needed. The credit cannot be transferred to other teams and is shared with other DigitalOcean products (except SaaS Add-Ons). Serverless Inference is suspended once credits and prepaid balances run out; usage of other pay-as-you-go products beyond the credit is charged to the payment method.
+    note: No promo code needed. The credit cannot be transferred to other teams and is shared with other DigitalOcean products (except SaaS Add-Ons). The Managed Agents page also shows a $5 credit for new customers; DigitalOcean does not say whether it is a separate credit, so it is not counted twice here. Serverless Inference is suspended once credits and prepaid balances run out; usage of other pay-as-you-go products beyond the credit is charged to the payment method.
   terms:
   - Credits on accounts created solely to obtain promotional credits are void; credits may not be sold or transferred
   - Tier 1 and Tier 2 accounts cannot call Anthropic models or OpenAI models other than gpt-oss-120b; Tier 1 allows up to 120 requests and 1.5M tokens per minute, lower for some models
