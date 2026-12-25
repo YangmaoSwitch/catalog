@@ -5,7 +5,7 @@ homepage: https://siliconflow.cn
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: 部分模型长期免费（按模型限速）；实名认证送 16 元代金券，邀请好友实名双方各得 16 元（活动至 2026-12-31）；快速决策接口 systemone（测试阶段）目前免费。Xing4.1-Preview 的限时免费已于 2026-12-15 结束。
 api:
   protocol:
@@ -44,7 +44,7 @@ quotas:
   scope: model
   evidence: https://www.siliconflow.cn/pricing
   models: 定价页标“免费”的模型
-  note: 按模型限速，部分模型已改为随负载自动调整的动态限流（2026-11-16 起）；定价页默认只展开每家前 6 个模型，Qwen/Qwen3-8B、Qwen/Qwen2.5-7B-Instruct、Qwen/Qwen3.5-4B、deepseek-ai/DeepSeek-R1-0528-Qwen3-8B、deepseek-ai/DeepSeek-OCR、THUDM/GLM-4-9B-0414 六款此前在各自模型详情页标价为免费（2026-12-16 复查时详情页 www.siliconflow.cn/models/模型ID 跳转至首页，未能再次核对，也未见下线或收费公告）；XingChenAGI/Xing4.0-29B 已于 2026-12-04 下线；XingChenAGI/Xing4.1-Preview 限时免费已于 2026-12-15 结束，定价页现标 ¥0.30/¥1.20 每百万 Tokens（见单列的那条额度）；XingChenASR-V3.2、XingChenASR-V3.2-Ultra、XingChenASR-Diarize-V3.0 三款语音识别模型自 2026-12-14 00:00（北京时间）起按 ¥0.000168/秒计费（2026-12-07 更新公告）；XingChenGSR-V1.0 定价页仍标免费，但将于 2026-12-25 下线（2026-12-11 更新公告），未列入免费模型列表
+  note: 按模型限速，部分模型已改为随负载自动调整的动态限流（2026-11-16 起）；定价页默认只展开每家前 6 个模型，Qwen/Qwen3-8B、Qwen/Qwen2.5-7B-Instruct、Qwen/Qwen3.5-4B、deepseek-ai/DeepSeek-R1-0528-Qwen3-8B、deepseek-ai/DeepSeek-OCR、THUDM/GLM-4-9B-0414 六款此前在各自模型详情页标价为免费（截至 2026-12-25 复查未能再次核对价格，更新公告中也未见下线或收费通知）；XingChenAGI/Xing4.0-29B 已于 2026-12-04 下线，定价页常见问题仍把它列为免费示例；XingChenAGI/Xing4.1-Preview 限时免费已于 2026-12-15 结束，定价页现标 ¥0.30/¥1.20 每百万 Tokens（见单列的那条额度）；XingChenASR-V3.2、XingChenASR-V3.2-Ultra、XingChenASR-Diarize-V3.0 三款语音识别模型自 2026-12-14 00:00（北京时间）起按 ¥0.000168/秒计费（2026-12-07 更新公告）；XingChenGSR-V1.0 按 2026-12-11 更新公告于 2026-12-25 下线，定价页已不再列出
   quote: 生成图片每图片免费
 - unit: cny
   amount: 16
@@ -101,7 +101,7 @@ en:
   - New users
   quotas:
   - models: Models marked “free” on the pricing page
-    note: Rate-limited per model; some models use dynamic rate limits that follow load (since 2026-11-16); the pricing page only expands the first 6 models per vendor, and six more models (Qwen/Qwen3-8B, Qwen/Qwen2.5-7B-Instruct, Qwen/Qwen3.5-4B, deepseek-ai/DeepSeek-R1-0528-Qwen3-8B, deepseek-ai/DeepSeek-OCR, THUDM/GLM-4-9B-0414) were previously priced as free on their own model detail pages (on the 2026-12-16 re-check those pages at www.siliconflow.cn/models/MODEL-ID redirected to the homepage and could not be re-checked; no offline or billing notice was found); XingChenAGI/Xing4.0-29B went offline on 2026-12-04; the limited-time free period for XingChenAGI/Xing4.1-Preview ended on 2026-12-15 and the pricing page now lists ¥0.30/¥1.20 per million tokens (see its own quota); three XingChen speech-recognition models (ASR-V3.2, ASR-V3.2-Ultra, ASR-Diarize-V3.0) are billed at ¥0.000168/second from 2026-12-14 00:00 Beijing time (changelog of 2026-12-07); XingChenGSR-V1.0 is still marked free on the pricing page but goes offline on 2026-12-25 (changelog of 2026-12-11) and is not in the free model list
+    note: Rate-limited per model; some models use dynamic rate limits that follow load (since 2026-11-16); the pricing page only expands the first 6 models per vendor, and six more models (Qwen/Qwen3-8B, Qwen/Qwen2.5-7B-Instruct, Qwen/Qwen3.5-4B, deepseek-ai/DeepSeek-R1-0528-Qwen3-8B, deepseek-ai/DeepSeek-OCR, THUDM/GLM-4-9B-0414) were previously priced as free on their own model detail pages (as of the 2026-12-25 re-check their prices could not be confirmed again, and the changelog shows no offline or billing notice for them); XingChenAGI/Xing4.0-29B went offline on 2026-12-04, though the pricing page FAQ still names it as a free example; the limited-time free period for XingChenAGI/Xing4.1-Preview ended on 2026-12-15 and the pricing page now lists ¥0.30/¥1.20 per million tokens (see its own quota); three XingChen speech-recognition models (ASR-V3.2, ASR-V3.2-Ultra, ASR-Diarize-V3.0) are billed at ¥0.000168/second from 2026-12-14 00:00 Beijing time (changelog of 2026-12-07); XingChenGSR-V1.0 goes offline on 2026-12-25 per the changelog of 2026-12-11 and is no longer listed on the pricing page
   - condition: Real-name verification
     note: Offer ends 2026-12-31; voucher valid 180 days from receipt, usable platform-wide (including Pro models)
   - condition: Invite a friend who signs up and completes real-name verification (per invitee)
