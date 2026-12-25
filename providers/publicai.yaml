@@ -4,7 +4,7 @@ homepage: https://publicai.co
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: 非营利机构 Metagov 运营的开源模型推理平台，新账号获赠 2 美元额度，按各模型单价抵扣 API 调用；免费档每个 API Key 每分钟限 100 次请求。
 api:
   protocol:
