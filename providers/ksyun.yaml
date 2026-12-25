@@ -5,7 +5,7 @@ homepage: https://www.ksyun.com/nv/product/KSP.html
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: 金山云星流模型服务在开通后自动发放免费额度，每个文本模型和视觉理解模型各 100 万 Tokens；需先完成实名认证，额度用完后默认按量计费，可在控制台开启“免费额度用尽自动禁用”。
 api:
   protocol:
