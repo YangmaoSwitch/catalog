@@ -5,7 +5,7 @@ homepage: https://bazaarlink.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: 台湾的模型聚合网关，免费模型每个账户每天 60 个加权单位、每分钟 10 次，充值后翻倍，无需信用卡。
 api:
   protocol:
@@ -57,6 +57,15 @@ quotas:
   condition: 已充值账户（另限每分钟 20 次）
   evidence: https://bazaarlink.ai/free
   quote: 'With credit: 20 RPM and 120 weighted units/day.'
+- unit: credits
+  amount: null
+  period: one-time
+  scope: account
+  condition: 新注册账户
+  new_users: true
+  note: 官方 llms.txt 写明注册赠送试用额度，数额和有效期未见公布；免费页和常见问题页没有提到这项赠送，以注册后账户内显示为准
+  evidence: https://bazaarlink.ai/llms.txt
+  quote: Free trial credits on registration (no credit card required)
 overage: auto_paid
 expires: null
 onboarding:
@@ -107,6 +116,8 @@ en:
     note: Rolling 60-second window; at most 2 concurrent free requests per account and 20 free requests per minute site-wide
   - models: All free models combined
     condition: Accounts with credit (also 20 per minute)
+  - condition: Newly registered accounts
+    note: The provider's llms.txt states trial credits on registration, but no amount or validity period was found; the free tier page and FAQ do not mention them, so check the balance shown after signing up
   terms:
   - 'Once the free allowance is used up and the account has credit, requests continue at paid prices by default; send X-Free-Fallback: false to get 429 instead'
   - Keys may not be resold or transferred, and the service may not be redistributed to third parties without written consent (sections 4, 16)
