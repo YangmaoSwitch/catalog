@@ -5,7 +5,7 @@ homepage: https://token8341.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-23'
+last_verified: '2026-12-25'
 summary: 按量计费的大模型 API 聚合平台，新用户注册赠送 ¥0.5 体验额度，无需绑定信用卡；没有长期免费模型。
 api:
   protocol:
@@ -16,7 +16,7 @@ signup:
   url: https://api.token8341.com/sign-up
   requires:
   - email
-  notes: 服务条款要求用真实有效的邮箱注册；首次充值满 ¥5 另送 ¥5，需付费，不算免费额度。
+  notes: 注册页可选邮箱注册或手机号注册（邮箱注册需收验证码）；用户协议要求使用真实、有效的邮箱或手机号，官网服务条款只写了邮箱。首次充值满 ¥5 另送 ¥5，需付费，不算免费额度。
 quotas:
 - unit: cny
   amount: 0.5
@@ -34,8 +34,8 @@ onboarding:
 terms:
 - point: 禁止以自动化手段批量注册、领取赠额或绕过计费，违反可暂停或终止账号
   url: https://token8341.com/terms
-- point: 禁止将账号转售、出租或出借给第三方用于违法用途
-  url: https://token8341.com/terms
+- point: 账号仅限本人或所属组织使用，不得转让、出借、出租；未经授权不得转售、二次分发接口（官网服务条款只写禁止将账号转售、出租或出借给第三方用于违法用途）
+  url: https://api.token8341.com/user-agreement
 - point: 免费赠送额度部分不提供可用性承诺
   url: https://token8341.com/terms
 tags:
@@ -46,14 +46,11 @@ sources:
 - https://token8341.com/docs
 - https://token8341.com/pricing
 - https://token8341.com/terms
-- https://www.token8341.com/llms.txt
-- https://www.token8341.com/knowledge/pricing.md
-- https://www.token8341.com/knowledge/faq.md
-- https://www.token8341.com/knowledge/brand.md
-- https://www.token8341.com/knowledge/models.md
+- https://docs.token8341.com
+- https://api.token8341.com/user-agreement
 en:
   summary: Pay-as-you-go LLM API aggregator; new users get ¥0.5 trial credit on sign-up with no credit card needed; no long-term free models.
-  signup_notes: The terms require a real, valid email to register; the extra ¥5 on a first top-up of ¥5 or more requires payment and is not a free quota.
+  signup_notes: The sign-up page offers email or phone registration (email sign-up needs a verification code); the user agreement requires a real, valid email address or phone number, while the website's terms of service mention only email. The extra ¥5 on a first top-up of ¥5 or more requires payment and is not a free quota.
   tags:
   - Aggregator
   - New-user credit
@@ -62,5 +59,5 @@ en:
     note: Trial credit cannot be withdrawn or transferred; expiry not published; the API returns 402 when the balance runs out.
   terms:
   - Batch registration by automated means, harvesting credits or bypassing billing is prohibited; accounts may be suspended or terminated
-  - Reselling, renting or lending the account to third parties for illegal purposes is prohibited
+  - Accounts are for you or your organization only and may not be transferred, lent or rented; unauthorized resale or redistribution of the API is prohibited (the website's terms of service only prohibit reselling, renting or lending the account to third parties for illegal purposes)
   - No availability commitment for the free credit portion
