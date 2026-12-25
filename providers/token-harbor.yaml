@@ -4,8 +4,8 @@ homepage: https://tokenharbor.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
-summary: 新加坡公司运营的聚合网关，名称以 :free 结尾的模型免费调用（当前为 mimo-v2.6-flash:free 和 deepseek-v4.1-flash:free），按滚动 7 天发放免费额度，无需信用卡；新用户注册 14 天内首次充值按 100% 匹配赠送（最多 100 美元，需消费解锁）；2026-12-25 前邀请好友首次购买 Pass，双方各得 1 个月免费 Pass；不对中国大陆和香港开放。
+last_verified: '2026-12-25'
+summary: 新加坡公司运营的聚合网关，名称以 :free 结尾的模型免费调用（官网 Free 分类当前为 mimo-v2.6-flash:free 和 deepseek-v4.1-flash:free），按滚动 7 天发放免费额度，无需信用卡；新用户注册 14 天内首次充值按 100% 匹配赠送（最多 100 美元，需消费解锁）；截至 2026-12-25 23:59 UTC，邀请好友首次购买 Pass，双方各得 1 个月免费 Pass；不对中国大陆和香港开放。
 api:
   protocol:
   - openai
@@ -16,7 +16,7 @@ api:
   free_models:
   - mimo-v2.6-flash:free
   - deepseek-v4.1-flash:free
-  free_model_rule: 模型 ID 以 :free 结尾，当前名单见官网模型页 Free 分类；需先在控制台开启免费模型，名单随时调整；另有限时活动（campaign）免费线路，有截止日期，单独计额度或与免费档共用额度，在控制台显示；2026-12-24 模型页 Free 分类只列 mimo-v2.6-flash:free 和 deepseek-v4.1-flash:free；此前（2026-12-11 核实）限时免费的 muse-ember-1.1:free 模型页已返回 404，muse-ember-1.1 现标价每百万 token 输入 0.07 美元、输出 0.35 美元，已不再免费；网页端 Rudder.chat 的 TH-Rudder 限时免费，但只在 Rudder.chat 提供，不能通过 API 调用
+  free_model_rule: 模型 ID 以 :free 结尾，当前名单见官网模型页 Free 分类；需先在控制台开启免费模型，名单随时调整；另有限时活动（campaign）免费线路，有截止日期，单独计额度或与免费档共用额度，在控制台显示；2026-12-25 模型页 Free 分类只列 mimo-v2.6-flash:free 和 deepseek-v4.1-flash:free；旧版 mimo-v2.5:free 和 deepseek-v4-flash:free 未列入该分类，但各自的模型页当天仍显示可用、价格为 0，能否调用以实际为准；此前（2026-12-11 核实）限时免费的 muse-ember-1.1:free 模型页已返回 404，muse-ember-1.1 现标价每百万 token 输入 0.07 美元、输出 0.35 美元，已不再免费；网页端 Rudder.chat 的 TH-Rudder 限时免费，但只在 Rudder.chat 提供，不能通过 API 调用
 signup:
   url: https://tokenharbor.ai/login?mode=signup
   requires:
@@ -43,7 +43,7 @@ quotas:
   reset: rolling
   scope: account
   models: 全部 :free 模型合计
-  note: 第一次免费请求起算个人滚动 7×24 小时周期；额度按标价折算的用量计，控制台只显示 0–100% 进度，官方未公布具体数额；deepseek-v4.1-flash:free 在非高峰时段（周一至周五 01:00–04:00、06:00–10:00 UTC 以外）输入和输出按半价计入额度；限时活动免费线路可能与此额度共用，以控制台显示为准
+  note: 第一次免费请求起算个人滚动 7×24 小时周期；额度按标价折算的用量计，控制台只显示 0–100% 进度，官方未公布具体数额；deepseek-v4.1-flash:free 在非高峰时段（周一至周五 01:00–04:00、06:00–10:00 UTC 以外）输入和输出按半价计入额度，deepseek-v4-flash:free 的非高峰时段为 14:00–00:00 UTC；DeepSeek V4.1 Flash 的缓存输入按全天固定的单独费率计入免费额度，高于付费用量的缓存命中价（2026-08-16 前创建的账户不计入）；限时活动免费线路可能与此额度共用，以控制台显示为准
   evidence: https://tokenharbor.ai/docs/billing/cashback
   quote: The dashboard shows a 0–100% progress bar.
 - unit: requests
@@ -67,8 +67,8 @@ quotas:
   amount: null
   period: one-time
   scope: account
-  condition: 假日邀请活动，2026-12-25 23:59 UTC 截止；好友通过你的邀请链接注册，并在活动期内完成符合条件的首次 Pass 购买（价格页写明需用卡支付）
-  note: 邀请人和好友各得 1 个月免费 Pass，邀请人累计最多 10 个月；免费月对应哪一档 Pass、哪些购买符合条件、何时发放，以控制台 Invites 页的活动条款为准，官方文档未写明，故金额未填；活动之外邀请好友不送余额
+  condition: 假日邀请活动，2026-12-25 23:59 UTC 截止；好友通过你的邀请链接注册，并在活动期内完成符合条件的首次 Pass 购买
+  note: 邀请人和好友各得 1 个月免费 Pass，邀请人累计最多 10 个月；免费月对应哪一档 Pass、哪些购买符合条件、何时发放，以控制台 Invites 页的活动条款为准，官方文档未写明，故金额未填；2026-12-25 价格页提示银行卡支付暂时不可用；活动之外邀请好友不送余额
   evidence: https://tokenharbor.ai/docs/billing/referrals
   quote: When a friend registers through your invite link and completes a qualifying first Pass purchase during the promotion, you each get one free month of a Pass.
 overage: blocked
@@ -101,9 +101,9 @@ sources:
 - https://tokenharbor.ai/faq
 - https://tokenharbor.ai/terms
 en:
-  summary: Aggregator gateway run by a Singapore company. Models whose IDs end in :free (currently mimo-v2.6-flash:free and deepseek-v4.1-flash:free) are free, with an allowance on a rolling 7-day period, no credit card needed; new users get their first top-up within 14 days of sign-up matched 100% (up to $100, unlocked by spending); until 2026-12-25, inviting a friend who makes a first Pass purchase gives both of you one free Pass month; not available in mainland China or Hong Kong.
+  summary: Aggregator gateway run by a Singapore company. Models whose IDs end in :free (the Free tab currently lists mimo-v2.6-flash:free and deepseek-v4.1-flash:free) are free, with an allowance on a rolling 7-day period, no credit card needed; new users get their first top-up within 14 days of sign-up matched 100% (up to $100, unlocked by spending); until 2026-12-25 23:59 UTC, inviting a friend who makes a first Pass purchase gives both of you one free Pass month; not available in mainland China or Hong Kong.
   signup_notes: Free sign-up with no credit card; the wallet starts at $0 with no sign-up credit. Region is judged by the country your connection exits from, and a paid plan does not bypass the restriction; Crimea, Donetsk and Luhansk are also unavailable.
-  free_model_rule: Model ID ends in :free; see the Free tab on the models page. Free models must first be enabled in the dashboard, and the list changes over time; there are also limited-time campaign free routes with an end date, metered separately or against the free-tier allowance, shown on the dashboard; on 2026-12-24 the Free tab lists only mimo-v2.6-flash:free and deepseek-v4.1-flash:free; the earlier limited-time free muse-ember-1.1:free (verified 2026-12-11) now returns 404 on its model page, and muse-ember-1.1 is now priced at $0.07 input and $0.35 output per 1M tokens, so it is no longer free; TH-Rudder on Rudder.chat is free for a limited time but only in Rudder.chat, not on the API
+  free_model_rule: Model ID ends in :free; see the Free tab on the models page. Free models must first be enabled in the dashboard, and the list changes over time; there are also limited-time campaign free routes with an end date, metered separately or against the free-tier allowance, shown on the dashboard; on 2026-12-25 the Free tab lists only mimo-v2.6-flash:free and deepseek-v4.1-flash:free; the older mimo-v2.5:free and deepseek-v4-flash:free are not in that tab, but their own model pages still showed them as available at $0 that day, so whether they can be called depends on the live service; the earlier limited-time free muse-ember-1.1:free (verified 2026-12-11) now returns 404 on its model page, and muse-ember-1.1 is now priced at $0.07 input and $0.35 output per 1M tokens, so it is no longer free; TH-Rudder on Rudder.chat is free for a limited time but only in Rudder.chat, not on the API
   tags:
   - Aggregator
   - Free model
@@ -111,13 +111,13 @@ en:
   - New-user gift
   quotas:
   - models: All :free models combined
-    note: A personal rolling 7×24-hour period starts with your first free request; the allowance is measured by list-price value and shown only as a 0–100% bar; no amount is published; off-peak (outside Mon–Fri 01:00–04:00 and 06:00–10:00 UTC) input and output on deepseek-v4.1-flash:free count at half price against the allowance; limited-time campaign free routes may share this allowance, as shown on the dashboard
+    note: A personal rolling 7×24-hour period starts with your first free request; the allowance is measured by list-price value and shown only as a 0–100% bar; no amount is published; off-peak (outside Mon–Fri 01:00–04:00 and 06:00–10:00 UTC) input and output on deepseek-v4.1-flash:free count at half price against the allowance, and off-peak for deepseek-v4-flash:free is 14:00–00:00 UTC; cached input on DeepSeek V4.1 Flash counts against the free allowance at its own fixed all-day rate, higher than the cache-hit price for paid usage (not counted for accounts created before 2026-08-16); limited-time campaign free routes may share this allowance, as shown on the dashboard
   - condition: Free accounts (no top-up, no Pass)
     note: Also 1,800 per hour; per IP 100 per minute and 3,000 per hour; image generation 10 per minute and 150 per hour; 4 MB maximum request size; these are defaults, and some free accounts (for example on a network shared with many others, or with unusual activity) have lower limits, so go by the 429 message and Retry-After; when rate limited, some free accounts may be offered an optional sponsored message to watch for a temporary speed increase, which the account holder must sign in to watch and which may not be obtained by automated means
   - condition: First top-up within 14 days of registering, matched 100% up to $100
     note: Promotional credit usable on any model, not withdrawable; credited locked, and every $1 spent from your own paid balance unlocks $1; locked part is taken back first on refund or chargeback; there are also spend milestones (not limited to new users, each claimed once) giving $2, $10 and $50 at $10, $50 and $200 of lifetime spend, claimed on the dashboard with a verified email; all rewards and promotional credits share a $500 lifetime cap per account
-  - condition: Holiday Referral Promotion, ends 2026-12-25 23:59 UTC; a friend registers through your invite link and completes a qualifying first Pass purchase during the promotion (the pricing page says paid by card)
-    note: Inviter and friend each get one free Pass month, up to 10 free months for the inviter; which Pass the free month is for, which purchases qualify and when it is granted are set by the promotion terms on the dashboard Invites page and are not stated in the docs, so no amount is given; outside the promotion an invite adds no credit
+  - condition: Holiday Referral Promotion, ends 2026-12-25 23:59 UTC; a friend registers through your invite link and completes a qualifying first Pass purchase during the promotion
+    note: Inviter and friend each get one free Pass month, up to 10 free months for the inviter; which Pass the free month is for, which purchases qualify and when it is granted are set by the promotion terms on the dashboard Invites page and are not stated in the docs, so no amount is given; on 2026-12-25 the pricing page says card payments are temporarily unavailable; outside the promotion an invite adds no credit
   terms:
   - Once free models are enabled, free-route prompts and responses may be kept and analyzed, staff may read them, and providers serving free models may train on them (7.2, 7.3)
   - Using outputs to train, fine-tune or distill models is prohibited (section 3)
