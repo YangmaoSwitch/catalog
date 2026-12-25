@@ -4,8 +4,8 @@ homepage: https://www.infomaniak.com/en/hosting/ai-services
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
-summary: 瑞士云厂商 Infomaniak 的开源模型 API，开通后赠送 100 万 credits，可试用一个月；使用 API 需绑定信用卡，赠送之外的用量按量计费，月底出账。
+last_verified: '2026-12-25'
+summary: 瑞士云厂商 Infomaniak 的开源模型 API，开通后赠送 100 万 credits，可试用一个月；向量模型 All MiniLM L12 v2 在价格页标为免费；使用 API 需绑定信用卡，赠送之外的其他模型用量按量计费，月底出账。
 api:
   protocol:
   - openai
@@ -37,6 +37,15 @@ quotas:
   note: 有效期官方写为一个月，此处按 30 天填写；官方说明每次请求消耗一个 credit 或 LLM token，未写明各模型如何折算；赠送之外的用量按量计费，可设置消费上限
   evidence: https://www.infomaniak.com/en/support/faq/2845/getting-started-guide-ai-tools-sovereign-ai-services
   quote: One million free credits allow you to test the service without commitment for one month.
+- unit: requests
+  amount: null
+  period: minute
+  scope: org
+  models: All MiniLM L12 v2（向量模型）
+  condition: 开通 AI Services 产品并绑定信用卡
+  note: 价格页标价为免费，未写免费期限；只能生成文本向量，不能对话，单次输入最多 128 token；限速数值官方未公布，可从响应头 X-RateLimit-Limit 查看；公开页面只写了模型名称，调用用的准确模型 ID 需用自己的 Key 从模型列表接口查询
+  evidence: https://www.infomaniak.com/en/hosting/ai-services/prices
+  quote: All MiniLM L12 v2 Text embedding vector generation Free
 overage: auto_paid
 expires: null
 onboarding:
@@ -52,6 +61,7 @@ terms:
 tags:
 - 试用
 - 新人赠送
+- 免费模型
 sources:
 - https://www.infomaniak.com/en/support/faq/2845/getting-started-guide-ai-tools-sovereign-ai-services
 - https://www.infomaniak.com/en/hosting/ai-services
@@ -60,14 +70,18 @@ sources:
 - https://developer.infomaniak.com/openapi.json
 - https://faq.infomaniak.com/2581
 en:
-  summary: Open-source model API from Swiss cloud provider Infomaniak. Activating it gives 1 million free credits to try for one month; the API requires a credit card, and usage beyond the free credits is pay-as-you-go, billed at the end of the month.
+  summary: Open-source model API from Swiss cloud provider Infomaniak. Activating it gives 1 million free credits to try for one month, and the embedding model All MiniLM L12 v2 is listed as free on the price page; the API requires a credit card, and usage of other models beyond the free credits is pay-as-you-go, billed at the end of the month.
   signup_notes: The API requires a credit card, used to confirm identity and prevent fraud. After activating AI Services, create an API token and replace PRODUCT_ID in the API address with your own product ID.
   tags:
   - Trial
   - New-user credits
+  - Free models
   quotas:
   - condition: Requires activating the AI Services product and adding a credit card; each organization can have only one such product
     note: The official validity is one month, entered here as 30 days. The provider says each request consumes one credit or LLM token and does not state how credits convert for each model. Usage beyond the free credits is pay-as-you-go; a spending limit can be set
+  - models: All MiniLM L12 v2 (embedding model)
+    condition: Requires activating the AI Services product and adding a credit card
+    note: Priced as free on the price page, with no end date stated. It only generates text embeddings and cannot chat; the maximum input is 128 tokens. The rate limit number is not published but is returned in the X-RateLimit-Limit response header. Public pages only give the model name; look up the exact model ID for API calls through the model list endpoint with your own key
   terms:
   - The provider states that queries are not recorded or used to train models or improve its services
   - An unpaid invoice results in service suspension
