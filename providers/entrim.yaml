@@ -4,7 +4,7 @@ homepage: https://entrim.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: 斯洛文尼亚公司运营的开源模型推理平台，新用户可领 10 美元一次性赠送额度；需绑定银行卡验证，激活账号后 7 天内领取，领取后 14 天内未充值则剩余额度失效。另有 OpenClaw 包月套餐可免费试用 3 天，需绑卡，到期前不取消会自动转为付费。
 api:
   protocol:
