@@ -4,7 +4,7 @@ homepage: https://www.modular.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: Modular 的模型推理平台，新注册组织获得 20 美元免费额度，无需信用卡，仅可调用共享端点模型，每分钟最多 60 次请求；额度用完后需充值。
 api:
   protocol:
