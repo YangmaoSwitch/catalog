@@ -4,7 +4,7 @@ homepage: https://www.sakura.ad.jp/aipf/ai-engine/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: 日本 Sakura Internet 的模型 API，免费计划每月可调用对话模型共 3,000 次，超出后限流、不会自动转为付费计划；需验证电话并绑定信用卡。
 api:
   protocol:
@@ -31,7 +31,7 @@ quotas:
   condition: 选择免费计划
   note: 次月自动重置，具体时间未写明；未用完时也可能因访问集中返回 429。预览模型可能不经通知停止提供。按量付费计划也有同等免费额度，但超出后按量收费。
   evidence: https://manual.sakura.ad.jp/cloud/ai-engine/02-howto.html
-  quote: "チャット補完 (chat completions) : 毎月 3,000 回のリクエスト"
+  quote: 'チャット補完 (chat completions) : 毎月 3,000 回のリクエスト'
 - unit: requests
   amount: 10000
   period: month
@@ -39,7 +39,7 @@ quotas:
   models: 向量模型（embeddings）
   condition: 选择免费计划
   evidence: https://manual.sakura.ad.jp/cloud/ai-engine/02-howto.html
-  quote: "ベクトル埋め込み(embeddings) : 毎月 10,000 回のリクエスト"
+  quote: 'ベクトル埋め込み(embeddings) : 毎月 10,000 回のリクエスト'
 - unit: requests
   amount: 50
   period: month
@@ -47,7 +47,7 @@ quotas:
   models: 语音转文字（whisper-large-v3-turbo）
   condition: 选择免费计划
   evidence: https://manual.sakura.ad.jp/cloud/ai-engine/02-howto.html
-  quote: "音声の文字起こし(audio transcriptions) : 毎月 50 回のリクエスト"
+  quote: '音声の文字起こし(audio transcriptions) : 毎月 50 回のリクエスト'
 - unit: requests
   amount: 50
   period: month
@@ -55,7 +55,7 @@ quotas:
   models: 语音合成（VOICEVOX 各音色合计）
   condition: 选择免费计划
   evidence: https://manual.sakura.ad.jp/cloud/ai-engine/02-howto.html
-  quote: "音声合成(audio speech) : 毎月 50 回のリクエスト"
+  quote: '音声合成(audio speech) : 毎月 50 回のリクエスト'
 overage: blocked
 expires: null
 onboarding:
