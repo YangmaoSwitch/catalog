@@ -4,8 +4,8 @@ homepage: https://dl.new/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
-summary: 面向编程工具的模型路由平台，免费计划每周约 1000 万 tokens（按 95.5% 输入命中缓存估算），仅限 DeepSeek V4.1 Flash，用 GitHub 登录，无需信用卡；缓存命中少时实际可用量会更低。
+last_verified: '2026-12-25'
+summary: 面向编程工具的模型路由平台，免费计划每周约 1000 万 tokens（按 95.5% 输入命中缓存估算），仅限 DeepSeek V4.1 Flash，用 GitHub 登录，无需信用卡；缓存命中少时实际可用量会更低。另可通过 dl 命令行免账号领取 24 小时有效的 100 万 tokens 试用 Key。
 api:
   protocol:
   - openai
@@ -15,6 +15,7 @@ api:
   models_access: paid
   models:
   - deepseek/deepseek-v4.1-flash-1214
+  - deepseek/deepseek-v4.1-flash-ultrafast
   - moonshotai/kimi-k3.1-pro
   - tencent/hy4-flash
   - z-ai/glm-5.3-flash
@@ -36,6 +37,16 @@ quotas:
   note: 1000 万是按 95.5% 输入命中缓存估算的数字；缓存输入按 2% 计，其余输入和输出按全额计。官方接口 api.dl.new/v1/plans 列出的每周计费量为 641000 tokens，完全没有缓存时大约只能用这么多。未用完的不结转。隐私政策另称免费档需在最近 24 小时内有 dl 会话事件才会持续提供免费 tokens，而免费计划页写明可用自建 Key 直接调用，两处说法未统一。
   evidence: https://dl.new/free
   quote: 10M DeepSeek V4.1 Flash tokens a week (95.5% caching applied), reset every Monday 00:00 UTC.
+- unit: tokens
+  amount: 1000000
+  period: one-time
+  scope: key
+  models: DeepSeek V4.1 Flash
+  condition: 安装 dl 命令行，在没有已保存 Key 的情况下运行 dl 或 dl claude；官方说明适用于普通家庭网络
+  expires_days: 1
+  note: 免账号、免信用卡的试用 Key，有效 24 小时。100 万同样按 95.5% 输入命中缓存估算，缓存命中少时实际可用量更低。用 dl login 登录后会认领该 Key，已用量会带入账号。官方未明确写试用 Key 能否填入其他工具使用；安装页仍写首次运行 dl 会打开浏览器登录，与此说法不一致。
+  evidence: https://dl.new/start
+  quote: 'With no saved key, dl gets an unclaimed try key straight away: 1M DeepSeek V4.1 Flash tokens (95.5% caching applied) for 24h, no card and no account.'
 overage: blocked
 expires: null
 onboarding:
@@ -56,6 +67,7 @@ terms:
 tags:
 - 聚合
 - 永久免费
+- 试用
 sources:
 - https://dl.new/free
 - https://dl.new/pricing
@@ -66,14 +78,18 @@ sources:
 - https://dl.new/terms
 - https://dl.new/privacy
 en:
-  summary: Model router for coding tools; the free plan gives about 10M tokens a week (an estimate that assumes 95.5% cached input) on DeepSeek V4.1 Flash only, with GitHub sign-in and no credit card. Fewer cache hits means fewer usable tokens.
+  summary: Model router for coding tools; the free plan gives about 10M tokens a week (an estimate that assumes 95.5% cached input) on DeepSeek V4.1 Flash only, with GitHub sign-in and no credit card. Fewer cache hits means fewer usable tokens. The dl command line also offers a try key with 1M tokens for 24 hours, with no account.
   signup_notes: The free plan uses GitHub sign-in and needs no credit card; the platform checks GitHub account age and may decline or limit new or flagged accounts.
   tags:
   - Aggregator
   - Always free
+  - Trial
   quotas:
   - models: DeepSeek V4.1 Flash (deepseek/deepseek-v4.1-flash-1214)
     note: The 10M figure assumes 95.5% cached input; cached input counts as 2%, other input and output count in full. The official endpoint api.dl.new/v1/plans lists 641,000 counted tokens a week, which is roughly all you get with no caching. Unused tokens do not carry over. The privacy policy also says the free tier needs a dl session event in the last 24 hours to keep serving free tokens, while the free plan page says you can call the API directly with your own key; the two statements do not match.
+  - models: DeepSeek V4.1 Flash
+    condition: Install the dl command line and run dl or dl claude with no saved key; the provider says it works from a normal home connection
+    note: A try key with no account and no card, valid for 24 hours. The 1M figure also assumes 95.5% cached input, so fewer cache hits means fewer usable tokens. Signing in with dl login claims the key and its usage carries over to the account. The provider does not say clearly whether the try key can be used in other tools; the install page still says the first dl run opens a browser sign-in, which does not match.
   terms:
   - One free account per person, GitHub account and email; using several accounts to get around the limits is prohibited
   - Farming accounts or tokens is prohibited
