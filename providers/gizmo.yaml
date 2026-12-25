@@ -4,14 +4,14 @@ homepage: https://gizmoplatforms.com/developers
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-23'
+last_verified: '2026-12-24'
 summary: 模型聚合 API，免费方案无需信用卡：标价 $0 的免费模型每月可调用 1,000 次，API 每分钟 20 次请求，另每周含 1 美元用量可用于符合条件的收费模型；付费方案（每月 $20 起）另含 25 美元赠送额度；服务条款仍写使用服务需要付费月度计划，按待确认处理。
 api:
   protocol:
   - openai
   base_url: https://api.gizmoplatforms.com/api/v1
   models_access: paid
-  free_model_rule: 模型列表中价格为 $0 / $0 的模型免费，调用计入每月免费模型请求额度，名称多带 (free)：2026-12-23 复查时有 Nemotron 3.5 Lightning (free)（NVIDIA，与收费版并列）、INTELLECT-4 (free)（Prime Intellect，2026-12-22 复查时曾不在列表中，现又重新列出，与收费版并列）、LFM3-1.7B (free)（Liquid AI，与收费版并列）、GLM 5.3 (free)（Z.ai，与收费版并列）、Flint 1.1 (free)（Recursive）、Particle-1 (free)（Particle AI，与收费版并列），以及 Google 的 Lyria 4（列在文本模型中，标价 $0 / $0，首页示例使用的 ID 为 google/lyria-4）；免费模型时有时无。Nemotron 3 Ultra (free)（NVIDIA）在 2026-12-23 复查时已不在模型列表中，只剩收费版；Toolcall Fast (free)（Scaledown）自 2026-12-22 起已不在模型列表中，现只列出收费版；Muse Ember 1.1 (free)（Meta）自 2026-12-16 起已不在模型列表中，只剩收费版；Stealth 模型 Tinsel Alpha 自 2026-12-08 起已不在模型列表中；ERNIE-5.5-Flash-Preview (free) 已不再列出，同名模型现为收费。准确的模型 ID 需用 Key 调用 /api/v1/models 查看。
+  free_model_rule: 模型列表中价格为 $0 / $0 且名称带 (free) 的模型免费，调用计入每月免费模型请求额度：2026-12-24 复查时有 Nemotron 3.5 Lightning (free)（NVIDIA，与收费版并列）、INTELLECT-4 (free)（Prime Intellect，与收费版并列）、LFM3-1.7B (free)（Liquid AI，与收费版并列）、GLM 5.3 (free)（Z.ai，与收费版并列）、Flint 1.1 (free)（Recursive）、Particle-1 (free)（Particle AI，与收费版并列）；免费模型时有时无。Google 的 Lyria 4（google/lyria-4，音乐生成模型）在列表中标价 $0 / $0 并标为免费，但其模型页同时写每次请求 $0.10、完整歌曲每首 $0.10，并写明未列出直接的 chat-completions 路由，需通过已保存的 Agent 用 Agents API 调用；首页示例则用该 ID 调用 /responses，说法不一致，按保守处理不算作确认免费的模型。Nemotron 3 Ultra (free)（NVIDIA）自 2026-12-23 起已不在模型列表中，只剩收费版；Toolcall Fast (free)（Scaledown）自 2026-12-22 起已不在模型列表中，现只列出收费版；Muse Ember 1.1 (free)（Meta）自 2026-12-16 起已不在模型列表中，只剩收费版；Stealth 模型 Tinsel Alpha 自 2026-12-08 起已不在模型列表中；ERNIE-5.5-Flash-Preview (free) 已不再列出，同名模型现为收费。准确的模型 ID 需用 Key 调用 /api/v1/models 查看。
 signup:
   url: https://gizmoplatforms.com/signup
   requires: []
@@ -23,7 +23,7 @@ quotas:
   scope: account
   models: 标为 free 的模型合计
   condition: 免费方案
-  note: 官网首页的方案表和常见问题写明，免费账号每个自然月最多 1,000 次免费模型 API 请求，并受速率限制约束；付费方案为每月 1 万至 10 万次。服务条款写的是使用服务需要付费月度计划，与首页、价格页和注册页的免费说法不一致，按保守处理为未确认。
+  note: 官网首页的方案表和常见问题写明，免费账号每个自然月最多 1,000 次免费模型 API 请求，并受速率限制约束；付费方案为每月 1 万至 10 万次。模型页写明按 UTC 重置，已受理的请求即使上游失败也计数。服务条款写的是使用服务需要付费月度计划，与首页、价格页和注册页的免费说法不一致，按保守处理为未确认。
   evidence: https://gizmoplatforms.com/
   quote: Free accounts can also make up to 1,000 free-model API requests per calendar month, subject to rate limits.
 - unit: requests
@@ -81,7 +81,7 @@ sources:
 en:
   summary: Model aggregator API; the Free plan needs no card and allows up to 1,000 API requests a month to models priced $0, 20 API requests a minute, plus $1 of usage each week for eligible paid models. Paid plans (from $20 a month) also include $25 in bonus credits. The Terms of Service still say access requires a paid monthly plan, so this is kept as unconfirmed.
   signup_notes: The sign-up page says it is free to start with no card needed; paid models require a card and credits.
-  free_model_rule: Models priced $0 / $0 are free and count against the monthly free-model request quota; most have names ending in (free). At the 2026-12-23 re-check these were Nemotron 3.5 Lightning (free) (NVIDIA, listed alongside the paid version), INTELLECT-4 (free) (Prime Intellect, missing at the 2026-12-22 re-check and now listed again alongside the paid version), LFM3-1.7B (free) (Liquid AI, listed alongside the paid version), GLM 5.3 (free) (Z.ai, listed alongside the paid version), Flint 1.1 (free) (Recursive), Particle-1 (free) (Particle AI, listed alongside the paid version), and Google's Lyria 4 (listed among text models at $0 / $0; the home page example uses the ID google/lyria-4); free models come and go. Nemotron 3 Ultra (free) (NVIDIA) was no longer in the model list at the 2026-12-23 re-check, only the paid version remains; Toolcall Fast (free) (Scaledown) is no longer in the model list as of 2026-12-22, and only a paid version is listed now; Muse Ember 1.1 (free) (Meta) is no longer in the model list as of 2026-12-16, only the paid version remains; the Stealth model Tinsel Alpha is no longer in the model list as of 2026-12-08; ERNIE-5.5-Flash-Preview (free) is no longer listed (the model of the same name is now paid). Exact model IDs are listed by /api/v1/models with a key.
+  free_model_rule: Models priced $0 / $0 with names ending in (free) are free and count against the monthly free-model request quota. At the 2026-12-24 re-check these were Nemotron 3.5 Lightning (free) (NVIDIA, listed alongside the paid version), INTELLECT-4 (free) (Prime Intellect, listed alongside the paid version), LFM3-1.7B (free) (Liquid AI, listed alongside the paid version), GLM 5.3 (free) (Z.ai, listed alongside the paid version), Flint 1.1 (free) (Recursive) and Particle-1 (free) (Particle AI, listed alongside the paid version); free models come and go. Google's Lyria 4 (google/lyria-4, a music generation model) is listed at $0 / $0 and labelled free, but its model page also gives a price of $0.10 per request and $0.10 per full-length song, and says direct chat-completions routing is not listed for it, so it has to be called through a saved agent with the Agents API; the home page example calls /responses with that ID. Because these statements conflict, it is not counted as a confirmed free model. Nemotron 3 Ultra (free) (NVIDIA) is no longer in the model list as of 2026-12-23, only the paid version remains; Toolcall Fast (free) (Scaledown) is no longer in the model list as of 2026-12-22, and only a paid version is listed now; Muse Ember 1.1 (free) (Meta) is no longer in the model list as of 2026-12-16, only the paid version remains; the Stealth model Tinsel Alpha is no longer in the model list as of 2026-12-08; ERNIE-5.5-Flash-Preview (free) is no longer listed (the model of the same name is now paid). Exact model IDs are listed by /api/v1/models with a key.
   tags:
   - Aggregator
   - Free model
@@ -89,7 +89,7 @@ en:
   quotas:
   - models: All models marked free combined
     condition: Free plan
-    note: The plan table and FAQ on the home page say free accounts can make up to 1,000 free-model API requests per calendar month, subject to rate limits; paid plans get 10,000 to 100,000 a month. The Terms of Service say access requires a paid monthly plan, which conflicts with the free plan on the home, pricing and sign-up pages, so this is kept as unconfirmed.
+    note: The plan table and FAQ on the home page say free accounts can make up to 1,000 free-model API requests per calendar month, subject to rate limits; paid plans get 10,000 to 100,000 a month. A model page says the quota resets in UTC and that admitted requests count even if the provider fails. The Terms of Service say access requires a paid monthly plan, which conflicts with the free plan on the home, pricing and sign-up pages, so this is kept as unconfirmed.
   - models: All API requests
     condition: Free plan
     note: API rate limit of the Free plan in the plan table on the home page; the playground is limited to 6 requests a minute separately.
