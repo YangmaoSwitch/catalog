@@ -5,7 +5,7 @@ homepage: https://azure.microsoft.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: 微软云平台 Azure 的新客户注册免费账号可得 200 美元额度，30 天内有效，需手机号和银行卡验证，可用于 Azure 直售模型的调用；用完或到期即停用，不会自动扣费。免费账号的模型配额为最低档，部分模型不可用。全日制大学生另有 100 美元额度，初创公司另有创业额度。
 api:
   protocol:
