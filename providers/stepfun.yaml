@@ -5,7 +5,7 @@ homepage: https://www.stepfun.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: StepAudio 3 系列预览模型的限时免费已于 2026-11-23 结束。现有两类需审核的赠送额度：Step 5 企业尝鲜计划（企业报名，至 2026-12-31；新注册并完成企业认证的账号可得 100 元代金券，另评选 10 家发放 1000–5000 元代金券）和 Builder Program（个人即可申请模型资源与开发额度，数额未公布）。另有 Step Code 桌面端的新用户首调奖励：绑定邀请码并完成首次成功调用后可领取活动额度，数额和适用范围未公布。
 api:
   protocol:
