@@ -4,8 +4,8 @@ homepage: https://vectoree.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
-summary: 面向编程智能体的后端云，模型网关聚合多家模型；新人完成三步新手引导最多得 3 美元，余额用完需充值。
+last_verified: '2026-12-25'
+summary: 面向编程智能体的后端云，模型网关聚合多家模型；新人完成三步新手引导最多得 3 美元，另有邀请奖励和需申请的团队试用额度，余额用完需充值。
 api:
   protocol:
   - openai
@@ -23,9 +23,25 @@ quotas:
   scope: org
   new_users: true
   condition: 完成三步新手引导（用 CLI 登录并关联项目等）
-  note: 原为 5 美元（2026-11-23 的 1.0.6 起分三步：关联 Google 或 GitHub 1 美元、连接检查 2 美元、保存银行卡 2 美元）；2026-12-07 复查时定价页和首页已改为最多 3 美元、分三步，更新日志仍是旧的 5 美元说法；2026-12-16 复查时定价页抓取不到正文，改以首页定价卡片和 FAQ 为证据，2026-12-22 复查时定价页已可读取，说法与首页一致；进入组织钱包，按模型目录价格扣费；扣费顺序为套餐余额、赠送额度、自充余额；从未付费的组织为 Tier 0，模型网关限同时 1 个请求、每分钟 3 次请求、每分钟 50 万 token、每天 150 万 token，每日计数在北京时间零点重置（见 https://docs.vectoree.ai/subscription.md）；官方未写明有效期
+  note: 原为 5 美元（2026-11-23 的 1.0.6 起分三步：关联 Google 或 GitHub 1 美元、连接检查 2 美元、保存银行卡 2 美元）；2026-12-07 复查时定价页和首页已改为最多 3 美元、分三步，更新日志仍是旧的 5 美元说法；2026-12-16 复查时定价页抓取不到正文，改以首页定价卡片和 FAQ 为证据，2026-12-22 复查时定价页已可读取，说法与首页一致；邀请页 https://vectoree.ai/referral 写明通过邀请链接注册的新账号在连接项目后得 3 美元欢迎额度，注册不需要绑卡，已有账号不能再领；进入组织钱包，按模型目录价格扣费；扣费顺序为套餐余额、赠送额度、自充余额；从未付费的组织为 Tier 0，模型网关限同时 1 个请求、每分钟 3 次请求、每分钟 50 万 token、每天 150 万 token，每日计数在北京时间零点重置（见 https://docs.vectoree.ai/subscription.md）；官方未写明有效期
   evidence: https://vectoree.ai/
   quote: Up to $3 welcome credit across 3 onboarding steps
+- unit: usd
+  amount: null
+  period: one-time
+  scope: org
+  condition: 好友通过你的邀请链接注册新账号并连接项目
+  note: 邀请人奖励，进入组织钱包；2026-10-19 的更新日志（1.0.3）写每次成功邀请双方各得 5 美元，同一条链接最多 10 次、共 50 美元；现在的邀请页 https://vectoree.ai/referral 已把好友所得改为 3 美元，没有写邀请人现在得多少，因此金额留空，以控制台邀请页为准
+  evidence: https://docs.vectoree.ai/changelog.md
+  quote: When a friend signs up through your link and connects a project, they receive **$5 in welcome credit**, and your organization’s wallet gets **+$5**.
+- unit: usd
+  amount: null
+  period: one-time
+  scope: org
+  condition: 团队或组织在团队 AI 管理页面预约演示并申请，需通过组织核实
+  note: 团队试用额度，不需要完成个人新手任务；官方未公布金额、有效期和审核标准
+  evidence: https://vectoree.ai/product/team
+  quote: Request verified org trial credits with zero personal tasks, or create a free team workspace now.
 overage: blocked
 expires: null
 onboarding:
@@ -53,14 +69,18 @@ sources:
 - https://docs.vectoree.ai/faq.md
 - https://vectoree.ai/terms
 en:
-  summary: Backend cloud for coding agents whose model gateway aggregates models from several vendors; new users get up to $3 across three onboarding steps, and the wallet must be topped up once it runs out.
+  summary: Backend cloud for coding agents whose model gateway aggregates models from several vendors; new users get up to $3 across three onboarding steps, there is also a referral reward and team trial credits on request, and the wallet must be topped up once it runs out.
   signup_notes: Sign in with email or Google; run npx @vectoree/cli login and link to attach a project, and project keys start with sk-ve-v1-; the welcome credit is claimed in three steps, and the per-step amounts and whether saving a card is still one of them are no longer published
   tags:
   - New users
   - Aggregator
   quotas:
   - condition: Complete the three onboarding steps (log in with the CLI, link a project, and so on)
-    note: Previously $5 (from 1.0.6 on 2026-11-23, in three steps of $1 for linking Google or GitHub, $2 after a connection check and $2 after saving a card); at the 2026-12-07 re-check the pricing page and homepage said up to $3 across three steps, while the changelog still shows the old $5; at the 2026-12-16 re-check the pricing page returned no text, so the homepage pricing card and FAQ are used as evidence, and at the 2026-12-22 re-check the pricing page was readable again and matches the homepage; goes into the organization wallet and is deducted at catalog prices; charges draw from plan balance first, then promotional credit, then self top-ups; organizations that have never paid are on Tier 0, where the model gateway allows 1 request at a time, 3 requests per minute, 500,000 tokens per minute and 1,500,000 tokens per day, with the daily count resetting at midnight Beijing time (see https://docs.vectoree.ai/subscription.md); no expiry is stated
+    note: Previously $5 (from 1.0.6 on 2026-11-23, in three steps of $1 for linking Google or GitHub, $2 after a connection check and $2 after saving a card); at the 2026-12-07 re-check the pricing page and homepage said up to $3 across three steps, while the changelog still shows the old $5; at the 2026-12-16 re-check the pricing page returned no text, so the homepage pricing card and FAQ are used as evidence, and at the 2026-12-22 re-check the pricing page was readable again and matches the homepage; the referral page https://vectoree.ai/referral says new accounts that sign up through an invite link get the $3 welcome credit once a project is connected, that sign-up needs no card, and that existing accounts cannot claim it again; goes into the organization wallet and is deducted at catalog prices; charges draw from plan balance first, then promotional credit, then self top-ups; organizations that have never paid are on Tier 0, where the model gateway allows 1 request at a time, 3 requests per minute, 500,000 tokens per minute and 1,500,000 tokens per day, with the daily count resetting at midnight Beijing time (see https://docs.vectoree.ai/subscription.md); no expiry is stated
+  - condition: A friend signs up for a new account through your invite link and connects a project
+    note: Reward for the inviter, paid into the organization wallet; the 2026-10-19 changelog (1.0.3) says each successful invite gives both sides $5, at most 10 times or $50 in all per link; the current referral page https://vectoree.ai/referral now gives the friend $3 and does not say what the inviter gets, so the amount is left empty and the referral page in the console is authoritative
+  - condition: A team or organization books a demo and applies on the Team AI Management page, subject to verification of the organization
+    note: Team trial credits that need no personal onboarding tasks; the amount, expiry and review criteria are not published
   terms:
   - Gateway calls return an insufficient-balance error when the wallet is empty, with no silent charge
   - Bypassing rate limits or security is prohibited and may lead to suspension (section 5)
