@@ -5,8 +5,8 @@ homepage: https://aiping.cn/
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
-summary: 清程极智旗下的大模型 API 聚合平台，Qwen3-8B、GLM-4-9B-0414 等部分模型标价为 0，可用 API Key 调用；未实名且累计充值不足 10 元的账号每分钟限 20 次请求，其余模型按量付费。
+last_verified: '2026-12-25'
+summary: 清程极智旗下的大模型 API 聚合平台，GLM-4-9B-0414、DeepSeek-R1-Distill-Qwen-14B 等少数模型标价为 0，可用 API Key 调用；新用户注册送 1 元，进社群再送 5 元；未实名且累计充值不足 10 元的账号每分钟限 20 次请求，其余模型按量付费。
 api:
   protocol:
   - openai
@@ -16,12 +16,10 @@ api:
   models_url: https://aiping.cn/api/v1/models
   models_access: paid
   free_models:
-  - Qwen3-8B
   - GLM-4-9B-0414
   - DeepSeek-R1-Distill-Qwen-14B
-  - DeepSeek-OCR
   - DeepSeek-OCR-2
-  free_model_rule: 所列文本、视觉模型在官方模型列表接口中输入、输出标价均为 0；图片、视频生成模型未列入，清单可能不完整，以接口为准
+  free_model_rule: 所列文本、视觉模型在模型详情页的标准价和官方模型列表接口中，输入、输出标价均为 0；Qwen3-8B、DeepSeek-OCR 在接口中仍为 0，但详情页已标收费价，因此未列入；图片、视频生成模型未列入，清单可能不完整，以模型详情页为准
 signup:
   url: https://central.qc-ai.cn/login?fromUrl=https://aiping.cn
   requires:
@@ -34,8 +32,8 @@ quotas:
   scope: account
   models: 标价为 0 的模型（见免费模型列表）
   note: 在已读到的官方页面上未见每日调用次数上限和免费期限；错误码文档写明余额不足报错（402）只针对付费模型
-  evidence: https://aiping.cn/api/v1/models
-  quote: '{"id":"Qwen3-8B","object":"model","created":1753760675,"owned_by":"system","status":true,"price":{"input_price_range":[0,0],"output_price_range":[0,0]}'
+  evidence: https://aiping.cn/model?model_series=GLM-4-9B-0414
+  quote: ¥ 0.00/M 输入 tokens
 - unit: requests
   amount: 20
   period: minute
@@ -52,6 +50,32 @@ quotas:
   note: 平台通用的速率限制（试行版），不单独针对免费模型；赠送的体验金不计入累计充值
   evidence: https://aiping.cn/docs/UserGuide/rate-limits
   quote: API 速率限制：100 RPM
+- unit: cny
+  amount: 1
+  period: one-time
+  scope: account
+  condition: 新用户注册
+  note: 在已读到的官方页面上未见有效期和适用模型范围
+  new_users: true
+  evidence: https://aiping.cn/
+  quote: 注册即领 1 元，进社群再得 5 元
+- unit: cny
+  amount: 5
+  period: one-time
+  scope: account
+  condition: 新用户注册后加入官方社群
+  note: 在已读到的官方页面上未见有效期和适用模型范围
+  new_users: true
+  evidence: https://aiping.cn/
+  quote: 注册即领 1 元，进社群再得 5 元
+- unit: cny
+  amount: 10
+  period: one-time
+  scope: account
+  condition: 已实名认证的用户用个人专属邀请码邀请新用户，双方各得
+  note: 活动详细规则需登录查看，未能读到邀请次数上限和有效期
+  evidence: https://aiping.cn/
+  quote: 双方均可获得 10元平台算力赠金
 overage: blocked
 expires: null
 onboarding:
@@ -68,6 +92,7 @@ terms:
 tags:
 - 聚合
 - 免费模型
+- 新人赠送
 sources:
 - https://aiping.cn/api/v1/models
 - https://aiping.cn/docs/API/API-Key
@@ -77,12 +102,13 @@ sources:
 - https://central.qc-ai.cn/agreement
 - https://central.qc-ai.cn/privacy
 en:
-  summary: LLM API aggregator run by Qingcheng.AI; some models such as Qwen3-8B and GLM-4-9B-0414 are priced at 0 and can be called with an API key. Accounts without identity verification and with less than 10 CNY topped up are limited to 20 requests per minute; other models are pay-as-you-go.
+  summary: LLM API aggregator run by Qingcheng.AI; a few models such as GLM-4-9B-0414 and DeepSeek-R1-Distill-Qwen-14B are priced at 0 and can be called with an API key. New users get 1 CNY on sign-up and another 5 CNY for joining the community group. Accounts without identity verification and with less than 10 CNY topped up are limited to 20 requests per minute; other models are pay-as-you-go.
   signup_notes: Signing in with a phone verification code creates the account, and a default API key is created for you; identity verification raises the rate limit
-  free_model_rule: The listed text and vision models are priced at 0 for input and output in the official model list endpoint; image and video generation models are not listed, and the list may be incomplete, so check the endpoint
+  free_model_rule: The listed text and vision models are priced at 0 for input and output both on their model detail pages (standard price) and in the official model list endpoint. Qwen3-8B and DeepSeek-OCR are still 0 in the endpoint, but their detail pages now show a paid price, so they are not listed. Image and video generation models are not listed, and the list may be incomplete, so check the model detail page
   tags:
   - Aggregator
   - Free models
+  - Sign-up credit
   quotas:
   - models: Models priced at 0 (see the free model list)
     note: No daily call limit or end date was found on the official pages that could be read; the error code docs say the insufficient balance error (402) applies only to paid models
@@ -90,6 +116,12 @@ en:
     note: Platform-wide rate limit (trial version), not specific to the free models; requests over the limit return 429
   - condition: Personal identity verification completed, or at least 10 CNY actually paid in top-ups (L2)
     note: Platform-wide rate limit (trial version), not specific to the free models; gifted credit does not count towards the top-up total
+  - condition: New user sign-up
+    note: No validity period or model scope was found on the official pages that could be read
+  - condition: New user who joins the official community group after sign-up
+    note: No validity period or model scope was found on the official pages that could be read
+  - condition: An identity-verified user invites a new user with a personal invitation code; each side gets this amount
+    note: The detailed rules require login, so any limit on invitations and the validity period could not be read
   terms:
   - Frequent or bulk account registration, and renting or lending accounts to others, are prohibited (5.1.2)
   - You license content generated on the platform to the company for uses including modifying and improving AI models (6.2.2)
