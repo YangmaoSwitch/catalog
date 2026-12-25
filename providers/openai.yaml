@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-25'
-summary: OpenAI API 的三类免费内容：一是数据共享计划，符合资格的组织开启“与 OpenAI 共享流量”后，每天在指定模型上获得免费 Token（00:00 UTC 重置），账户余额须为正，共享的提示词和回复会提供给 OpenAI，超出部分按原价扣费；二是付费 ChatGPT Pro 或 Business 订阅的所有者可把订阅关联到自己的 API 组织，每月领取最多 500 美元 API 额度，当期未用完即作废；三是开源项目维护者可申请 Codex for Open Source，入选者可能获得 API 额度（金额未公布）。
+summary: OpenAI API 的五类免费内容：一是数据共享计划，符合资格的组织开启“与 OpenAI 共享流量”后，每天在指定模型上获得免费 Token（00:00 UTC 重置），账户余额须为正，共享的提示词和回复会提供给 OpenAI，超出部分按原价扣费；二是付费 ChatGPT Pro 或 Business 订阅的所有者可把订阅关联到自己的 API 组织，每月领取最多 500 美元 API 额度，当期未用完即作废；三是开源项目维护者可申请 Codex for Open Source，入选者可能获得 API 额度（金额未公布）；四是研究人员可申请 Researcher Access Program，最多 1000 美元 API 额度，有效期 12 个月；五是合作风投所投的初创公司可能获得免费 API 额度（金额未公布）。后三类都需申请，由 OpenAI 审核。
 api:
   protocol:
   - openai
@@ -76,6 +76,25 @@ quotas:
   note: 入选者不一定都能拿到 API 额度，可能需另行审核；金额和有效期官方未公布（Codex 开源基金总额 100 万美元）。入选者另可获 6 个月 ChatGPT Pro，赠送的订阅不能用来领取上面的订阅 API 额度。权益仅限本人使用、不可转让，OpenAI 可随时修改或停止该计划
   evidence: https://openai.com/form/codex-for-oss/
   quote: Selected maintainers may receive API credits for projects using Codex in pull request review, maintainer automation, release workflows, or other core OSS work.
+- unit: usd
+  amount: 1000
+  period: one-time
+  scope: account
+  models: OpenAI 公开提供的所有模型
+  condition: 研究人员申请 Researcher Access Program，研究方向为 AI 的负责任部署、风险缓解和社会影响等；须在 API 支持的国家，鼓励早期研究者和经费有限者申请；需在第三方平台 SurveyMonkey Apply 注册并提交申请
+  expires_days: 365
+  note: 最多 1000 美元，由 OpenAI 审核决定；每 3 个月审核一次（3、6、9、12 月）；到账时间官方两处说法不同，介绍页写出结果后 4 至 6 周，申请页写最多 4 周；额度 1 年后作废，不能延期或续期
+  evidence: https://openai.com/form/researcher-access-program/
+  quote: Researchers can apply for up to $1,000 of OpenAI API credits to support their work.
+- unit: usd
+  amount: null
+  period: one-time
+  scope: org
+  models: OpenAI API 用量（官方未列出适用模型）
+  condition: 由 OpenAI 合作风投投资的初创公司（官方举例 Thrive Capital、Sequoia、a16z、Kleiner Perkins、Conviction Partners）；申请需风投提供的专属推荐码、产品和 API 用途说明、公司名称、企业邮箱和基本融资信息
+  note: 官方只说可能有资格，金额和有效期未公布，需向所属风投咨询；额度用完后自动转为标准计费
+  evidence: https://openai.com/business/why-openai/startups/
+  quote: If they are, your startup may be eligible for benefits like free API credits, rate limit upgrades, and time with our solutions engineers or other technical team members.
 overage: auto_paid
 onboarding:
   level: L2
@@ -93,7 +112,7 @@ tags:
 sources:
 - https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai
 en:
-  summary: 'OpenAI API has three free offers. First, a data sharing program: eligible organizations that turn on sharing traffic with OpenAI get free daily tokens on listed models (reset at 00:00 UTC); the account balance must be positive, shared prompts and completions go to OpenAI, and usage beyond the limit is charged at normal rates. Second, owners of a paid ChatGPT Pro or Business subscription can link it to an API organization they own and claim up to $500 per month in API credits, which expire at the end of each billing cycle. Third, open-source maintainers can apply to Codex for Open Source; selected maintainers may receive API credits (amount not published).'
+  summary: 'OpenAI API has five free offers. First, a data sharing program: eligible organizations that turn on sharing traffic with OpenAI get free daily tokens on listed models (reset at 00:00 UTC); the account balance must be positive, shared prompts and completions go to OpenAI, and usage beyond the limit is charged at normal rates. Second, owners of a paid ChatGPT Pro or Business subscription can link it to an API organization they own and claim up to $500 per month in API credits, which expire at the end of each billing cycle. Third, open-source maintainers can apply to Codex for Open Source; selected maintainers may receive API credits (amount not published). Fourth, researchers can apply to the Researcher Access Program for up to $1,000 in API credits, valid for 12 months. Fifth, startups backed by a partner VC may get free API credits (amount not published). The last three require an application that OpenAI reviews.'
   signup_notes: Only organization owners can turn it on in the data sharing settings; you qualify only if the page shows "You're eligible for free daily usage on traffic shared with OpenAI", and after enabling it shows "You're enrolled for complimentary daily tokens". A positive account balance is required. Creating the first API key requires phone verification (SMS, or WhatsApp in some countries); landline, VoIP, Google Voice and premium numbers are not supported
   tags:
   - Daily credits
@@ -111,6 +130,12 @@ en:
   - models: API credits for core open-source work in projects using Codex, such as pull request review, maintainer automation and release workflows
     condition: Primary or core maintainers of active open-source projects apply to Codex for Open Source (public repository and ChatGPT account required); applications are reviewed on a rolling basis and OpenAI decides who is selected
     note: Selected maintainers are not guaranteed API credits, which may need a separate review; neither the amount nor the validity period is published (the Codex Open Source Fund totals $1 million). Selected maintainers can also get six months of ChatGPT Pro; a complimentary subscription does not qualify for the subscription API credits above. Benefits are personal and non-transferable, and OpenAI may change or end the program at any time
+  - models: Any of OpenAI's publicly available models
+    condition: Researchers apply to the Researcher Access Program with work on responsible AI deployment, risk mitigation, societal impact and related areas; you must be in a country supported by the API, and early-stage researchers and those with limited resources are encouraged to apply; the application requires an account on the third-party platform SurveyMonkey Apply
+    note: Up to $1,000, decided by OpenAI; applications are reviewed once every 3 months (March, June, September, December); official pages differ on payout time after the decision (4-6 weeks on the program page, up to 4 weeks on the application page); credits expire after 1 year and cannot be extended or renewed
+  - models: OpenAI API usage (eligible models are not listed)
+    condition: Startups backed by a VC in OpenAI's partner network (OpenAI names Thrive Capital, Sequoia, a16z, Kleiner Perkins and Conviction Partners as examples); applying requires a unique referral code from the VC, a description of the product and planned API use, company name, a business email and basic funding details
+    note: OpenAI only says startups may be eligible; neither the amount nor the validity period is published, so ask your VC; once credits run out, usage switches automatically to standard billing
   terms:
   - Free tokens only apply to traffic shared with OpenAI; inputs and outputs of those requests are provided to OpenAI
   - A positive account balance is required to use the models and the free tokens
