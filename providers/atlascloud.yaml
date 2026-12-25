@@ -4,7 +4,7 @@ homepage: https://www.atlascloud.ai
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-24'
+last_verified: '2026-12-25'
 summary: 聚合平台，模型页写明新用户注册并完成验证后可获得免费额度，但未公布金额和有效期；文档常见问题未提到注册赠送，快速开始要求先充值，最低 25 美元。
 api:
   protocol:
