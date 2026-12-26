@@ -1,0 +1,68 @@
+id: tensornet-app
+name: TensorNet App
+homepage: https://api.tensornet.app/
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-26'
+summary: 在 FLOP 测试网上运行自有 GPU 的独立团队提供的 Qwen3 14B 接口，无需注册和 Key；每人每天 200 次请求，所有用户合计每天 3,000 次；测试网运行期间免费，不承诺速度和可用性。
+api:
+  protocol:
+  - openai
+  base_url: https://api.tensornet.app/v1
+  models_url: https://api.tensornet.app/v1/models
+  models_access: free
+  free_models:
+  - qwen/qwen3-14b
+signup:
+  url: https://api.tensornet.app/
+  requires: []
+  notes: 无需账号、Key 或银行卡；客户端要求填写 Key 时可填任意文本。
+quotas:
+- unit: requests
+  amount: 200
+  period: day
+  reset: 00:00 UTC
+  scope: ip
+  models: qwen/qwen3-14b
+  note: 官方写的是“每人”，未说明识别方式，此处按 IP 记录；同时最多 2 个请求；所有用户合计每天 3,000 次、同时 6 个；单次输入最多 24,000 字符，输出最多 1,024 tokens（不写 max_tokens 时为 512）。
+  evidence: https://api.tensornet.app/
+  quote: Requests per person6 a minute, 200 a day, 2 at once
+- unit: requests
+  amount: 6
+  period: minute
+  scope: ip
+  models: qwen/qwen3-14b
+  evidence: https://api.tensornet.app/
+  quote: Requests per person6 a minute, 200 a day, 2 at once
+overage: blocked
+expires: null
+onboarding:
+  level: L1
+terms:
+- point: 测试网运行期间免费，不承诺速度和可用性；约每两天暂停一次，最长一小时，期间返回 503
+  url: https://api.tensornet.app/
+- point: 官方称不存储也不记录提问和回答，但请勿发送密码、个人数据或机密信息
+  url: https://api.tensornet.app/
+- point: 禁止用于违法内容和自动化垃圾信息
+  url: https://api.tensornet.app/
+tags:
+- 免费模型
+sources:
+- https://api.tensornet.app/
+- https://api.tensornet.app/limits
+- https://api.tensornet.app/v1/models
+- https://tensornet.app/
+en:
+  summary: A Qwen3 14B endpoint from an independent team running its own GPU machines on the FLOP testnet; no sign-up or key; 200 requests per person per day and 3,000 per day for all users together; free while the testnet runs, with no promise of speed or availability.
+  signup_notes: No account, key or card needed; if a client requires a key, enter any text.
+  tags:
+  - Free models
+  quotas:
+  - models: qwen/qwen3-14b
+    note: The site says "per person" without saying how people are identified, so this is recorded per IP; at most 2 requests at once; all users together get 3,000 a day and 6 at once; input up to 24,000 characters, output up to 1,024 tokens (512 without max_tokens).
+  - models: qwen/qwen3-14b
+  terms:
+  - Free while the testnet runs, with no promise of speed or availability; about every two days there is a pause of up to an hour, with status 503
+  - The site says questions and answers are not stored or logged, but asks users not to send passwords, personal data or secrets
+  - Illegal use and automated spam are prohibited
