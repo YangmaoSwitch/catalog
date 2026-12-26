@@ -4,7 +4,7 @@ homepage: https://lyceum.technology
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-25'
+last_verified: '2026-12-26'
 summary: 欧洲开源模型推理平台，新账号验证银行卡后可领取一次性 20 美元赠金，可用于按 token 计费的模型调用；没有长期免费模型，服务条款写明仅面向商业客户。
 api:
   protocol:
