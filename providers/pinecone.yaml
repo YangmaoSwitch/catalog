@@ -1,0 +1,121 @@
+id: pinecone
+name: Pinecone
+homepage: https://www.pinecone.io
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-26'
+summary: 向量数据库平台，免费的 Starter 计划每月含 50 万输入 Token 和 30 万输出 Token，可通过 Pinecone Assistant（基于上传文件的问答服务）调用 GPT、Claude、Gemini 模型；须先创建助手，用完后停用至下个计费周期；另含向量和重排额度。
+api:
+  protocol:
+  - openai
+  base_url: https://prod-1-data.ke.pinecone.io/assistant/chat/ASSISTANT_NAME
+  models_access: quota
+  models:
+  - gpt-4o
+  - gpt-4.1
+  - claude-sonnet-4-5
+  - gemini-3.5-flash
+signup:
+  url: https://app.pinecone.io/?sessionType=signup
+  requires:
+  - email
+  notes: 可用 Google、GitHub、Microsoft 或邮箱注册。API 地址中的 ASSISTANT_NAME 要换成自己创建的助手名称；所示主机来自官方示例，实际以控制台中助手的 Host 为准。官方示例用 Api-Key 请求头传 Key，并带 X-Pinecone-Api-Version 请求头；文档未说明对话接口是否支持 OpenAI 客户端默认的 Bearer 认证，且非流式响应示例外层多一层 chat_completion，部分 OpenAI 客户端可能无法直接使用。
+quotas:
+- unit: input_tokens
+  amount: 500000
+  period: month
+  scope: org
+  models: Pinecone Assistant 对话模型合计
+  condition: Starter 计划（$0/月）
+  note: 输入包含聊天记录和从文件中检索出的片段，官方示例中单次提问约用 9,700 到 23,600 输入 Token；另限每分钟 100,000 输入 Token；每个项目最多 5 个助手；下个计费周期开始时重置
+  evidence: https://docs.pinecone.io/guides/assistant/pricing-and-limits
+  quote: Chat input tokens per org500,000 / month
+- unit: output_tokens
+  amount: 300000
+  period: month
+  scope: org
+  models: Pinecone Assistant 对话模型合计
+  condition: Starter 计划（$0/月）
+  note: 与输入额度分开计算；下个计费周期开始时重置
+  evidence: https://docs.pinecone.io/guides/assistant/pricing-and-limits
+  quote: Chat output tokens per org300,000 / month
+- unit: tokens
+  amount: 5000000
+  period: month
+  scope: model
+  models: 向量模型（gemini-embedding-2 除外），每个模型分别计算
+  condition: Starter 计划（$0/月）
+  note: 仅用于向量模型，不能用于对话，也不走上面的对话地址；2026-11-04 至 2026-12-31 促销期间为每个模型每月 1,000 万 Token，2027-01-01 恢复为 500 万
+  evidence: https://docs.pinecone.io/reference/api/database-limits/rate-limits.md
+  quote: Allowances return to the values in the table on January 1, 2027.
+- unit: requests
+  amount: 500
+  period: month
+  scope: org
+  models: 重排模型 bge-reranker-v2-m3
+  condition: Starter 计划（$0/月）
+  note: 仅用于重排，不能用于对话；文档的限额表还列出 pinecone-rerank-v0 每月 500 次，但价格页写明 Starter 仅可用 bge-reranker-v2-m3
+  evidence: https://www.pinecone.io/pricing/
+  quote: 500 requests/mo included
+- unit: usd
+  amount: 300
+  period: one-time
+  scope: org
+  expires_days: 21
+  condition: 在控制台开通 Standard 计划试用；每个组织限一次
+  note: 无需预先付款；额度由 Standard 计划的各项用量共用；到期或额度用完后停用，不会自动回到原计划，需添加付款方式或手动降回 Starter
+  evidence: https://www.pinecone.io/pricing/
+  quote: 3 week trial includes $300 credits
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://app.pinecone.io/organizations/-/keys
+terms:
+- point: 禁止用软件、自动代理或脚本在网站上注册多个账号
+  url: https://www.pinecone.io/terms/
+- point: 未经书面授权，不得转售、分发或向第三方提供服务（第 7 条）
+  url: https://www.pinecone.io/legal/master-subscription-agreement/
+- point: 客户数据可用于提供、维护和改进客户所使用的服务（8.1）
+  url: https://www.pinecone.io/legal/master-subscription-agreement/
+tags:
+- 每月赠送
+- 试用
+sources:
+- https://www.pinecone.io/pricing/
+- https://docs.pinecone.io/guides/assistant/pricing-and-limits
+- https://docs.pinecone.io/guides/assistant/chat-through-the-openai-compatible-interface
+- https://docs.pinecone.io/guides/assistant/chat-with-assistant.md
+- https://docs.pinecone.io/guides/assistant/mcp-server.md
+- https://docs.pinecone.io/reference/api/authentication.md
+- https://docs.pinecone.io/reference/api/database-limits/rate-limits.md
+- https://docs.pinecone.io/guides/organizations/manage-billing/standard-trial.md
+- https://docs.pinecone.io/guides/agents/agent-login.md
+- https://www.pinecone.io/terms/
+- https://www.pinecone.io/legal/master-subscription-agreement/
+en:
+  summary: Vector database platform; the free Starter plan includes 500K input tokens and 300K output tokens per month for calling GPT, Claude and Gemini models through Pinecone Assistant, a question-answering service over uploaded files. You must create an assistant first, and usage past the allowance is blocked until the next billing period. Embedding and reranking allowances are also included.
+  signup_notes: Sign up with Google, GitHub, Microsoft or email. Replace ASSISTANT_NAME in the API address with the name of the assistant you created; the host shown comes from the official examples, so use your assistant's Host value from the console. The official examples send the key in an Api-Key header along with an X-Pinecone-Api-Version header. The docs do not say whether the chat endpoint accepts the Bearer authentication OpenAI clients use by default, and the non-streaming response example is wrapped in an extra chat_completion object, so some OpenAI clients may not work directly.
+  tags:
+  - Monthly credits
+  - Trial
+  quotas:
+  - models: All Pinecone Assistant chat models combined
+    condition: Starter plan ($0/month)
+    note: Input includes chat history and the snippets retrieved from your files; single questions in the official examples use about 9,700 to 23,600 input tokens. Also limited to 100,000 input tokens per minute and 5 assistants per project. Resets at the start of the next billing period
+  - models: All Pinecone Assistant chat models combined
+    condition: Starter plan ($0/month)
+    note: Counted separately from the input allowance; resets at the start of the next billing period
+  - models: Embedding models except gemini-embedding-2, counted per model
+    condition: Starter plan ($0/month)
+    note: For embedding models only, not chat, and not served at the chat address above. A promotion raises this to 10M tokens per model per month from 2026-11-04 to 2026-12-31; it returns to 5M on 2027-01-01
+  - models: Reranking model bge-reranker-v2-m3
+    condition: Starter plan ($0/month)
+    note: For reranking only, not chat. The docs limits table also lists 500 requests per month for pinecone-rerank-v0, but the pricing page says Starter can use bge-reranker-v2-m3 only
+  - condition: Start the Standard plan trial in the console; one per organization
+    note: No up-front payment. Credits are shared by all Standard plan usage. When the trial ends or the credits run out, usage is blocked and the organization does not return to its previous plan automatically; add a payment method or downgrade to Starter manually
+  terms:
+  - Using software, automated agents or scripts to create multiple accounts on the site is prohibited
+  - Reselling, distributing or making the service available to third parties without written authorization is prohibited (Section 7)
+  - Customer data may be used to provide, maintain and improve the services the customer uses (8.1)
