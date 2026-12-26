@@ -1,0 +1,79 @@
+id: cups-moe
+name: Xiaohuan Free LLM API
+name_zh: 小欢公益站
+homepage: https://free-llm.cups.moe
+region: cn
+api_usable: true
+status: unconfirmed
+last_verified: '2026-12-26'
+summary: 小欢博客站长个人运营的公益 API 中转站（New API 站），登录即送 200 次调用额度，每位用户每分钟限 2 次，剩余不超过 50 次时可留言申请补充；站方写明是试运营服务、随时可能停止，2026-03-12 公告称 GPT、Gemini 等部分模型因上游故障不可用，目前可用模型未确认。
+api:
+  protocol:
+  - openai
+  base_url: https://free-llm.cups.moe/v1
+  models_access: quota
+  free_model_rule: 模型调用按次数扣除赠送额度，说明页写明 Claude Sonnet 每次扣 2 次、Opus 每次扣 4 次；Claude 需申请才能使用，目前申请已暂停。未登录时模型广场显示 0 个模型，准确模型 ID 和可用情况以登录后为准。站方未说明各模型的上游来源。
+signup:
+  url: https://free-llm.cups.moe/sign-in
+  requires:
+  - github
+  notes: 只支持 GitHub 或 Linux.do 账号登录，二选一。
+quotas:
+- unit: requests
+  amount: 200
+  period: one-time
+  scope: account
+  new_users: true
+  condition: 首次使用 GitHub 或 Linux.do 登录
+  note: 官方未写明有效期。Claude Sonnet 每次调用扣 2 次，Opus 每次扣 4 次。
+  evidence: https://www.cups.moe/archives/free-llm-api.html
+  quote: 只支持Linux.do/Github登陆，登陆即送200次使用额度。
+- unit: requests
+  amount: 200
+  period: one-time
+  scope: account
+  condition: 剩余额度不超过 50 次时，在说明页留言提供用户 ID 申请，由站长人工处理
+  note: 每次申请补充 200 次，站方写明申请次数不限。本次查看的最近两页留言中，站长最后一次回复是 2026-04-19，之后的申请未见回复，目前是否仍在处理未确认。
+  evidence: https://www.cups.moe/archives/free-llm-api.html
+  quote: 当且仅当剩余额度小于等于50次，可以申请增加额度，一次加200。
+- unit: requests
+  amount: 2
+  period: minute
+  scope: account
+  note: 同一页面的函数调用一节写已提升到 4 次，但更新记录写 2025-07-16 已调回 2 次，使用说明和常见问题也写 2 次，按 2 次填写。
+  evidence: https://www.cups.moe/archives/free-llm-api.html
+  quote: 每位用户RPM为2。
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://free-llm.cups.moe/dashboard
+terms:
+- point: 请勿长时间高频率调用，滥用将导致封号
+  url: https://www.cups.moe/archives/free-llm-api.html
+- point: 试运营服务，站方写明随时可能停止
+  url: https://www.cups.moe/archives/free-llm-api.html
+tags:
+- 新人赠送
+sources:
+- https://www.cups.moe/archives/free-llm-api.html
+- https://www.cups.moe/api.html
+- https://free-llm.cups.moe/api/status
+- https://free-llm.cups.moe/api/notice
+- https://free-llm.cups.moe/api/pricing
+- https://free-llm.cups.moe/rankings
+en:
+  summary: A non-profit API relay (New API site) run by the owner of the Xiaohuan blog. Signing in gives 200 calls, limited to 2 per minute per user, and more can be requested by comment when 50 or fewer are left. The operator calls it a trial service that may stop at any time; a 2026-03-12 notice says GPT, Gemini and some other models are down because of upstream failures, and which models work now is not confirmed.
+  signup_notes: Sign-in is by GitHub or Linux.do account only; either one works.
+  free_model_rule: Calls are deducted from the free call allowance; the guide says each Claude Sonnet call costs 2 and each Opus call costs 4. Claude needs approval, and applications are currently suspended. The model page shows 0 models when logged out, so check exact model IDs and availability after signing in. The operator does not say where its upstream model access comes from.
+  tags:
+  - Sign-up bonus
+  quotas:
+  - condition: First sign-in with GitHub or Linux.do
+    note: No expiry is stated. Each Claude Sonnet call costs 2 calls and each Opus call costs 4.
+  - condition: When 50 or fewer calls are left, leave a comment with your user ID on the guide page; the operator handles requests by hand
+    note: Each request adds 200 calls, and the operator sets no limit on the number of requests. In the two most recent comment pages checked, the operator's last reply was on 2026-04-19 and later requests show no reply, so it is not confirmed that requests are still handled.
+  - note: The function-calling section of the same page says the limit was raised to 4, but the update log says it went back to 2 on 2025-07-16, and the usage notes and FAQ also say 2, so 2 is used here.
+  terms:
+  - Do not call at high frequency for long periods; abuse leads to a ban
+  - Trial service; the operator says it may stop at any time
