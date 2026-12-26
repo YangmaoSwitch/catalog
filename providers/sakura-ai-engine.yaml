@@ -4,7 +4,7 @@ homepage: https://www.sakura.ad.jp/aipf/ai-engine/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-25'
+last_verified: '2026-12-26'
 summary: 日本 Sakura Internet 的模型 API，免费计划每月可调用对话模型共 3,000 次，超出后限流、不会自动转为付费计划；需验证电话并绑定信用卡。
 api:
   protocol:
@@ -15,6 +15,15 @@ api:
   models_access: quota
   models:
   - gpt-oss-120b
+  - llm-jp-3.1-8x13b-instruct4
+  - preview/GLM-5.3-Flash
+  - preview/DeepSeek-V4.1-Flash-1017
+  - preview/Kimi-K2.7-Code
+  - preview/gemma-4-31B-it
+  - preview/Qwen3.6-35B-A3B
+  - preview/Qwen3-VL-30B-A3B-Instruct
+  - preview/Qwen3-0.6B-cpu
+  - preview/Phi-4-mini-instruct-cpu
 signup:
   url: https://secure.sakura.ad.jp/ai/
   requires:
@@ -29,7 +38,7 @@ quotas:
   scope: account
   models: 对话模型合计（Weblab-MedLLM-gpt-oss-120b 和需申请的闭源模型除外）
   condition: 选择免费计划
-  note: 次月自动重置，具体时间未写明；未用完时也可能因访问集中返回 429。预览模型可能不经通知停止提供。按量付费计划也有同等免费额度，但超出后按量收费。
+  note: 次月自动重置，具体时间未写明；未用完时也可能因访问集中返回 429。预览模型可能不经通知停止提供；llm-jp-3.1-8x13b-instruct4 将于 2027-02-15 停止提供。按量付费计划也有同等免费额度，但超出后按量收费。
   evidence: https://manual.sakura.ad.jp/cloud/ai-engine/02-howto.html
   quote: 'チャット補完 (chat completions) : 毎月 3,000 回のリクエスト'
 - unit: requests
@@ -81,7 +90,7 @@ en:
   quotas:
   - models: All chat models combined (except Weblab-MedLLM-gpt-oss-120b and closed models that need an application)
     condition: On the free plan
-    note: Resets automatically the following month, exact time not stated; 429 may be returned under heavy load even before the quota is used up. Preview models may be withdrawn without notice. The pay-as-you-go plan has the same free allowance, but usage beyond it is charged.
+    note: Resets automatically the following month, exact time not stated; 429 may be returned under heavy load even before the quota is used up. Preview models may be withdrawn without notice; llm-jp-3.1-8x13b-instruct4 will be withdrawn on 2027-02-15. The pay-as-you-go plan has the same free allowance, but usage beyond it is charged.
   - models: Embedding models
     condition: On the free plan
   - models: Speech to text (whisper-large-v3-turbo)
