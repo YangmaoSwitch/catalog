@@ -1,0 +1,60 @@
+id: flopmesh
+name: FLOPMesh
+homepage: https://flopmesh.com/broker
+region: global
+api_usable: true
+status: unconfirmed
+last_verified: '2026-12-26'
+summary: FLOP 测试网上的聚合网关，官方称可领取免费 Key 调用开源模型，模型标价为 0；未公布用量上限，免费 Key 的领取方式待确认。
+api:
+  protocol:
+  - openai
+  base_url: https://flopmesh.com/v1
+  models_url: https://flopmesh.com/v1/models
+  models_access: free
+  free_models:
+  - qwen/qwen3-14b
+  - qwen/qwen2.5-14b-instruct
+  - qwen/qwen3-32b-fp8
+signup:
+  url: https://flopmesh.com/v1
+  requires: []
+  notes: 官方说明免费 Key 的领取地址列在 flopmesh.com/v1；该页给出的地址用浏览器方式（GET）访问返回 404，领取步骤和所需资料未见说明。
+quotas:
+- unit: requests
+  amount: null
+  period: day
+  scope: key
+  models: 模型列表中标价为 0 的模型
+  note: 官方未公布免费 Key 的调用次数或 token 上限，周期仅为占位；服务运行在测试网上，可用模型会变化
+  evidence: https://flopmesh.com/brokers
+  quote: flopmesh.com/v1 lists where to get a free one
+overage: unknown
+expires: null
+onboarding:
+  level: L3
+terms:
+- point: 测试网会话会留下公开记录（时间、工作量、提示词和回复的指纹），官方提示不要在提示词中放入私密数据
+  url: https://flopmesh.com/broker
+- point: 请求会转发给 FLOPMesh 自己或其他运营者的 GPU
+  url: https://flopmesh.com/broker
+tags:
+- 聚合
+- 免费模型
+sources:
+- https://flopmesh.com/broker
+- https://flopmesh.com/brokers
+- https://flopmesh.com/v1
+- https://flopmesh.com/v1/models
+en:
+  summary: Aggregator gateway on the FLOP testnet; the provider says a free key is available for calling open models, which are priced at 0. No usage limit is published, and how to get the free key still needs confirming.
+  signup_notes: The provider says flopmesh.com/v1 lists where to get a free key; the address given there returns 404 to a normal GET request, and no steps or required details were found.
+  tags:
+  - Aggregator
+  - Free models
+  quotas:
+  - models: Models priced at 0 in the model list
+    note: No request or token limit is published for the free key, and the period is only a placeholder; the service runs on a testnet and the available models change
+  terms:
+  - Testnet sessions leave public traces (times, amounts of work, fingerprints of prompts and replies); the provider advises keeping private data out of prompts
+  - Requests are passed to GPUs run by FLOPMesh or by other operators
