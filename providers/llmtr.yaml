@@ -4,7 +4,7 @@ homepage: https://llmtr.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-25'
+last_verified: '2026-12-26'
 summary: 土耳其的模型聚合网关，目录中标为免费的模型（如 Nemotron 3 Ultra、Nemotron 3.5 Super VL Free、Inkling 2 Mini Free、预览期免费的 North Alpha 1、OpenRouter Auto Router，以及限时免费的 Magibu Melez 到 2026-12-28 00:00、Heabsy Qwen3.8 27B Free 到 2026-12-30、LFM3-1.7B Free 到 2026-12-30、Parallel Free 到 2027-01-04）调用不扣余额，按每日配额或用量额度限量，邮箱验证码注册即可使用。
 api:
   protocol:
