@@ -1,0 +1,75 @@
+id: vultr
+name: Vultr Serverless Inference
+homepage: https://www.vultr.com
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-26'
+summary: 云服务平台 Vultr 的模型 API，提供 DeepSeek V4.1 Flash 1214 和 Qwen 3.8 Flash Next 两个免费对话模型，每个模型每分钟 30 次请求、同时 4 个请求；其他对话模型按用量付费。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://api.vultrinference.com/v1
+  anthropic_base_url: https://api.vultrinference.com
+  models_url: https://api.vultrinference.com/v1/models
+  models_access: paid
+  free_models:
+  - deepseek-v4.1-flash-1214:free
+  - qwen3.8-flash-next:free
+  free_model_rule: 只有带 :free 后缀的对话模型免费，同名不带后缀的模型收费
+signup:
+  url: https://www.vultr.com/register/
+  requires:
+  - email
+  - card
+  notes: 免费模型页标注无需充值（Requires funding 为 no），但 Vultr 帮助页写明部署资源前需添加有效付款方式，官方未说明只用免费模型的订阅是否例外，这里按需要填写；付款方式除银行卡外，也支持 PayPal 和支付宝等。先在控制台创建 Serverless Inference 订阅，再复制 API Key。
+quotas:
+- unit: requests
+  amount: 30
+  period: minute
+  scope: model
+  models: deepseek-v4.1-flash-1214:free
+  note: 按每个订阅、每个模型计算，同时最多 4 个请求；页面未列出每日或每月上限，也未写明免费截止日期
+  evidence: https://api.vultrinference.com/docs/models/deepseek-v4.1-flash-1214:free.md
+  quote: 'Chat and reasoning: 30 requests a minute, 4 at once'
+- unit: requests
+  amount: 30
+  period: minute
+  scope: model
+  models: qwen3.8-flash-next:free
+  note: 按每个订阅、每个模型计算，同时最多 4 个请求；页面未列出每日或每月上限，也未写明免费截止日期
+  evidence: https://api.vultrinference.com/docs/models/qwen3.8-flash-next:free.md
+  quote: 'Chat and reasoning: 30 requests a minute, 4 at once'
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://console.vultr.com/inference/
+terms:
+- point: 对话接口收到不存在的模型 ID 时不报错，会改用收费的 deepseek-v4.1-flash-1214；请核对返回结果中的 model 字段
+  url: https://api.vultrinference.com/docs/get-started/quickstart.md
+- point: 超过每分钟次数时返回 429；超过同时请求数的请求会排队，最多等两分钟
+  url: https://api.vultrinference.com/docs/concepts/limits.md
+- point: 官方称默认不保留推理数据，提示词、输入和输出不用于训练模型
+  url: https://api.vultrinference.com/docs/concepts/data-retention.md
+tags:
+- 免费模型
+sources:
+- https://api.vultrinference.com/docs/models
+- https://api.vultrinference.com/docs/get-started/sdks.md
+- https://docs.vultr.com/products/compute/serverless-inference/management/connection
+- https://docs.vultr.com/support/platform/billing/why-do-i-need-to-enter-a-payment-method
+en:
+  summary: Model API of the cloud platform Vultr, with two free chat models, DeepSeek V4.1 Flash 1214 and Qwen 3.8 Flash Next, each limited to 30 requests per minute and 4 at once; other chat models are billed by usage.
+  signup_notes: The free model pages say no funding is required, but a Vultr help page says a valid payment method must be added before deploying resources. Vultr does not say whether subscriptions using only free models are exempt, so it is listed as required here. PayPal, Alipay and others are accepted besides cards. Create a Serverless Inference subscription in the console, then copy its API key.
+  free_model_rule: Only chat models with the :free suffix are free; the same models without the suffix are paid
+  tags:
+  - Free models
+  quotas:
+  - note: Counted per subscription and per model, with up to 4 requests at once; the page lists no daily or monthly cap and no end date for the free offer
+  - note: Counted per subscription and per model, with up to 4 requests at once; the page lists no daily or monthly cap and no end date for the free offer
+  terms:
+  - The chat routes do not reject an unknown model ID; the request goes to the paid deepseek-v4.1-flash-1214, so check the model field in the response
+  - Requests over the per-minute limit get a 429; requests over the concurrency limit queue for up to two minutes
+  - Vultr says it keeps no inference data by default and does not use prompts, inputs or outputs to train models
