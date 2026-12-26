@@ -1,0 +1,90 @@
+id: sybil
+name: Sybil (Manifold Labs)
+homepage: https://sybil.com
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-26'
+summary: 开源权重模型推理平台，美国太平洋时间 2027 年 1 月 1 日 9:00（北京时间 1 月 2 日 1:00）前，全部已开放模型的聊天和 API 调用不收费；免费账号有每分钟请求数和并发限制，具体数值未公布，活动结束后没有免费计划。
+api:
+  protocol:
+  - openai
+  base_url: https://api.hub.sybil.com/v1
+  models_url: https://api.hub.sybil.com/v1/models
+  models_access: free
+  free_model_rule: 免费期内全部已开放模型不收费；标注 coming soon 的图片、视频模型尚不能使用
+signup:
+  url: https://sybil.com/sign-up
+  requires:
+  - email
+  min_age: 18
+  notes: 可用邮箱注册（需点击邮件链接确认）或使用 Google 登录；调用 API 需要创建 Key。
+quotas:
+- unit: requests
+  amount: null
+  period: day
+  scope: account
+  models: 全部已开放模型
+  condition: 美国太平洋时间 2027 年 1 月 1 日 9:00 前
+  note: 官方未公布免费期内的总用量上限；新注册的免费账号最初几天另有限制，包括 API 可能暂未开放、24 小时输入 token 额度，具体数值未公布
+  evidence: https://sybil.com/pricing
+  quote: Usage is free until January 1, 2027 at 9:00 AM Pacific Time.
+- unit: requests
+  amount: null
+  period: minute
+  scope: account
+  models: 全部已开放模型
+  condition: 免费账号
+  note: 另有并发请求数限制；官方未公布具体数值，每分钟上限可在响应头 X-RateLimit-Limit 查看；同一网络下的免费账号还共用一项限制
+  evidence: https://docs.sybil.com/guides/errors
+  quote: a rate limit on requests per minute, and a limit on requests running at once.
+overage: blocked
+expires: null
+ends: '2027-01-01'
+onboarding:
+  level: L2
+  key_page: https://sybil.com/keys
+  quota_headers:
+  - X-RateLimit-Limit
+  - X-RateLimit-Remaining
+  - X-RateLimit-Reset
+terms:
+- point: 免费活动期间，未付费请求的提示词和回复可能被存储，活动结束或账号删除后仍可能保留
+  url: https://sybil.com/privacy
+- point: 不得为绕过限制、冻结或停用而创建账号（第 3 条，新版条款 2027 年 1 月 1 日生效）
+  url: https://sybil.com/terms
+- point: 不得在所属组织之外共享 API Key（第 3 条，新版条款 2027 年 1 月 1 日生效）
+  url: https://sybil.com/terms
+- point: 2027 年 1 月 1 日起没有套餐用量或余额的请求会被拒绝（HTTP 402，第 4 条）
+  url: https://sybil.com/terms
+tags:
+- 限时免费
+- 免费模型
+sources:
+- https://sybil.com/pricing
+- https://sybil.com/docs
+- https://docs.sybil.com/guides/getting-started
+- https://docs.sybil.com/guides/billing
+- https://docs.sybil.com/guides/errors
+- https://docs.sybil.com/api/models
+- https://sybil.com/terms
+- https://sybil.com/privacy
+en:
+  summary: Inference platform for open-weight models. Chat and API calls on every available model are free until January 1, 2027 at 9:00 AM Pacific Time; free accounts have per-minute and concurrency limits whose values are not published, and there is no free plan afterwards.
+  signup_notes: Sign up with email (confirmed through an emailed link) or Google; API calls need a key.
+  free_model_rule: All available models are free during the promotion; image and video models marked coming soon cannot be used yet
+  tags:
+  - Limited-time free
+  - Free models
+  quotas:
+  - models: All available models
+    condition: Until January 1, 2027 at 9:00 AM Pacific Time
+    note: No total usage cap is published for the free period; new free accounts have extra limits in their first days, including API access that may not be open yet and a 24-hour input-token allowance, with no values published
+  - models: All available models
+    condition: Free accounts
+    note: Concurrent requests are also limited; the values are not published, but the per-minute limit is returned in the X-RateLimit-Limit response header; free accounts on one network also share a limit
+  terms:
+  - During the free promotion, prompts and responses of unpaid requests may be stored, and may be kept after the promotion ends or the account is deleted
+  - Do not create accounts to get around limits, holds or suspensions (section 3; new terms effective January 1, 2027)
+  - Do not share API keys outside your organization (section 3; new terms effective January 1, 2027)
+  - From January 1, 2027, requests without plan usage or credits are refused (HTTP 402, section 4)
