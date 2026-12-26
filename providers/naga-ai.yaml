@@ -1,0 +1,80 @@
+id: naga-ai
+name: NagaAI
+homepage: https://naga.ac
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-26'
+summary: 聚合平台（API 中转），ID 以 :free 结尾的模型免费调用，全部免费模型合计每分钟 10 次、每天 100 次请求，无需充值；其余模型按用量付费。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://api.naga.ac/v1
+  anthropic_base_url: https://api.naga.ac
+  models_url: https://api.naga.ac/v1/models
+  models_access: paid
+  free_pattern: ':free$'
+  free_model_rule: 只有 ID 以 :free 结尾的模型免费；其他标价为 0 的模型仍要求余额不低于 0.05 点（1 点等于 1 美元）
+signup:
+  url: https://naga.ac
+  requires:
+  - email
+  notes: 可用邮箱、Google、GitHub 或 Discord 注册；免费模型不需要充值。
+quotas:
+- unit: requests
+  amount: 100
+  period: day
+  reset: rolling
+  scope: account
+  models: 全部免费模型合计（ID 以 :free 结尾）
+  note: 从第一次请求开始计时，满 24 小时重置；所有 Key 共用，充值后免费模型的限额不变。
+  evidence: https://naga.ac/pricing
+  quote: 'Rate limits: 10 RPM / 100 RPD'
+- unit: requests
+  amount: 10
+  period: minute
+  reset: rolling
+  scope: account
+  models: 全部免费模型合计（ID 以 :free 结尾）
+  evidence: https://naga.ac/pricing
+  quote: 'Rate limits: 10 RPM / 100 RPD'
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://naga.ac/dashboard/api-keys
+  key_pattern: ^ng-
+terms:
+- point: 每人只能有一个账号，禁止使用多个账号（第 4 条）
+  url: https://naga.ac/legal/terms
+- point: 平台自身不用输入输出做训练，但请求由第三方供应商处理，平台无法确认其不留存或不用于训练，免费和付费模型都是如此
+  url: https://naga.ac/legal/privacy
+- point: 使用时须遵守所调用模型的第三方供应商条款（第 3 条）
+  url: https://naga.ac/legal/terms
+tags:
+- 聚合
+- 免费模型
+sources:
+- https://naga.ac/pricing
+- https://docs.naga.ac/api-reference/rate-limits
+- https://docs.naga.ac/get-started/models.md
+- https://docs.naga.ac/get-started/quickstart.md
+- https://docs.naga.ac/account/sign-in-and-security.md
+- https://naga.ac/legal/terms
+- https://naga.ac/legal/privacy
+en:
+  summary: Aggregator (API relay); models whose ID ends in :free cost nothing, with 10 requests per minute and 100 per day across all free models and no top-up needed; other models are pay-as-you-go.
+  signup_notes: Sign up with email, Google, GitHub or Discord; free models need no top-up.
+  free_model_rule: Only models whose ID ends in :free are free; other models priced at 0 still need a balance of at least 0.05 credits (1 credit is 1 US dollar)
+  tags:
+  - Aggregator
+  - Free models
+  quotas:
+  - models: All free models combined (IDs ending in :free)
+    note: The window starts with the first request and resets after 24 hours; shared by all keys, and adding credits does not change the free-model limit.
+  - models: All free models combined (IDs ending in :free)
+  terms:
+  - One account per person; using multiple accounts is prohibited (section 4)
+  - NagaAI does not train on inputs or outputs, but third-party providers process each request and NagaAI cannot guarantee they do not retain it or train on it; this applies to free and paid models
+  - You must comply with the terms of the third-party providers whose models you use (section 3)
