@@ -1,0 +1,73 @@
+id: pirten
+name: Pirten
+name_zh: Pirten 开发者计划
+homepage: https://free.pirten.com
+region: cn
+api_usable: true
+status: verified
+last_verified: '2026-12-26'
+summary: 以编程对话数据授权换取免费模型调用，开放 gpt-6.3-astra 和 gpt-6.2-sol，每日额度动态调整，未公布起步数值；对话会被录制，脱敏后用于模型训练并有偿许可给第三方，仅支持 QQ 邮箱注册。
+api:
+  protocol:
+  - openai
+  base_url: https://api.pirten.com/v1
+  models:
+  - gpt-6.3-astra
+  - gpt-6.2-sol
+  models_access: quota
+signup:
+  url: https://free.pirten.com/register
+  requires:
+  - email
+  - qq
+  min_age: 18
+  notes: 仅支持 @qq.com 邮箱并需验证码；登录后须签署数据授权协议（四项勾选、填写出生年月核验年满 18 周岁、逐字输入同意声明），之后自动生成 API 密钥。接口只开放 OpenAI Responses（HTTP 与 WebSocket），/v1/chat/completions 和 /v1/messages 默认关闭，只支持 Chat Completions 的客户端无法使用。
+quotas:
+- unit: cny
+  amount: null
+  period: day
+  reset: 00:00 Asia/Shanghai
+  scope: account
+  models: gpt-6.3-astra、gpt-6.2-sol
+  condition: 需签署数据授权协议，并使用 Codex CLI 等编程客户端调用
+  note: 官方未公布起步额度的数值，只写明按对话质量、效率和算力情况动态调整，另设个人每日上限 ¥2000（按原价统计，不实际扣费）；2 并发起步，最高 32；单会话最多 100 次调用；通过率过低会自动暂停调用；满足高通过率等条件的老用户不限额。首页有一处写唯一模型为 gpt-6.3-astra，实时规则和协议页列出两个模型。
+  evidence: https://free.pirten.com/contribute
+  quote: 额度按编程对话质量动态分配，北京时间 0 点重置。
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://free.pirten.com/keys
+terms:
+- point: 全部请求与回复（含代码、文件、命令输出）都会被录制，脱敏后用于模型训练、评测，并有偿许可给第三方；用户无现金报酬，不参与分成
+  url: https://free.pirten.com/contribute
+- point: 可随时撤回同意，撤回后 API 立即停用；已交付给合作机构的数据无法收回
+  url: https://free.pirten.com/contribute
+- point: 不得用于工作事务，不得提交公司或客户代码、他人个人信息、密码或密钥，违反的责任由用户承担
+  url: https://free.pirten.com/contribute
+- point: 数据存放在法国和美国弗吉尼亚，中国境内用户的数据会出境；请求会转发至上游模型服务商（协议写明如 OpenAI 及合规算力接入方）
+  url: https://free.pirten.com/contribute
+- point: 不支持裸脚本刷量或中转站转发；免费额度不可提现、转让或兑换
+  url: https://free.pirten.com/contribute
+tags:
+- 每日赠送
+sources:
+- https://free.pirten.com
+- https://free.pirten.com/contribute
+- https://free.pirten.com/register
+- https://free.pirten.com/isolation
+en:
+  summary: Free model calls in exchange for licensing your coding conversations; gpt-6.3-astra and gpt-6.2-sol are open, with a daily quota that is adjusted dynamically and no published starting amount. Conversations are recorded, de-identified, used for model training and licensed to third parties for a fee. Only QQ email addresses can register.
+  signup_notes: Only @qq.com addresses are accepted, with a verification code. After login you must sign a data licence agreement (four checkboxes, birth month to verify you are 18 or older, and a consent statement typed word for word); an API key is then created automatically. Only the OpenAI Responses API (HTTP and WebSocket) is open; /v1/chat/completions and /v1/messages are off by default, so clients that only support Chat Completions will not work.
+  tags:
+  - Daily credits
+  quotas:
+  - models: gpt-6.3-astra, gpt-6.2-sol
+    condition: Requires signing the data licence agreement and using a coding client such as Codex CLI
+    note: The starting amount is not published; the quota is adjusted by conversation quality, efficiency and available capacity, with a personal daily cap of ¥2000 (counted at list price, not actually charged). Concurrency starts at 2 and goes up to 32; at most 100 calls per session; a low pass rate suspends access automatically; long-term users who meet the high pass rate and other conditions have no quota limit. One passage on the home page names gpt-6.3-astra as the only model, while the live rules and the agreement page list two.
+  terms:
+  - All requests and replies (including code, files and command output) are recorded, de-identified, used for model training and evaluation, and licensed to third parties for a fee; users get no cash payment or revenue share
+  - Consent can be withdrawn at any time, which stops API access immediately; data already delivered to partners cannot be recalled
+  - Not for work use; do not submit company or client code, other people's personal information, passwords or keys; the user is liable for violations
+  - Data is stored in France and Virginia, USA, so data of users in China leaves the country; requests are forwarded to upstream model providers (the agreement names OpenAI and compliant compute providers as examples)
+  - Bare scripts that run up usage and forwarding through relay sites are not supported; the free quota cannot be cashed out, transferred or exchanged
