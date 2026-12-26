@@ -4,7 +4,7 @@ homepage: https://synap402.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-25'
+last_verified: '2026-12-26'
 summary: 开源模型 API 平台，用 Google、GitHub 或邮箱登录后可免费调用 qwen3-coder-30b，第一天 10 万 token、50 次请求，之后每天 3 万 token、25 次请求，无需信用卡；另有月付套餐 3 天免费试用（需绑卡，不取消会自动续订）。
 api:
   protocol:
@@ -95,6 +95,16 @@ quotas:
   note: 需先付费才能获得；付款卡不能已用于其他推荐奖励；官方推荐页未写明有效期和适用模型
   evidence: https://synap402.com/referrals
   quote: They also get $10 in credit after their first payment.
+- unit: requests
+  amount: 1
+  period: one-time
+  scope: account
+  models: qwen/qwen3-vl-30b-a3b-instruct、qwen/qwen3-30b-a3b、qwen3-coder-30b、gpt-oss-20b、gemma-4-26b-a4b-it、meta/muse-glimmer-30b
+  condition: 未在平台付过款的新钱包，通过 x402 接口（https://synap402.com/api/billing/x402/chat/completions）首次调用
+  new_users: true
+  note: 按钱包计，不需要账号和 API Key，但需用 x402 客户端签名付款；符合条件时只验证、不实际扣款。官方指南写明钱包没有 USDC 会被拒绝，需先存入。最多输出 512 token，报价不超过 0.01 美元，不支持流式；每日总量有限，不符合条件或当日名额用完时按正常价格扣款
+  evidence: https://synap402.com/x402
+  quote: First call free for a new wallet, on the models listed in freeFirstCall.models at /api/billing/x402/chat/completions/info, up to 512 output tokens, not streaming, within a daily allowance
 overage: blocked
 expires: null
 onboarding:
@@ -147,6 +157,9 @@ en:
     note: The homepage and terms list the trial; check at checkout whether it can be started. The trial quota is not published on the official pages (shown at checkout for the chosen plan); renews automatically at the monthly price unless cancelled before the trial ends; usage pauses when trial credits run out, with no early charge. The homepage FAQ says signing in with Google lets you try every available model with no card, and the Qwen4 page FAQ mentions five free messages for an account without credit (no period or scope given); both differ from the free tier page (a free key covers qwen3-coder-30b only) and the terms (the trial needs a card), so the free tier page and terms are followed here
   - condition: Given after the first payment to users who sign up through someone's referral link
     note: Requires a payment first; the payment card must not have been used for another referral bonus; the referral page does not state an expiry or which models it covers
+  - models: qwen/qwen3-vl-30b-a3b-instruct, qwen/qwen3-30b-a3b, qwen3-coder-30b, gpt-oss-20b, gemma-4-26b-a4b-it, meta/muse-glimmer-30b
+    condition: First call through the x402 endpoint (https://synap402.com/api/billing/x402/chat/completions) from a new wallet with no prior payment on the platform
+    note: Counted per wallet; no account or API key needed, but an x402 client must sign the payment, which is verified and not settled if the wallet qualifies. The official guide says a wallet with no USDC is turned away, so it must be funded first. At most 512 output tokens, quote of at most $0.01, no streaming; total free calls are limited daily, and a call that does not qualify or falls outside the daily allowance is charged at the normal price
   terms:
   - One person, one account; API keys must not be shared (Accounts)
   - Rate limits and quotas must not be circumvented (Acceptable use)
