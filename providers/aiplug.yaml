@@ -1,0 +1,82 @@
+id: aiplug
+name: AI Plug
+homepage: https://aiplug.work
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-27'
+summary: API 中转站，新用户注册赠送试用额度，可调用平台上的 DeepSeek、Kimi、GLM 等模型；官方未公布赠送金额，用完后需充值。
+api:
+  protocol:
+  - openai
+  - anthropic
+  - gemini
+  base_url: https://api.aiplug.work/v1
+  anthropic_base_url: https://api.aiplug.work
+  models_access: quota
+  models:
+  - deepseek-flash
+  - deepseek-v4-pro
+  - glm-5.1
+  - glm-5.2
+  - glm-5.3
+  - kimi-k2.6
+  - kimi-k2.7-code
+  - kimi-k3
+  - kimi-k3.1-pro
+  - minimax-m3.1-flash
+signup:
+  url: https://aiplug.work/sign-up
+  requires:
+  - email
+  min_age: 18
+  notes: 注册需验证邮箱；服务条款称本服务面向少量受邀用户，但注册页目前可以打开，页面上没有邀请码栏
+quotas:
+- unit: cny
+  amount: null
+  period: one-time
+  scope: account
+  new_users: true
+  condition: 新用户注册
+  note: 官方未公布赠送金额和赠送额度的有效期；退款政策写明注册赠送额度不可退款；联系页另写明添加小助理企业微信咨询可获取体验金，金额同样未公布
+  evidence: https://aiplug.work/gyr-static/home.html?v=4045ddf5db79
+  quote: Sign up free and get trial credit
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+terms:
+- point: 每人仅限一个账户，禁止为绕过额度或速率限制注册额外账户
+  url: https://aiplug.work/en/terms
+- point: 未经运营者书面许可，不得转售或向第三方提供访问权限
+  url: https://aiplug.work/en/terms
+- point: 服务按尽力而为提供，可能随时变慢、不可用或终止，不一定事先通知
+  url: https://aiplug.work/en/terms
+- point: 请求内容会发送给上游模型提供商，是否保留或用于训练由上游政策决定；平台称自身不记录提示词和回答
+  url: https://aiplug.work/privacy
+tags:
+- 聚合
+- 新人赠送
+- 试用
+sources:
+- https://aiplug.work/pricing
+- https://aiplug.work/docs
+- https://aiplug.work/refund
+- https://aiplug.work/contact
+- https://aiplug.work/en/terms
+- https://aiplug.work/privacy
+en:
+  summary: API relay; new users get trial credit on sign-up that can be used on the platform's DeepSeek, Kimi, GLM and other models. The amount is not published, and a top-up is needed once it is used up.
+  signup_notes: Email verification is required; the terms describe the service as being for a limited group of invited users, but the sign-up page is currently reachable and shows no invitation code field
+  tags:
+  - Aggregator
+  - New-user credits
+  - Trial
+  quotas:
+  - condition: New user sign-up
+    note: The amount and validity of the trial credit are not published; the refund policy says sign-up credit is not refundable; the contact page separately says trial credit is available by contacting the assistant on WeCom, also with no amount given
+  terms:
+  - One account per person; registering additional accounts to get around quotas or rate limits is prohibited
+  - Reselling or giving third parties access without the operator's written permission is prohibited
+  - The service is best-effort and may become slow, unavailable or be discontinued at any time, with or without notice
+  - Request content is sent to upstream model providers, whose policies decide whether it is retained or used for training; the platform says it does not record prompts or responses itself
