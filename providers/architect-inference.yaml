@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-27'
-summary: 推理竞价平台（聚合多家供应商的报价，原名 Liquid Inference），标价为零或靠促销减免到零的免费模型在 Free 档每个账号每天可调用 50 次（充值后的 Pay as you go 为 200 次），00:00 UTC 重置，无需余额和绑卡；哪些模型免费会随报价和促销变化，有时可能一个也没有；另有每人一次的免费试用（次数和天数未公布）；中国、俄罗斯等地区不能注册和使用。
+summary: 推理竞价平台（聚合多家供应商的报价，原名 Liquid Inference），标价为零或靠促销减免到零的免费模型在 Free 档每个账号每天可调用 50 次（充值后的 Pay as you go 为 200 次），00:00 UTC 重置，无需余额和绑卡；哪些模型免费会随报价和促销变化，有时可能一个也没有；Free 档每个工作区每天另有 0.10 美元的工具调用额度（网页搜索等）；另有每人一次的免费试用（次数和天数未公布）；中国、俄罗斯等地区不能注册和使用。
 api:
   protocol:
   - openai
@@ -84,6 +84,26 @@ quotas:
   note: 超出每日额度后仍可使用免费报价，只付最低费用（每百万输入、缓存写入和输出 token 0.01 美元，缓存读取 0.001 美元），余额需覆盖请求的价格上限；architect.free 不收这笔最低费用，超出后在所有档位都返回 429 free_limit_reached，直到 00:00 UTC；图片、语音、视频任务超出后一律返回 429 free_limit_reached。余额降到零即回到 Free 档，当天剩余额度按 50 次计。
   evidence: https://inference.ai.exchange/pricing.md
   quote: 'Free models: 200 requests a day.'
+- unit: usd
+  amount: 0.1
+  period: day
+  reset: 00:00 UTC
+  scope: project
+  models: 平台工具调用（网页搜索、新闻搜索、网页读取与提取、PDF 解析、转写、图片描述、OCR），不含模型 token 费用
+  condition: Free 档（未充值或余额为零，且未订阅月度套餐）
+  note: 按工作区计算，同一工作区的所有 Key 共用；按工具标价抵扣，例如网页搜索每次 0.004 美元。额度用完后从工作区余额扣费，余额不足时调用失败；失败的调用不扣费。各工具另有每个 Key 24 小时内的调用次数上限，如网页搜索 30 次。付费月度套餐 Lite / Plus / Pro 的工具额度分别为每天 0.25 / 1 / 5 美元。
+  evidence: https://inference.ai.exchange/pricing.md
+  quote: 'Tools: $0.10 of tool calls free a day.'
+- unit: usd
+  amount: 0.2
+  period: day
+  reset: 00:00 UTC
+  scope: project
+  models: 平台工具调用（网页搜索、新闻搜索、网页读取与提取、PDF 解析、转写、图片描述、OCR），不含模型 token 费用
+  condition: Pay as you go（已充值且余额大于零，未订阅月度套餐；需先付费）
+  note: 按工作区计算，同一工作区的所有 Key 共用；按工具标价抵扣，用完后从工作区余额扣费。
+  evidence: https://inference.ai.exchange/pricing.md
+  quote: 'Tools: $0.20 of tool calls free a day.'
 overage: blocked
 onboarding:
   level: L2
@@ -119,7 +139,7 @@ sources:
 - https://router.inference.ai.exchange/v1/exchange/offers
 - https://inference.ai.exchange/docs/market.md
 en:
-  summary: Auction exchange for inference that aggregates offers from many providers (formerly Liquid Inference). Free models, meaning offers priced at zero or made free by a promotion, can be called 50 times a day per account on the Free tier (200 on Pay as you go after adding funds), reset at 00:00 UTC, with no balance and no card needed. Which models are free changes with provider offers and promotions, and at times there may be none. There is also a one-time free trial per person (number of requests and days not published). Accounts cannot be opened or used from China, Russia and some other locations.
+  summary: Auction exchange for inference that aggregates offers from many providers (formerly Liquid Inference). Free models, meaning offers priced at zero or made free by a promotion, can be called 50 times a day per account on the Free tier (200 on Pay as you go after adding funds), reset at 00:00 UTC, with no balance and no card needed. Which models are free changes with provider offers and promotions, and at times there may be none. On the Free tier each workspace also gets $0.10 of tool calls (web search and others) a day. There is also a one-time free trial per person (number of requests and days not published). Accounts cannot be opened or used from China, Russia and some other locations.
   free_model_rule: A free model is an offer that charges nothing for input, output and cache; the set changes with provider offers and there is no fixed official list. Setting model to architect.free routes only to free offers, and the call fails at no cost when no free model can answer.
   signup_notes: Free models need no balance and no card; the quickstart only says that signing up creates a workspace and does not say which details are asked for. The Crimea, Sevastopol, Donetsk and Luhansk regions are also unavailable.
   tags:
@@ -144,6 +164,12 @@ en:
   - models: Free models priced at zero (including the architect.free router)
     condition: Pay as you go (funds added by card, wire or USDC with a balance above zero, and no monthly plan; payment required)
     note: Above the daily limit a free offer can still be used for the floor fee only ($0.01 per million input, cache write and output tokens, $0.001 per million cache read tokens), and the balance must cover the price cap of the request; architect.free never charges the floor fee and gets 429 free_limit_reached above the limit on every plan until 00:00 UTC; image, speech and video jobs get 429 free_limit_reached above the limit. When the balance reaches zero the account returns to Free, with a limit of 50 for the rest of the day.
+  - models: Platform tool calls (web search, news search, page reading and extraction, PDF parsing, transcription, image description, OCR), not model token charges
+    condition: Free tier (no funds added or a zero balance, and no monthly plan)
+    note: The credit is per workspace and all keys of the workspace share it. It pays the list price of each tool call, for example $0.004 for a web search. After it is used, calls are paid from the workspace balance and fail if the balance cannot pay; a failed call costs nothing. Each tool also has a cap on calls per key in 24 hours, such as 30 for web search. The paid monthly plans Lite / Plus / Pro give $0.25 / $1 / $5 of tool calls a day.
+  - models: Platform tool calls (web search, news search, page reading and extraction, PDF parsing, transcription, image description, OCR), not model token charges
+    condition: Pay as you go (funds added and a balance above zero, and no monthly plan; payment required)
+    note: The credit is per workspace and all keys of the workspace share it. It pays the list price of each tool call, and after it is used calls are paid from the workspace balance.
   terms:
   - Accounts cannot be opened or used from China, Russia, Cuba, Iran, North Korea, Syria and some other locations; requests from restricted locations get 451
   - One free trial per person, shared by all of the person's workspaces
