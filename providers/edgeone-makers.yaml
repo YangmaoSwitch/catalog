@@ -1,0 +1,75 @@
+id: edgeone-makers
+name: EdgeOne Makers Models
+homepage: https://pages.edgeone.ai/use-cases/free-llm-api
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-27'
+summary: 腾讯云 EdgeOne Makers 的模型网关，每个账号每月有 50 万 Token 免费额度，可调用平台内置模型，官方标注为限时提供；其他厂商模型需绑定自己的 Key。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://ai-gateway.edgeone.link/v1
+  anthropic_base_url: https://ai-gateway.edgeone.link
+  models_access: paid
+  quota_models:
+  - '@makers/hy4'
+  - '@makers/hy4-flash'
+  - '@makers/hy3'
+  - '@makers/deepseek-flash'
+  - '@makers/deepseek-v4-pro'
+  - '@makers/minimax-m3'
+  - '@makers/minimax-m2.7'
+  - '@makers/kimi-k2.6'
+signup:
+  url: https://edgeone.ai/register
+  requires:
+  - email
+  min_age: 14
+  notes: 可用邮箱或 Google 账号注册，免费 API 页面写明无需信用卡。腾讯云国际站的通用注册文档另列有验证手机号和绑定银行卡（预授权 1 美元，验证后取消）的步骤，是否需要以实际注册页面为准。
+quotas:
+- unit: tokens
+  amount: 500000
+  period: month
+  scope: account
+  models: 平台内置模型（模型 ID 以 @makers/ 开头）合计
+  note: 官方标注为限时提供，未公布截止日期。免费 API 页面的问答写新账号获得 50 万 Token，未写周期；同页顶部写每月免费，朱雀模型文档写每月 50 万。免费 API 页面写额度由同一账号下所有项目共用，Jev 模型文档则写在工作空间内共用，以控制台显示为准。朱雀文本检测和 Jev 也消耗此额度，但不能用于对话。所查页面未公布请求频率上限。
+  evidence: https://pages.edgeone.ai/document/models-vendors-zhuque
+  quote: The call consumption of the Zhuque model is counted toward the free monthly quota of 500,000 tokens on the Makers platform, and you can try it directly within the quota.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://console.tencentcloud.com/edgeone/makers?tab=models&subTab=apikey
+terms:
+- point: 内置模型用于早期技术验证，文档要求不要用于生产环境（免费 API 页面则写可用于生产）
+  url: https://pages.edgeone.ai/document/models-vendors-overview
+- point: 高频异常调用、非真实业务的持续消耗或商业滥用，可能被限速或限制功能；账号欠费时模型服务立即停止
+  url: https://pages.edgeone.ai/document/models-vendors-overview
+tags:
+- 每月赠送
+- 限时免费
+sources:
+- https://pages.edgeone.ai/use-cases/free-llm-api
+- https://pages.edgeone.ai/document/models
+- https://pages.edgeone.ai/document/models-vendors-overview
+- https://pages.edgeone.ai/document/models-vendors-zhuque
+- https://pages.edgeone.ai/document/using-the-jev-model
+- https://pages.edgeone.ai/document/models-vendor-keys-anthropic
+- https://pages.edgeone.ai/document/billing-faq
+- https://edgeone.ai/register
+- https://www.tencentcloud.com/document/product/378/17985
+- https://www.tencentcloud.com/document/product/301/9248
+en:
+  summary: Model gateway of Tencent Cloud EdgeOne Makers; each account gets 500K free tokens per month for the platform's built-in models, described as a limited-time offer. Models from other vendors need your own key.
+  signup_notes: Sign up with email or Google; the free API page says no credit card is needed. The general Tencent Cloud International sign-up guide also lists phone verification and adding a bank card (USD 1 pre-authorization, cancelled after verification); check the actual sign-up pages.
+  tags:
+  - Monthly credits
+  - Free for a limited time
+  quotas:
+  - models: All built-in models combined (model IDs starting with @makers/)
+    note: Described as a limited-time offer with no end date announced. The FAQ on the free API page says new accounts receive 500K tokens without stating a period; the top of the same page says monthly, and the Zhuque model doc says 500,000 per month. The free API page says the quota is shared by all projects under one account, while the Jev model doc says it is shared within the workspace; check the console. Zhuque text detection and Jev also use this quota but cannot be used for chat. No request rate limit was found on the pages checked.
+  terms:
+  - Built-in models are meant for early technical validation and the docs say not to use them in production (the free API page says production use is fine)
+  - Abnormal high-frequency calls, sustained use without a real business scenario or commercial abuse may lead to rate limits or feature restrictions; the model service stops immediately if the account is in arrears
