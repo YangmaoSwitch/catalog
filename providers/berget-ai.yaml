@@ -4,7 +4,7 @@ homepage: https://berget.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
+last_verified: '2026-12-27'
 summary: 瑞典公司 Berget AI 的模型推理服务，Trial 套餐月费为 0，一次性送 5 欧元起始额度，可用全部目录模型，每分钟限 75 次请求；创建账号需要绑卡，额度用完后需订阅每月 25 欧元起的套餐才能继续调用。
 api:
   protocol:
@@ -15,8 +15,9 @@ api:
 signup:
   url: https://console.berget.ai/auth
   requires:
+  - email
   - card
-  notes: 官方文档写明创建账号时需要绑卡以防滥用，Trial 套餐不扣费；服务条款写明服务面向企业、机构和个体经营者，不面向个人消费者。2026-12-24 核实时注册页显示维护中，其他注册要求未能确认。
+  notes: 官方文档写明创建账号时需要绑卡以防滥用，Trial 套餐不扣费；服务条款写明服务面向企业、机构和个体经营者，不面向个人消费者。注册表单必填邮箱、名和姓；登录页另提供 BankID、FrejaID 和 GitHub 登录方式。提交注册表单之后的步骤未能确认。
 quotas:
 - unit: credits
   amount: 5
@@ -65,7 +66,7 @@ sources:
 - https://berget.ai/acceptable-use
 en:
   summary: Inference service from the Swedish company Berget AI. The Trial plan costs €0 per month and includes a one-time €5 starting credit for the full model catalogue, limited to 75 requests per minute. A card is required to create an account; once the credit is used up, a plan from €25 per month is needed to keep calling the API.
-  signup_notes: The docs say a card is required when you create the account to prevent abuse, and nothing is charged on Trial. The terms say the service is for businesses, organisations and private entrepreneurs, not consumers. The sign-up page was under maintenance when checked on 2026-12-24, so other sign-up requirements are unconfirmed.
+  signup_notes: The docs say a card is required when you create the account to prevent abuse, and nothing is charged on Trial. The terms say the service is for businesses, organisations and private entrepreneurs, not consumers. The registration form requires an email address, first name and last name; the login page also offers BankID, FrejaID and GitHub sign-in. The steps after submitting the form are unconfirmed.
   tags:
   - New-user credit
   - Trial
