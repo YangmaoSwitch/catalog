@@ -4,8 +4,8 @@ homepage: https://architect.co/inference/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
-summary: 推理竞价平台（聚合多家供应商的报价，原名 Liquid Inference），标价为零或靠促销减免到零的免费模型在 Free 档每个账号每天可调用 50 次（充值后的 Pay as you go 为 200 次），00:00 UTC 重置，无需余额和绑卡；中国、俄罗斯等地区不能注册和使用。
+last_verified: '2026-12-27'
+summary: 推理竞价平台（聚合多家供应商的报价，原名 Liquid Inference），标价为零或靠促销减免到零的免费模型在 Free 档每个账号每天可调用 50 次（充值后的 Pay as you go 为 200 次），00:00 UTC 重置，无需余额和绑卡；哪些模型免费会随报价和促销变化，有时可能一个也没有；另有每人一次的免费试用（次数和天数未公布）；中国、俄罗斯等地区不能注册和使用。
 api:
   protocol:
   - openai
@@ -36,18 +36,17 @@ quotas:
   scope: account
   models: 标价为零的免费模型（含 architect.free 路由）
   condition: Free 档（未充值或余额为零，且未订阅月度套餐）
-  note: 组织下的工作区共用组织的额度；超出后指定单个报价（provider/model）的请求返回 429 free_limit_reached，直到 00:00 UTC；没有余额时 architect.auto 只购买免费模型。靠促销变为免费的请求同样计入这个额度，且不需要余额。充值后的 Pay as you go 每天 200 次；付费月度套餐 Lite / Plus / Pro 的免费模型额度分别为每天 2,000 / 10,000 / 100,000 次。architect.free 的模型页列出它可路由的模型（2026-12-23 为 557 个），这不是免费模型的数量：当天公开报价接口（/v1/exchange/offers）里没有标价为零的报价，所列模型有的只有付费报价（如 claude-opus-5-5）。当天有部分对话模型的部分报价靠面向所有用户的 100% 减免促销变为免费；促销限时，当天预算用完后到 00:00 UTC 前按付费价。
+  note: 组织下的工作区共用组织的额度；超出后指定单个报价（provider/model）的请求返回 429 free_limit_reached，直到 00:00 UTC；没有余额时 architect.auto 只购买免费模型，试用进行中时由试用支付、不受此限。靠促销变为免费的请求同样计入这个额度，且不需要余额。充值后的 Pay as you go 每天 200 次；付费月度套餐 Lite / Plus / Pro 的免费模型额度分别为每天 2,000 / 10,000 / 100,000 次。architect.free 的模型页列出它可路由的模型（2026-12-27 为 567 个），这不是免费模型的数量，所列模型有的只有付费报价（如 claude-opus-5-5）。2026-12-27 查询公开报价接口（/v1/exchange/offers）时没有标价为零的报价，列出的促销都只给月度套餐用户，也就是当时接口上没有对所有用户免费的报价（接口不列出当天预算已用完的促销，以及只给部分工作区如新建 30 天内的促销）。2026-12-23 查询时曾有部分对话模型靠面向所有用户的 100% 减免促销免费。促销限时，当天预算用完后到 00:00 UTC 前按付费价。
   evidence: https://inference.ai.exchange/pricing.md
   quote: 'Free models: 50 requests a day.'
 - unit: requests
   amount: null
   period: one-time
   scope: account
-  models: 平台选定的部分对话模型
+  models: 平台选定的部分对话模型（可含付费模型）
   condition: 余额不足以支付对话请求时自动开始，每人一次
   new_users: true
-  note: 官方未公布试用的请求次数和天数；每次请求有价格上限和输出上限；充值后试用结束；平台可拒绝向某个账号提供试用且不说明原因。2026-12-16 复查时费用说明页已撤下这段话，其他官方页面也不再提试用，官方没有发结束公告，按页面撤下的日期标为已结束。
-  ended: '2026-12-16'
+  note: 官方未公布试用的请求次数和天数，天数从试用开始时算起；每次请求有价格上限和输出上限，过大的 max_tokens 会降到输出上限；只有余额付不起、且没有促销让该模型免费的请求才由试用支付，免费模型用每日免费次数、不消耗试用；次数或天数用完，或用银行卡、电汇、USDC 充值后试用结束；控制台在试用开始后才显示它；平台可拒绝向某个账号提供试用且不说明原因。
   evidence: https://inference.ai.exchange/docs/fees.md
   quote: A person whose balance cannot pay a chat request can get a small number of free chat requests.
 - unit: usd
@@ -92,6 +91,8 @@ onboarding:
 terms:
 - point: 中国、俄罗斯、古巴、伊朗、朝鲜、叙利亚等地区不能开户或使用，受限地区的请求返回 451
   url: https://inference.ai.exchange/docs/availability.md
+- point: 免费试用每人一次，名下所有工作区共用
+  url: https://inference.ai.exchange/docs/fees.md
 - point: 有余额时，architect.auto 在免费额度用完后会转到下一个模型，可能是付费模型
   url: https://inference.ai.exchange/docs/fees.md
 - point: 平台不保存请求和回答的文本（自行保存到 workload、经同意上传的项目提示词、主动开启的响应缓存除外）；请求默认只交给承诺不保留提示词的报价，这一承诺由供应商自己作出，平台监测违反承诺的情况，可暂停违规的部署或供应商；用 architect.auto 时，若未自行把 exchange.privacy.retention 设为 none，系统提示词和消息会发给分类器供应商，保留多久由该供应商决定
@@ -100,6 +101,7 @@ tags:
 - 免费模型
 - 每日赠送
 - 新人赠送
+- 试用
 sources:
 - https://architect.co/inference/pricing/
 - https://inference.ai.exchange/pricing.md
@@ -115,21 +117,24 @@ sources:
 - https://inference.ai.exchange/docs/billing.md
 - https://inference.ai.exchange/docs/provider-claims.md
 - https://router.inference.ai.exchange/v1/exchange/offers
+- https://inference.ai.exchange/docs/market.md
 en:
-  summary: Auction exchange for inference that aggregates offers from many providers (formerly Liquid Inference). Free models, meaning offers priced at zero or made free by a promotion, can be called 50 times a day per account on the Free tier (200 on Pay as you go after adding funds), reset at 00:00 UTC, with no balance and no card needed. Accounts cannot be opened or used from China, Russia and some other locations.
+  summary: Auction exchange for inference that aggregates offers from many providers (formerly Liquid Inference). Free models, meaning offers priced at zero or made free by a promotion, can be called 50 times a day per account on the Free tier (200 on Pay as you go after adding funds), reset at 00:00 UTC, with no balance and no card needed. Which models are free changes with provider offers and promotions, and at times there may be none. There is also a one-time free trial per person (number of requests and days not published). Accounts cannot be opened or used from China, Russia and some other locations.
   free_model_rule: A free model is an offer that charges nothing for input, output and cache; the set changes with provider offers and there is no fixed official list. Setting model to architect.free routes only to free offers, and the call fails at no cost when no free model can answer.
   signup_notes: Free models need no balance and no card; the quickstart only says that signing up creates a workspace and does not say which details are asked for. The Crimea, Sevastopol, Donetsk and Luhansk regions are also unavailable.
   tags:
   - Free models
   - Daily credit
   - New-user credit
+  - Trial
   quotas:
   - models: Free models priced at zero (including the architect.free router)
     condition: Free tier (no funds added or a zero balance, and no monthly plan)
-    note: 'Workspaces under an organization share the organization''s limit; above the limit a request that names one offer (provider/model) gets 429 free_limit_reached until 00:00 UTC; with no balance, architect.auto buys only free models. A request that a promotion makes free also counts against this limit and needs no balance. Pay as you go, after adding funds, allows 200 a day; the paid monthly plans Lite / Plus / Pro allow 2,000 / 10,000 / 100,000 free-model requests a day. The architect.free model page lists the models it can route to (557 on 2026-12-23), which is not a count of free models: on that day the public offers endpoint (/v1/exchange/offers) had no offer priced at zero, and some listed models have only paid offers (such as claude-opus-5-5). On that day some offers of some chat models were free through a 100% promotion for every buyer; promotions are time-limited, and once a promotion''s daily budget is used up its offers are paid until 00:00 UTC.'
-  - models: Some chat models chosen by the platform
+    note: Workspaces under an organization share the organization's limit; above the limit a request that names one offer (provider/model) gets 429 free_limit_reached until 00:00 UTC; with no balance, architect.auto buys only free models, except that an open free trial pays the request instead. A request that a promotion makes free also counts against this limit and needs no balance. Pay as you go, after adding funds, allows 200 a day; the paid monthly plans Lite / Plus / Pro allow 2,000 / 10,000 / 100,000 free-model requests a day. The architect.free model page lists the models it can route to (567 on 2026-12-27), which is not a count of free models, and some listed models have only paid offers (such as claude-opus-5-5). On 2026-12-27 the public offers endpoint (/v1/exchange/offers) had no offer priced at zero and every promotion on it was for monthly-plan workspaces only, so it showed no offer free to everyone; it leaves out promotions whose daily budget is used up and promotions for some
+      groups of workspaces only (such as those in their first 30 days). On 2026-12-23 some chat models were free through a 100% promotion for every buyer. Promotions are time-limited, and once a promotion's daily budget is used up its offers are paid until 00:00 UTC.
+  - models: Some chat models chosen by the platform (can include paid models)
     condition: Starts automatically when the balance cannot pay a chat request; one per person
-    note: The number of trial requests and days is not published; each request has a price limit and an output limit; the trial ends when funds are added; the platform can refuse a trial to an account without giving a reason. On 2026-12-16 the fees page no longer had this passage and no other official page mentions a trial; no end was announced, so it is marked ended on the day the text was removed.
+    note: The number of trial requests and days is not published; the days start when the trial starts. Each request has a price limit and an output limit, and a larger max_tokens is lowered to the output limit. The trial pays only when the balance cannot pay the request and no promotion makes the model free; free models use the daily free requests, not the trial. The trial ends after its requests or days, or when funds are added by card, wire or USDC. The application shows the trial only after it starts. The platform can refuse a trial to an account without giving a reason.
   - condition: New workspace
     note: The connection guide states that a new workspace has a starting balance; the amount is not published and is shown on the Credits page of the console. The referrals page calls it the signup credit, which can be spent on inference but not withdrawn. The quickstart page does not mention a starting balance and only says a free model needs no balance.
   - condition: First payment of $10 or more (payment required)
@@ -141,5 +146,6 @@ en:
     note: Above the daily limit a free offer can still be used for the floor fee only ($0.01 per million input, cache write and output tokens, $0.001 per million cache read tokens), and the balance must cover the price cap of the request; architect.free never charges the floor fee and gets 429 free_limit_reached above the limit on every plan until 00:00 UTC; image, speech and video jobs get 429 free_limit_reached above the limit. When the balance reaches zero the account returns to Free, with a limit of 50 for the rest of the day.
   terms:
   - Accounts cannot be opened or used from China, Russia, Cuba, Iran, North Korea, Syria and some other locations; requests from restricted locations get 451
+  - One free trial per person, shared by all of the person's workspaces
   - With a balance, architect.auto moves to the next model once the free limit is used up, and that can be a paid model
   - The exchange does not store the text of requests or answers, except workloads you save, project prompts you upload with consent and the response cache if you turn it on; by default requests go only to offers that promise not to retain them; that promise is the provider's own, and the exchange monitors for breaches and can suspend a deployment or provider; with architect.auto, unless you set exchange.privacy.retention to none yourself, the system prompt and messages go to a classifier vendor, which sets its own retention
