@@ -1,0 +1,96 @@
+id: heli
+name: Heli
+homepage: https://getheli.ru/
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-27'
+summary: 俄罗斯的模型聚合平台，提供 13 个标价为 0 的模型（12 个对话、1 个向量），余额为 0 也可调用，每个账号每分钟 10 次、每天 100 次请求，需验证邮箱。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://getheli.ru/v1
+  anthropic_base_url: https://getheli.ru
+  models_access: paid
+  free_models:
+  - prime-intellect/intellect-4:free
+  - recursive/flint-v1.1:free
+  - scaledown/toolcall:free
+  - liquid/lfm-3-1.7b:free
+  - particle-ai/particle-1:free
+  - nvidia/nemotron-3.5-super-vl:free
+  - z-ai/glm-5.3:free
+  - nvidia/nemotron-3.5-lightning:free
+  - nvidia/nemotron-3-ultra-550b-a55b:free
+  - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+  - google/gemma-4-26b-a4b-it:free
+  - google/gemma-4-31b-it:free
+  - nvidia/nemotron-3.5-embed-8b:free
+  free_pattern: ':free$'
+  free_model_rule: ID 以 :free 结尾的模型输入、输出标价均为 0；其中 nvidia/nemotron-3.5-embed-8b:free 是向量模型，不能用于对话；清单可能不经通知变动
+signup:
+  url: https://getheli.ru/register
+  requires:
+  - email
+  notes: 邮箱注册需验证邮箱；也可用 Google 或 Yandex ID 登录，无需再验证邮箱。调用免费模型不需要充值。
+quotas:
+- unit: requests
+  amount: 100
+  period: day
+  scope: account
+  models: ID 以 :free 结尾的模型
+  condition: 需验证邮箱
+  note: 重置时间未写明；超出后返回 HTTP 429，高峰期也可能返回 429。服务条款（第 4 条）写余额为 0 时请求不执行并返回 402，但免费模型页明确写 :free 模型可在余额为 0 时调用。
+  evidence: https://getheli.ru/free
+  quote: "Для таких запросов действует лимит частоты на аккаунт: 10 запросов в минуту и 100 запросов в сутки; при превышении API вернёт HTTP 429 с заголовком Retry-After."
+- unit: requests
+  amount: 10
+  period: minute
+  scope: account
+  models: ID 以 :free 结尾的模型
+  condition: 需验证邮箱
+  evidence: https://getheli.ru/free
+  quote: "Для таких запросов действует лимит частоты на аккаунт: 10 запросов в минуту и 100 запросов в сутки; при превышении API вернёт HTTP 429 с заголовком Retry-After."
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://getheli.ru/enter
+terms:
+- point: 免费模型用于测试和原型；模型可能不经通知从清单移除或改为付费
+  url: https://getheli.ru/free
+- point: liquid/lfm-3-1.7b:free 的请求和回答可能被保存，官方提示不要用于敏感数据和个人数据
+  url: https://getheli.ru/free
+- point: 请求内容会转交模型提供方，其服务器可能在俄罗斯境外；平台称无法确保提供方不保存请求
+  url: https://getheli.ru/security
+- point: 须对 Key 保密，无必要不得交给第三方；试图绕过计费可被暂停访问（第 9 条）
+  url: https://getheli.ru/legal/terms
+tags:
+- 聚合
+- 免费模型
+sources:
+- https://getheli.ru/free
+- https://getheli.ru/docs
+- https://getheli.ru/pricing
+- https://getheli.ru/register
+- https://getheli.ru/security
+- https://getheli.ru/legal/terms
+en:
+  summary: Russian model aggregator with 13 models priced at 0 (12 chat, 1 embeddings), callable with a zero balance; 10 requests per minute and 100 per day per account, email verification required.
+  signup_notes: Email sign-up requires verifying the address; you can also sign in with Google or Yandex ID, with no further email verification. No top-up is needed for the free models.
+  free_model_rule: Models whose ID ends in :free are priced at 0 for input and output; nvidia/nemotron-3.5-embed-8b:free is an embeddings model and cannot be used for chat; the list may change without notice
+  tags:
+  - Aggregator
+  - Free models
+  quotas:
+  - models: Models whose ID ends in :free
+    condition: Email verification required
+    note: Reset time not stated; requests over the limit return HTTP 429, which may also occur at peak load. The terms (section 4) say requests are not executed at a zero balance and return 402, but the free models page explicitly says :free models can be called with a zero balance.
+  - models: Models whose ID ends in :free
+    condition: Email verification required
+  terms:
+  - Free models are meant for tests and prototypes; models may be removed from the list or become paid without notice
+  - Requests and responses of liquid/lfm-3-1.7b:free may be stored; the provider advises against using it for sensitive or personal data
+  - Request content is passed to the model providers, whose servers may be outside Russia; the platform says it cannot guarantee that providers do not store requests
+  - Keys must be kept secret and not given to third parties unnecessarily; access may be suspended for attempts to bypass billing (section 9)
