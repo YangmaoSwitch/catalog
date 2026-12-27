@@ -1,0 +1,75 @@
+id: krafton-raon
+name: KRAFTON Raon
+homepage: https://raon.krafton.ai/en/
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-27'
+summary: 韩国 KRAFTON 的 Raon 平台，raon-1-mini 模型的 API 目前限时免费，未公布截止日期；按组织限制每分钟请求数和 Token 数，具体数值未在公开文档中写明。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://raon-api.krafton.ai/v1
+  anthropic_base_url: https://raon-api.krafton.ai
+  free_models:
+  - raon-1-mini
+  free_model_rule: 限时免费，未公布截止日期；条款写明收费前至少提前 30 天通知
+signup:
+  url: https://raon-console.krafton.ai/signup
+  requires:
+  - google
+  min_age: 14
+  notes: 注册页提供 Google、X、Kakao 三种账号登录，任选其一即可
+quotas:
+- unit: requests
+  amount: null
+  period: minute
+  scope: org
+  models: raon-1-mini
+  note: 官方未公布具体数值；限流包括每分钟请求数、输入 Token 数和输出 Token 数，额度连续恢复，当前限额可在控制台 Capacity 页面查看
+  evidence: https://raon.krafton.ai/en/
+  quote: To celebrate the model's release, API access is currently free for a limited time.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://raon-console.krafton.ai/api-keys
+terms:
+- point: 免费使用时，输入输出经假名化处理后可被用于模型训练和服务改进，可在账号设置中关闭（第 5 条）；隐私政策则写明注册用户仅在同意后才会用于训练
+  url: https://raon.krafton.ai/en/terms
+- point: API Key 须保密，不得与任何第三方共享（第 3 条）
+  url: https://raon.krafton.ai/en/terms
+- point: 开始收费前至少提前 30 天通知（第 6 条）
+  url: https://raon.krafton.ai/en/terms
+- point: 不得用该服务或其输出训练竞争模型，不得绕过访问限制（第 4 条）
+  url: https://raon.krafton.ai/en/terms
+- point: 不得违反出口管制和经济制裁法律，不得用于与受制裁人员或地区的被禁止交易（第 4 条）
+  url: https://raon.krafton.ai/en/terms
+tags:
+- 限时免费
+- 免费模型
+sources:
+- https://raon.krafton.ai/en/
+- https://raon.krafton.ai/en/docs
+- https://raon.krafton.ai/en/docs/models
+- https://raon.krafton.ai/en/docs/rate-limits
+- https://raon.krafton.ai/en/docs/usage.md
+- https://raon.krafton.ai/en/terms
+- https://raon.krafton.ai/en/privacy
+en:
+  summary: Raon is the model platform of the Korean company KRAFTON; API access to raon-1-mini is currently free for a limited time, with no end date announced. Requests and tokens per minute are limited per organization, but the public docs do not give the figures.
+  signup_notes: The sign-up page offers Google, X or Kakao login; any one of them is enough
+  free_model_rule: Free for a limited time, with no end date announced; the terms promise at least 30 days' notice before fees take effect
+  tags:
+  - Limited-time free
+  - Free models
+  quotas:
+  - models: raon-1-mini
+    note: No figures are published; limits cover requests, input tokens and output tokens per minute and refill continuously. Your current limits are on the console's Capacity page
+  terms:
+  - For free use, inputs and outputs may be pseudonymized and used for model training and service improvement, with an opt-out in account settings (Section 5); the privacy policy says members' data is used for training only with consent
+  - API keys must be kept confidential and may not be shared with any third party (Section 3)
+  - At least 30 days' notice will be given before fees take effect (Section 6)
+  - The service and its outputs may not be used to train a competing model, and access controls may not be circumvented (Section 4)
+  - Export-control and sanctions laws must be followed; prohibited dealings with sanctioned persons or jurisdictions are not allowed (Section 4)
