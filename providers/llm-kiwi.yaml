@@ -4,8 +4,8 @@ homepage: https://llm.kiwi
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-24'
-summary: 免费的 OpenAI 兼容接口，免费计划可用自动路由模型 auto 和克罗地亚语模型 hrllm，无需信用卡，受限速和合理使用限制；直接指定其他模型需要 Pro 计划。
+last_verified: '2026-12-27'
+summary: 免费的 OpenAI 兼容接口，免费计划可用自动路由模型 auto 和克罗地亚语模型 hrllm，无需信用卡，受限速和合理使用限制；官方接口文件写明直接指定其他模型需要 Pro 计划，但价格页已不再列出该计划。
 api:
   protocol:
   - openai
@@ -21,13 +21,13 @@ api:
   - nemotron-3-super
   - minimax-m2.5
   - minimax-m3
-  free_model_rule: 免费 API Key 可用 auto 和 hrllm；官方 OpenAPI 文件说明直接调用其他模型需要 Pro 计划，价格页的免费计划也只点名这两个。文档的免费访问说明则只写可用模型以 GET /v1/models 为准，这里按较保守的说法填写
+  free_model_rule: 免费 API Key 可用 auto 和 hrllm；官方 OpenAPI 文件和 llms-full.txt 写明直接调用其他模型需要 Pro 计划。现在的价格页只提到 auto，不再列出 Pro 计划，更高限额改为邮件联系；文档的免费访问说明只写可用模型以 GET /v1/models 为准。这里按较保守的说法填写
 signup:
   url: https://llm.kiwi/login
   requires:
   - google
   - github
-  notes: 用 Google 或 GitHub 账号登录（任选其一），首次登录即自动创建账号，不设密码，没有单独的注册步骤；无需信用卡。免费计划最多 3 个有效 API Key
+  notes: 用 Google 或 GitHub 账号登录（任选其一），首次登录即自动创建账号，不设密码，没有单独的注册步骤；无需信用卡。可同时启用的 API Key 数量官方未公布，需要更多可邮件联系
 quotas:
 - unit: requests
   amount: null
@@ -68,10 +68,12 @@ sources:
 - https://docs.llm.kiwi/quickstart.md
 - https://llm.kiwi/login
 - https://llm.kiwi/terms-of-service
+- https://llm.kiwi/openapi.yaml
+- https://llm.kiwi/llms-full.txt
 en:
-  summary: Free OpenAI-compatible API; the free plan covers the auto router model and the Croatian-focused hrllm model. No credit card, subject to rate limits and fair use. Calling other models directly requires the Pro plan.
-  signup_notes: Sign in with Google or GitHub (either one); the account is created automatically on first sign-in, with no password and no separate registration; no credit card needed. Up to 3 active API keys on the free plan
-  free_model_rule: Free API keys can use auto and hrllm. The official OpenAPI file says direct access to the other models requires Pro, and the pricing page names only these two for the free plan. The docs' free access section only refers to GET /v1/models for current availability; the more conservative statement is used here
+  summary: Free OpenAI-compatible API; the free plan covers the auto router model and the Croatian-focused hrllm model. No credit card, subject to rate limits and fair use. The official API spec says calling other models directly requires a Pro plan, which the pricing page no longer lists.
+  signup_notes: Sign in with Google or GitHub (either one); the account is created automatically on first sign-in, with no password and no separate registration; no credit card needed. The number of active API keys allowed is not published; email the provider for more
+  free_model_rule: Free API keys can use auto and hrllm. The official OpenAPI file and llms-full.txt say direct access to the other models requires Pro. The pricing page now mentions only auto, no longer lists a Pro plan and asks users to email for higher limits; the docs' free access section only refers to GET /v1/models for current availability. The more conservative statement is used here
   tags:
   - Always free
   quotas:
