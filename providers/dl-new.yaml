@@ -4,7 +4,7 @@ homepage: https://dl.new/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-26'
+last_verified: '2026-12-27'
 summary: 面向编程工具的模型路由平台，免费计划每周约 1000 万 tokens（按 95.5% 输入命中缓存估算），仅限 DeepSeek V4.1 Flash，用 GitHub 登录，无需信用卡；缓存命中少时实际可用量会更低。另可通过 dl 命令行免账号领取 24 小时有效的 100 万 tokens 试用 Key。
 api:
   protocol:
