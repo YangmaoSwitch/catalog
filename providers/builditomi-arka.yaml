@@ -5,7 +5,7 @@ region: global
 api_usable: true
 status: verified
 last_verified: '2026-12-27'
-summary: 印度 BuildItOmi 的模型 API，每个账号一次性赠送 100 万 tokens（输入输出合计），无需绑卡，不过期；用完后需充值才能继续调用，仅提供 arka-1.2-max 一个模型。
+summary: 印度 BuildItOmi 的模型 API，每个账号一次性赠送 100 万 tokens（输入输出合计），无需绑卡，不过期；用完后需充值才能继续调用，首次充值赠送等额用量；仅提供 arka-1.2-max 一个模型。
 api:
   protocol:
   - openai
@@ -29,6 +29,25 @@ quotas:
   note: 输入与输出合计，每个账号一次；账号存续期间不过期；官方称不限每分钟请求数，繁忙时请求排队，容量满时仍可能被拒绝。
   evidence: https://arka.builditomi.com/pricing
   quote: Free to start1,000,000 tokens, once
+- unit: usd
+  amount: null
+  period: one-time
+  scope: account
+  models: arka-1.2-max
+  condition: 需付费：首次为 API 余额充值
+  note: 首次充值按充值金额等额赠送用量，例如充 10 美元得 20 美元用量；所查页面未写明赠送上限和截止日期；赠送部分是用量，不可退款或提现。
+  evidence: https://arka.builditomi.com/pricing
+  quote: 'Your first top-up is doubled: add $10, get $20 of usage.'
+- unit: usd
+  amount: 100
+  period: one-time
+  scope: account
+  models: arka-1.2-max
+  condition: 需付费：购买 BuildItOmi 付费套餐，且套餐在 2026-12-31 前已付款或仍在有效期内
+  expires_days: 90
+  note: 随付费套餐赠送的 API 用量，为套餐常规月价的 5 倍；此处按 Plus 套餐填写，Pro 为 300 美元，Max 为 1000 美元；每个账号一次，有效期 90 天，在免费 tokens 之后、自有余额之前使用，不可提现或转让。
+  evidence: https://builditomi.com/one-plan
+  quote: 'Every paid plan comes with five times its regular monthly price in Arka API usage: $100 with Plus.'
 overage: blocked
 expires: null
 onboarding:
@@ -50,13 +69,19 @@ sources:
 - https://builditomi.com/legal/terms
 - https://builditomi.com/legal/privacy
 en:
-  summary: Model API from BuildItOmi (India); each account gets 1 million tokens once (input and output combined), with no card needed and no expiry; after that a top-up is required to continue. Only one model, arka-1.2-max, is offered.
+  summary: Model API from BuildItOmi (India); each account gets 1 million tokens once (input and output combined), with no card needed and no expiry; after that a top-up is required to continue, and the first top-up is matched with the same amount of extra usage. Only one model, arka-1.2-max, is offered.
   signup_notes: Sign up with an email link or a Google account, no card needed; users under 18 need the supervision of a parent or guardian who accepts the terms.
   tags:
   - New-user credits
   quotas:
   - models: arka-1.2-max
     note: Input and output combined, once per account; does not expire while the account is open. The provider states no per-minute request limit; requests wait in line when busy and can still be rejected when capacity is full.
+  - models: arka-1.2-max
+    condition: 'Payment needed: first top-up of the API balance'
+    note: The first top-up is matched with the same amount of extra usage, for example add $10 and get $20 of usage. The pages checked state no cap or end date. The bonus is usage and cannot be refunded or paid out.
+  - models: arka-1.2-max
+    condition: 'Payment needed: a paid BuildItOmi plan that is running or paid for by 2026-12-31'
+    note: API usage that comes with a paid plan, worth five times its regular monthly price. The amount shown is for Plus; Pro brings $300 and Max $1,000. Once per account, valid for 90 days, used after the free tokens and before your own balance; it cannot be paid out or transferred.
   terms:
   - The full free usage is given to one account per person; a mark that it was used is kept after the account is deleted (Privacy Policy, section 7)
   - Getting around free usage limits is prohibited, as is reselling or giving access to the service without written permission (section 6)
