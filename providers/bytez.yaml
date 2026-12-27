@@ -21,7 +21,7 @@ quotas:
   period: month
   scope: account
   models: 7B 以内开源模型（按推理秒数计费）和闭源模型（按上游价格加 2% 计费）
-  note: 每 4 周刷新一次，额度发放 4 周后过期
+  note: 每 4 周刷新一次，额度发放 4 周后过期；闭源模型的说法官方页面不一致：计费页写从 Bytez 额度扣费，入门页（docs.bytez.com/model-api/docs/get-started）写需自备上游厂商 Key 并由厂商直接计费，对话接口页写 Cohere 模型需提供上游 Key
   evidence: https://docs.bytez.com/model-api/docs/billing
   quote: $0 / month - Get $1 in free credits
 - unit: requests
@@ -62,7 +62,7 @@ en:
   - Monthly credits
   quotas:
   - models: Open models up to 7B (billed per inference second) and closed models (provider price plus 2%)
-    note: Refreshed every 4 weeks; credits expire 4 weeks after they are granted
+    note: 'Refreshed every 4 weeks; credits expire 4 weeks after they are granted. The official pages disagree on closed models: the billing page says they are paid from Bytez credits, the get-started page (docs.bytez.com/model-api/docs/get-started) says you need your own provider key and are billed by the provider, and the chat completions page says Cohere models need a provider key'
   - models: Closed models
     condition: Free plan
   - models: Open and closed models
