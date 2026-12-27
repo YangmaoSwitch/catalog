@@ -1,0 +1,56 @@
+id: coze
+name: Coze
+homepage: https://www.coze.com/
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-27'
+summary: AI 智能体开发平台，每个账号一次性赠送 30 次免费 API 调用；需先创建智能体并发布为 API 服务，用完后按 Token 消耗扣除购买的 Coze token。
+api:
+  protocol:
+  - other
+  base_url: https://api.coze.com
+  models_access: quota
+signup:
+  url: https://www.coze.com/
+  requires:
+  - phone
+  - google
+  notes: 手机号或 Google 账号任选其一注册。接口不是 OpenAI 格式：对话接口为 POST /v3/chat，请求须带已发布智能体的 bot_id，模型在智能体里设置；用个人访问令牌以 Bearer 方式认证，令牌有效期最长 30 天，到期需重新生成。
+quotas:
+- unit: requests
+  amount: 30
+  period: one-time
+  scope: account
+  new_users: true
+  condition: 需先把智能体发布为 API 服务
+  note: 账号下所有智能体的全部 API 合计，不消耗 Token 的接口也计入次数；有效期未写明；Web SDK 另有 100 次免费调用，单独计算
+  evidence: https://www.coze.com/open/docs/guides/token
+  quote: Each account is granted 30 free API calls and 100 Web SDK calls.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://www.coze.com/open/oauth/pats
+terms:
+- point: 个人访问令牌不要与他人共享，也不要暴露在浏览器或其他客户端代码中
+  url: https://www.coze.com/open/docs/developer_guides/pat
+tags:
+- 新人赠送
+sources:
+- https://www.coze.com/open/docs/developer_guides/coze_api_overview
+- https://www.coze.com/open/docs/guides/token
+- https://www.coze.com/open/docs/guides/billing_faq
+- https://www.coze.com/open/docs/developer_guides/chat_v3
+- https://www.coze.com/open/docs/developer_guides/pat
+- https://www.coze.com/open/docs/guides/sign_up
+en:
+  summary: AI agent development platform; each account gets 30 free API calls once. You must first create an agent and publish it as an API service; after the free calls, usage is deducted from purchased Coze tokens.
+  signup_notes: "Sign up with either a phone number or a Google account. The API is not in OpenAI format: chat is POST /v3/chat, each request needs the bot_id of a published agent, and the model is set in the agent. Authentication uses a personal access token as a Bearer token, valid for at most 30 days, after which a new one must be generated."
+  tags:
+  - New-user credits
+  quotas:
+  - condition: The agent must first be published as an API service
+    note: Shared by all APIs of all agents under the account, including APIs that consume no tokens; expiry not stated; the Web SDK has a separate 100 free calls
+  terms:
+  - Do not share personal access tokens or expose them in browser or other client code
