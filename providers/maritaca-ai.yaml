@@ -4,7 +4,7 @@ homepage: https://www.maritaca.ai
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-26'
+last_verified: '2026-12-27'
 summary: 巴西葡萄牙语模型厂商，官方文档提到账号有免费初始额度，但未写明金额和领取条件；官方 GitHub 说明称需绑定信用卡或首次充值；原免费模型 S5-free 已于 2026-11-18 停用。
 api:
   protocol:
