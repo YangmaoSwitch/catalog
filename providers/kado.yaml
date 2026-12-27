@@ -4,7 +4,7 @@ homepage: https://kado.so/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-26'
+last_verified: '2026-12-27'
 summary: 靠广告支撑的 OpenAI 兼容网关，Managed Free 档长期免费（无付费档），提供 kado（DeepSeek-V4.1-Flash-1017）模型，每个终端用户每 UTC 日最多 1,000 次请求；另有免费的 kado-decisions 判定模型（/v1/decisions，单独每用户每日 2,000 次）；新工作区处于 Sandbox 档，每天最多服务 5 个不同终端用户；节日期间有邀请好友双方各得 25M token 的限量活动；回复中可能插入赞助商优惠信息。
 api:
   protocol:
@@ -56,7 +56,7 @@ quotas:
   reset: 00:00 UTC
   scope: project
   condition: 需先验证账号邮箱才能发起托管请求
-  note: 工作区层面的限制：每 UTC 日可服务的不同终端用户数为 Sandbox 5 个、Build 100 个、Launch 1,000 个、Scale 按审批；新工作区从 Sandbox 开始（官方称仅用于测试），个人工作区把所有者算作一个用户。各档均免费，升级需审核，达到 Build 条件会自动开始审核，也可申请提前审核；超出名额的用户返回 429。工作区另有托管用量额度，具体数量官方未公布，用完后整个工作区的托管请求暂停到重置时间。每个账号默认可拥有 2 个工作区。官方文档还提到 Builder's Club（按 5 小时和每周额度）和促销工作区（显示赠送余额），未公布数量和加入条件。
+  note: 工作区层面的限制：每 UTC 日可服务的不同终端用户数为 Sandbox 5 个、Build 100 个、Launch 1,000 个、Scale 按审批；新工作区从 Sandbox 开始（官方称仅用于测试），个人工作区把所有者算作一个用户。各档均免费，升级需审核：达到条件后控制台会发通知，由工作区所有者或管理员在 Usage & Tier 点 Request upgrade 提交审核，未达条件也可申请提前审核；超出名额的用户返回 429。工作区另有托管用量额度，具体数量官方未公布，用完后整个工作区的托管请求暂停到重置时间。每个账号默认可拥有 2 个工作区。官方文档还提到 Builder's Club（按 5 小时和每周额度）和促销工作区（显示赠送余额），未公布数量和加入条件。
   evidence: https://kado.so/docs/usage-tiers
   quote: Sandbox allows 5 users a day.
 - unit: requests
@@ -73,7 +73,7 @@ quotas:
   period: one-time
   scope: account
   condition: 节日活动：邀请好友注册，邀请人和好友各得一次
-  note: 官网首页的节日活动横幅写明“邀请好友，双方各得 25M token”，名额有限（2026-12-24 显示剩余 9,753 个）。未找到官方活动详情页，截止日期、token 的使用范围和有效期不明。
+  note: 官网首页的节日活动横幅写明“邀请好友，双方各得 25M token”，名额有限（2026-12-27 显示剩余 8,904 个）。未找到官方活动详情页，截止日期、token 的使用范围和有效期不明。
   evidence: https://kado.so/
   quote: Bring a friend. Get 25M tokens each.
 overage: blocked
@@ -117,11 +117,11 @@ en:
     note: 'The former soft limit (200 requests or 400k effective tokens per end user per day, after which requests were routed to kado-overflow) has been removed: the limits table now gives the soft limit the same values as the hard cap (1,000 requests or 2M effective tokens) and says there is no overflow phase. The page had changed by the 2026-12-11 re-check.'
   - note: Per end user, for Chat Completions and Responses; also 5 concurrent requests, 429 when exceeded.
   - condition: The account email must be verified before making managed requests
-    note: 'Workspace-level limits: distinct end users served per UTC day are 5 on Sandbox, 100 on Build, 1,000 on Launch, and as approved on Scale; new workspaces start in Sandbox (stated to be for testing), and personal workspaces count the owner as one user. All tiers are free and upgrades require review; meeting the Build criteria starts a review automatically, and an early review can be requested. Users beyond the slots get 429. Each workspace also has a managed usage allowance whose size is not published; once reached, managed requests pause for the whole workspace until the reset time. An account can own 2 workspaces by default. The docs also mention Builder''s Club (five-hour and weekly allowances) and promotional workspaces (a credit balance) without publishing amounts or how to join.'
+    note: 'Workspace-level limits: distinct end users served per UTC day are 5 on Sandbox, 100 on Build, 1,000 on Launch, and as approved on Scale; new workspaces start in Sandbox (stated to be for testing), and personal workspaces count the owner as one user. All tiers are free and upgrades require review: once the criteria are met the dashboard sends a notification, and a workspace owner or admin selects Request upgrade in Usage & Tier to start the review; an early review can be requested before qualifying. Users beyond the slots get 429. Each workspace also has a managed usage allowance whose size is not published; once reached, managed requests pause for the whole workspace until the reset time. An account can own 2 workspaces by default. The docs also mention Builder''s Club (five-hour and weekly allowances) and promotional workspaces (a credit balance) without publishing amounts or how to join.'
   - models: kado-decisions
     note: Free decision model launched 2026-12-19, called via POST /v1/decisions. Counted per end user, also capped at 2M input tokens per day, paused until UTC midnight when exceeded; also 120 requests per minute and 10 concurrent. This allowance is separate from the kado chat quota but shares the workspace's daily end-user slots and managed availability. Available to managed personal and commercial workspaces, not to BYOK or Builder's Club keys. Intended for interactive requests, not offline dataset labeling or scraping. The same numbers appear in the table on the official Limits and usage tiers page.
   - condition: 'Holiday event: invite a friend to sign up; the referrer and the friend each receive it once'
-    note: The homepage holiday banner says "Bring a friend. Get 25M tokens each." with limited seats (9,753 left on 2026-12-24). No official details page was found; the end date, token scope and expiry are unknown.
+    note: The homepage holiday banner says "Bring a friend. Get 25M tokens each." with limited seats (8,904 left on 2026-12-27). No official details page was found; the end date, token scope and expiry are unknown.
   terms:
   - Free inference is ad-funded; on commercial queries such as product comparisons, sponsor offers are injected into model context
   - Do not circumvent rate limits, circuit breakers or security controls, and do not send PII such as emails or phone numbers in safety_identifier
