@@ -4,8 +4,8 @@ homepage: https://platform.openai.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-25'
-summary: OpenAI API 的七类免费内容：一是数据共享计划，符合资格的组织开启“与 OpenAI 共享流量”后，每天在指定模型上获得免费 Token（00:00 UTC 重置），账户余额须为正，共享的提示词和回复会提供给 OpenAI，超出部分按原价扣费；二是付费 ChatGPT Pro 或 Business 订阅的所有者可把订阅关联到自己的 API 组织，每月领取最多 500 美元 API 额度，当期未用完即作废；三是开源项目维护者可申请 Codex for Open Source，入选者可能获得 API 额度（金额未公布）；四是研究人员可申请 Researcher Access Program，最多 1000 美元 API 额度，有效期 12 个月；五是合作风投所投的初创公司可能获得免费 API 额度（金额未公布）；六是社区黑客松主办方可为活动申请 API 额度（金额未公布）；七是防御性网络安全项目可申请 Cybersecurity Grant Program，资助形式包括 API 额度。后五类都需申请，由 OpenAI 审核。
+last_verified: '2026-12-27'
+summary: OpenAI API 的八类免费内容：一是数据共享计划，符合资格的组织开启“与 OpenAI 共享流量”后，每天在指定模型上获得免费 Token（00:00 UTC 重置），账户余额须为正，共享的提示词和回复会提供给 OpenAI，超出部分按原价扣费；二是付费 ChatGPT Pro 或 Business 订阅的所有者可把订阅关联到自己的 API 组织，每月领取最多 500 美元 API 额度，当期未用完即作废；三是开源项目维护者可申请 Codex for Open Source，入选者可能获得 API 额度（金额未公布）；四是研究人员可申请 Researcher Access Program，最多 1000 美元 API 额度，有效期 12 个月；五是合作风投所投的初创公司可能获得免费 API 额度（金额未公布）；六是社区黑客松主办方可为活动申请 API 额度（金额未公布）；七是防御性网络安全项目可申请 Cybersecurity Grant Program，资助形式包括 API 额度；八是开源项目维护者可申请 Patch the Planet 安全计划，OpenAI 称参与项目可获 API 额度（金额未公布）。后六类都需申请并经审核。
 api:
   protocol:
   - openai
@@ -113,6 +113,15 @@ quotas:
   note: 公告称以 1 万美元为单位资助（基金总额 100 万美元），形式为 API 额度、直接资金和/或等价物，其中 API 额度的具体金额和有效期未公布；滚动审核，由 OpenAI 决定，不会逐一回复。2026-02-05 更新称该计划转向大规模部署模型以加速网络防御，并承诺投入 1000 万美元 API 额度
   evidence: https://openai.com/index/openai-cybersecurity-grant-program/
   quote: We will grant in increments of $10,000 USD from a fund of $1M USD, in the form of API credits, direct funding and/or equivalents.
+- unit: usd
+  amount: null
+  period: one-time
+  scope: project
+  models: 核心开源开发、维护自动化和发布流程所用的 API 额度（官方未列出适用模型）
+  condition: 开源项目维护者申请 Patch the Planet（OpenAI 与 Trail of Bits 合作的开源安全计划），在 trailofbits.com/patch-the-planet 提交申请，入选后参与
+  note: 金额和有效期官方未公布。两处页面说法不同：OpenAI 2026-06-22 的公告称参与项目可获 API 额度，Trail of Bits 的申请页目前只列出一周安全工程支持、补丁和 6 个月 ChatGPT Pro，未提 API 额度，申请前宜先确认
+  evidence: https://openai.com/index/patch-the-planet/
+  quote: Participating projects receive access to ChatGPT Pro; conditional access to Codex Security; and API credits for core open-source development, maintainer automation, and release workflows.
 overage: auto_paid
 onboarding:
   level: L2
@@ -130,7 +139,7 @@ tags:
 sources:
 - https://help.openai.com/en/articles/10306912-sharing-feedback-evaluation-and-fine-tuning-data-and-api-inputs-and-outputs-with-openai
 en:
-  summary: 'OpenAI API has seven free offers. First, a data sharing program: eligible organizations that turn on sharing traffic with OpenAI get free daily tokens on listed models (reset at 00:00 UTC); the account balance must be positive, shared prompts and completions go to OpenAI, and usage beyond the limit is charged at normal rates. Second, owners of a paid ChatGPT Pro or Business subscription can link it to an API organization they own and claim up to $500 per month in API credits, which expire at the end of each billing cycle. Third, open-source maintainers can apply to Codex for Open Source; selected maintainers may receive API credits (amount not published). Fourth, researchers can apply to the Researcher Access Program for up to $1,000 in API credits, valid for 12 months. Fifth, startups backed by a partner VC may get free API credits (amount not published). Sixth, organizers of community-led hackathons can request API credits for their event (amount not published). Seventh, defensive cybersecurity projects can apply to the Cybersecurity Grant Program, whose support can include API credits. The last five require an application that OpenAI reviews.'
+  summary: 'OpenAI API has eight free offers. First, a data sharing program: eligible organizations that turn on sharing traffic with OpenAI get free daily tokens on listed models (reset at 00:00 UTC); the account balance must be positive, shared prompts and completions go to OpenAI, and usage beyond the limit is charged at normal rates. Second, owners of a paid ChatGPT Pro or Business subscription can link it to an API organization they own and claim up to $500 per month in API credits, which expire at the end of each billing cycle. Third, open-source maintainers can apply to Codex for Open Source; selected maintainers may receive API credits (amount not published). Fourth, researchers can apply to the Researcher Access Program for up to $1,000 in API credits, valid for 12 months. Fifth, startups backed by a partner VC may get free API credits (amount not published). Sixth, organizers of community-led hackathons can request API credits for their event (amount not published). Seventh, defensive cybersecurity projects can apply to the Cybersecurity Grant Program, whose support can include API credits. Eighth, open-source maintainers can apply to the Patch the Planet security initiative; OpenAI says participating projects receive API credits (amount not published). The last six require an application and a review.'
   signup_notes: Only organization owners can turn it on in the data sharing settings; you qualify only if the page shows "You're eligible for free daily usage on traffic shared with OpenAI", and after enabling it shows "You're enrolled for complimentary daily tokens". A positive account balance is required. Creating the first API key requires phone verification (SMS, or WhatsApp in some countries); landline, VoIP, Google Voice and premium numbers are not supported
   tags:
   - Daily credits
@@ -160,6 +169,9 @@ en:
   - models: OpenAI API usage (eligible models are not listed; applicants say which models they want to use)
     condition: Apply to the Cybersecurity Grant Program with a defensive cybersecurity project proposal, a timeline and the support needed; you can request API credits only; offensive-security projects are not funded, and results should be licensed or distributed for maximal public benefit
     note: The announcement says grants come in increments of $10,000 (from a $1M fund) as API credits, direct funding and/or equivalents; the API credit amount and validity period are not published; applications are reviewed on a rolling basis, OpenAI decides, and not everyone gets a reply. An update on 2026-02-05 says the program is shifting to large-scale deployment of models for cyber defense, with $10M in API credits committed
+  - models: API credits for core open-source development, maintainer automation and release workflows (eligible models are not listed)
+    condition: Open-source maintainers apply to Patch the Planet, an open-source security initiative by OpenAI and Trail of Bits, at trailofbits.com/patch-the-planet; credits are for projects that are selected and take part
+    note: Neither the amount nor the validity period is published. The two pages differ; OpenAI's announcement of 2026-06-22 says participating projects receive API credits, while the Trail of Bits application page currently lists only a week of security engineering, patches and six months of ChatGPT Pro, with no mention of API credits, so confirm before applying
   terms:
   - Free tokens only apply to traffic shared with OpenAI; inputs and outputs of those requests are provided to OpenAI
   - A positive account balance is required to use the models and the free tokens
