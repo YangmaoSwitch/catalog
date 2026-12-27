@@ -1,0 +1,113 @@
+id: infercom
+name: Infercom
+homepage: https://infercom.ai
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-27'
+summary: 欧洲推理平台，新账号赠送 5 欧元额度，无需信用卡，服务条款写明注册 30 天后过期；未绑定付款方式时每个模型每天最多 20 次请求。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://api.infercom.ai/v1
+  anthropic_base_url: https://api.infercom.ai
+  models_url: https://api.infercom.ai/v1/models
+  models_access: quota
+signup:
+  url: https://cloud.infercom.ai
+  requires:
+  - email
+  min_age: 16
+  notes: 可用邮箱或 Google 账号注册，领取赠送额度不需要信用卡。
+quotas:
+- unit: credits
+  amount: 5
+  period: one-time
+  scope: account
+  new_users: true
+  expires_days: 30
+  note: 单位为欧元，按各模型标价扣减。有效期官方说法不一：服务条款写注册后 30 天，控制台套餐页（cloud.infercom.ai/plans）写 90 天，此处按较短的填写。
+  evidence: https://infercom.ai/termsconditions/
+  quote: New accounts receive a complimentary credit of EUR 5.00. This credit expires 30 days after account creation and is non-transferable and non-refundable.
+- unit: requests
+  amount: 20
+  period: day
+  scope: model
+  new_users: true
+  models: 全部 6 个模型，每个模型分别计算
+  condition: 未绑定付款方式（Free Tier）
+  note: 这是调用频率上限，不是额外赠送的用量；重置时间未写明。
+  evidence: https://docs.infercom.ai/en/models/rate-limits
+  quote: gpt-oss-120b EU 20 20
+- unit: requests
+  amount: 20
+  period: minute
+  scope: model
+  new_users: true
+  models: gpt-oss-120b、gemma-4-31B-it、Whisper-Large-v3、E5-Mistral-7B-Instruct
+  condition: 未绑定付款方式（Free Tier）
+  note: 这是调用频率上限，不是额外赠送的用量。
+  evidence: https://docs.infercom.ai/en/models/rate-limits
+  quote: gemma-4-31B-it EU 20 20
+- unit: requests
+  amount: 5
+  period: minute
+  scope: model
+  new_users: true
+  models: MiniMax-M3.1-Flash、GLM-5.3
+  condition: 未绑定付款方式（Free Tier）
+  note: 这是调用频率上限，不是额外赠送的用量。
+  evidence: https://docs.infercom.ai/en/models/rate-limits
+  quote: GLM-5.3 Non-EU 5 20
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://cloud.infercom.ai/apis
+  quota_headers:
+  - x-ratelimit-limit-requests-day
+  - x-ratelimit-remaining-requests-day
+  - x-ratelimit-reset-requests-day
+terms:
+- point: 赠送额度不可转让、不可退款（4.2）
+  url: https://infercom.ai/termsconditions/
+- point: API Key 不得共享或公开（3.3）
+  url: https://infercom.ai/termsconditions/
+- point: 禁止绕过速率限制或用量限制（5.1）
+  url: https://infercom.ai/termsconditions/
+- point: 输入和输出不用于模型训练（2.4）
+  url: https://infercom.ai/termsconditions/
+- point: Global Model Catalog 中的模型在欧盟以外处理请求，主要在美国（2.2）
+  url: https://infercom.ai/termsconditions/
+tags:
+- 新人赠送
+sources:
+- https://infercom.ai/pricing
+- https://infercom.ai/termsconditions/
+- https://cloud.infercom.ai/plans
+- https://docs.infercom.ai/en/models/rate-limits
+- https://docs.infercom.ai/en/get-started/api-keys-urls
+- https://docs.infercom.ai/en/features/anthropic-compatibility
+en:
+  summary: European inference platform; new accounts get EUR 5 in credit with no credit card needed, expiring 30 days after sign-up according to the terms; without a payment method, each model is limited to 20 requests per day.
+  signup_notes: Sign up with email or a Google account; no credit card is needed for the free credit.
+  tags:
+  - Sign-up credits
+  quotas:
+  - note: The amount is in euros and is drawn down at each model's list price. Official pages disagree on validity; the terms say 30 days after account creation, the console plans page (cloud.infercom.ai/plans) says 90 days. The shorter one is used here.
+  - models: All 6 models, counted separately for each model
+    condition: No payment method linked (Free Tier)
+    note: This is a rate limit, not extra free usage; reset time not stated.
+  - models: gpt-oss-120b, gemma-4-31B-it, Whisper-Large-v3, E5-Mistral-7B-Instruct
+    condition: No payment method linked (Free Tier)
+    note: This is a rate limit, not extra free usage.
+  - models: MiniMax-M3.1-Flash, GLM-5.3
+    condition: No payment method linked (Free Tier)
+    note: This is a rate limit, not extra free usage.
+  terms:
+  - The free credit is non-transferable and non-refundable (4.2)
+  - API keys must not be shared or published (3.3)
+  - Circumventing rate limits or usage restrictions is prohibited (5.1)
+  - Inputs and outputs are not used for model training (2.4)
+  - Global Model Catalog models process requests outside the EU, primarily in the US (2.2)
