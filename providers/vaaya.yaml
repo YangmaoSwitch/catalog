@@ -4,7 +4,7 @@ homepage: https://vaaya.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-25'
+last_verified: '2026-12-27'
 summary: 面向 AI 代理的预付费钱包和模型聚合接口；4 个开放权重模型免费，每个账号每天 20 万 token、每分钟 30 次请求，邀请他人可再加额度（每天最多 100 万 token）；同一 Key 另有每天 5000 字符语音合成、30 分钟语音转写和 100 万 token 向量嵌入免费，无需信用卡，需绑定注册满 90 天的 GitHub 账号（较新账号一次性付 1 美元或 99 卢比后可用）。官方条款写明免费模型不向中国大陆提供。
 api:
   protocol:
@@ -37,7 +37,7 @@ quotas:
   scope: account
   models: 4 个免费模型，按账号计
   condition: 需绑定注册满 90 天的 GitHub 账号（较新账号一次性付 99 卢比或 1 美元后可用，该款项留作付费模型余额），每个 GitHub 账号一个免费 Key
-  note: 官方原文为 midnight IST（印度标准时间）重置；用完后免费调用返回 HTTP 429，直到重置。官方写明“在负担得起期间免费”，限额变动会先发邮件通知。条款另写明，可不经通知暂停免费调用至 IST 午夜（例如为制止滥用）。
+  note: 官方原文为 midnight IST（印度标准时间）重置；用完后免费调用返回 HTTP 429，直到重置。如要立即继续，可充值（银行卡 5 美元起，或印度用 UPI 99 卢比起）并在 Key 页面开启“Keep going on credit”：同一 Key、同一模型改扣充值余额，只用自己充值的额度，用完即停，默认关闭。限额变动或免费额度终止前会先发邮件通知。条款另写明，可不经通知暂停免费调用至 IST 午夜（例如为制止滥用）。
   evidence: https://vaaya.ai/free-llm-api
   quote: 200,000 tokens a day and 30 requests a minute. The count resets at midnight IST.
 - unit: requests
@@ -85,8 +85,8 @@ terms:
   url: https://vaaya.ai/free-llm-api
 - point: 免费模型不承诺可用性；官方称适合原型、内部工具和小型应用，生产环境建议充值后用付费模型
   url: https://vaaya.ai/free-llm-api
-- point: 在负担得起期间免费，限额变动会先发邮件通知
-  url: https://vaaya.ai/free-llm-api
+- point: 官方可更改免费模型或限额，也可终止免费额度；限额变动或终止前会先发邮件通知（第 11 条）
+  url: https://vaaya.ai/terms
 - point: 模型路由请求正文不存储，保留每次调用的元数据（模型、token 数、系统提示词哈希、首条用户消息去除个人信息后的简短开头）；被标记为滥用的账号会被记录完整请求，7 天后删除
   url: https://vaaya.ai/privacy
 tags:
@@ -113,7 +113,7 @@ en:
   quotas:
   - models: The 4 free models, counted per account
     condition: Requires connecting a GitHub account at least 90 days old (a newer one works after a one-time ₹99 or $1 payment, kept as credit for paid models); one free key per GitHub account
-    note: The page says the count resets at midnight IST (India Standard Time); at the limit free calls return HTTP 429 until the reset. The provider says it is "free while we can afford it" and will email before limits change. The terms also say free calls may be paused until midnight IST without notice, for example to stop abuse.
+    note: 'The page says the count resets at midnight IST (India Standard Time); at the limit free calls return HTTP 429 until the reset. To keep going at once, you can add credit (from $5 by card, or ₹99 by UPI in India) and turn on "Keep going on credit" on the key page: the same key and model then use only the credit you added and stop when it runs out; it is off until you turn it on. The provider emails before the limits change or the allowance ends. The terms also say free calls may be paused until midnight IST without notice, for example to stop abuse.'
   - models: The 4 free models, counted per account
     condition: Requires connecting a GitHub account at least 90 days old (a newer one works after a one-time ₹99 or $1 payment, kept as credit for paid models); one free key per GitHub account
   - models: The 4 free models, added to the daily free tokens
@@ -128,5 +128,5 @@ en:
   - Using more than one account to get more allowance, reselling or sharing the free allowance, and creating accounts by automated means are not allowed; the free allowance is ended for the accounts involved and they may be suspended (section 11)
   - Prompts are not used to train models and the company running the free models does not keep them; Vaaya keeps a short fingerprint of each request and its token count for abuse prevention and metering
   - No uptime promise on the free models; described as suitable for prototypes, internal tools and small apps, with paid models recommended for production
-  - Free while the provider can afford it; an email is sent before limits change
+  - The provider may change the free models or limits, or end the allowance; it emails before the limits change or the allowance ends (section 11)
   - LLM router request bodies are not stored; per-call metadata is kept (model, token counts, a hash of the system prompt, a short PII-scrubbed prefix of the first user message); accounts flagged for abuse have full request bodies captured and deleted after 7 days
