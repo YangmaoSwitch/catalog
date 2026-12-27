@@ -4,7 +4,7 @@ homepage: https://naga.ac
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-26'
+last_verified: '2026-12-27'
 summary: 聚合平台（API 中转），ID 以 :free 结尾的模型免费调用，全部免费模型合计每分钟 10 次、每天 100 次请求，无需充值；其余模型按用量付费。
 api:
   protocol:
@@ -14,7 +14,7 @@ api:
   anthropic_base_url: https://api.naga.ac
   models_url: https://api.naga.ac/v1/models
   models_access: paid
-  free_pattern: ':free$'
+  free_pattern: :free$
   free_model_rule: 只有 ID 以 :free 结尾的模型免费；其他标价为 0 的模型仍要求余额不低于 0.05 点（1 点等于 1 美元）
 signup:
   url: https://naga.ac
