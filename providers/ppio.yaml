@@ -5,7 +5,7 @@ homepage: https://ppio.com
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-25'
+last_verified: '2026-12-27'
 summary: 按量付费的模型 API 平台，注册页写明新用户受邀注册可得 ¥5 免费额度，官方接入教程另写通过专属活动链接注册可得 ¥50 代金券；平台常见问题称提供完全免费的体验模型，但价格页和公开模型列表里没有价格为 0 的模型。未实名账号限速每分钟 1 次。
 api:
   protocol:
@@ -28,7 +28,7 @@ quotas:
   condition: 新用户通过邀请注册
   quote: 新用户受邀注册，立得 ¥5 免费额度
   evidence: https://ppio.com/user/register
-  note: 注册页写的是“受邀注册”，官方公告称“邀请奖励”活动已于 2025-11-30 下线；平台常见问题写注册后自动获得新用户代金券，模型常见问题写首次注册的用户可领取，都未写金额，代金券可能有有效期和使用限制。直接注册能否得到同样的 ¥5 官方未明确，按保守理解只计受邀注册。
+  note: 注册页写的是“受邀注册”，官方公告称“邀请奖励”活动已于 2025-11-30 下线；平台常见问题写注册后自动获得新用户代金券，模型常见问题写首次注册的用户可领取，都未写金额，代金券可能有有效期和使用限制。直接注册能否得到同样的 ¥5 官方未明确，按保守理解只计受邀注册。官方 Trae 接入教程（https://ppio.com/docs/third-party/trae-use.md）另写注册时填写教程里的邀请码可得 15 元代金券，但该教程内容较旧，邀请码是否仍有效无法确认，因此不单独计入。
 - unit: cny
   amount: 50
   period: one-time
@@ -72,7 +72,7 @@ en:
   - Trial
   quotas:
   - condition: New users who register through an invitation
-    note: The sign-up page says "invited registration", while an official announcement says the referral reward program ended on 2025-11-30. The platform FAQ says a new-user voucher is granted automatically after registration, and the model API FAQ says first-time users can claim one; neither gives an amount, and vouchers may have an expiry date and usage limits. Whether direct sign-ups get the same ¥5 is not stated, so this is conservatively limited to invited sign-ups.
+    note: The sign-up page says "invited registration", while an official announcement says the referral reward program ended on 2025-11-30. The platform FAQ says a new-user voucher is granted automatically after registration, and the model API FAQ says first-time users can claim one; neither gives an amount, and vouchers may have an expiry date and usage limits. Whether direct sign-ups get the same ¥5 is not stated, so this is conservatively limited to invited sign-ups. The official Trae tutorial (https://ppio.com/docs/third-party/trae-use.md) also says entering the invitation code it shows at sign-up gives a ¥15 voucher, but that tutorial is dated and whether the code still works could not be confirmed, so it is not counted as a separate quota.
   - condition: New users who register through a dedicated campaign link from the official integration tutorials (for example https://ppio.com/activity/open_design)
     note: Several official integration tutorials (OpenDesign, Kilo Code, Zed, omp, Nod, Strix) say registering through the dedicated link gives a ¥50 voucher; however, the sign-up page these links open still only shows the banner "invited new users get ¥5 of free credit", so the two statements differ and the amount actually credited should be checked on the billing page. The voucher's validity, scope and campaign end date are not published.
   terms:
