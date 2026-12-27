@@ -1,0 +1,74 @@
+id: droprouter
+name: DropRouter
+homepage: https://droprouter.com/
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-27'
+summary: 模型 API 聚合中转平台，符合条件的新账号一次性获得 1 美元额度，可用于任意模型，无需绑卡；额度 7 天内有效，首次充值后即失效，名额有限。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://droprouter.com/v1
+  anthropic_base_url: https://droprouter.com
+  models_url: https://droprouter.com/v1/models
+  models_access: quota
+signup:
+  url: https://droprouter.com/#api-keys
+  requires:
+  - email
+  notes: 领取 1 美元额度不需要绑卡。所读页面没有列出具体注册方式；站点公开配置显示启用了邮件验证和 Google 登录，以登录页为准。
+quotas:
+- unit: usd
+  amount: 1
+  period: one-time
+  scope: account
+  models: 任意模型（按各模型单价扣除）
+  condition: 符合条件的新账号；每人、每个浏览器、每个网络限一次，名额有限
+  expires_days: 7
+  new_users: true
+  note: 有效期 7 天，或到首次充值为止，以先到者为准。单次请求的可能费用超过剩余额度时会被拒绝，可调低 max_tokens。“符合条件”的完整标准和名额数量官方未公布。
+  evidence: https://droprouter.com/free-llm-api
+  quote: To try Claude or GPT without buying credits first, eligible new DropRouter accounts get $1 to use on any model.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://droprouter.com/#api-keys
+terms:
+- point: 试用额度每人、每个浏览器、每个网络限一次
+  url: https://droprouter.com/free-llm-api
+- point: 请求经第三方供应商转发，供应商和模型方会收到输入内容；官方建议私密数据或客户数据不要使用本平台
+  url: https://droprouter.com/free-llm-api
+- point: 官方称低价来自批量议价和市场报价，所读页面未列出供应商名称；并说明仅凭模型 ID 无法证明供应商实际运行的模型
+  url: https://droprouter.com/openrouter-alternative
+- point: 官方称不存储提示词和回答，上传的文件在 30 分钟内删除
+  url: https://droprouter.com/docs
+tags:
+- 聚合
+- 新人赠送
+- 试用
+sources:
+- https://droprouter.com/
+- https://droprouter.com/free-llm-api
+- https://droprouter.com/docs
+- https://droprouter.com/openrouter-alternative
+- https://droprouter.com/v1/models
+- https://droprouter.com/auth-config
+en:
+  summary: Model API aggregator and relay; eligible new accounts get a one-time $1 credit for any model, no card needed. The credit lasts 7 days or until the first top-up, and places are limited.
+  signup_notes: No card is needed for the $1 credit. The pages read do not list the sign-up methods; the site's public configuration shows email verification and Google sign-in enabled, so check the sign-in page.
+  tags:
+  - Aggregator
+  - New-user credit
+  - Trial
+  quotas:
+  - models: Any model (charged at each model's price)
+    condition: Eligible new accounts; one per person, browser and network, with limited places
+    note: Lasts 7 days or until the first top-up, whichever comes first. A request is refused if it could cost more than the remaining credit; lowering max_tokens helps. The full eligibility criteria and the number of places are not published.
+  terms:
+  - One trial per person, browser and network
+  - Requests are passed to third-party suppliers, and the supplier and model provider receive the inputs; the provider advises against using it for private or client data
+  - The provider attributes its low prices to bulk deals and marketplace offers; the pages read do not name the suppliers, and it says a model ID alone cannot prove what a supplier ran
+  - The provider says prompts and answers are not stored and uploaded files are deleted within 30 minutes
