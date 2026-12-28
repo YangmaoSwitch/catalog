@@ -4,7 +4,7 @@ homepage: https://aiapi-pro.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-26'
+last_verified: '2026-12-28'
 summary: 湖南公司运营、网关位于香港的国产模型聚合网关，智谱 GLM Flash 系列等 5 个模型免费调用，每天 10 次，另送 2 美元新人额度（14 天有效），无需信用卡和手机号；首次充值加赠 25%。
 api:
   protocol:
@@ -22,7 +22,7 @@ signup:
   url: https://aiapi-pro.com/register
   requires:
   - email
-  notes: 只需邮箱，不需要信用卡、充值或手机号；注册会经自动反滥用审核，高风险注册可能被拒或冻结。
+  notes: 只需邮箱，不需要信用卡、充值或手机号；邮箱须来自官方列出的主流邮箱服务商（不在名单内的可发邮件申请人工审核），自定义域名和一次性邮箱不接受；2 美元额度须验证邮箱后发放；注册会经自动反滥用审核，高风险注册可能被拒或冻结。
 quotas:
 - unit: requests
   amount: 10
@@ -37,10 +37,10 @@ quotas:
   amount: 2
   period: one-time
   scope: account
-  condition: 新注册账号
+  condition: 新注册账号，需验证邮箱
   new_users: true
   expires_days: 14
-  note: 官方 llms.txt 写明 14 天有效；适用范围说法不一致：官网首页写可用于任意模型，Studio 页面写用于文本模型
+  note: 官方 llms.txt 写明 14 天有效；适用范围说法不一致：官网首页写可用于任意模型，Studio 页面写用于文本模型；控制台页面写明验证邮箱后可用这 2 美元，并解锁每天 10 次付费模型调用；注册被判定为可疑时不发放
   evidence: https://aiapi-pro.com/llms.txt
   quote: 'Free tier: $2 credit valid 14 days (no card), 5 free-to-call models, 10 free-model calls/day, 5 requests/min.'
 - unit: usd
@@ -59,7 +59,7 @@ onboarding:
 terms:
 - point: 一人一个账号，禁止自动化、脚本化、批量或重复注册（4.1）
   url: https://aiapi-pro.com/terms.html
-- point: 为刷赠送额度而注册的账号会被直接封停并收回赠送余额，相关 IP 可被封禁（4.1）
+- point: 注册被判定为可疑时不发放新人或活动赠送额度；已发放的可能被收回，账号可能不经通知被封停；滥用注册的 IP 可能被临时或永久封禁（4.1）
   url: https://aiapi-pro.com/terms.html
 - point: 未经书面许可不得转售服务（第 4 条）
   url: https://aiapi-pro.com/terms.html
@@ -74,9 +74,12 @@ sources:
 - https://aiapi-pro.com/
 - https://aiapi-pro.com/free/index.html
 - https://aiapi-pro.com/terms.html
+- https://aiapi-pro.com/faq
+- https://aiapi-pro.com/dashboard
+- https://aiapi-pro.com/docs
 en:
   summary: Gateway to Chinese models, run by a Hunan-registered company with its gateway in Hong Kong. Five models including Zhipu's GLM Flash series are free, 10 calls a day, plus $2 of credit for new users (valid 14 days); no credit card or phone number needed. The first top-up carries a 25% bonus.
-  signup_notes: Email only; no credit card, deposit or phone number. Every registration goes through automated anti-abuse review, and high-risk sign-ups may be rejected or frozen.
+  signup_notes: Email only; no credit card, deposit or phone number. The address must be from one of the major email providers NovAI lists (for others you can ask for manual approval by email); custom-domain and disposable addresses are not accepted. The $2 credit needs a verified email. Every registration goes through automated anti-abuse review, and high-risk sign-ups may be rejected or frozen.
   tags:
   - Free model
   - Daily credits
@@ -85,12 +88,12 @@ en:
   quotas:
   - models: All free models combined
     note: Also 5 requests per minute; cogvideox-flash videos capped at 5 a day (the transparency page counts them within the 10 calls, while the API docs list 10 text/image calls and 5 video calls, so the two disagree); output from accounts that have never topped up carries a NovAI watermark; any top-up removes the daily cap and rate limit (after a top-up, free video 30/day and free image 50/day); the web Studio separately lists 20 images and 5 videos a day, for web use only
-  - condition: Newly registered accounts
-    note: Official llms.txt states 14-day validity; pages disagree on what it covers - the homepage says any model, the Studio page says text models
+  - condition: Newly registered accounts, after email verification
+    note: Official llms.txt states 14-day validity; pages disagree on what it covers - the homepage says any model, the Studio page says text models; the dashboard page says verifying the email unlocks the $2 credit and 10 paid-model calls a day; the credit is not issued if the registration is flagged as suspicious
   - condition: First top-up (payment required)
     note: The first top-up gets a 25% bonus, so the amount depends on how much is topped up (the official FAQ's example is $1.25 on $5); card payments are currently paused with no reopening date announced; USDT / Alipay from $5 where available, as shown at checkout
   terms:
   - One person, one account; automated, scripted, bulk or repeat registration is prohibited (4.1)
-  - Accounts created to farm promotional credits are suspended without notice and the bonus reclaimed; the IPs involved may be banned (4.1)
+  - If a registration is flagged as suspicious, welcome and promotional credit is not issued; credit already issued may be reclaimed and the account suspended without notice; IP addresses used for abusive registration may be banned temporarily or permanently (4.1)
   - Reselling the service without written permission is prohibited (section 4)
   - Request and response content is not used to train models; limited content may be retained for trial security review, diagnostics or support (section 7)
