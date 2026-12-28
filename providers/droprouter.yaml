@@ -4,7 +4,10 @@ homepage: https://droprouter.com/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-27'
+last_verified: '2026-12-28'
+ended: '2026-12-28'
+ended_quote: We no longer give free credit to new accounts.
+ended_evidence: https://droprouter.com/terms
 summary: 模型 API 聚合中转平台，符合条件的新账号一次性获得 1 美元额度，可用于任意模型，无需绑卡；额度 7 天内有效，首次充值后即失效，名额有限。
 api:
   protocol:
