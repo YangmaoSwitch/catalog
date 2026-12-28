@@ -4,8 +4,8 @@ homepage: https://getheli.ru/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-27'
-summary: 俄罗斯的模型聚合平台，提供 13 个标价为 0 的模型（12 个对话、1 个向量），余额为 0 也可调用，每个账号每分钟 10 次、每天 100 次请求，需验证邮箱。
+last_verified: '2026-12-28'
+summary: 俄罗斯的模型聚合平台，提供 13 个标价为 0 的模型（12 个对话、1 个向量），余额为 0 也可调用，每个账号每分钟 10 次、每天 100 次请求，需验证邮箱。另有首次充值优惠码，加赠 10%，最多 1000 卢布。
 api:
   protocol:
   - openai
@@ -52,6 +52,14 @@ quotas:
   condition: 需验证邮箱
   evidence: https://getheli.ru/free
   quote: "Для таких запросов действует лимит частоты на аккаунт: 10 запросов в минуту и 100 запросов в сутки; при превышении API вернёт HTTP 429 с заголовком Retry-After."
+- unit: credits
+  amount: 1000
+  period: one-time
+  scope: account
+  condition: 首次充值时填写公开优惠码 APITRACKER，按充值金额加赠 10%
+  note: 1 点按 1 卢布计，1000 卢布是加赠上限，不是直接赠送，须先付费充值（СБП 或俄罗斯银行卡 100 卢布起）。优惠码有效至 2027-12-31（莫斯科时间）。不与 СБП 充值自动加赠的 1.5% 叠加；申请退款时赠送部分作废。赠送余额的有效期未写明。
+  evidence: https://getheli.ru/docs/payment
+  quote: "Публичный промокод APITRACKER даёт +10% к первому пополнению (максимум 1 000 ₽ бонуса, действует до 31.12.2027 МСК)."
 overage: blocked
 expires: null
 onboarding:
@@ -77,7 +85,7 @@ sources:
 - https://getheli.ru/security
 - https://getheli.ru/legal/terms
 en:
-  summary: Russian model aggregator with 13 models priced at 0 (12 chat, 1 embeddings), callable with a zero balance; 10 requests per minute and 100 per day per account, email verification required.
+  summary: Russian model aggregator with 13 models priced at 0 (12 chat, 1 embeddings), callable with a zero balance; 10 requests per minute and 100 per day per account, email verification required. A promo code also adds 10% to the first top-up, up to 1,000 RUB.
   signup_notes: Email sign-up requires verifying the address; you can also sign in with Google or Yandex ID, with no further email verification. No top-up is needed for the free models.
   free_model_rule: Models whose ID ends in :free are priced at 0 for input and output; nvidia/nemotron-3.5-embed-8b:free is an embeddings model and cannot be used for chat; the list may change without notice
   tags:
@@ -89,6 +97,8 @@ en:
     note: Reset time not stated; requests over the limit return HTTP 429, which may also occur at peak load. The terms (section 4) say requests are not executed at a zero balance and return 402, but the free models page explicitly says :free models can be called with a zero balance.
   - models: Models whose ID ends in :free
     condition: Email verification required
+  - condition: Enter the public promo code APITRACKER on the first top-up; the bonus is 10% of the amount paid
+    note: 1 credit is counted as 1 RUB. 1,000 RUB is the maximum bonus, not a direct gift, and a paid top-up is required first (from 100 RUB by SBP or Russian bank card). The code is valid until 2027-12-31 Moscow time. It does not stack with the automatic 1.5% bonus for SBP top-ups, and bonuses are cancelled on a refund. The validity of the bonus balance is not stated.
   terms:
   - Free models are meant for tests and prototypes; models may be removed from the list or become paid without notice
   - Requests and responses of liquid/lfm-3-1.7b:free may be stored; the provider advises against using it for sensitive or personal data
