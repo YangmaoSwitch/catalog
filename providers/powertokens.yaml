@@ -4,7 +4,7 @@ homepage: https://www.powertokens.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-27'
+last_verified: '2026-12-28'
 summary: 聚合国内大模型的 API 平台，模型页标明 glm-4.7-flash 输入输出价格均为 0；其余模型按量付费，限额官方未公布。
 api:
   protocol:
@@ -33,10 +33,11 @@ quotas:
   period: one-time
   scope: account
   new_users: true
+  expires_days: 7
   condition: 仅在平台举办新用户注册赠送活动且满足条件时发放
-  note: 快速入门写明该活动并非一直有；模型页写注册可获免费测试额度。金额官方未公布，按保守理解为不一定有。
-  evidence: https://docs.powertokens.ai/en/
-  quote: This promotion is not always available; when no promotion is running, newly registered users will not automatically receive bonus Credits.
+  note: 快速入门写明该活动并非一直有；模型页写注册可获免费测试额度。金额官方未公布，按保守理解为不一定有。条款 8.10 写明新用户注册积分有效期一般为发放起 7 天，以系统显示为准，过期未用作废。
+  evidence: https://www.powertokens.ai/terms-of-use
+  quote: The validity period of New User Registration Points is generally seven (7) days from the date of issuance.
 overage: unknown
 onboarding:
   level: L2
@@ -71,7 +72,7 @@ en:
   - models: glm-4.7-flash
     note: The model page prices input and output at 0 Credits / 1M tokens; request and token limits are not published.
   - condition: Only while a new-user sign-up bonus promotion is running and its requirements are met
-    note: The quickstart says this promotion is not always available; the model page says sign-up gives free test credits. Amount not published; treated conservatively as not guaranteed.
+    note: The quickstart says this promotion is not always available; the model page says sign-up gives free test credits. Amount not published; treated conservatively as not guaranteed. Terms 8.10 says new-user registration points are generally valid for 7 days from issuance (the period shown in the system prevails) and are forfeited if unused.
   terms:
   - Users must be at least 18 (5.1)
   - Not available to those barred by export control, sanctions or similar laws (5.2)
