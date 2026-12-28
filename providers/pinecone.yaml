@@ -4,7 +4,7 @@ homepage: https://www.pinecone.io
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-27'
+last_verified: '2026-12-28'
 summary: 向量数据库平台，免费的 Starter 计划每月含 50 万输入 Token 和 30 万输出 Token，可通过 Pinecone Assistant（基于上传文件的问答服务）调用 GPT、Claude、Gemini 模型；须先创建助手，用完后停用至下个计费周期；另含向量和重排额度。
 api:
   protocol:
