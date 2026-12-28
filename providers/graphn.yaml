@@ -1,0 +1,94 @@
+id: graphn
+name: GraphN
+homepage: https://graphn.ai
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-28'
+summary: Lightning AI 旗下的模型推理服务 GraphN，新账户送 1 美元推理额度、无需信用卡，消费满 5 美元再加赠 10 美元；可调用 DeepSeek、GLM、Qwen、Kimi 等模型，有自己的接口地址和密钥。服务条款写明仅供内部业务用途。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://model.graphn.ai/v1
+  anthropic_base_url: https://model.graphn.ai
+  models_access: quota
+  models:
+  - deepseek-v4.1-flash
+  - deepseek-v4.1-flash-1214
+  - glm-5.3
+  - glm-5.4
+  - kimi-k2.5
+  - mistral-large-3
+  - qwen3-vl-235b
+  - qwen3.8-27b
+  - qwen3-80b
+  - qwen3-vl
+  - qwen4-35b-a3b
+  - gpt-oss-120b
+  - gemma-4-e4b
+  - inkling-2-small
+signup:
+  url: https://graphn.ai/signup
+  requires:
+  - google
+  min_age: 16
+  notes: 注册页只提供 Google 和 Microsoft 账号登录，任选其一即可。密钥在控制台 API keys 里创建，以 gn_ 开头，属于一个工作区，用量记到该工作区所在的组织。隐私政策写明服务不面向 16 岁以下儿童。
+quotas:
+- unit: usd
+  amount: 1
+  period: one-time
+  scope: account
+  condition: 新账户
+  new_users: true
+  note: 官方文档写明无需信用卡，网页试用台、API 和编程工具共用这笔额度；内置模型按 token 扣费，额度用完后接口返回 402，需充值。有效期未公布。
+  evidence: https://graphn.ai
+  quote: Create an account $1 in credits to try inference.
+- unit: usd
+  amount: 10
+  period: one-time
+  scope: account
+  condition: 消费满 5 美元（需付费）
+  note: 首页写明消费 5 美元后加赠 10 美元额度；能否重复领取和赠送额度的有效期均未公布，按一次性填写。
+  evidence: https://graphn.ai
+  quote: Spend $5 and we'll add $10 in credits.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_pattern: ^gn_
+terms:
+- point: 授权仅限客户的内部业务用途（2.1）
+  url: https://graphn.ai/terms
+- point: 不得让授权用户以外的人使用服务，不得转授权、出租或转让给第三方（2.5）
+  url: https://graphn.ai/terms
+- point: 位于美国政府禁运国家或在美国限制名单上的用户不得使用（2.6）
+  url: https://graphn.ai/terms
+- point: 隐私政策写明服务面向企业及其代表，不向个人提供用于个人或家庭目的的产品和服务
+  url: https://graphn.ai/privacy
+tags:
+- 新人赠送
+sources:
+- https://graphn.ai
+- https://graphn.ai/pricing
+- https://graphn.ai/signup
+- https://graphn.ai/terms
+- https://graphn.ai/privacy
+- https://lightning.ai/docs/graphn
+- https://lightning.ai/docs/graphn/stable/get-started/coding-agents
+- https://lightning.ai/docs/graphn/stable/reference/models
+en:
+  summary: GraphN is Lightning AI's model inference service. New accounts get $1 of inference credit with no credit card required, and spending $5 adds another $10 in credits. It serves DeepSeek, GLM, Qwen, Kimi and other models with its own API address and keys. The terms limit use to internal business purposes.
+  signup_notes: The sign-up page offers only Google and Microsoft sign-in; either one works. Create keys under API keys in the console; they start with gn_, belong to one workspace and are billed to that workspace's organization. The privacy policy says the service is not intended for children under 16.
+  tags:
+  - New-user gift
+  quotas:
+  - condition: New accounts
+    note: The documentation says no credit card is required, and the Playground, API and coding agents share this credit. Built-in models are billed per token; once credit runs out the API returns 402 until more is added. No expiry is published.
+  - condition: After spending $5 (paid)
+    note: The home page says spending $5 adds $10 in credits. Whether it can be earned again and when the credit expires are not published; entered as one-time.
+  terms:
+  - The licence is solely for the customer's internal business purposes (2.1)
+  - Do not let anyone other than Authorized Users use the Services, or sublicense, rent or transfer them to third parties (2.5)
+  - Not available to users in countries under a US government embargo or on US restricted-party lists (2.6)
+  - The privacy policy says the service is designed for businesses and their representatives, and is not offered to individuals for personal, family or household purposes
