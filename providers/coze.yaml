@@ -4,7 +4,7 @@ homepage: https://www.coze.com/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-27'
+last_verified: '2026-12-28'
 summary: AI 智能体开发平台，每个账号一次性赠送 30 次免费 API 调用；需先创建智能体并发布为 API 服务，用完后按 Token 消耗扣除购买的 Coze token。
 api:
   protocol:
@@ -46,7 +46,7 @@ sources:
 - https://www.coze.com/open/docs/guides/sign_up
 en:
   summary: AI agent development platform; each account gets 30 free API calls once. You must first create an agent and publish it as an API service; after the free calls, usage is deducted from purchased Coze tokens.
-  signup_notes: "Sign up with either a phone number or a Google account. The API is not in OpenAI format: chat is POST /v3/chat, each request needs the bot_id of a published agent, and the model is set in the agent. Authentication uses a personal access token as a Bearer token, valid for at most 30 days, after which a new one must be generated."
+  signup_notes: 'Sign up with either a phone number or a Google account. The API is not in OpenAI format: chat is POST /v3/chat, each request needs the bot_id of a published agent, and the model is set in the agent. Authentication uses a personal access token as a Bearer token, valid for at most 30 days, after which a new one must be generated.'
   tags:
   - New-user credits
   quotas:
