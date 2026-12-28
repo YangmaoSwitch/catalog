@@ -4,7 +4,7 @@ homepage: https://architect.co/inference/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-27'
+last_verified: '2026-12-28'
 summary: 推理竞价平台（聚合多家供应商的报价，原名 Liquid Inference），标价为零或靠促销减免到零的免费模型在 Free 档每个账号每天可调用 50 次（充值后的 Pay as you go 为 200 次），00:00 UTC 重置，无需余额和绑卡；哪些模型免费会随报价和促销变化，有时可能一个也没有；Free 档每个工作区每天另有 0.10 美元的工具调用额度（网页搜索等）；另有每人一次的免费试用（次数和天数未公布）；中国、俄罗斯等地区不能注册和使用。
 api:
   protocol:
@@ -36,7 +36,7 @@ quotas:
   scope: account
   models: 标价为零的免费模型（含 architect.free 路由）
   condition: Free 档（未充值或余额为零，且未订阅月度套餐）
-  note: 组织下的工作区共用组织的额度；超出后指定单个报价（provider/model）的请求返回 429 free_limit_reached，直到 00:00 UTC；没有余额时 architect.auto 只购买免费模型，试用进行中时由试用支付、不受此限。靠促销变为免费的请求同样计入这个额度，且不需要余额。充值后的 Pay as you go 每天 200 次；付费月度套餐 Lite / Plus / Pro 的免费模型额度分别为每天 2,000 / 10,000 / 100,000 次。architect.free 的模型页列出它可路由的模型（2026-12-27 为 567 个），这不是免费模型的数量，所列模型有的只有付费报价（如 claude-opus-5-5）。2026-12-27 查询公开报价接口（/v1/exchange/offers）时没有标价为零的报价，列出的促销都只给月度套餐用户，也就是当时接口上没有对所有用户免费的报价（接口不列出当天预算已用完的促销，以及只给部分工作区如新建 30 天内的促销）。2026-12-23 查询时曾有部分对话模型靠面向所有用户的 100% 减免促销免费。促销限时，当天预算用完后到 00:00 UTC 前按付费价。
+  note: 组织下的工作区共用组织的额度；超出后指定单个报价（provider/model）的请求返回 429 free_limit_reached，直到 00:00 UTC；没有余额时 architect.auto 只购买免费模型，试用进行中时由试用支付、不受此限。靠促销变为免费的请求同样计入这个额度，且不需要余额。充值后的 Pay as you go 每天 200 次；付费月度套餐 Lite / Plus / Pro 的免费模型额度分别为每天 2,000 / 10,000 / 100,000 次。architect.free 的模型页列出它可路由的模型（2026-12-28 为 571 个），这不是免费模型的数量，所列模型有的只有付费报价（如 claude-opus-5-5）。2026-12-27 查询公开报价接口（/v1/exchange/offers）时没有标价为零的报价，列出的促销都只给月度套餐用户，也就是当时接口上没有对所有用户免费的报价（接口不列出当天预算已用完的促销，以及只给部分工作区如新建 30 天内的促销）。2026-12-23 查询时曾有部分对话模型靠面向所有用户的 100% 减免促销免费。促销限时，当天预算用完后到 00:00 UTC 前按付费价。
   evidence: https://inference.ai.exchange/pricing.md
   quote: 'Free models: 50 requests a day.'
 - unit: requests
@@ -46,7 +46,7 @@ quotas:
   models: 平台选定的部分对话模型（可含付费模型）
   condition: 余额不足以支付对话请求时自动开始，每人一次
   new_users: true
-  note: 官方未公布试用的请求次数和天数，天数从试用开始时算起；每次请求有价格上限和输出上限，过大的 max_tokens 会降到输出上限；只有余额付不起、且没有促销让该模型免费的请求才由试用支付，免费模型用每日免费次数、不消耗试用；次数或天数用完，或用银行卡、电汇、USDC 充值后试用结束；控制台在试用开始后才显示它；平台可拒绝向某个账号提供试用且不说明原因。
+  note: 官方未公布试用的请求次数和天数，天数从试用开始时算起；每次请求有价格上限和输出上限，过大的 max_tokens 会降到输出上限；只有余额付不起、且没有促销让该模型免费的请求才由试用支付，免费模型用每日免费次数、不消耗试用；试用不包含所请求的模型时返回 402，并在有可用模型时给出另一个模型名；次数或天数用完，或用银行卡、电汇、USDC 充值后试用结束；余额付不起请求且平台可以提供试用时，控制台在试用开始前就会显示它；平台可拒绝向某个账号提供试用且不说明原因。
   evidence: https://inference.ai.exchange/docs/fees.md
   quote: A person whose balance cannot pay a chat request can get a small number of free chat requests.
 - unit: usd
@@ -150,11 +150,11 @@ en:
   quotas:
   - models: Free models priced at zero (including the architect.free router)
     condition: Free tier (no funds added or a zero balance, and no monthly plan)
-    note: Workspaces under an organization share the organization's limit; above the limit a request that names one offer (provider/model) gets 429 free_limit_reached until 00:00 UTC; with no balance, architect.auto buys only free models, except that an open free trial pays the request instead. A request that a promotion makes free also counts against this limit and needs no balance. Pay as you go, after adding funds, allows 200 a day; the paid monthly plans Lite / Plus / Pro allow 2,000 / 10,000 / 100,000 free-model requests a day. The architect.free model page lists the models it can route to (567 on 2026-12-27), which is not a count of free models, and some listed models have only paid offers (such as claude-opus-5-5). On 2026-12-27 the public offers endpoint (/v1/exchange/offers) had no offer priced at zero and every promotion on it was for monthly-plan workspaces only, so it showed no offer free to everyone; it leaves out promotions whose daily budget is used up and promotions for some
+    note: Workspaces under an organization share the organization's limit; above the limit a request that names one offer (provider/model) gets 429 free_limit_reached until 00:00 UTC; with no balance, architect.auto buys only free models, except that an open free trial pays the request instead. A request that a promotion makes free also counts against this limit and needs no balance. Pay as you go, after adding funds, allows 200 a day; the paid monthly plans Lite / Plus / Pro allow 2,000 / 10,000 / 100,000 free-model requests a day. The architect.free model page lists the models it can route to (571 on 2026-12-28), which is not a count of free models, and some listed models have only paid offers (such as claude-opus-5-5). On 2026-12-27 the public offers endpoint (/v1/exchange/offers) had no offer priced at zero and every promotion on it was for monthly-plan workspaces only, so it showed no offer free to everyone; it leaves out promotions whose daily budget is used up and promotions for some
       groups of workspaces only (such as those in their first 30 days). On 2026-12-23 some chat models were free through a 100% promotion for every buyer. Promotions are time-limited, and once a promotion's daily budget is used up its offers are paid until 00:00 UTC.
   - models: Some chat models chosen by the platform (can include paid models)
     condition: Starts automatically when the balance cannot pay a chat request; one per person
-    note: The number of trial requests and days is not published; the days start when the trial starts. Each request has a price limit and an output limit, and a larger max_tokens is lowered to the output limit. The trial pays only when the balance cannot pay the request and no promotion makes the model free; free models use the daily free requests, not the trial. The trial ends after its requests or days, or when funds are added by card, wire or USDC. The application shows the trial only after it starts. The platform can refuse a trial to an account without giving a reason.
+    note: The number of trial requests and days is not published; the days start when the trial starts. Each request has a price limit and an output limit, and a larger max_tokens is lowered to the output limit. The trial pays only when the balance cannot pay the request and no promotion makes the model free; free models use the daily free requests, not the trial. If the trial does not cover the requested model, the 402 error names another model that takes the request, when one exists. The trial ends after its requests or days, or when funds are added by card, wire or USDC. The application shows the trial before it starts when the balance cannot pay a request and the exchange can give a trial. The platform can refuse a trial to an account without giving a reason.
   - condition: New workspace
     note: The connection guide states that a new workspace has a starting balance; the amount is not published and is shown on the Credits page of the console. The referrals page calls it the signup credit, which can be spent on inference but not withdrawn. The quickstart page does not mention a starting balance and only says a free model needs no balance.
   - condition: First payment of $10 or more (payment required)
