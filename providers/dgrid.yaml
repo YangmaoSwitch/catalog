@@ -4,7 +4,7 @@ homepage: https://dgrid.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-27'
+last_verified: '2026-12-28'
 summary: 去中心化 AI 网关，免费模型路由 dgridai/free 不收费，未充值账号每天 100 次、每分钟 10 次；累计充值满 5 美元后为每天 1000 次、每分钟 20 次。另有 3 个标价免费的固定模型（限额未公布），开发者可申请 50 至 50,000 美元的资助额度，需审核，有效期 6 或 12 个月。
 api:
   protocol:
