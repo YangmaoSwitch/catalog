@@ -5,8 +5,8 @@ homepage: https://free.pirten.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-26'
-summary: 以编程对话数据授权换取免费模型调用，开放 gpt-6.3-astra 和 gpt-6.2-sol，每日额度动态调整，未公布起步数值；对话会被录制，脱敏后用于模型训练并有偿许可给第三方，仅支持 QQ 邮箱注册。
+last_verified: '2026-12-28'
+summary: 以编程对话数据授权换取免费模型调用，开放 gpt-6.3-astra 和 gpt-6.2-sol，每日额度动态调整，未公布起步数值；对话会被录制，脱敏后用于模型训练并有偿许可给第三方；注册须用海外高校邮箱，或海外主流邮箱加 GitHub 老号验证。
 api:
   protocol:
   - openai
@@ -19,9 +19,9 @@ signup:
   url: https://free.pirten.com/register
   requires:
   - email
-  - qq
+  - github
   min_age: 18
-  notes: 仅支持 @qq.com 邮箱并需验证码；登录后须签署数据授权协议（四项勾选、填写出生年月核验年满 18 周岁、逐字输入同意声明），之后自动生成 API 密钥。接口只开放 OpenAI Responses（HTTP 与 WebSocket），/v1/chat/completions 和 /v1/messages 默认关闭，只支持 Chat Completions 的客户端无法使用。
+  notes: 支持海外高校教育邮箱（无需 GitHub），或 Gmail、Outlook、iCloud、Proton、Yahoo、Fastmail 等 11 个海外主流邮箱域名（须先用 GitHub 登录验证老号：账号注册满 180 天，每个 GitHub 账号只能绑定一次）；两种方式都需邮箱验证码；登录后须签署数据授权协议（四项勾选、填写出生年月核验年满 18 周岁、逐字输入同意声明），之后自动生成 API 密钥。接口只开放 OpenAI Responses（HTTP 与 WebSocket），/v1/chat/completions 和 /v1/messages 默认关闭，只支持 Chat Completions 的客户端无法使用。首页开头另给出 Anthropic Messages 地址，与同页实时规则写的默认关闭不一致。
 quotas:
 - unit: cny
   amount: null
@@ -30,7 +30,7 @@ quotas:
   scope: account
   models: gpt-6.3-astra、gpt-6.2-sol
   condition: 需签署数据授权协议，并使用 Codex CLI 等编程客户端调用
-  note: 官方未公布起步额度的数值，只写明按对话质量、效率和算力情况动态调整，另设个人每日上限 ¥2000（按原价统计，不实际扣费）；2 并发起步，最高 32；单会话最多 100 次调用；通过率过低会自动暂停调用；满足高通过率等条件的老用户不限额。首页有一处写唯一模型为 gpt-6.3-astra，实时规则和协议页列出两个模型。
+  note: 官方未公布起步额度的数值，只写明按对话质量、效率和算力情况动态调整；新用户和通过率较低的用户每天都有起步额度，高峰时根据剩余算力调整；另有常规每日上限，数值未公布（用量页金额按原价统计，不实际扣费）；2 并发起步，最高 32；单会话最多 100 次调用；通过率过低会自动暂停调用；满足高通过率等条件的老用户不限额。首页有一处写唯一模型为 gpt-6.3-astra，实时规则和协议页列出两个模型。
   evidence: https://free.pirten.com/contribute
   quote: 额度按编程对话质量动态分配，北京时间 0 点重置。
 overage: blocked
@@ -57,14 +57,14 @@ sources:
 - https://free.pirten.com/register
 - https://free.pirten.com/isolation
 en:
-  summary: Free model calls in exchange for licensing your coding conversations; gpt-6.3-astra and gpt-6.2-sol are open, with a daily quota that is adjusted dynamically and no published starting amount. Conversations are recorded, de-identified, used for model training and licensed to third parties for a fee. Only QQ email addresses can register.
-  signup_notes: Only @qq.com addresses are accepted, with a verification code. After login you must sign a data licence agreement (four checkboxes, birth month to verify you are 18 or older, and a consent statement typed word for word); an API key is then created automatically. Only the OpenAI Responses API (HTTP and WebSocket) is open; /v1/chat/completions and /v1/messages are off by default, so clients that only support Chat Completions will not work.
+  summary: Free model calls in exchange for licensing your coding conversations; gpt-6.3-astra and gpt-6.2-sol are open, with a daily quota that is adjusted dynamically and no published starting amount. Conversations are recorded, de-identified, used for model training and licensed to third parties for a fee. Registration needs an overseas university email, or a mainstream overseas email plus an established GitHub account.
+  signup_notes: 'Accepts overseas university email addresses (no GitHub needed), or 11 mainstream overseas email domains such as Gmail, Outlook, iCloud, Proton, Yahoo and Fastmail (these first require signing in with an established GitHub account: at least 180 days old, and each GitHub account can be linked once). Both routes need an email verification code. After login you must sign a data licence agreement (four checkboxes, birth month to verify you are 18 or older, and a consent statement typed word for word); an API key is then created automatically. Only the OpenAI Responses API (HTTP and WebSocket) is open; /v1/chat/completions and /v1/messages are off by default, so clients that only support Chat Completions will not work. The top of the home page also gives an Anthropic Messages address, which contradicts the live rules on the same page that say it is off by default.'
   tags:
   - Daily credits
   quotas:
   - models: gpt-6.3-astra, gpt-6.2-sol
     condition: Requires signing the data licence agreement and using a coding client such as Codex CLI
-    note: The starting amount is not published; the quota is adjusted by conversation quality, efficiency and available capacity, with a personal daily cap of ¥2000 (counted at list price, not actually charged). Concurrency starts at 2 and goes up to 32; at most 100 calls per session; a low pass rate suspends access automatically; long-term users who meet the high pass rate and other conditions have no quota limit. One passage on the home page names gpt-6.3-astra as the only model, while the live rules and the agreement page list two.
+    note: The starting amount is not published; the quota is adjusted by conversation quality, efficiency and available capacity. New users and users with lower pass rates get a starting allowance every day, adjusted to remaining capacity at peak times. There is also a standard daily cap whose amount is not published (the usage page shows estimates at list price; nothing is charged). Concurrency starts at 2 and goes up to 32; at most 100 calls per session; a low pass rate suspends access automatically; long-term users who meet the high pass rate and other conditions have no quota limit. One passage on the home page names gpt-6.3-astra as the only model, while the live rules and the agreement page list two.
   terms:
   - All requests and replies (including code, files and command output) are recorded, de-identified, used for model training and evaluation, and licensed to third parties for a fee; users get no cash payment or revenue share
   - Consent can be withdrawn at any time, which stops API access immediately; data already delivered to partners cannot be recalled
