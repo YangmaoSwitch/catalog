@@ -4,7 +4,7 @@ homepage: https://berget.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-27'
+last_verified: '2026-12-28'
 summary: 瑞典公司 Berget AI 的模型推理服务，Trial 套餐月费为 0，一次性送 5 欧元起始额度，可用全部目录模型，每分钟限 75 次请求；创建账号需要绑卡，额度用完后需订阅每月 25 欧元起的套餐才能继续调用。
 api:
   protocol:
