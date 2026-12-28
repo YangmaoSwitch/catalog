@@ -4,7 +4,7 @@ homepage: https://naga.ac
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-27'
+last_verified: '2026-12-28'
 summary: 聚合平台（API 中转），ID 以 :free 结尾的模型免费调用，全部免费模型合计每分钟 10 次、每天 100 次请求，无需充值；其余模型按用量付费。
 api:
   protocol:
