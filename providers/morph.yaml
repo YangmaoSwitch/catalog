@@ -4,8 +4,8 @@ homepage: https://www.morphllm.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-26'
-summary: 面向编程智能体的推理平台，按量付费；免费档每月 200 次请求，可用于 Fast Apply、WarpGrep 和 Compact 三类接口，对话模型不在其内；首页的 Markdown 版另写 WarpGrep 每月有 10 美元免费算力，价格页未提及；初创公司另可申请 Startup Credits Program，通过审核后最高得 1,000 美元 API 额度。
+last_verified: '2026-12-28'
+summary: 面向编程智能体的推理平台，预付费按量计费，余额用完后请求暂停；此前的每月 200 次免费请求和 WarpGrep 每月 10 美元免费算力已从官方页面撤下（没有找到下线公告）；加速器成员或早期初创公司仍可申请 Startup Credits Program，通过审核后最高得 1,000 美元 API 额度。
 api:
   protocol:
   - openai
@@ -13,42 +13,43 @@ api:
   base_url: https://api.morphllm.com/v1
   anthropic_base_url: https://api.morphllm.com
   models_access: paid
-  quota_models:
-  - morph-v3-fast
-  - morph-v3-large
-  - morph-warp-grep-v2.1
-  - morph-compactor
 signup:
   url: https://www.morphllm.com/sign-up
   requires:
   - email
-  notes: 登录页可用邮箱或手机号注册；按量付费最低充值 10 美元，首次充值另送 5 美元（需先付费，不算免费额度）。
+  notes: 登录页可用邮箱或手机号注册；按量付费须先充值，官方文档写明用 USDC 充值每次 10 至 10,000 美元。
 quotas:
 - unit: requests
   amount: 200
   period: month
   scope: account
   models: Fast Apply、WarpGrep、Compact
-  note: 价格页 FAQ 写明对 Fast Apply、WarpGrep、Compact 的每次 API 调用计 1 次，用完后按 token 单价或订阅额度计费；订阅表另列 Free 计划每月 25 万 credits（1 credit 约 0.00001 美元），两者关系未写明。价格页网页版常对程序返回 429，证据改用同一页的 Markdown 版。
+  note: 这项每月 200 次免费请求已从官方页面撤下：价格页（Markdown 版）删去了“Each API call to Fast Apply, WarpGrep, or Compact counts as one request against the free-tier 200/mo cap.”这句话，订阅表也不再列每月 25 万 credits 的 Free 计划，订阅从 Starter 每月 20 美元起；FAQ 现在写账户为预付费，余额为 0 时请求暂停，直到充值。服务条款（2026-12-16 更新）3.1.1 仍有“Free Tier (Pay As You Go)”这个名称，内容是按用量计费的 API 访问，没有写免费额度。官方页面上没有找到下线公告；2026-12-26 复查时还在，2026-12-27 复查时已不见。此前价格页写明每次 API 调用计 1 次，用完后按 token 单价或订阅额度计费。
   evidence: https://www.morphllm.com/pricing.md
-  quote: Each API call to Fast Apply, WarpGrep, or Compact counts as one request against the free-tier 200/mo cap.
+  quote: 'Billing is prepaid: load credits, and each request draws down your balance at per-token rates. Requests pause at $0 until you top up.'
+  ended: '2026-12-27'
+  ended_quote: 'Billing is prepaid: load credits, and each request draws down your balance at per-token rates. Requests pause at $0 until you top up.'
+  ended_evidence: https://www.morphllm.com/pricing.md
 - unit: usd
   amount: 10
   period: month
   scope: account
   models: WarpGrep（morph-warp-grep-v2.1）
-  note: 首页的 Markdown 版写 WarpGrep 每月有 10 美元免费算力，WarpGrep 产品页的 Markdown 版表格也列出“Free tier | $10/mo in compute”。价格页没有这一项，只写 WarpGrep 的调用计入每月 200 次免费请求；模型页把 WarpGrep 的价格写成“$0/100k · $1/1M req”，几处说法不一致。这 10 美元如何发放、与 200 次请求如何叠加，官方未说明。程序读到的首页网页版没有这句话，首页 Markdown 版简介提到的 Qwen 3.5 397B、MiniMax M2.7 也不在价格页的价格表中，该页可能未及时更新，以账号内实际显示为准。
+  note: 这项 WarpGrep 每月 10 美元免费算力已从官方页面撤下：首页的 Markdown 版删去了“$10/month in free compute for WarpGrep.”，价目表下现在写“Usage is prepaid.”；WarpGrep 产品页的 Markdown 版表格也不再有“Free tier | $10/mo in compute”一行，只列输入、输出每 100 万 token 0.80 美元，与价格页一致。模型页仍把 WarpGrep 的价格写成“$0/100k · $1/1M req”，和价格页不一致，也没有写明免费额度，这里不按免费额度记录。官方页面上没有找到下线公告；首页这句话 2026-12-26 复查时还在，2026-12-27 复查时已不见。
   evidence: https://www.morphllm.com/index.md
-  quote: $10/month in free compute for WarpGrep.
+  quote: 'Usage is prepaid. Full: https://www.morphllm.com/pricing.md'
+  ended: '2026-12-27'
+  ended_quote: 'Usage is prepaid. Full: https://www.morphllm.com/pricing.md'
+  ended_evidence: https://www.morphllm.com/index.md
 - unit: usd
   amount: 1000
   period: one-time
   scope: org
   condition: 加速器成员或早期初创公司申请 Startup Credits Program 并通过审核
-  note: 1,000 美元为上限，实际金额由官方决定，是否批准也由官方决定。额度发放给组织，申请前需先注册账号、为组织命名并添加付款方式，页面写明已添加付款方式的组织优先获批。另含优先技术支持和与官方团队的 Slack 频道。额度的有效期和适用模型官方未说明。页面网页版对程序返回 429，证据用同一页的 Markdown 版。
+  note: 1,000 美元为上限，实际金额由官方决定，是否批准也由官方决定。额度发放给组织，申请前需先注册账号、为组织命名并添加付款方式，页面写明已添加付款方式的组织优先获批。另含优先技术支持和与官方团队的 Slack 频道。额度的有效期和适用模型官方未说明。页面网页版对程序返回 429，证据用同一页的 Markdown 版。按价格页，账户为预付费，余额用完后请求暂停，直到充值；开启自动充值（auto-reload）时会在用完前从卡里续充，账户设置文档另有超出余额后从卡里扣款（extra usage）一项，由官方设置。服务条款 7.1 仍写按量付费按月后付（“Charged monthly in arrears”），与价格页不一致。
   evidence: https://www.morphllm.com/startups.md
   quote: API credits up to $1,000
-overage: auto_paid
+overage: blocked
 onboarding:
   level: L2
   key_page: https://www.morphllm.com/dashboard/api-keys
@@ -59,8 +60,6 @@ terms:
   url: https://www.morphllm.com/privacy/tos.md
 - point: 订阅计划（如 Ultra）不得在账号或组织外共享 Key、转售或用于服务自己产品的用户
   url: https://www.morphllm.com/privacy/tos.md
-tags:
-- 每月赠送
 sources:
 - https://www.morphllm.com/pricing
 - https://www.morphllm.com/pricing.md
@@ -73,18 +72,18 @@ sources:
 - https://docs.morphllm.com/ultra-plan
 - https://www.morphllm.com/privacy/tos
 - https://www.morphllm.com/privacy/tos.md
+- https://docs.morphllm.com/api-reference/endpoint/credits-topup-create
+- https://docs.morphllm.com/api-reference/endpoint/account-settings-update
 en:
-  summary: Inference platform for coding agents, pay as you go. The free tier gives 200 requests a month for the Fast Apply, WarpGrep and Compact endpoints; chat models are not included. The Markdown version of the home page also states $10 a month of free compute for WarpGrep, which the pricing page does not mention. Startups can also apply to the Startup Credits Program and, if approved, get up to $1,000 in API credits.
-  signup_notes: Sign up with email or phone on the sign-in page; pay-as-you-go top-ups start at $10, and the first top-up adds $5 (requires paying first, so not a free allowance).
-  tags:
-  - Monthly credits
+  summary: Inference platform for coding agents, prepaid and billed by usage; requests pause when the balance reaches $0. The former 200 free requests a month and $10 a month of free WarpGrep compute have been removed from the official pages (no end notice was found). Accelerator members and early-stage startups can still apply to the Startup Credits Program and, if approved, get up to $1,000 in API credits.
+  signup_notes: Sign up with email or phone on the sign-in page; pay-as-you-go needs a top-up first, and the docs give $10 to $10,000 per top-up paid in USDC.
   quotas:
   - models: Fast Apply, WarpGrep, Compact
-    note: The pricing FAQ says each API call to Fast Apply, WarpGrep or Compact counts as one request; after that, per-token or plan-credit pricing applies. The plan table also lists a Free plan with 250K credits a month (1 credit is about $0.00001); how the two relate is not stated. The HTML pricing page often answers 429 to programs, so the evidence is the Markdown version of the same page.
+    note: 'These 200 free requests a month have been removed from the official pages: the pricing page (Markdown version) no longer carries the sentence "Each API call to Fast Apply, WarpGrep, or Compact counts as one request against the free-tier 200/mo cap.", the plan table no longer lists the Free plan with 250K credits a month (plans start at Starter, $20 a month), and the FAQ now says billing is prepaid and requests pause at $0 until you top up. Section 3.1.1 of the terms (updated 2026-12-16) still uses the name "Free Tier (Pay As You Go)" but describes usage-billed API access and states no free allowance. No end notice was found on the official pages; it was still there at the 2026-12-26 re-check and gone at the 2026-12-27 re-check. Before that the pricing page counted each API call as one request, with per-token or plan-credit pricing after the cap.'
   - models: WarpGrep (morph-warp-grep-v2.1)
-    note: The Markdown version of the home page says WarpGrep gets $10 a month in free compute, and the table on the Markdown version of the WarpGrep product page lists "Free tier | $10/mo in compute". The pricing page does not mention it and only says WarpGrep calls count against the 200 free requests a month; the models page prices WarpGrep at "$0/100k · $1/1M req", so the pages disagree. How the $10 is granted and how it combines with the 200 requests is not stated. The HTML home page as read by programs does not carry this sentence, and the description on the Markdown home page names Qwen 3.5 397B and MiniMax M2.7, which are not in the price table on the pricing page, so that page may be partly out of date; check what your account actually shows.
+    note: 'This $10 a month of free WarpGrep compute has been removed from the official pages: the Markdown version of the home page no longer says "$10/month in free compute for WarpGrep." and now says "Usage is prepaid." under its price table; the table on the Markdown version of the WarpGrep product page no longer has the "Free tier | $10/mo in compute" row and lists only $0.80 input and $0.80 output per 1M tokens, the same as the pricing page. The models page still prices WarpGrep at "$0/100k · $1/1M req", which disagrees with the pricing page and states no free allowance, so it is not counted as one. No end notice was found on the official pages; the home page sentence was still there at the 2026-12-26 re-check and gone at the 2026-12-27 re-check.'
   - condition: Accelerator members or early-stage startups that apply to the Startup Credits Program and are approved
-    note: $1,000 is the cap; the actual amount and approval are decided by Morph. Credits go to an organization, so before applying you create an account, name the org and add a billing method, and the page says orgs with a billing method get approved first. The program also includes priority technical support and a direct Slack channel with the team. How long the credits last and which models they cover is not stated. The HTML page answers 429 to programs, so the evidence is the Markdown version of the same page.
+    note: $1,000 is the cap; the actual amount and approval are decided by Morph. Credits go to an organization, so before applying you create an account, name the org and add a billing method, and the page says orgs with a billing method get approved first. The program also includes priority technical support and a direct Slack channel with the team. How long the credits last and which models they cover is not stated. The HTML page answers 429 to programs, so the evidence is the Markdown version of the same page. Per the pricing page, billing is prepaid and requests pause at $0 until you top up; with auto-reload on, the card refills the balance before it runs out, and the account settings docs also have an "extra usage" setting, set by Morph, that bills usage past your credits to the card. Section 7.1 of the terms still says pay-as-you-go is "Charged monthly in arrears", which disagrees with the pricing page.
   terms:
   - Inputs and outputs are not used to train models; content on free and paid tiers is kept at most 30 days
   - Rate limits can be changed at any time without individual notice
