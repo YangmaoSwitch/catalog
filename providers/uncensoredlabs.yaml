@@ -4,7 +4,7 @@ homepage: https://uncensoredlabs.dev/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-26'
+last_verified: '2026-12-28'
 summary: 托管 DeepSeek、GLM、Kimi、MiniMax、Mistral、Muse、Qwen 模型（含原版及 abliterated 去拒答版本）的预付费 API，新账号一次性赠送 0.10 美元用量额度；Qwen4 35B A3B Abliterated、Mistral 5 Nano Abliterated 和 Muse Glimmer 1.5 Abliterated 限时免费（余额为 0 时或使用 :free 模型 ID，10 RPM，Mistral 限 1 并发、其余两款限 2 并发，需验证邮箱），其余模型用完额度需用加密货币充值。
 api:
   protocol:
@@ -19,11 +19,11 @@ api:
   - mistral-5-nano-abliterated:free
   - muse-glimmer-1.5-abliterated
   - muse-glimmer-1.5-abliterated:free
-  free_model_rule: 模型目录中标有 Free tier 的模型限时免费，目前有 Qwen4 35B A3B Abliterated、Mistral 5 Nano Abliterated 和 Muse Glimmer 1.5 Abliterated：余额为 0 时调用基础 ID（qwen4-35b-a3b-abliterated、mistral-5-nano-abliterated、muse-glimmer-1.5-abliterated），或任何时候调用对应的 :free ID 均免费；免费档限 10 RPM、256K 上下文、32K 最大输出，并发为 Mistral 1、其余两款 2，模型接口标注需已验证邮箱。有余额时调用基础 ID 按优先通道计费（更高 RPM；Qwen4 和 Mistral 为 1M 上下文，Muse 为 256K）。
+  free_model_rule: 模型目录中标有 Free tier 的模型限时免费，目前有 Qwen4 35B A3B Abliterated、Mistral 5 Nano Abliterated 和 Muse Glimmer 1.5 Abliterated：余额为 0 时调用基础 ID（qwen4-35b-a3b-abliterated、mistral-5-nano-abliterated、muse-glimmer-1.5-abliterated），或任何时候调用对应的 :free ID 均免费；免费档限 10 RPM、32K 最大输出，Mistral 为 1 并发、128K 上下文，其余两款为 2 并发、256K 上下文，模型接口标注需已验证邮箱。有余额时调用基础 ID 按优先通道计费（更高 RPM；Qwen4 和 Mistral 为 1M 上下文，Muse 为 256K）。
 signup:
   url: https://uncensoredlabs.dev/signup
   requires: []
-  notes: 可用邮箱注册，也可生成匿名 16 位账号密钥注册；充值仅支持加密货币（经 OxaPay）。
+  notes: 可用邮箱注册，也可生成匿名 16 位账号密钥注册；充值仅支持加密货币（经 OxaPay，门罗币 XMR 经 NOWPayments）。
 quotas:
 - unit: usd
   amount: 0.1
@@ -41,7 +41,7 @@ quotas:
   models: qwen4-35b-a3b-abliterated（余额为 0 时）或 qwen4-35b-a3b-abliterated:free
   condition: 账号需完成邮箱验证（见 /v1/models 的 verified_email_required）
   note: 限时免费，官方未公布截止日期；限 2 并发、256K 上下文、32K 最大输出；有余额时调用基础 ID 会按优先通道计费（1M 上下文、更高 RPM）
-  evidence: https://uncensoredlabs.dev/pricing
+  evidence: https://uncensoredlabs.dev/models/qwen4-35b-a3b-abliterated
   quote: 'Limited time: Free at $0 balance or via qwen4-35b-a3b-abliterated:free (10 RPM · 2 concurrent · 256K context · 32K max output).'
 - unit: requests
   amount: 10
@@ -49,9 +49,9 @@ quotas:
   scope: account
   models: mistral-5-nano-abliterated（余额为 0 时）或 mistral-5-nano-abliterated:free
   condition: 账号需完成邮箱验证（见 /v1/models 的 verified_email_required）
-  note: 限时免费，官方未公布截止日期，也未说明是否与其他免费模型共用限额；限 1 并发（价格页和模型接口的数值，计费文档仍写 2 并发）、256K 上下文、32K 最大输出；有余额时调用基础 ID 会按优先通道计费（1M 上下文、更高 RPM）
-  evidence: https://uncensoredlabs.dev/pricing
-  quote: 'Limited time: Free at $0 balance or via mistral-5-nano-abliterated:free (10 RPM · 1 concurrent · 256K context · 32K max output).'
+  note: 限时免费，官方未公布截止日期，也未说明是否与其他免费模型共用限额；限 1 并发、128K 上下文（模型页和模型接口的数值，计费文档仍写 2 并发、262K）、32K 最大输出；有余额时调用基础 ID 会按优先通道计费（1M 上下文、更高 RPM）
+  evidence: https://uncensoredlabs.dev/models/mistral-5-nano-abliterated
+  quote: 'Limited time: Free at $0 balance or via mistral-5-nano-abliterated:free (10 RPM · 1 concurrent · 128K context · 32K max output).'
 - unit: requests
   amount: 10
   period: minute
@@ -59,7 +59,7 @@ quotas:
   models: muse-glimmer-1.5-abliterated（余额为 0 时）或 muse-glimmer-1.5-abliterated:free
   condition: 账号需完成邮箱验证（见 /v1/models 的 verified_email_required）
   note: 限时免费，官方未公布截止日期，也未说明是否与其他免费模型共用限额；限 2 并发、256K 上下文、32K 最大输出；有余额时调用基础 ID 会按优先通道计费（256K 上下文、更高 RPM）
-  evidence: https://uncensoredlabs.dev/pricing
+  evidence: https://uncensoredlabs.dev/models/muse-glimmer-1.5-abliterated
   quote: 'Limited time: Free at $0 balance or via muse-glimmer-1.5-abliterated:free (10 RPM · 2 concurrent · 256K context · 32K max output).'
 overage: blocked
 expires: null
@@ -86,10 +86,13 @@ sources:
 - https://uncensoredlabs.dev/docs/billing
 - https://uncensoredlabs.dev/terms
 - https://uncensoredlabs.dev/acceptable-use
+- https://uncensoredlabs.dev/models/qwen4-35b-a3b-abliterated
+- https://uncensoredlabs.dev/models/mistral-5-nano-abliterated
+- https://uncensoredlabs.dev/models/muse-glimmer-1.5-abliterated
 en:
   summary: Prepaid API hosting DeepSeek, GLM, Kimi, MiniMax, Mistral, Muse and Qwen models, in standard and abliterated (refusal-removed) variants; new accounts get a one-time $0.10 usage credit, and Qwen4 35B A3B Abliterated, Mistral 5 Nano Abliterated and Muse Glimmer 1.5 Abliterated are free for a limited time (at $0 balance or via the :free model IDs, 10 RPM, 1 concurrent request for Mistral and 2 for the other two, verified email required); other models need crypto top-ups once the credit is used.
-  signup_notes: Sign up with email or generate an anonymous 16-digit account key; top-ups are crypto only (via OxaPay).
-  free_model_rule: Models marked "Free tier" in the catalog are free for a limited time; currently Qwen4 35B A3B Abliterated, Mistral 5 Nano Abliterated and Muse Glimmer 1.5 Abliterated, free when calling the base ID (qwen4-35b-a3b-abliterated, mistral-5-nano-abliterated, muse-glimmer-1.5-abliterated) at a $0 balance or the matching :free ID at any time. The free tier is limited to 10 RPM, 256K context and 32K max output, with 1 concurrent request for Mistral and 2 for the other two, and the models endpoint marks it as requiring a verified email. With prepaid credits, the base ID bills the priority lane (higher RPM; 1M context for Qwen4 and Mistral, 256K for Muse).
+  signup_notes: Sign up with email or generate an anonymous 16-digit account key; top-ups are crypto only (via OxaPay, or NOWPayments for Monero/XMR).
+  free_model_rule: Models marked "Free tier" in the catalog are free for a limited time; currently Qwen4 35B A3B Abliterated, Mistral 5 Nano Abliterated and Muse Glimmer 1.5 Abliterated, free when calling the base ID (qwen4-35b-a3b-abliterated, mistral-5-nano-abliterated, muse-glimmer-1.5-abliterated) at a $0 balance or the matching :free ID at any time. The free tier is limited to 10 RPM and 32K max output, with 1 concurrent request and 128K context for Mistral, and 2 concurrent requests and 256K context for the other two, and the models endpoint marks it as requiring a verified email. With prepaid credits, the base ID bills the priority lane (higher RPM; 1M context for Qwen4 and Mistral, 256K for Muse).
   tags:
   - New-user credit
   - Trial
@@ -103,7 +106,7 @@ en:
     note: Limited-time free with no announced end date; limited to 2 concurrent requests, 256K context and 32K max output; with prepaid credits the base ID bills the priority lane (1M context, higher RPM)
   - models: mistral-5-nano-abliterated (at $0 balance) or mistral-5-nano-abliterated:free
     condition: Account must have a verified email (verified_email_required in /v1/models)
-    note: Limited-time free with no announced end date; the provider does not say whether the limit is shared with other free models; limited to 1 concurrent request (per the pricing page and models endpoint; the billing docs still say 2), 256K context and 32K max output; with prepaid credits the base ID bills the priority lane (1M context, higher RPM)
+    note: Limited-time free with no announced end date; the provider does not say whether the limit is shared with other free models; limited to 1 concurrent request and 128K context (per the model page and models endpoint; the billing docs still say 2 and 262K) and 32K max output; with prepaid credits the base ID bills the priority lane (1M context, higher RPM)
   - models: muse-glimmer-1.5-abliterated (at $0 balance) or muse-glimmer-1.5-abliterated:free
     condition: Account must have a verified email (verified_email_required in /v1/models)
     note: Limited-time free with no announced end date; the provider does not say whether the limit is shared with other free models; limited to 2 concurrent requests, 256K context and 32K max output; with prepaid credits the base ID bills the priority lane (256K context, higher RPM)
