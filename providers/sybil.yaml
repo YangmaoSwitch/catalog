@@ -4,7 +4,7 @@ homepage: https://sybil.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-27'
+last_verified: '2026-12-28'
 summary: 开源权重模型推理平台，美国太平洋时间 2027 年 1 月 1 日 9:00（北京时间 1 月 2 日 1:00）前，全部已开放模型的聊天和 API 调用不收费；免费账号有每分钟请求数和并发限制，具体数值未公布，活动结束后没有免费计划。
 api:
   protocol:
