@@ -4,7 +4,7 @@ homepage: https://aiplug.work
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-27'
+last_verified: '2026-12-28'
 summary: API 中转站，新用户注册赠送试用额度，可调用平台上的 DeepSeek、Kimi、GLM 等模型；官方未公布赠送金额，用完后需充值。
 api:
   protocol:
