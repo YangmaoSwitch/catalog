@@ -1,0 +1,55 @@
+id: forefront
+name: Forefront
+homepage: https://forefront.ai
+region: global
+api_usable: true
+status: unconfirmed
+last_verified: '2026-12-29'
+summary: 开源模型微调与推理平台，价格页写明每个方案（含每月 0 美元的免费方案）都包含 20 美元免费额度，可用于微调和推理；网站内容停留在 2024 年，能否正常注册和领取未经实测。
+api:
+  protocol:
+  - openai
+  base_url: https://api.forefront.ai/v1
+  models_access: quota
+  models:
+  - mistralai/Mistral-7B-v0.1
+signup:
+  url: https://forefront.ai/sign-up
+  requires: []
+  notes: 可读取的官方页面未写明注册需要哪些信息，也未说明是否需要绑卡。
+quotas:
+- unit: usd
+  amount: 20
+  period: one-time
+  scope: account
+  note: 微调和推理共用；官方未写明额度是否按月重置，这里按一次性计；有效期未公布。
+  evidence: https://forefront.ai/pricing
+  quote: Every plan includes $20 in free credits to fine-tune and inference any model.
+overage: unknown
+expires: null
+onboarding:
+  level: L2
+  key_page: https://forefront.ai/app/api-keys
+terms:
+- point: 服务条款页面只写“Coming soon”，尚无正式条款内容
+  url: https://forefront.ai/terms-of-service
+- point: 官方文档称不记录 API 请求，也不用用户数据训练模型
+  url: https://docs.forefront.ai
+tags:
+- 新人赠送
+sources:
+- https://forefront.ai/pricing
+- https://docs.forefront.ai/api-reference/chat.md
+- https://docs.forefront.ai/features/text-generation.md
+- https://docs.forefront.ai/get-started/quickstart.md
+- https://forefront.ai/terms-of-service
+en:
+  summary: Fine-tuning and inference platform for open-source models; the pricing page says every plan, including the $0 per month Free plan, includes $20 in free credits for fine-tuning and inference. The site content dates from 2024, and sign-up and receipt of the credits have not been tested.
+  signup_notes: The official pages we could read do not say what sign-up requires or whether a card is needed.
+  tags:
+  - New-user credits
+  quotas:
+  - note: Shared by fine-tuning and inference; the site does not say whether the credits renew monthly, so they are treated as one-time here; no validity period is published.
+  terms:
+  - The terms of service page only says "Coming soon"; no actual terms are published yet
+  - The docs say API requests are not logged and user data is not used to train models
