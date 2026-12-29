@@ -1,0 +1,66 @@
+id: hemmingway
+name: Hemmingway
+homepage: https://hemmingway.io
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-29'
+summary: 自研写作模型的 API 平台，新账号创建首个预付费 Key 时赠送 0.50 美元额度，无需绑卡；官方另注明符合条件的新账号才可能获得，用完后需充值，5 美元起。
+api:
+  protocol:
+  - openai
+  base_url: https://hemmingway.io/v1
+  models_url: https://hemmingway.io/v1/models
+  models_access: quota
+signup:
+  url: https://hemmingway.io/platform/
+  requires:
+  - email
+  min_age: 18
+  notes: 用邮箱验证码或 Google 账号登录，首次登录即创建账号；创建 Key 时选择 Credit（预付费额度）。
+quotas:
+- unit: usd
+  amount: 0.5
+  period: one-time
+  scope: account
+  new_users: true
+  condition: 新账号创建首个预付费（Credit）Key 时发放，无需绑卡
+  note: 金额见官方 llms.txt（称约 500 次请求）；平台页写明首个 Key 自动附带赠送额度，但未写金额，其常见问题又称“符合条件的新账号可能获得”，条件未公布。赠送额度的有效期未写明。
+  evidence: https://hemmingway.io/llms.txt
+  quote: New prepaid accounts start with $0.50 free starter credit (~500 requests, no card needed) on their first prepaid key
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://hemmingway.io/platform/#keys
+  key_pattern: ^hemmingway_live_
+terms:
+- point: 个人账号仅限一人使用，不得共享、出售或转让
+  url: https://hemmingway.io/terms
+- point: 不得绕过安全措施或用量限制；为绕过限制而新建账号可能被限制使用
+  url: https://hemmingway.io/terms
+- point: 未经书面同意，不得用输出训练其他 AI 模型，也不得转售托管服务
+  url: https://hemmingway.io/terms
+- point: API 请求内容不用于训练，提示词和回复不保存
+  url: https://hemmingway.io/privacy/
+tags:
+- 新人赠送
+sources:
+- https://hemmingway.io/platform/
+- https://hemmingway.io/llms.txt
+- https://hemmingway.io/docs
+- https://hemmingway.io/pricing
+- https://hemmingway.io/terms
+en:
+  summary: API platform for the company's own writing models; new accounts get $0.50 of credit with their first prepaid key, no card needed. The provider also says only eligible new accounts may receive it. After that, top-ups start from $5.
+  signup_notes: Sign in with an email code or a Google account; the first sign-in creates the account. Choose Credit when creating the key.
+  tags:
+  - New-user credits
+  quotas:
+  - condition: Granted when a new account creates its first prepaid (Credit) key; no card needed
+    note: The amount comes from the official llms.txt (which says about 500 requests). The platform page says the first key automatically includes starter credit but gives no amount, and its FAQ says eligible new accounts "may" receive it, without publishing the criteria. No expiry is stated for the starter credit.
+  terms:
+  - A personal account is for one person and may not be shared, sold or transferred
+  - Do not get around safeguards or limits; accounts created to get around a restriction may be restricted
+  - Without written agreement, output may not be used to train other AI models and the hosted service may not be resold
+  - API requests are not used for training, and prompts and replies are not stored
