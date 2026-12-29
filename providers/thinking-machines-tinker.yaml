@@ -1,0 +1,66 @@
+id: thinking-machines-tinker
+name: Thinking Machines Tinker
+homepage: https://thinkingmachines.ai/tinker/
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-29'
+summary: Thinking Machines Lab 的模型训练与推理平台，Inkling 2 Mini 的免费版本训练和采样标价为 0，上下文上限 64K，有速率限制，预付费账号余额须大于 0；官方文档未写明兼容接口能否直接调用免费模型 ID。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://tinker.thinkingmachines.dev/services/tinker-prod/oai/api/v1
+  anthropic_base_url: https://tinker.thinkingmachines.dev/services/tinker-prod/anthropic/api
+  models_access: paid
+  free_models:
+  - thinkingmachines/Inkling-2-Mini:peft:65536:free
+  free_model_rule: 只有带 :free 后缀的 Inkling 2 Mini 免费；Inkling 2 Mini Base 和其他模型不在免费范围。官方文档写明兼容接口的 model 填采样检查点的 tinker:// 路径，未写明能否直接填免费模型 ID；用 Python SDK 可按模型 ID 直接采样
+signup:
+  url: https://auth.thinkingmachines.ai/sign-up
+  requires:
+  - email
+  - card
+  notes: 可用邮箱、Google、GitHub 或 Apple 登录；入门文档要求在 Billing 页面设置付款信息，已查页面未写明最低充值金额
+quotas:
+- unit: requests
+  amount: null
+  period: day
+  scope: account
+  models: Inkling 2 Mini（免费版本）
+  condition: 预付费账号余额须大于 0
+  note: 官方未公布速率限制的具体数值、统计周期和计算范围；达到限制时请求可能被限流；上下文上限 64K
+  evidence: https://thinkingmachines.ai/tinker/pricing/
+  quote: Free training and sampling have a 64K context limit and are subject to rate limits.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://tinker.thinkingmachines.ai/keys?new_key=true
+terms:
+- point: 官方承诺不将用户的输入、输出和数据集用于模型训练或微调（3(c)）
+  url: https://thinkingmachines.ai/legal/terms/
+- point: 未使用的预付费额度在购买或发放一年后过期（购买时另有说明的除外），除法律要求外不退款（2）
+  url: https://thinkingmachines.ai/legal/terms/
+tags:
+- 免费模型
+sources:
+- https://thinkingmachines.ai/tinker/pricing/
+- https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md
+- https://tinker-docs.thinkingmachines.ai/changelog/index.md
+- https://tinker-docs.thinkingmachines.ai/tinker/howto/test_checkpoints/index.md
+- https://tinker-docs.thinkingmachines.ai/tinker/quickstart/index.md
+- https://thinkingmachines.ai/legal/terms/
+en:
+  summary: Model training and inference platform from Thinking Machines Lab; training and sampling on the free version of Inkling 2 Mini are priced at $0, with a 64K context limit and rate limits, and prepaid accounts need a positive balance; the docs do not say whether the compatible APIs accept the free model ID directly.
+  signup_notes: Sign in with email, Google, GitHub or Apple; the quickstart asks you to set up payment info in Billing, and the pages checked do not state a minimum top-up.
+  free_model_rule: Only the Inkling 2 Mini ID with the :free suffix is free; Inkling 2 Mini Base and other models are not covered. The docs say the compatible APIs take the tinker:// path of a sampler checkpoint as model, and do not say whether the free model ID can be used directly; the Python SDK can sample a model by its ID
+  tags:
+  - Free model
+  quotas:
+  - models: Inkling 2 Mini (free version)
+    condition: Prepaid accounts must have a positive balance
+    note: The rate limit values, time window and scope are not published; requests may be throttled when limits are reached; 64K context limit
+  terms:
+  - The provider commits not to use prompts, outputs or datasets for model training or fine-tuning (3(c))
+  - Unused prepaid credits expire one year after purchase or issuance (unless otherwise specified at purchase) and are non-refundable except where required by law (2)
