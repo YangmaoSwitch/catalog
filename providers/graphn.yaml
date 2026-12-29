@@ -4,7 +4,7 @@ homepage: https://graphn.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
+last_verified: '2026-12-29'
 summary: Lightning AI 旗下的模型推理服务 GraphN，新账户送 1 美元推理额度、无需信用卡，消费满 5 美元再加赠 10 美元；可调用 DeepSeek、GLM、Qwen、Kimi 等模型，有自己的接口地址和密钥。服务条款写明仅供内部业务用途。
 api:
   protocol:
@@ -43,7 +43,7 @@ quotas:
   new_users: true
   note: 官方文档写明无需信用卡，网页试用台、API 和编程工具共用这笔额度；内置模型按 token 扣费，额度用完后接口返回 402，需充值。有效期未公布。
   evidence: https://graphn.ai
-  quote: Create an account $1 in credits to try inference.
+  quote: $1 in credits to try inference.
 - unit: usd
   amount: 10
   period: one-time
