@@ -5,8 +5,8 @@ homepage: https://www.scnet.cn/home/subject/maas/index.html
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
-summary: 国家超算互联网（曙光智算运营）的模型服务，活动期间新注册用户可在 MaaS 特惠专场免费领 1000 万 GLM-5.3-Flash Tokens，另可在 11.11 年终钜惠页通过客户端领 1 亿 Tokens，均到账后 30 天有效、每个账号限领 1 次、库存有限；赠送额度用完后自动扣现金余额；已实名用户每邀请 1 位新用户注册并实名可得 20 算力星（等值 20 元代金券，至 2026-12-31）；活动中心另写明每日登录智能体客户端可领 3000 万 Tokens（至 2026-12-31），但未说明适用模型、有效期及能否用 API Key 调用。
+last_verified: '2026-12-29'
+summary: 国家超算互联网（曙光智算运营）的模型服务，活动期间新注册用户可在 MaaS 特惠专场免费领 1000 万 GLM-5.3-Flash Tokens，另可在 11.11 年终钜惠页通过客户端领 1 亿 Tokens，均到账后 30 天有效、每个账号限领 1 次、库存有限；赠送额度用完后自动扣现金余额；推荐官页另写明受邀新用户注册并实名可得含 1000 万 Tokens 的新人礼包，已实名用户每邀请 1 位新用户注册并实名可得 20 算力星（等值 20 元代金券），均至 2026-12-31；活动中心另写明每日登录智能体客户端可领 3000 万 Tokens（至 2026-12-31），但未说明适用模型、有效期及能否用 API Key 调用。
 api:
   protocol:
   - openai
@@ -57,9 +57,19 @@ quotas:
   scope: account
   models: 官方未公布适用模型
   condition: 已完成实名认证的用户，每邀请 1 位全新注册用户完成注册且实名认证（2026-11-06 至 2026-12-31）
-  note: 「推荐官」活动，奖励以 20 算力星发放，页面称等值 ¥20 代金券，邀请人数不设上限；邀请满 5、15、30 人分别另得 50、100、150 算力星，邀请榜前 10 名达到人数门槛另有奖励；算力星仅限在平台内兑换指定资源、会员卡或优惠券，不可提现或转让；推荐官页（https://www.scnet.cn/home/subject/tjg/index.html）的可领取项目包括大模型 API 1000 万 Tokens，兑换所需算力星和有效期未在页面公布
+  note: 「推荐官」活动，奖励以 20 算力星发放，页面称等值 ¥20 代金券，邀请人数不设上限；邀请满 5、15、30 人分别另得 50、100、150 算力星，邀请榜前 10 名达到人数门槛另有奖励；算力星仅限在平台内兑换指定资源、会员卡或优惠券，不可提现或转让；能否用于抵扣模型 API 费用未在页面说明
   evidence: https://www.scnet.cn/home/subject/double11/index.html
   quote: 每邀请1位好友完成注册且实名认证，您即可获得20算力星
+- unit: tokens
+  amount: 10000000
+  period: one-time
+  scope: account
+  models: 官方未公布适用模型
+  condition: 受邀的新用户注册并完成实名认证（活动时间为即日起至 2026-12-31）
+  new_users: true
+  note: 「推荐官」页邀请文案所写的新人礼包，另含 2000 核时 CPU 算力和 200 卡时 GPU 算力；页面将这部分标为「大模型API」1000 万 Tokens；适用模型、有效期、是否必须通过邀请链接注册，以及能否与 MaaS 特惠专场的 1000 万 Tokens 同时领取，页面均未说明
+  evidence: https://www.scnet.cn/home/subject/tjg/index.html
+  quote: 注册并实名即得价值千元新人礼包（2000核时+200卡时+1000万Tokens）
 overage: auto_paid
 expires: 30 天
 ends: '2026-12-31'
@@ -84,7 +94,7 @@ sources:
 - https://www.scnet.cn/help/docs/mainsite/maas/api/chat.html
 - https://www.scnet.cn/help/docs/mainsite/maas/api/modulequery.html
 en:
-  summary: Model service of China's national SCNet supercomputing network (run by Sugon). During the promotion, newly registered users can claim 10 million GLM-5.3-Flash tokens for free on the MaaS promotion page, plus 100 million tokens through the desktop client on the 11.11 year-end page; both are valid 30 days after they arrive, once per account and while stock lasts; after the gift runs out, usage is charged to the cash balance. Real-name verified users also get 20 compute stars (worth a 20 CNY voucher) for each new user they invite who registers and verifies (until 2026-12-31). The activity centre also lists 30 million tokens a day for logging in to the SCNet agent client (until 2026-12-31), without stating the applicable models, the validity or whether they can be used with an API key.
+  summary: Model service of China's national SCNet supercomputing network (run by Sugon). During the promotion, newly registered users can claim 10 million GLM-5.3-Flash tokens for free on the MaaS promotion page, plus 100 million tokens through the desktop client on the 11.11 year-end page; both are valid 30 days after they arrive, once per account and while stock lasts; after the gift runs out, usage is charged to the cash balance. The referral page also says invited new users who register and complete real-name verification get a new-user pack that includes 10 million tokens, and real-name verified users get 20 compute stars (worth a 20 CNY voucher) for each new user they invite who registers and verifies (both until 2026-12-31). The activity centre also lists 30 million tokens a day for logging in to the SCNet agent client (until 2026-12-31), without stating the applicable models, the validity or whether they can be used with an API key.
   signup_notes: Only users who first register on SCNet during the promotion (2026-08-13 to 2026-12-31); the platform matches phone number, ID number, payment account, email, device and IP, and several accounts of one person do not count as new
   tags:
   - New-user credits
@@ -101,7 +111,10 @@ en:
     note: The activity centre's SCNet agent client promotion only says 30 million tokens can be claimed by logging in each day and gives the period (from now until 2026-12-31), and its "learn more" link goes to the client download page; the applicable models, validity and claim rules are not published, and neither the client download page nor the client docs mention the offer; the provider does not state whether these tokens can be used with an API key outside the client
   - models: Applicable models not stated by the provider
     condition: Real-name verified users, for each brand-new user they invite who registers and completes real-name verification (2026-11-06 to 2026-12-31)
-    note: Referral programme; paid as 20 compute stars, which the page describes as worth a 20 CNY voucher, with no cap on invites; inviting 5, 15 and 30 people adds 50, 100 and 150 stars, and the top 10 inviters who reach the minimum counts get more; stars can only be exchanged on the platform for designated resources, membership cards or coupons and cannot be cashed out or transferred; the items shown on the referral page (https://www.scnet.cn/home/subject/tjg/index.html) include 10 million tokens of model API usage, but the stars needed and the validity are not published there
+    note: Referral programme; paid as 20 compute stars, which the page describes as worth a 20 CNY voucher, with no cap on invites; inviting 5, 15 and 30 people adds 50, 100 and 150 stars, and the top 10 inviters who reach the minimum counts get more; stars can only be exchanged on the platform for designated resources, membership cards or coupons and cannot be cashed out or transferred; the page does not say whether they can offset model API charges
+  - models: Applicable models not stated by the provider
+    condition: Invited new users who register and complete real-name verification (from now until 2026-12-31)
+    note: New-user pack described in the invitation text on the referral page, which also includes 2,000 CPU core-hours and 200 GPU card-hours; the page labels this part as 10 million tokens of model API usage; it does not state the applicable models, the validity, whether registering through an invitation link is required, or whether the pack can be combined with the 10 million tokens on the MaaS promotion page
   terms:
   - Several accounts of the same person do not count as new users; duplicate claims lose eligibility and the gift, and the account may be restricted or closed
   - Virtual numbers, SMS-receiving services, emulators, multi-account tools and scripts are not allowed
