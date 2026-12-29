@@ -45,17 +45,17 @@ quotas:
   period: day
   scope: account
   models: Spark-X2.6-4B
-  evidence: https://xinghuo.xfyun.cn/sparkapi
+  evidence: https://maas.xfyun.cn/api/v1/gpt-finetune/model/base/list?name=Spark-X2.6-4B
   quote: 限时免费
-  note: 产品页标注 Spark-X2.6-4B 模型价格为限时免费，在星辰 MaaS 平台调用而非 spark-api-open 地址；星辰 MaaS 模型广场的模型列表数据写明限时优惠截止时间为北京时间 2026-12-31 10:00，是否延期未写明；用量上限页面未写明
+  note: 星辰 MaaS 模型广场的模型列表数据把 Spark-X2.6-4B 标注为限时免费、价格 0 元/百万tokens，限时优惠截止时间为北京时间 2026-12-31 10:00，是否延期未写明；在星辰 MaaS 平台调用而非 spark-api-open 地址；免费用量总量上限未写明，星辰 MaaS 速率限制文档写明每个 API Key 开通模型时默认并发 20、TPM 100 万，按 API Key 和模型独立限流
 - unit: tokens
   amount: null
   period: day
   scope: account
   models: Spark-X2.6-1.7B
-  evidence: https://maas.xfyun.cn/modelSquare
+  evidence: https://maas.xfyun.cn/api/v1/gpt-finetune/model/base/list?name=Spark-X2.6-1.7B
   quote: 限时免费
-  note: 星辰 MaaS 模型广场把 Spark-X2.6-1.7B 标注为限时免费、价格 0 元/百万tokens；模型广场的模型列表数据写明限时优惠截止时间为北京时间 2026-12-31 10:00，是否延期未写明；产品页顶部模型卡片标注为免费，产品页下方另有一处仍写作 Spark-X2.5-1.7B（同样标注免费），模型广场已不再列出 Spark-X2.5-1.7B；在星辰 MaaS 平台调用而非 spark-api-open 地址；用量上限页面未写明
+  note: 星辰 MaaS 模型广场的模型列表数据把 Spark-X2.6-1.7B 标注为限时免费、价格 0 元/百万tokens，限时优惠截止时间为北京时间 2026-12-31 10:00，是否延期未写明；模型广场已不再列出 Spark-X2.5-1.7B；在星辰 MaaS 平台调用而非 spark-api-open 地址；免费用量总量上限未写明，星辰 MaaS 速率限制文档写明每个 API Key 开通模型时默认并发 20、TPM 100 万，按 API Key 和模型独立限流
 - unit: tokens
   amount: 1500000000
   period: one-time
@@ -69,9 +69,9 @@ quotas:
   period: day
   scope: account
   models: PaddleOCR-VL-1.6, DeepSeek-OCR, HunyuanOCR, Qwen3-Embedding-8B, Qwen3-Reranker-8B
-  evidence: https://maas.xfyun.cn/modelSquare
+  evidence: https://maas.xfyun.cn/api/v1/gpt-finetune/model/base/list?name=OCR
   quote: 限时免费
-  note: 星辰 MaaS 模型广场把这 5 个模型标注为限时免费、价格 0 元/百万tokens；模型广场的模型列表数据写明这 5 个模型的限时优惠截止时间均为北京时间 2026-12-31 10:00，是否延期未写明；前三个是图像理解（OCR）模型，后两个是向量和重排序模型，均不是对话模型；在星辰 MaaS 平台调用而非 spark-api-open 地址；用量上限页面未写明
+  note: 星辰 MaaS 模型广场的模型列表数据把这 5 个模型标注为限时免费、价格 0 元/百万tokens，限时优惠截止时间均为北京时间 2026-12-31 10:00，是否延期未写明；出处链接按名称 OCR 筛选，显示前三个模型，后两个在同一列表接口按 Embedding、Reranker 筛选可见；前三个是图像理解（OCR）模型，后两个是向量和重排序模型，均不是对话模型；在星辰 MaaS 平台调用而非 spark-api-open 地址；免费用量总量上限未写明，星辰 MaaS 速率限制文档写明每个 API Key 开通模型时默认并发 20、TPM 100 万，按 API Key 和模型独立限流
 - unit: tokens
   amount: null
   period: one-time
@@ -102,10 +102,10 @@ en:
   quotas:
   - note: The docs state Lite can be used for free; concurrency and daily limits are not stated, and requests over the limit return an error code
   - note: 'This new-user sign-up gift has been withdrawn from the official pages: the Spark-X2.6 section of the promotion page no longer says “新用户免费领星火 X2.6 10 亿 Tokens” (1B free tokens for new users) and now says “先2.9元购买星火X2.6 1亿Tokens尝鲜包，用完再按量付费，出账时用预存卡抵扣”, a paid trial pack of 100M tokens for CNY 2.9; the smallest Spark-X2.6 pack on the Token pack page of the Astron MaaS docs is the same CNY 2.90 pack (one per person, valid for 31 days) and no free pack is listed; no end notice was found on the official pages, and the gift was still there at the 2026-12-27 re-check and gone at the 2026-12-28 re-check, so it is marked ended on the date it disappeared; before that the promotion page said new users who register get 1B tokens for free, claimed and used on the Astron MaaS platform rather than through the spark-api-open endpoint, with pay-as-you-go billing once used up and no validity stated'
-  - note: The product page lists Spark-X2.6-4B as free for a limited time, used through the Astron MaaS platform rather than the spark-api-open endpoint; the model list data behind the Astron MaaS model square gives the end of the offer as 10:00 Beijing time on 2026-12-31 and does not say whether it will be extended; usage limits not stated
-  - note: The Astron MaaS model square marks Spark-X2.6-1.7B as free for a limited time at CNY 0 per million tokens; the model list data behind the model square gives the end of the offer as 10:00 Beijing time on 2026-12-31 and does not say whether it will be extended; the model cards at the top of the product page mark it as free, while another section of that page still calls it Spark-X2.5-1.7B (also marked free), which the model square no longer lists; used through the Astron MaaS platform rather than the spark-api-open endpoint; usage limits not stated
+  - note: The model list data behind the Astron MaaS model square marks Spark-X2.6-4B as free for a limited time at CNY 0 per million tokens, with the offer ending at 10:00 Beijing time on 2026-12-31, and does not say whether it will be extended; used through the Astron MaaS platform rather than the spark-api-open endpoint; no total cap on free usage is stated, and the Astron MaaS rate limit page gives a default of 20 concurrent requests and 1M tokens per minute, counted separately for each API key and model
+  - note: The model list data behind the Astron MaaS model square marks Spark-X2.6-1.7B as free for a limited time at CNY 0 per million tokens, with the offer ending at 10:00 Beijing time on 2026-12-31, and does not say whether it will be extended; the model square no longer lists Spark-X2.5-1.7B; used through the Astron MaaS platform rather than the spark-api-open endpoint; no total cap on free usage is stated, and the Astron MaaS rate limit page gives a default of 20 concurrent requests and 1M tokens per minute, counted separately for each API key and model
   - condition: A company submits the AI Accelerator application form (registered company name, industry, business scenario and contact phone required); the first batch is 1,000 places
     note: The iFlytek AI Accelerator application page states that applicants receive an AI starter pack worth CNY 30,000 that includes a 1.5B-token allowance across multiple models and modalities, with no top-up required beforehand; the page also says benefits are matched to the project's stage and needs and that applicants are contacted within 8 hours; the actual grant, covered models and validity are not stated
-  - note: The Astron MaaS model square marks these five models as free for a limited time at CNY 0 per million tokens; the model list data behind the model square gives the end of the offer for all five as 10:00 Beijing time on 2026-12-31 and does not say whether it will be extended; the first three are image-understanding (OCR) models and the last two are embedding and reranker models, none of them chat models; used through the Astron MaaS platform rather than the spark-api-open endpoint; usage limits not stated
+  - note: The model list data behind the Astron MaaS model square marks these five models as free for a limited time at CNY 0 per million tokens, with the offer on all five ending at 10:00 Beijing time on 2026-12-31, and does not say whether it will be extended; the evidence link filters the list by the name OCR and shows the first three models, and the last two appear in the same list when filtered by Embedding and Reranker; the first three are image-understanding (OCR) models and the last two are embedding and reranker models, none of them chat models; used through the Astron MaaS platform rather than the spark-api-open endpoint; no total cap on free usage is stated, and the Astron MaaS rate limit page gives a default of 20 concurrent requests and 1M tokens per minute, counted separately for each API key and model
   - condition: A startup team, developer or developer community submits a Gemini (Twin Stars) recruitment programme application on the iFlytek ecosystem platform; it is reviewed within 3-7 working days and resources are granted on approval
     note: The Gemini (Twin Stars) recruitment programme page on the iFlytek ecosystem platform states that selected startup teams, developers and community partners get free tokens for the latest paid API versions; the 100B tokens on the page is the programme-wide total and the amount per applicant is not published; a registered company is not required; the page says resources from each approved application are in principle valid for 6 months and are re-assessed after that; the page shows no publication date or application deadline and does not name the covered models, and the actual grant depends on the review
