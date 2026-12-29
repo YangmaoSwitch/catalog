@@ -4,7 +4,7 @@ homepage: https://www.vultr.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-27'
+last_verified: '2026-12-29'
 summary: 云服务平台 Vultr 的模型 API，提供 DeepSeek V4.1 Flash 1214 和 Qwen 3.8 Flash Next 两个免费对话模型，每个模型每分钟 30 次请求、同时 4 个请求；其他对话模型按用量付费。
 api:
   protocol:
