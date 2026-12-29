@@ -4,8 +4,8 @@ homepage: https://sybil.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
-summary: 开源权重模型推理平台，美国太平洋时间 2027 年 1 月 1 日 9:00（北京时间 1 月 2 日 1:00）前，全部已开放模型的聊天和 API 调用不收费；免费账号有每分钟请求数和并发限制，具体数值未公布，活动结束后没有免费计划。
+last_verified: '2026-12-29'
+summary: 开源权重模型推理平台，美国太平洋时间 2027 年 1 月 1 日 9:00（北京时间 1 月 2 日 1:00）前，全部已开放模型的聊天和 API 调用不收费；免费账号注册满 72 小时后每分钟 20 次请求、每 24 小时 1 亿输入 token，注册 72 小时内为每分钟 10 次、500 万输入 token；活动结束后没有免费计划。
 api:
   protocol:
   - openai
@@ -26,18 +26,49 @@ quotas:
   scope: account
   models: 全部已开放模型
   condition: 美国太平洋时间 2027 年 1 月 1 日 9:00 前
-  note: 官方未公布免费期内的总用量上限；新注册的免费账号最初几天另有限制，包括 API 可能暂未开放、24 小时输入 token 额度，具体数值未公布
+  note: 官方未公布每日请求次数上限；免费账号受每分钟请求数、并发数和 24 小时输入 token 限制，见其他各条；高峰期免费容量占满时请求会被暂时拒绝
   evidence: https://sybil.com/pricing
   quote: Usage is free until January 1, 2027 at 9:00 AM Pacific Time.
 - unit: requests
-  amount: null
+  amount: 20
   period: minute
   scope: account
   models: 全部已开放模型
-  condition: 免费账号
-  note: 另有并发请求数限制；官方未公布具体数值，每分钟上限可在响应头 X-RateLimit-Limit 查看；同一网络下的免费账号还共用一项限制
+  condition: 注册满 72 小时的免费账号
+  note: 最多 4 个请求同时进行；同一 IP 下的免费账号合计每分钟 40 次、同时 8 个请求，更大网段（IPv4 /24、IPv6 /48）合计每分钟 120 次、同时 24 个；每分钟上限可在响应头 X-RateLimit-Limit 查看
   evidence: https://docs.sybil.com/guides/errors
-  quote: a rate limit on requests per minute, and a limit on requests running at once.
+  quote: 'Established accounts (signed up at least 72 hours ago): 20 requests per minute, 4 requests running at once, and 100 million input tokens per rolling 24 hours.'
+- unit: input_tokens
+  amount: 100000000
+  period: day
+  reset: rolling
+  scope: account
+  models: 全部已开放模型
+  condition: 注册满 72 小时的免费账号
+  note: 按滚动 24 小时计算
+  evidence: https://docs.sybil.com/guides/errors
+  quote: 'Established accounts (signed up at least 72 hours ago): 20 requests per minute, 4 requests running at once, and 100 million input tokens per rolling 24 hours.'
+- unit: requests
+  amount: 10
+  period: minute
+  scope: account
+  models: 全部已开放模型
+  condition: 注册 72 小时内的免费账号
+  note: 最多 2 个请求同时进行；注册后前 10 分钟不能调用 API（聊天可用），暂停时间可能延长；同一网络下新注册的账号共用一份同样大小的额度
+  evidence: https://docs.sybil.com/guides/errors
+  quote: 'New accounts (first 72 hours): 10 requests per minute, 2 running at once, and 5 million input tokens per rolling 24 hours.'
+  new_users: true
+- unit: input_tokens
+  amount: 5000000
+  period: day
+  reset: rolling
+  scope: account
+  models: 全部已开放模型
+  condition: 注册 72 小时内的免费账号
+  note: 按滚动 24 小时计算；同一网络下新注册的账号共用一份同样大小的额度
+  evidence: https://docs.sybil.com/guides/errors
+  quote: 'New accounts (first 72 hours): 10 requests per minute, 2 running at once, and 5 million input tokens per rolling 24 hours.'
+  new_users: true
 overage: blocked
 expires: null
 ends: '2027-01-01'
@@ -70,7 +101,7 @@ sources:
 - https://sybil.com/terms
 - https://sybil.com/privacy
 en:
-  summary: Inference platform for open-weight models. Chat and API calls on every available model are free until January 1, 2027 at 9:00 AM Pacific Time; free accounts have per-minute and concurrency limits whose values are not published, and there is no free plan afterwards.
+  summary: Inference platform for open-weight models. Chat and API calls on every available model are free until January 1, 2027 at 9:00 AM Pacific Time. Free accounts get 20 requests per minute and 100 million input tokens per 24 hours once they are 72 hours old, and 10 requests per minute and 5 million input tokens before that; there is no free plan afterwards.
   signup_notes: Sign up with email (confirmed through an emailed link) or Google; API calls need a key.
   free_model_rule: All available models are free during the promotion; image and video models marked coming soon cannot be used yet
   tags:
@@ -79,10 +110,19 @@ en:
   quotas:
   - models: All available models
     condition: Until January 1, 2027 at 9:00 AM Pacific Time
-    note: No total usage cap is published for the free period; new free accounts have extra limits in their first days, including API access that may not be open yet and a 24-hour input-token allowance, with no values published
+    note: No daily request cap is published; free accounts have per-minute, concurrency and 24-hour input-token limits, listed separately; requests may be refused briefly when free capacity is full at peak times
   - models: All available models
-    condition: Free accounts
-    note: Concurrent requests are also limited; the values are not published, but the per-minute limit is returned in the X-RateLimit-Limit response header; free accounts on one network also share a limit
+    condition: Free accounts signed up at least 72 hours ago
+    note: Up to 4 requests at once; all free accounts behind one IP address share 40 requests per minute and 8 at once, and wider networks (IPv4 /24, IPv6 /48) share 120 per minute and 24 at once; the per-minute limit is returned in the X-RateLimit-Limit response header
+  - models: All available models
+    condition: Free accounts signed up at least 72 hours ago
+    note: Counted over a rolling 24 hours
+  - models: All available models
+    condition: Free accounts in their first 72 hours
+    note: Up to 2 requests at once; API calls are refused for the first 10 minutes after sign-up (chat works), and this hold can be extended; new accounts created from the same network share one pool of the same size
+  - models: All available models
+    condition: Free accounts in their first 72 hours
+    note: Counted over a rolling 24 hours; new accounts created from the same network share one pool of the same size
   terms:
   - During the free promotion, prompts and responses of unpaid requests may be stored, and may be kept after the promotion ends or the account is deleted
   - Do not create accounts to get around limits, holds or suspensions (section 3; new terms effective January 1, 2027)
