@@ -39,6 +39,7 @@ quotas:
   evidence: https://docs.inceptionlabs.ai/get-started/rate-limits
   quote: API Requests1,0003,000Custom
 overage: blocked
+ended: '2026-12-28'
 expires: null
 ends: '2026-12-28'
 onboarding:
