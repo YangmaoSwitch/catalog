@@ -5,8 +5,8 @@ homepage: https://xinghuo.xfyun.cn/sparkapi
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-27'
-summary: 星火 Lite 轻量模型支持免费使用，可通过兼容 OpenAI 的 HTTP 接口调用；星辰 MaaS 平台上 Spark-X2.6-1.7B、Spark-X2.6-4B 限时免费，新用户注册可领 10 亿 Spark-X2.6 tokens 免费额度；模型广场另有 PaddleOCR-VL-1.6、DeepSeek-OCR、HunyuanOCR、Qwen3-Embedding-8B、Qwen3-Reranker-8B 标注限时免费（OCR、向量和重排序模型，非对话模型）；上述限时免费模型的优惠截止时间为北京时间 2026-12-31 10:00；企业可申请 AI 加速计划，报名领取含 15 亿 token 额度的启动包；创业团队、开发者和社区可申请双子星招募计划，审核通过后获得付费版 API 的免费 tokens。
+last_verified: '2026-12-29'
+summary: 星火 Lite 轻量模型支持免费使用，可通过兼容 OpenAI 的 HTTP 接口调用；星辰 MaaS 平台上 Spark-X2.6-1.7B、Spark-X2.6-4B 限时免费；模型广场另有 PaddleOCR-VL-1.6、DeepSeek-OCR、HunyuanOCR、Qwen3-Embedding-8B、Qwen3-Reranker-8B 标注限时免费（OCR、向量和重排序模型，非对话模型）；上述限时免费模型的优惠截止时间为北京时间 2026-12-31 10:00；企业可申请 AI 加速计划，报名领取含 15 亿 token 额度的启动包；创业团队、开发者和社区可申请双子星招募计划，审核通过后获得付费版 API 的免费 tokens。此前新用户注册可领的 10 亿 Spark-X2.6 tokens 免费额度已从官方活动页撤下，该页现改为 2.9 元购买 1 亿 tokens 的付费尝鲜包（没有找到结束公告）。
 api:
   protocol:
   - openai
@@ -18,7 +18,7 @@ signup:
   url: https://xinghuo.xfyun.cn/sparkapi
   requires:
   - phone
-  notes: 在产品页领取免费额度后，到控制台获取对应版本的 APIPassword；Spark-X2.6 注册礼在星辰 MaaS 平台领取
+  notes: 在产品页领取免费额度后，到控制台获取对应版本的 APIPassword
 quotas:
 - unit: tokens
   amount: null
@@ -35,8 +35,11 @@ quotas:
   models: Spark-X2.6
   new_users: true
   evidence: https://www.xfyun.cn/activities/promotion
-  quote: 新用户免费领星火 X2.6 10 亿 Tokens
-  note: 讯飞开放平台活动页的星火 Spark-X2.6 部分写明新用户注册免费领 10 亿 Tokens，需在星辰 MaaS 平台领取，调用走 MaaS 平台而非 spark-api-open 地址；同页“注册即享”卡片现列的是 2.9 元抢购 1 亿 Tokens，属付费购买，与免费注册礼不是同一项；活动页标注活动时间为 2026.11.17 至 2026.12.31，注册礼是否随活动结束页面未写明；页面写明用完后按量付费；额度有效期页面未写明，领取资格以控制台为准
+  quote: 先2.9元购买星火X2.6 1亿Tokens尝鲜包，用完再按量付费，出账时用预存卡抵扣
+  note: 这项新用户注册赠送已从官方页面撤下：活动页的星火 Spark-X2.6 部分不再写“新用户免费领星火 X2.6 10 亿 Tokens”，现在写“先2.9元购买星火X2.6 1亿Tokens尝鲜包，用完再按量付费，出账时用预存卡抵扣”，属付费购买；星辰 MaaS 文档的 Token 量包页列出的 Spark-X2.6 最低档也是 2.90 元的尝鲜包（1 亿 tokens，每人限购 1 份，有效期 31 天），没有免费档；官方页面上没有找到结束公告，2026-12-27 复查时还在，2026-12-28 复查时已不见，按页面撤下的日期标为已结束；此前活动页写明新用户注册免费领 10 亿 Tokens，在星辰 MaaS 平台领取和调用，不走 spark-api-open 地址，用完后按量付费，有效期未写明
+  ended: '2026-12-28'
+  ended_quote: 先2.9元购买星火X2.6 1亿Tokens尝鲜包，用完再按量付费，出账时用预存卡抵扣
+  ended_evidence: https://www.xfyun.cn/activities/promotion
 - unit: tokens
   amount: null
   period: day
@@ -84,22 +87,21 @@ onboarding:
   key_page: https://console.xfyun.cn/services/cbm
 tags:
 - 免费模型
-- 新人赠送
 - 限时免费
 sources:
 - https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html
 - https://maas.xfyun.cn/overview
 - https://www.xfyun.cn/activities/promotion
+- https://maas.xfyun.cn/document/guide/5%E3%80%81%E5%A5%97%E9%A4%90%E8%AE%A2%E9%98%85/5.3%20token%E9%87%8F%E5%8C%85.html
 en:
-  summary: The lightweight Spark Lite model can be used for free through the OpenAI-compatible HTTP API; on the Astron MaaS platform Spark-X2.6-1.7B and Spark-X2.6-4B are free for a limited time, and new users who register can claim a free 1B-token Spark-X2.6 allowance; the model square also marks PaddleOCR-VL-1.6, DeepSeek-OCR, HunyuanOCR, Qwen3-Embedding-8B and Qwen3-Reranker-8B as free for a limited time (OCR, embedding and reranker models, not chat models); the offer on these limited-time free models is listed as ending at 10:00 Beijing time on 2026-12-31; companies can apply to the AI Accelerator programme for a starter pack that includes a 1.5B-token allowance; startup teams, developers and communities can apply to the Gemini (Twin Stars) recruitment programme and receive free tokens for the paid API versions once approved.
-  signup_notes: Claim the free allowance on the product page, then get the APIPassword for that model version in the console; the Spark-X2.6 sign-up gift is claimed on the MaaS platform
+  summary: The lightweight Spark Lite model can be used for free through the OpenAI-compatible HTTP API; on the Astron MaaS platform Spark-X2.6-1.7B and Spark-X2.6-4B are free for a limited time; the model square also marks PaddleOCR-VL-1.6, DeepSeek-OCR, HunyuanOCR, Qwen3-Embedding-8B and Qwen3-Reranker-8B as free for a limited time (OCR, embedding and reranker models, not chat models); the offer on these limited-time free models is listed as ending at 10:00 Beijing time on 2026-12-31; companies can apply to the AI Accelerator programme for a starter pack that includes a 1.5B-token allowance; startup teams, developers and communities can apply to the Gemini (Twin Stars) recruitment programme and receive free tokens for the paid API versions once approved. The former sign-up gift of 1B free Spark-X2.6 tokens for new users is gone from the official promotion page, which now sells a 100M-token trial pack for CNY 2.9 (no end notice was found).
+  signup_notes: Claim the free allowance on the product page, then get the APIPassword for that model version in the console
   tags:
   - Free model
-  - New-user gift
   - Limited-time free
   quotas:
   - note: The docs state Lite can be used for free; concurrency and daily limits are not stated, and requests over the limit return an error code
-  - note: The Spark-X2.6 section of the iFlytek Open Platform promotion page states that new users who register get 1B tokens for free; the gift is claimed on the Astron MaaS platform and used there rather than through the spark-api-open endpoint; the sign-up benefits card on the same page now lists a 100M-token pack for CNY 2.9, which is a paid purchase and separate from the free gift; the promotion page gives the campaign period as 2026-11-17 to 2026-12-31 and does not say whether the sign-up gift ends with it; the page says usage is pay-as-you-go once the gift is used up; validity of the allowance not stated, eligibility subject to the console
+  - note: 'This new-user sign-up gift has been withdrawn from the official pages: the Spark-X2.6 section of the promotion page no longer says “新用户免费领星火 X2.6 10 亿 Tokens” (1B free tokens for new users) and now says “先2.9元购买星火X2.6 1亿Tokens尝鲜包，用完再按量付费，出账时用预存卡抵扣”, a paid trial pack of 100M tokens for CNY 2.9; the smallest Spark-X2.6 pack on the Token pack page of the Astron MaaS docs is the same CNY 2.90 pack (one per person, valid for 31 days) and no free pack is listed; no end notice was found on the official pages, and the gift was still there at the 2026-12-27 re-check and gone at the 2026-12-28 re-check, so it is marked ended on the date it disappeared; before that the promotion page said new users who register get 1B tokens for free, claimed and used on the Astron MaaS platform rather than through the spark-api-open endpoint, with pay-as-you-go billing once used up and no validity stated'
   - note: The product page lists Spark-X2.6-4B as free for a limited time, used through the Astron MaaS platform rather than the spark-api-open endpoint; the model list data behind the Astron MaaS model square gives the end of the offer as 10:00 Beijing time on 2026-12-31 and does not say whether it will be extended; usage limits not stated
   - note: The Astron MaaS model square marks Spark-X2.6-1.7B as free for a limited time at CNY 0 per million tokens; the model list data behind the model square gives the end of the offer as 10:00 Beijing time on 2026-12-31 and does not say whether it will be extended; the model cards at the top of the product page mark it as free, while another section of that page still calls it Spark-X2.5-1.7B (also marked free), which the model square no longer lists; used through the Astron MaaS platform rather than the spark-api-open endpoint; usage limits not stated
   - condition: A company submits the AI Accelerator application form (registered company name, industry, business scenario and contact phone required); the first batch is 1,000 places
