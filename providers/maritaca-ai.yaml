@@ -4,7 +4,7 @@ homepage: https://www.maritaca.ai
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-27'
+last_verified: '2026-12-29'
 summary: 巴西葡萄牙语模型厂商，官方文档提到账号有免费初始额度，但未写明金额和领取条件；官方 GitHub 说明称需绑定信用卡或首次充值；原免费模型 S5-free 已于 2026-11-18 停用。
 api:
   protocol:
@@ -24,9 +24,10 @@ api:
 signup:
   url: https://plataforma.maritaca.ai/
   requires:
+  - email
   - card
   min_age: 18
-  notes: 官方 GitHub 说明称，领取赠送额度需绑定信用卡，或完成首次充值（最低 R$5）；注册页内容无法读取，其他注册要求未确认。
+  notes: 可用邮箱或 Google 账号登录平台，登录页另有创建账号的入口；隐私政策列出的注册信息为姓名、邮箱、公司和密码，没有写明哪些必填、是否还有其他要求。官方 GitHub 说明称，领取赠送额度需绑定信用卡，或完成首次充值（最低 R$5）。
 quotas:
 - unit: credits
   amount: null
@@ -60,9 +61,10 @@ sources:
 - https://docs.maritaca.ai/en/s5-quick-start
 - https://www.maritaca.ai/termos-e-condicoes
 - https://github.com/maritaca-ai/maritalk-api
+- https://www.maritaca.ai/politica-de-privacidade
 en:
   summary: Brazilian Portuguese model developer; the official docs mention free initial credits but give no amount or conditions; the official GitHub README says they require adding a credit card or making a first top-up. The former free model S5-free was shut down on 2026-11-18.
-  signup_notes: The official GitHub README says the credits require adding a credit card or making a first top-up (minimum R$5); the sign-up page could not be read, so other sign-up requirements are unconfirmed.
+  signup_notes: Sign in to the platform with email or a Google account; the sign-in page also has a link to create an account. The privacy policy lists name, email, company and password as registration data, without saying which are mandatory or whether anything else is required. The official GitHub README says the credits require adding a credit card or making a first top-up (minimum R$5).
   tags:
   - New-user credits
   quotas:
