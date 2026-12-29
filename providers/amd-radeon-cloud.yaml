@@ -4,7 +4,7 @@ homepage: https://developer.amd.com.cn/radeon/tokenfactory
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-27'
+last_verified: '2026-12-29'
 summary: Token Factory 模型 API 免费，所有模型共用账号的每日用量上限（以 pts 计），北京时间 0 点重置；新用户活动期间额度更高；打开积分兑换后，当天第一次调用使用 1 积分，当天可用量翻倍。加入 AMD AI 开发者计划默认发放 100 开发者积分，按计划介绍页每 5 分可兑换 1 小时 Radeon Cloud 算力（每天最多兑换 100 分）；创意工场跨年活动（2026-12-28 至 2027-01-11）另送出开发者积分，AMD GPU × 魔搭联合激励计划 2.0（至 2027-01-02）的激励包含 Radeon Cloud 算力积分。每日具体数值官方公开页面未公布。
 api:
   protocol:
@@ -62,16 +62,16 @@ quotas:
   period: one-time
   scope: account
   condition: 参加创意工场跨年活动（2026-12-28 至 2027-01-11）并投稿
-  evidence: https://developer.amd.com.cn/events
-  note: 这是开发者积分，不是 Token Factory 的 pts；可按开发者计划的规则兑换 Radeon Cloud 算力。AMD 活动中心只写明总量 17,800 开发者积分和 260 个获奖名额，没有写每人可得的数量。创意工场的短片征集和海报征集页面（creative.oneclickamd.ai）写明：名次奖需评选；分享奖不评选，把投稿作品带活动话题发到公开平台，审核通过后得 50 开发者积分，每人每场 1 次；每件通过得到的 20 积分是创意工场积分，只用于图片和视频生成。活动中心写的活动时间是 2026-12-28 00:00 至 2027-01-11 23:59，两个征集页面写 12/27 16:00 至 01/10 16:00（未注明时区），建议提前投稿。
+  evidence: https://developer.amd.com.cn/events/80277ceb-403e-45bd-9858-458f1b0e8960
+  note: 这是开发者积分，不是 Token Factory 的 pts；可按开发者计划的规则兑换 Radeon Cloud 算力。AMD 活动页写明总量为 17,800 开发者积分、260 个获奖名额。创意工场的短片征集和海报征集页面（creative.oneclickamd.ai）写明：名次奖需评选，短片每人 50 至 300、海报每人 50 至 200 开发者积分（两页合计 18,100，与活动页的总量不一致）；分享奖不评选，把投稿作品带活动话题发到公开平台并提交凭证，审核通过后得 50 开发者积分，每人每场 1 次。通过审核的作品另得创意工场积分，只用于图片和视频生成：活动页写短片每件 20、海报每件 10，征集页面都写每件 20。账号需注册满 24 小时。按活动页的日程，投稿在北京时间 2027-01-11 00:00 截止（页首的活动时间写到当天 23:59），分享凭证在 2027-01-13 23:59 前提交；征集页面的时间按访问者所在时区显示。
   quote: 两场征集共 260 个获奖名额，共计送出 17,800 AMD 开发者积分 和 60 份 AMD 实物周边好礼。
 - unit: points
   amount: null
   period: one-time
   scope: account
   condition: 参加 AMD GPU × 魔搭联合激励计划 2.0（2026-09-30 至 2027-01-02）
-  evidence: https://developer.amd.com.cn/events
-  note: AMD 活动中心写明激励内容包含 Radeon Cloud 算力积分，但没有写数量、领取条件和发放方式，以活动详情页为准。这是 Radeon Cloud 积分，不是 Token Factory 的 pts。同一计划中的模型 API Inference 调用和 Notebook 时长在魔搭社区使用，不属于 Token Factory。
+  evidence: https://developer.amd.com.cn/events/b64ab6af-00a9-47a0-a6c1-44d8f62b5789
+  note: AMD 活动页写明激励内容包含 Radeon Cloud 算力积分，没有写数量、领取条件和发放方式。AMD 在魔搭社区发布的活动说明（modelscope.cn/learn/437059）写明：在魔搭发布与 AMD GPU、ROCm 或 AMD Model API 相关的原创实践，带上标签“AMD GPU激励计划”，通过审核后新用户每篇得 125 开发者积分，每个魔搭 ID 最多 3 篇、共 375 积分；参加前已注册开发者计划的用户按适用规则获得积分，没有写数量。开发者积分可按开发者计划的规则兑换 Radeon Cloud 算力。这一项不是 Token Factory 的 pts。同一计划中的模型 API Inference 调用和 Notebook 时长在魔搭社区使用，不属于 Token Factory。
   quote: 围绕模型调用与实践分享，本轮计划涉及三项激励内容：热门大模型API Inference调用、AMD GPU Notebook 使用时长，以及 Radeon Cloud 算力积分。
 overage: blocked
 onboarding:
@@ -94,7 +94,7 @@ en:
   - condition: Join the AMD AI Developer Program (free)
     note: These are developer points, not Token Factory pts, and cannot be spent on model usage directly. The program's intro page says every 5 points buy 1 hour of Radeon Cloud compute, up to 100 points a day; the Radeon Cloud docs still say 1 point per hour and up to 20 points a day, and defer to the intro page where they differ; the redemption page says up to 20 hours a day at the rate shown there. Activate the Radeon Cloud account before redeeming. The redemption page says compute is credited directly and lasts 90 days, while the intro page says the coupon you get is valid for 30 days. Once credited, it becomes Radeon Cloud credits for GPU instances or Token Factory credit redemption. The total available for exchange depends on platform supply.
   - condition: Submit to the Creative Factory New Year event (2026-12-28 to 2027-01-11)
-    note: These are developer points, not Token Factory pts; they can be exchanged for Radeon Cloud compute under the developer program's rules. AMD's events page gives only the totals (17,800 developer points, 260 winning places), not an amount per person. The Creative Factory short-film and poster pages (creative.oneclickamd.ai) say ranked prizes are judged, while the share reward is not; posting a submitted work on a public platform with the event hashtag gives 50 developer points once approved, once per person for each of the two calls. The 20 credits per approved piece are Creative Factory credits, usable only for image and video generation. The events page gives 2026-12-28 00:00 to 2027-01-11 23:59, while the two call pages say 12/27 16:00 to 01/10 16:00 without a time zone, so submit early.
+    note: These are developer points, not Token Factory pts; they can be exchanged for Radeon Cloud compute under the developer program's rules. AMD's event page gives 17,800 points and 260 winning places in total. The Creative Factory film and poster pages (creative.oneclickamd.ai) say ranked prizes are judged, at 50 to 300 points per film and 50 to 200 per poster (18,100 over both pages, not matching the event page). The share reward is not judged; sharing a submitted work publicly with the event hashtag and sending in proof gives 50 points once approved, once per person per call. Approved works also earn Creative Factory credits for image and video generation only (20 per film and 10 per poster on the event page, 20 for either on the call pages). Accounts must be at least 24 hours old. Submissions close at 2027-01-11 00:00 Beijing time (the event page's header says 23:59), proof of sharing at 2027-01-13 23:59; the call pages show times in the visitor's time zone.
   - condition: Take part in the AMD GPU x ModelScope incentive program 2.0 (2026-09-30 to 2027-01-02)
-    note: AMD's events page says the rewards include Radeon Cloud compute credits, but gives no amount, conditions or way of claiming them; check the event's detail page. These are Radeon Cloud credits, not Token Factory pts. The program's model API Inference calls and Notebook hours are used on ModelScope and are not part of Token Factory.
+    note: AMD's event page says the rewards include Radeon Cloud compute credits, but gives no amount, conditions or way of claiming them. AMD's guide to the program on ModelScope (modelscope.cn/learn/437059) says original work about AMD GPUs, ROCm or AMD's Model API, published on ModelScope with the tag “AMD GPU激励计划”, earns new users 125 developer points per piece once approved, for up to 3 pieces (375 points) per ModelScope ID; people already in the developer program get points under the applicable rules, with no figure given. Developer points can be exchanged for Radeon Cloud compute under the developer program's rules. These are not Token Factory pts. The program's model API Inference calls and Notebook hours are used on ModelScope and are not part of Token Factory.
   signup_notes: Sign in with a code sent to a mobile number or an email address, or with a ModelScope, CSDN or GitHub account. Some new accounts are reviewed before use and get no API key until approved. The web interface text says credit must be redeemed once (any amount) on the Credits & Usage page before the first API key is created; existing key holders are not affected. The docs do not mention this step yet.
