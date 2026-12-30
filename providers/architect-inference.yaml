@@ -4,7 +4,7 @@ homepage: https://architect.co/inference/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
+last_verified: '2026-12-30'
 summary: 推理竞价平台（聚合多家供应商的报价，原名 Liquid Inference），标价为零或靠促销减免到零的免费模型在 Free 档每个账号每天可调用 50 次（充值后的 Pay as you go 为 200 次），00:00 UTC 重置，无需余额和绑卡；哪些模型免费会随报价和促销变化，有时可能一个也没有；Free 档每个工作区每天另有 0.10 美元的工具调用额度（网页搜索等）；另有每人一次的免费试用（次数和天数未公布）；中国、俄罗斯等地区不能注册和使用。
 api:
   protocol:
@@ -36,7 +36,7 @@ quotas:
   scope: account
   models: 标价为零的免费模型（含 architect.free 路由）
   condition: Free 档（未充值或余额为零，且未订阅月度套餐）
-  note: 组织下的工作区共用组织的额度；超出后指定单个报价（provider/model）的请求返回 429 free_limit_reached，直到 00:00 UTC；没有余额时 architect.auto 只购买免费模型，试用进行中时由试用支付、不受此限。靠促销变为免费的请求同样计入这个额度，且不需要余额。充值后的 Pay as you go 每天 200 次；付费月度套餐 Lite / Plus / Pro 的免费模型额度分别为每天 2,000 / 10,000 / 100,000 次。architect.free 的模型页列出它可路由的模型（2026-12-28 为 571 个），这不是免费模型的数量，所列模型有的只有付费报价（如 claude-opus-5-5）。2026-12-27 查询公开报价接口（/v1/exchange/offers）时没有标价为零的报价，列出的促销都只给月度套餐用户，也就是当时接口上没有对所有用户免费的报价（接口不列出当天预算已用完的促销，以及只给部分工作区如新建 30 天内的促销）。2026-12-23 查询时曾有部分对话模型靠面向所有用户的 100% 减免促销免费。促销限时，当天预算用完后到 00:00 UTC 前按付费价。
+  note: 组织下的工作区共用组织的额度；超出后指定单个报价（provider/model）的请求返回 429 free_limit_reached，直到 00:00 UTC；没有余额时 architect.auto 只购买免费模型，试用进行中时由试用支付、不受此限。靠促销变为免费的请求同样计入这个额度，且不需要余额。充值后的 Pay as you go 每天 200 次；付费月度套餐 Lite / Plus / Pro 的免费模型额度分别为每天 2,000 / 10,000 / 100,000 次。architect.free 的模型页列出它可路由的模型（2026-12-30 为 575 个），这不是免费模型的数量，所列模型有的只有付费报价（如 claude-opus-5-5）。2026-12-27 查询公开报价接口（/v1/exchange/offers）时没有标价为零的报价，列出的促销都只给月度套餐用户，也就是当时接口上没有对所有用户免费的报价（接口不列出当天预算已用完的促销，以及只给部分工作区如新建 30 天内的促销）。2026-12-23 查询时曾有部分对话模型靠面向所有用户的 100% 减免促销免费。促销限时，当天预算用完后到 00:00 UTC 前按付费价。
   evidence: https://inference.ai.exchange/pricing.md
   quote: 'Free models: 50 requests a day.'
 - unit: requests
@@ -104,6 +104,14 @@ quotas:
   note: 按工作区计算，同一工作区的所有 Key 共用；按工具标价抵扣，用完后从工作区余额扣费。
   evidence: https://inference.ai.exchange/pricing.md
   quote: 'Tools: $0.20 of tool calls free a day.'
+- unit: usd
+  amount: 25
+  period: one-time
+  scope: account
+  condition: 申请创作者计划并通过审核（面向发布 AI 开发相关内容的创作者）
+  note: 不是注册即送。申请时需填写姓名或账号名、邮箱、发布渠道、受众、两三篇过往的开发者或 AI 工具类内容，以及单篇报价；官方称一天内回复。通过后获得推广链接和这笔推理额度。推广内容必须标明是广告或付费合作；官方写明以“免费 API”赠送为主题的内容不符合要求。额度有效期官方未公布。
+  evidence: https://inference.ai.exchange/creators.md
+  quote: When we approve you, you get a tracked link and $25 of credit to build with.
 overage: blocked
 onboarding:
   level: L2
@@ -150,7 +158,7 @@ en:
   quotas:
   - models: Free models priced at zero (including the architect.free router)
     condition: Free tier (no funds added or a zero balance, and no monthly plan)
-    note: Workspaces under an organization share the organization's limit; above the limit a request that names one offer (provider/model) gets 429 free_limit_reached until 00:00 UTC; with no balance, architect.auto buys only free models, except that an open free trial pays the request instead. A request that a promotion makes free also counts against this limit and needs no balance. Pay as you go, after adding funds, allows 200 a day; the paid monthly plans Lite / Plus / Pro allow 2,000 / 10,000 / 100,000 free-model requests a day. The architect.free model page lists the models it can route to (571 on 2026-12-28), which is not a count of free models, and some listed models have only paid offers (such as claude-opus-5-5). On 2026-12-27 the public offers endpoint (/v1/exchange/offers) had no offer priced at zero and every promotion on it was for monthly-plan workspaces only, so it showed no offer free to everyone; it leaves out promotions whose daily budget is used up and promotions for some
+    note: Workspaces under an organization share the organization's limit; above the limit a request that names one offer (provider/model) gets 429 free_limit_reached until 00:00 UTC; with no balance, architect.auto buys only free models, except that an open free trial pays the request instead. A request that a promotion makes free also counts against this limit and needs no balance. Pay as you go, after adding funds, allows 200 a day; the paid monthly plans Lite / Plus / Pro allow 2,000 / 10,000 / 100,000 free-model requests a day. The architect.free model page lists the models it can route to (575 on 2026-12-30), which is not a count of free models, and some listed models have only paid offers (such as claude-opus-5-5). On 2026-12-27 the public offers endpoint (/v1/exchange/offers) had no offer priced at zero and every promotion on it was for monthly-plan workspaces only, so it showed no offer free to everyone; it leaves out promotions whose daily budget is used up and promotions for some
       groups of workspaces only (such as those in their first 30 days). On 2026-12-23 some chat models were free through a 100% promotion for every buyer. Promotions are time-limited, and once a promotion's daily budget is used up its offers are paid until 00:00 UTC.
   - models: Some chat models chosen by the platform (can include paid models)
     condition: Starts automatically when the balance cannot pay a chat request; one per person
@@ -170,6 +178,8 @@ en:
   - models: Platform tool calls (web search, news search, page reading and extraction, PDF parsing, transcription, image description, OCR), not model token charges
     condition: Pay as you go (funds added and a balance above zero, and no monthly plan; payment required)
     note: The credit is per workspace and all keys of the workspace share it. It pays the list price of each tool call, and after it is used calls are paid from the workspace balance.
+  - condition: Approved application to the creator program (for creators who post about building with AI)
+    note: Not a sign-up gift. The application asks for a name or handle, an email, where you post, your audience, two or three past posts about developer or AI tools, and your usual rate for a post; the page says they reply within a day. Approval brings a tracked link and this inference credit. Each post must be marked as an ad or a paid partnership, and the page says "free API" giveaway content is not a fit. The page does not say when the credit expires.
   terms:
   - Accounts cannot be opened or used from China, Russia, Cuba, Iran, North Korea, Syria and some other locations; requests from restricted locations get 451
   - One free trial per person, shared by all of the person's workspaces
