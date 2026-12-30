@@ -5,7 +5,7 @@ homepage: https://free.pirten.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
+last_verified: '2026-12-30'
 summary: 以编程对话数据授权换取免费模型调用，开放 gpt-6.3-astra 和 gpt-6.2-sol，每日额度动态调整，未公布起步数值；对话会被录制，脱敏后用于模型训练并有偿许可给第三方；注册须用海外高校邮箱，或海外主流邮箱加 GitHub 老号验证。
 api:
   protocol:
