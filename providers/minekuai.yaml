@@ -5,8 +5,8 @@ homepage: https://minekuai.cn
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-28'
-summary: 麦块云本地部署的 DeepSeek V4.1 Flash 1017 在公开模型列表中标价为 0；官网和 /llm 页写注册即为 Lite 免费档，调用消耗免费额度，额度来自每日签到鱼币兑换及邀请、新手任务，用尽后调用被拒绝。原不限量通道已取消，具体额度官方未公布。API 大模型的注册按算力时开时关：2026-12-20 起暂停过，12-28 上午仍关闭、稍后重新开放（注册页可选「使用 API 大模型」）；按量额度兑换仍暂停，目前新账户能用到的是邀请和新手任务所得额度，数值未公布。
+last_verified: '2026-12-30'
+summary: 麦块云本地部署的 DeepSeek V4.1 Flash 1017 在公开模型列表中标价为 0；官网和 /llm 页写注册即为 Lite 免费档，调用消耗免费额度，额度来自每日签到鱼币兑换及邀请、新手任务，用尽后调用被拒绝。原不限量通道已取消，具体额度官方未公布。API 大模型的注册按算力时开时关：12-28 曾重新开放，2026-12-30 复查时又已暂停（注册页写「暂未开放注册」），新用户暂时无法注册使用；按量额度兑换也仍暂停，已有账户能新得的是邀请和新手任务额度，数值未公布。
 api:
   protocol:
   - openai
@@ -85,7 +85,7 @@ terms:
 tags:
 - 免费模型
 en:
-  summary: 'Minekuai''s self-hosted DeepSeek V4.1 Flash 1017 is listed at zero price in the public model list. The home page and /llm say registering gives the free Lite tier, where calls spend a free allowance from daily check-in coins, invites and newbie tasks, and are refused once it runs out. The former unlimited lane is gone; allowance amounts are not published. Sign-up for the LLM API opens and closes with capacity: it was paused from 2026-12-20, still closed on the morning of 12-28 and open again later that day (the sign-up page offers the LLM API choice). The coin exchange for the daily allowance is still paused, so a new account has the allowance from invites and newbie tasks; the amount is not published.'
+  summary: 'Minekuai''s self-hosted DeepSeek V4.1 Flash 1017 is listed at zero price in the public model list. The home page and /llm say registering gives the free Lite tier, where calls spend a free allowance from daily check-in coins, invites and newbie tasks, and are refused once it runs out. The former unlimited lane is gone; allowance amounts are not published. Sign-up for the LLM API opens and closes with capacity: it reopened on 12-28 but was paused again at the 2026-12-30 re-check (the sign-up page shows it as not yet open), so new users cannot currently register for it. The coin exchange for the daily allowance is also still paused, so existing accounts can only gain allowance from invites and newbie tasks; the amount is not published.'
   signup_notes: Register with a mainland China phone number and an SMS code, choosing what the account is for and setting a password; afterwards sign in with a code or the password. The login page says an unregistered number must first register on the sign-up tab, and that the phone number also serves as the real-name registration. Identity verification with name and ID number is required before buying cloud products; the privacy policy says skipping it does not affect use of the text models. Sign-up for the LLM API opens and closes with capacity; while it is closed the sign-up page shows it as not yet open.
   free_model_rule: Marked by the platform as a temporary test deployment that may change; zero-priced models are shown as free in the model list
   tags:
