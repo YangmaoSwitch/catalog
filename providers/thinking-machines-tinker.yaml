@@ -4,7 +4,7 @@ homepage: https://thinkingmachines.ai/tinker/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-29'
+last_verified: '2026-12-30'
 summary: Thinking Machines Lab 的模型训练与推理平台，Inkling 2 Mini 的免费版本训练和采样标价为 0，上下文上限 64K，有速率限制，预付费账号余额须大于 0；官方文档未写明兼容接口能否直接调用免费模型 ID。
 api:
   protocol:
