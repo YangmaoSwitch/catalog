@@ -4,7 +4,7 @@ homepage: https://forefront.ai
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-29'
+last_verified: '2026-12-30'
 summary: 开源模型微调与推理平台，价格页写明每个方案（含每月 0 美元的免费方案）都包含 20 美元免费额度，可用于微调和推理；网站内容停留在 2024 年，能否正常注册和领取未经实测。
 api:
   protocol:
