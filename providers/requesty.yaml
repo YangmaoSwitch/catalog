@@ -4,8 +4,8 @@ homepage: https://www.requesty.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
-summary: 聚合网关，免费计划可调用官方列出的免费模型，每个组织每天 200 次请求，无需信用卡；免费模型清单随上游增减。
+last_verified: '2026-12-30'
+summary: 聚合网关，免费计划可调用官方列出的免费模型，每个组织每天 200 次请求，无需信用卡；免费模型清单随上游增减。获加速器或风投支持的初创公司另可申请 1,000 美元额度，需审核。
 api:
   protocol:
   - openai
@@ -51,6 +51,15 @@ quotas:
   condition: 付费组织（另限每分钟 60 次）
   evidence: https://docs.requesty.ai/features/free-models
   quote: Paying organizations1,00060
+- unit: usd
+  amount: 1000
+  period: one-time
+  scope: org
+  models: 网关上的任意模型
+  condition: 获 YC、20VC、Tapestry、TinyVC 或同类加速器、风投支持的初创公司，用工作邮箱申请 Startup Program 并通过审核
+  note: 官方称 48 小时内审核，通过后额度发放到组织；另免 6 个月网关服务费，之后按模型费用收 5%。额度有效期该页面未说明。
+  evidence: https://www.requesty.ai/startup
+  quote: $1,000 in AI credits for early teams.
 overage: blocked
 expires: null
 onboarding:
@@ -76,7 +85,7 @@ sources:
 - https://docs.requesty.ai/quickstart
 - https://www.requesty.ai/terms
 en:
-  summary: Aggregator gateway; the free plan can call the listed free models, 200 requests per organization per day, no credit card needed; the free model list changes as upstream providers add and remove models.
+  summary: Aggregator gateway; the free plan can call the listed free models, 200 requests per organization per day, no credit card needed; the free model list changes as upstream providers add and remove models. Startups backed by an accelerator or VC can also apply for $1,000 in credits, subject to review.
   signup_notes: Free models need no credit card; the platform may ask for email, phone or identity verification to prevent abuse.
   tags:
   - Aggregator
@@ -89,6 +98,9 @@ en:
     condition: New (unpaid) organizations
   - models: All free models combined
     condition: Paying organizations (also 60 per minute)
+  - models: Any model on the gateway
+    condition: Startups backed by YC, 20VC, Tapestry, TinyVC or a comparable accelerator or VC that apply to the Startup Program with a work email and are accepted
+    note: Requesty says applications are reviewed within 48 hours and credits are then applied to the organization; the gateway fee is also waived for 6 months, then 5% on model cost. The page does not say how long the credits are valid.
   terms:
   - One account per individual or legal entity; multiple accounts to get around usage limits are prohibited (3.1)
   - Creating accounts or abusing offers by automated means is prohibited (10)
