@@ -4,7 +4,7 @@ homepage: https://api.tensornet.app/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
+last_verified: '2026-12-30'
 summary: 在 FLOP 测试网上运行自有 GPU 的独立团队提供的 Qwen3 14B 接口，无需注册和 Key；每人每天 200 次请求，所有用户合计每天 3,000 次；测试网运行期间免费，不承诺速度和可用性。
 api:
   protocol:
