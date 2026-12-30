@@ -4,7 +4,7 @@ homepage: https://llm.kiwi
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
+last_verified: '2026-12-30'
 summary: 免费的 OpenAI 兼容接口，免费计划可用自动路由模型 auto 和克罗地亚语模型 hrllm，无需信用卡，受限速和合理使用限制；官方接口文件写明直接指定其他模型需要 Pro 计划，但价格页已不再列出该计划。
 api:
   protocol:
