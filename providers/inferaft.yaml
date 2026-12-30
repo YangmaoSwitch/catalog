@@ -4,7 +4,10 @@ homepage: https://inferaft.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
+last_verified: '2026-12-30'
+ended: '2026-12-30'
+ended_quote: Free daily text tokens ended on December 30, 2026. Use prepaid credits, a plan or an eligible pass for text requests.
+ended_evidence: https://inferaft.com/pricing
 ends: '2027-01-08'
 summary: 韩国公司运营的编程智能体开源模型推理服务。用 Google 登录、没有订阅套餐也没有绑卡的工作区，每天可以免费用 DeepSeek V4.1 Flash 1000 万 token（输入加输出合计，00:00 UTC 重置），任意 5 小时内最多 400 万 token；限前 25,000 个工作区，视容量而定；官方写明到 2027-01-08（UTC）为止，1 月 9 日起恢复“标准限额”，没有写明具体是多少。其他模型和加速通道要订阅套餐或预付额度。此前两次因官方写明没有免费档而标为已下线（2026-11-27 至 12-17、12-24 至 12-27）。
 api:
@@ -29,7 +32,7 @@ quotas:
   scope: account
   models: deepseek-v4.1-flash
   condition: 用 Google 登录；工作区没有订阅套餐、没有绑卡；任意 5 小时内最多 400 万 token；限前 25,000 个工作区，视容量而定；官方写明到 2027-01-08（UTC）为止
-  note: '输入加输出合计；在每天 1000 万的总量内，任意 5 小时最多用 400 万 token。其他模型和 DeepSeek V4.1 Flash 的加速通道（deepseek-v4.1-flash-speed）不在免费范围内，要订阅套餐或预付额度。定价页的问答写“Standard limits resume Jan 9 UTC.”，没有写明到时的限额是多少、还有没有免费 token。用免费的每日 token 时同时最多 2 个请求，排队中和运行中的都算，工作区内所有 API Key 共享这个上限；每分钟最多发起 1,200 个请求；模型繁忙时请求最多可能等 120 秒。定价页、文档页和条款页的并发表一致：免费每日 token 2 个，预付额度 10 个，套餐按档位 3 到 25 个。条款写明免费的每日 token 每人限一个账号。'
+  note: 输入加输出合计；在每天 1000 万的总量内，任意 5 小时最多用 400 万 token。其他模型和 DeepSeek V4.1 Flash 的加速通道（deepseek-v4.1-flash-speed）不在免费范围内，要订阅套餐或预付额度。定价页的问答写“Standard limits resume Jan 9 UTC.”，没有写明到时的限额是多少、还有没有免费 token。用免费的每日 token 时同时最多 2 个请求，排队中和运行中的都算，工作区内所有 API Key 共享这个上限；每分钟最多发起 1,200 个请求；模型繁忙时请求最多可能等 120 秒。定价页、文档页和条款页的并发表一致：免费每日 token 2 个，预付额度 10 个，套餐按档位 3 到 25 个。条款写明免费的每日 token 每人限一个账号。
   evidence: https://inferaft.com/pricing
   quote: Sign in with Google for up to 10M DeepSeek V4.1 Flash tokens a day through Jan 8 UTC, with up to 4M in any 5 hours. Limited to the first 25,000 workspaces, subject to capacity.
 - unit: usd
