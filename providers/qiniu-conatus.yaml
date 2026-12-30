@@ -5,8 +5,8 @@ homepage: https://www.qiniu.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
-summary: 七牛云限时免费模型 qiniu/conatus-free，完成实名认证后每日免费 1 亿 Token，充值满 100 元后提升至每日 10 亿 Token，额度用尽即停不扣费，活动延长至 2026-12-31；平台另有免费模型 Nemotron 3 Ultra Free，推理服务新用户可获 300 万 Token 资源包，新用户完成企业认证可再领 1200 万 Token；邀请活动每成功邀请 1 位用户可得 300 万 Token，须在 2026-12-30 前手动领取。
+last_verified: '2026-12-30'
+summary: 七牛云限时免费模型 qiniu/conatus-free，完成实名认证后每日免费 1 亿 Token，任意一笔充值大于 100 元后提升至每日 10 亿 Token，额度用尽即停不扣费，活动延长至 2027-01-31；平台另有免费模型 Nemotron 3 Ultra Free，推理服务新用户可获 300 万 Token 资源包，新用户完成企业认证可再领 1200 万 Token；邀请活动每成功邀请 1 位用户可得 300 万 Token，手动领取截止 2026-12-30。
 api:
   protocol:
   - openai
@@ -33,7 +33,7 @@ quotas:
   condition: 已实名认证用户
   evidence: https://www.qiniu.com/ai/free-models/conatus-2026
   quote: 已认证用户每日 1 亿 Token
-  note: 同一账号下所有 API Key 共享额度；每日 00:00（北京时间）重置，未使用额度不结转；活动结束后停止调用。活动页规则与 FAQ 写活动于 2026-12-31 23:59 结束，模型详情页与模型广场也显示至 12.31。
+  note: 同一账号下所有 API Key 共享额度；每日 00:00（北京时间）重置，未使用额度不结转；活动结束后停止调用。活动页规则与 FAQ 写活动于 2027-01-31 23:59 结束；模型详情页的活动栏和模型广场的标签仍显示至 2026-12-31，但两页的模型简介已写至 2027 年 1 月底，此处按活动页规则填写。
 - unit: tokens
   amount: 1000000000
   period: day
@@ -79,7 +79,7 @@ quotas:
   quote: 每成功邀请 1 位用户完成首次体验七牛云 AI 推理产品服务，邀请人可获得 300 万 Token 全模型通用资源包奖励
   note: 按邀请人数发放，须在活动页手动领取，领取截止 2026-12-30；每个账号所获奖励 Token 每日释放不超过 1000 万；资源包按模型价格比例抵扣，用完后自动转为按量计费。规则页写进阶奖励自 2026-04-17 起取消，活动页 FAQ 仍写最高可享百亿 Token，此处按规则页填写。
 overage: blocked
-ends: '2026-12-31'
+ends: '2027-01-31'
 onboarding:
   level: L2
   key_page: https://portal.qiniu.com/ai-inference/model
@@ -101,7 +101,7 @@ sources:
 - https://www.qiniu.com/ai/model/qiniu/conatus-free
 - https://www.qiniu.com/agreements/user-agreement
 en:
-  summary: Qiniu Cloud's limited-time free model qiniu/conatus-free; after real-name verification you get 100 million tokens free per day, raised to 1 billion per day after a recharge of 100+ CNY, and calls stop when the quota runs out with no charge; the activity is extended to 2026-12-31. The platform also offers the free model Nemotron 3 Ultra Free, new inference users get a 3-million-token resource pack, and new users who complete enterprise verification can claim another 12 million tokens. An invitation event gives 3 million tokens per successful invite, to be claimed manually by 2026-12-30.
+  summary: Qiniu Cloud's limited-time free model qiniu/conatus-free; after real-name verification you get 100 million tokens free per day, raised to 1 billion per day after any single recharge over 100 CNY, and calls stop when the quota runs out with no charge; the activity is extended to 2027-01-31. The platform also offers the free model Nemotron 3 Ultra Free, new inference users get a 3-million-token resource pack, and new users who complete enterprise verification can claim another 12 million tokens. An invitation event gives 3 million tokens per successful invite, with manual claiming open until 2026-12-30.
   signup_notes: You must sign in to a Qiniu Cloud account and complete real-name verification to call the model for free; new registrants also get up to 20 million tokens.
   tags:
   - Limited-time free
@@ -110,7 +110,7 @@ en:
   quotas:
   - models: qiniu/conatus-free
     condition: Real-name verified users
-    note: All API keys under one account share the quota; resets daily at 00:00 Beijing time, unused quota does not carry over; calls stop after the activity ends. The activity page rules and FAQ say the activity ends 2026-12-31 23:59, and the model page and model square also show it running to 12.31.
+    note: All API keys under one account share the quota; resets daily at 00:00 Beijing time, unused quota does not carry over; calls stop after the activity ends. The activity page rules and FAQ say the activity ends 2027-01-31 23:59; the activity block on the model page and the label in the model square still show 2026-12-31, although the model description on both pages already says the end of January 2027. This entry follows the activity page rules.
   - models: qiniu/conatus-free
     condition: Real-name verified with any single recharge over 100 CNY (multiple recharges do not accumulate)
     note: Raising the quota via recharge is not paid continuation; when the quota is exhausted requests are rejected and no balance, resource pack, subscription or points are deducted.
