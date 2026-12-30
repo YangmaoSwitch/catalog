@@ -1,0 +1,77 @@
+id: megaseek
+name: MegaSeek
+homepage: https://megaseek.dev
+region: global
+api_usable: true
+status: unconfirmed
+last_verified: '2026-12-30'
+summary: 独立运营的 OpenAI 兼容 API，每个账号每天可免费使用 deepseek-v4.1-flash 共 1 亿 tokens，限每分钟 10 次请求、3 个并发，无需绑卡；当前是否开放新用户注册待确认。
+api:
+  protocol:
+  - openai
+  base_url: https://api.megaseek.dev/v1
+  models_access: paid
+  free_models:
+  - deepseek-v4.1-flash
+signup:
+  url: https://megaseek.dev/login
+  requires:
+  - email
+  notes: 用邮箱和密码注册，需通过人机验证；官网页面文本中含有“暂停新用户注册”的提示，当前能否注册待确认。
+quotas:
+- unit: tokens
+  amount: 100000000
+  period: day
+  reset: 00:00 UTC
+  scope: account
+  models: deepseek-v4.1-flash
+  note: 输入与输出 tokens 合计；免费版上下文 200K，最多 3 个并发请求；用完后返回 429，到重置时间恢复。
+  evidence: https://megaseek.dev/docs
+  quote: Every account gets 100M tokens per UTC day on deepseek-v4.1-flash.
+- unit: requests
+  amount: 10
+  period: minute
+  scope: account
+  models: deepseek-v4.1-flash
+  evidence: https://megaseek.dev/pricing
+  quote: Rate limit10 RPM
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://megaseek.dev/dashboard#keys
+  quota_headers:
+  - x-quota-limit
+  - x-quota-used
+  - x-quota-remaining
+  - x-quota-reset
+terms:
+- point: 每人只能有一个账号，禁止开设多个账号绕过每日额度，禁止转售访问权限
+  url: https://megaseek.dev/terms
+- point: 免费档不承诺可用性和质量，服务可能随时变更或停止
+  url: https://megaseek.dev/terms
+- point: 官方说明不在服务器上存储提示词和回答内容；会记录每个 Key 的 IP 地址，用于发现滥用和多人共用 Key
+  url: https://megaseek.dev/privacy
+tags:
+- 每日赠送
+- 免费模型
+sources:
+- https://megaseek.dev
+- https://megaseek.dev/pricing
+- https://megaseek.dev/docs
+- https://megaseek.dev/terms
+- https://megaseek.dev/privacy
+en:
+  summary: Independently run OpenAI-compatible API; each account gets 100M free tokens a day on deepseek-v4.1-flash, limited to 10 requests per minute and 3 concurrent requests, no card needed; whether new sign-ups are currently open needs confirming.
+  signup_notes: Sign up with an email and a password and pass a human check; the site's page text contains a notice that new sign-ups are closed, so whether sign-up is currently open needs confirming.
+  tags:
+  - Daily credits
+  - Free models
+  quotas:
+  - models: deepseek-v4.1-flash
+    note: Input and output tokens combined; the free plan has a 200K context and at most 3 concurrent requests; once used up, requests return 429 until the reset.
+  - models: deepseek-v4.1-flash
+  terms:
+  - One account per person; opening accounts to get around the daily allowance and reselling access are prohibited
+  - The free tier has no uptime or quality guarantee, and the service may change or stop at any time
+  - The provider says prompts and answers are not stored on its servers; IP addresses are recorded per key to spot abuse and shared keys
