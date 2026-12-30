@@ -4,7 +4,7 @@ homepage: https://pollinations.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-29'
+last_verified: '2026-12-30'
 summary: 开源社区运营的多模态生成平台，完成官方任务可获得 Quest 余额，用于调用文本、图像等常规模型；另有少数模型标为免费（官方的分类判断模型 Span-01 Lite，以及 Nemotron 3.5 Lightning、Llama3.1 8B xTurbo、GPT 6 Luna (FREE)、S5-Nano 等社区模型）。所有免费模型共用每个账户每分钟 20 次、任意 24 小时 2000 次的上限，并要求账户有正的 Quest 余额或充值余额。
 api:
   protocol:
