@@ -4,7 +4,7 @@ homepage: https://grok.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
+last_verified: '2026-12-30'
 summary: Grok API 按量付费，官方价格页没有列出免费档；初创公司可申请 Grok for Startups，经人工审核通过后获得一笔免费额度，可用于 Grok API、Grok、Grok Build 和 Grok Bot，金额未公布，默认到账 6 个月后作废。个人免费版 Grok 不含 API。
 api:
   protocol:
