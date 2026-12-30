@@ -5,8 +5,8 @@ homepage: https://azure.microsoft.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-29'
-summary: 微软云平台 Azure 的新客户注册免费账号可得 200 美元额度，30 天内有效，需手机号和银行卡验证，可用于 Azure 直售模型的调用；用完或到期即停用，不会自动扣费。免费账号的模型配额为最低档，部分模型不可用。全日制大学生另有 100 美元额度，初创公司另有创业额度。
+last_verified: '2026-12-30'
+summary: 微软云平台 Azure 的新客户注册免费账号可得 200 美元额度，30 天内有效，需手机号和银行卡验证，可用于 Azure 直售模型的调用；用完或到期即停用，不会自动扣费。免费账号的模型配额为最低档，部分模型不可用。全日制大学生另有 100 美元额度，初创公司另有创业额度，符合条件的非营利组织每年有 2,000 美元额度。
 api:
   protocol:
   - openai
@@ -49,6 +49,14 @@ quotas:
   note: 完成企业验证后总额最高 5,000 美元，验证后的额度 180 天内有效；Azure 页面写无需申请，Microsoft for Startups 文档写需提交申请并审核，并称额度可随使用情况逐步增至最高 150,000 美元。额度不能用于第三方模型（包括 Anthropic）；用完后自动转为按量付费
   evidence: https://azure.microsoft.com/en-us/free/students/
   quote: $1,000 in Azure credits instantly—no application required
+- unit: usd
+  amount: 2000
+  period: one-time
+  scope: org
+  condition: 非营利组织，需注册并通过微软的资格确认
+  note: 每年 2,000 美元 Azure 服务额度；页面未说明可用于哪些模型、模型配额档位以及额度用完后的处理方式
+  evidence: https://www.microsoft.com/en-us/nonprofits/azure
+  quote: Leverage $2,000 (USD) Azure services credits per year and access the complete portfolio of Azure products and cloud services.
 overage: blocked
 expires: null
 onboarding:
@@ -80,7 +88,7 @@ sources:
 - https://learn.microsoft.com/en-us/azure/signups/overview
 - https://learn.microsoft.com/en-us/startups/build/getting-started/use-startup-credits
 en:
-  summary: New customers of Microsoft's Azure cloud platform get $200 in credits with a free account, valid for 30 days, with phone and card verification; the credits can be used for calls to models sold by Azure. The subscription is disabled when the credits run out or expire, with no automatic charge. Free accounts are on the lowest model quota tier and some models are unavailable. Full-time university students can get $100 in credits, and startups have separate startup credits.
+  summary: New customers of Microsoft's Azure cloud platform get $200 in credits with a free account, valid for 30 days, with phone and card verification; the credits can be used for calls to models sold by Azure. The subscription is disabled when the credits run out or expire, with no automatic charge. Free accounts are on the lowest model quota tier and some models are unavailable. Full-time university students can get $100 in credits, startups have separate startup credits, and eligible nonprofits get $2,000 in credits per year.
   signup_notes: Sign up with a Microsoft or GitHub account; a phone number and a credit or debit card are needed (no prepaid cards; credit cards only in Hong Kong and Brazil), and a temporary $1 authorization may be placed on the card. The student credit needs no card, but requires being 18 or older and verifying a school email. Replace YOUR-RESOURCE-NAME in the API address with your own resource name; before calling, create a Foundry or Azure OpenAI resource and deploy a model, then use the deployment name as the model.
   tags:
   - New-user credits
@@ -92,6 +100,8 @@ en:
     note: Valid for 12 months and renewable yearly while a student; the subscription is disabled when the credits run out; activations are limited and available while supplies last; model quota is also limited to the Free Tier (Tier 0)
   - condition: Startups using Azure for Startups; new Azure customers only, credit card required
     note: Up to $5,000 in total after business verification, with post-verification credits valid for 180 days. The Azure page says no application is required, while the Microsoft for Startups docs say startups must apply and be approved, and that credits can grow to as much as $150,000 with usage. Credits do not cover third-party models (including Anthropic); the subscription switches to pay-as-you-go automatically when they run out
+  - condition: Nonprofit organizations that register and have their eligibility confirmed by Microsoft
+    note: $2,000 in Azure services credits per year; the page does not say which models are covered, which model quota tier applies, or what happens when the credits run out
   terms:
   - One Azure free account per eligible customer; it cannot be combined with other offers
   - Cryptocurrency mining, denial of service attacks, spamming and illegal activity are prohibited
