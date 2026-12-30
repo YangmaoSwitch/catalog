@@ -1,0 +1,71 @@
+id: numes
+name: Numes
+homepage: https://numes.ai
+region: global
+api_usable: true
+status: unconfirmed
+last_verified: '2026-12-30'
+summary: 聚合平台，文档写明带 :free 后缀的模型只走零价格端点、不扣费，需先验证邮箱；具体限额未公布，当前有哪些免费模型尚未确认。
+api:
+  protocol:
+  - openai
+  base_url: https://api.numes.ai/api/v1
+  models_access: paid
+  free_pattern: ':free(:|$)'
+  free_model_rule: 模型 ID 带 :free 后缀的为免费；不带后缀的同名模型需要余额
+signup:
+  url: https://numes.ai/dashboard
+  requires:
+  - email
+  min_age: 18
+  notes: 调用免费模型需要已验证的邮箱；也可用 Google、GitHub 或 Apple 登录
+quotas:
+- unit: requests
+  amount: null
+  period: day
+  scope: account
+  models: 带 :free 后缀的模型
+  condition: 需已验证邮箱
+  note: 官方未公布免费模型的限额数字和周期，只说明可能单独限速；免费模型由各供应方自行定价为零，可能随时增减
+  evidence: https://numes.ai/docs/models
+  quote: Never charged and never falls back to paid supply.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://numes.ai/dashboard/keys
+terms:
+- point: 禁止通过创建多个账号等方式绕过速率限制
+  url: https://numes.ai/legal/acceptable-use
+- point: 禁止共享、出售或公开 API Key
+  url: https://numes.ai/legal/acceptable-use
+- point: 部分端点可能收集请求数据（例如用于训练），可在请求中设置 data_collection 为 deny 排除
+  url: https://numes.ai/docs/privacy/provider-data-policies
+- point: 禁止位于受制裁或禁运地区的用户使用
+  url: https://numes.ai/legal/terms
+tags:
+- 聚合
+- 免费模型
+sources:
+- https://numes.ai/docs/models
+- https://numes.ai/docs/quickstart
+- https://numes.ai/docs/api-reference/limits.md
+- https://numes.ai/docs/api-reference/errors.md
+- https://numes.ai/docs/providers/pricing.md
+- https://numes.ai/legal/terms
+en:
+  summary: Aggregator platform; its docs say models with the :free suffix route only to zero-priced endpoints and are never charged, with a verified email required. No limits are published, and which free models are currently available is not confirmed.
+  signup_notes: Free models require a verified email; Google, GitHub or Apple sign-in is also available
+  free_model_rule: Model IDs with the :free suffix are free; the same model without the suffix needs a balance
+  tags:
+  - Aggregator
+  - Free models
+  quotas:
+  - models: Models with the :free suffix
+    condition: Requires a verified email
+    note: No limit figures or period are published for free models, only that they may be rate limited separately; free models are priced at zero by individual providers and may come and go
+  terms:
+  - Getting around rate limits, including by creating multiple accounts, is prohibited
+  - Sharing, selling or publishing API keys is prohibited
+  - Some endpoints may collect request data (for example for training); set data_collection to deny in the request to exclude them
+  - Use by people in sanctioned or embargoed jurisdictions is prohibited
