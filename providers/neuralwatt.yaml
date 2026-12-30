@@ -4,7 +4,7 @@ homepage: https://neuralwatt.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
+last_verified: '2026-12-30'
 summary: 按能耗计费的推理平台，新账号添加付款方式后获得试用额度，不扣款，30 天内有效；金额官方页面不一致，快速开始、价格页和 FAQ 写 5 美元，限速页写 1 美元。初创公司另可申请创业计划，通过审核后获得 500 美元起的额度。
 api:
   protocol:
@@ -31,7 +31,7 @@ quotas:
   new_users: true
   note: 官方页面金额不一致：限速页写 1 美元，快速开始、价格页和 FAQ 写 5 美元，此处按较低的填写；30 天有效期见快速开始和 FAQ。
   evidence: https://docs.neuralwatt.com/guides/rate-limits.md
-  quote: 'Sign up for a free account and add a payment method to move to the Trial level (higher caps, \$1 in trial credit — no charge required).'
+  quote: Sign up for a free account and add a payment method to move to the Trial level (higher caps, \$1 in trial credit — no charge required).
 - unit: input_tokens
   amount: 75000
   period: minute
