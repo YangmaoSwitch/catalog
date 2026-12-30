@@ -4,7 +4,7 @@ homepage: https://aiapi-pro.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
+last_verified: '2026-12-30'
 summary: 湖南公司运营、网关位于香港的国产模型聚合网关，智谱 GLM Flash 系列等 5 个模型免费调用，每天 10 次，另送 2 美元新人额度（14 天有效），无需信用卡和手机号；首次充值加赠 25%。
 api:
   protocol:
@@ -48,7 +48,7 @@ quotas:
   period: one-time
   scope: account
   condition: 首次充值（需付费）
-  note: 首次充值加赠 25%，赠送金额随充值金额而定（官方 FAQ 举例：充 5 美元送 1.25 美元）；银行卡支付目前暂停，恢复时间未公布；USDT / 支付宝在可用时 5 美元起充，以结账页为准
+  note: 首次充值加赠 25%，赠送金额随充值金额而定（官方 FAQ 举例：充 5 美元送 1.25 美元）；银行卡支付说法不一致：免费档页面、FAQ 和条款写银行卡 10 美元起充，透明度页仍写银行卡支付暂停、恢复时间未公布；USDT / 支付宝在可用时 5 美元起充，以结账页为准
   evidence: https://aiapi-pro.com/free/index.html
   quote: the first top-up carries a 25% bonus
 overage: blocked
@@ -91,7 +91,7 @@ en:
   - condition: Newly registered accounts, after email verification
     note: Official llms.txt states 14-day validity; pages disagree on what it covers - the homepage says any model, the Studio page says text models; the dashboard page says verifying the email unlocks the $2 credit and 10 paid-model calls a day; the credit is not issued if the registration is flagged as suspicious
   - condition: First top-up (payment required)
-    note: The first top-up gets a 25% bonus, so the amount depends on how much is topped up (the official FAQ's example is $1.25 on $5); card payments are currently paused with no reopening date announced; USDT / Alipay from $5 where available, as shown at checkout
+    note: The first top-up gets a 25% bonus, so the amount depends on how much is topped up (the official FAQ's example is $1.25 on $5); pages disagree on card payments - the free tier page, FAQ and terms say cards are accepted from $10, while the transparency page still says card payments are paused with no reopening date; USDT / Alipay from $5 where available, as shown at checkout
   terms:
   - One person, one account; automated, scripted, bulk or repeat registration is prohibited (4.1)
   - If a registration is flagged as suspicious, welcome and promotional credit is not issued; credit already issued may be reclaimed and the account suspended without notice; IP addresses used for abusive registration may be banned temporarily or permanently (4.1)
