@@ -4,7 +4,7 @@ homepage: https://munito.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
+last_verified: '2026-12-30'
 summary: 面向欧洲的开放模型推理平台，验证手机号后可使用免费档：每个组织对每个对话模型每天可用 100 万或 400 万 token（个别模型没有免费档），运行在空闲算力上，优先级低于付费流量。
 api:
   protocol:
@@ -27,9 +27,9 @@ quotas:
   period: day
   reset: 00:00 UTC
   scope: model
-  models: deepseek-ai/deepseek-v4.1-flash-1214、deepseek-ai/deepseek-v4.1-flash-1017、zai-org/glm-5.3-flash
+  models: deepseek-ai/deepseek-v4.1-flash-1214、deepseek-ai/deepseek-v4.1-flash-1017
   condition: 组织处于免费档（已验证手机号、无余额）
-  note: 按组织、按模型分别计算，输入（含缓存读取）和输出 token 都计入；达到上限后该模型返回 429，其他模型不受影响。2026-12-22 起下调为 100 万（此前 deepseek-v4.1-flash-1214 为 400 万，另外两个为 200 万）。deepseek-ai/deepseek-v4-flash 已于 2026-12-26 被替换，旧 ID 成为 deepseek-v4.1-flash-1214 的别名，适用后者的速率限制，模型列表不再列出。glm-5.3-flash 和 deepseek-v4.1-flash-1017 已弃用，将分别于 2026-12-29 和 2027-01-05 改为 deepseek-v4.1-flash-1214 的别名。munito/deepseek-v4.1-flash-1017-abliterated 没有免费档，免费档请求返回 403（paid_tier_required）。免费档单次请求的提示加输出最多 256,000 token。
+  note: 按组织、按模型分别计算，输入（含缓存读取）和输出 token 都计入；达到上限后该模型返回 429，其他模型不受影响。2026-12-22 起下调为 100 万（此前 deepseek-v4.1-flash-1214 为 400 万，deepseek-v4.1-flash-1017 为 200 万）。deepseek-ai/deepseek-v4-flash 和 zai-org/glm-5.3-flash 已分别于 2026-12-26 和 2026-12-29 被替换，旧 ID 成为 deepseek-v4.1-flash-1214 的别名，适用后者的速率限制，模型列表不再列出。deepseek-v4.1-flash-1017 已弃用，将于 2027-01-05 改为 deepseek-v4.1-flash-1214 的别名。munito/deepseek-v4.1-flash-1017-abliterated 没有免费档，免费档请求返回 403（paid_tier_required）。免费档单次请求的提示加输出最多 256,000 token。
   evidence: https://docs.munito.ai/rate-limits
   quote: 1,000,000 tokens a day each.
 - unit: tokens
@@ -43,14 +43,14 @@ quotas:
   evidence: https://docs.munito.ai/rate-limits
   quote: 'Each other chat model: 4,000,000 tokens a day.'
 - unit: requests
-  amount: 10
+  amount: 2.5
   period: minute
   scope: model
-  models: zai-org/glm-5.3-flash
+  models: deepseek-ai/deepseek-v4.1-flash-1214（含旧 ID zai-org/glm-5.3-flash、deepseek-ai/deepseek-v4-flash）
   condition: 组织处于免费档
-  note: 同时限每分钟输入 150,000 token、输出 15,000 token。其他有免费档的对话模型每分钟请求数为 2.5 至 200 次不等，各有每分钟输入和输出 token 限制，见该页各模型的表格；其中 deepseek-v4.1-flash-1214 为每分钟 2.5 次请求、输入 250,000 token、输出 2,000 token，旧 ID deepseek-v4-flash 自 2026-12-26 起也适用这一限制。免费档限额不会自动提高。glm-5.3-flash 已弃用，2026-12-29 起改为 deepseek-v4.1-flash-1214 的别名。
+  note: 同时限每分钟输入 250,000 token、输出 2,000 token。zai-org/glm-5.3-flash 于 2026-12-29 被 deepseek-v4.1-flash-1214 替换，旧 ID 改用这一限制（此前为每分钟 10 次请求、输入 150,000 token、输出 15,000 token）。其他有免费档的对话模型每分钟请求数为 15 至 200 次不等，各有每分钟输入和输出 token 限制，见该页各模型的表格。缓存读取在每分钟输入限制中按 0.1 计。免费档限额不会自动提高。
   evidence: https://docs.munito.ai/rate-limits.md
-  quote: '| Free | 10 | 150,000 | 15,000 |'
+  quote: '| Free | 2.5 | 250,000 | 2,000 |'
 overage: blocked
 expires: null
 onboarding:
@@ -88,15 +88,15 @@ en:
   tags:
   - Daily credits
   quotas:
-  - models: deepseek-ai/deepseek-v4.1-flash-1214, deepseek-ai/deepseek-v4.1-flash-1017, zai-org/glm-5.3-flash
+  - models: deepseek-ai/deepseek-v4.1-flash-1214, deepseek-ai/deepseek-v4.1-flash-1017
     condition: Organization on the free tier (verified phone number, no credit balance)
-    note: Counted per organization and per model; input tokens (cache reads included) and output tokens count. At the limit that model returns 429 and the other models keep working. Lowered to 1 million on 2026-12-22 (previously 4 million for deepseek-v4.1-flash-1214 and 2 million for the other two). deepseek-ai/deepseek-v4-flash was replaced on 2026-12-26; the old ID is now an alias of deepseek-v4.1-flash-1214, uses the rate limits of that model and is no longer in the model list. glm-5.3-flash and deepseek-v4.1-flash-1017 are deprecated and become aliases of deepseek-v4.1-flash-1214 on 2026-12-29 and 2027-01-05 respectively. munito/deepseek-v4.1-flash-1017-abliterated has no free tier; a free-tier request gets 403 (paid_tier_required). On the free tier a request can use at most 256,000 tokens, prompt and output together.
+    note: Counted per organization and per model; input tokens (cache reads included) and output tokens count. At the limit that model returns 429 and the other models keep working. Lowered to 1 million on 2026-12-22 (previously 4 million for deepseek-v4.1-flash-1214 and 2 million for deepseek-v4.1-flash-1017). deepseek-ai/deepseek-v4-flash and zai-org/glm-5.3-flash were replaced on 2026-12-26 and 2026-12-29 respectively; the old IDs are now aliases of deepseek-v4.1-flash-1214, use the rate limits of that model and are no longer in the model list. deepseek-v4.1-flash-1017 is deprecated and becomes an alias of deepseek-v4.1-flash-1214 on 2027-01-05. munito/deepseek-v4.1-flash-1017-abliterated has no free tier; a free-tier request gets 403 (paid_tier_required). On the free tier a request can use at most 256,000 tokens, prompt and output together.
   - models: Each other chat model
     condition: Organization on the free tier (verified phone number, no credit balance)
     note: Counted per organization and per model; input tokens (cache reads included) and output tokens count. The free tier runs on spare capacity and is subject to available capacity. In the current model list only thinkingmachines/inkling-2-mini and google/gemma-4-12b remain in this group; both are deprecated and become aliases of deepseek-v4.1-flash-1214 on 2027-01-05.
-  - models: zai-org/glm-5.3-flash
+  - models: deepseek-ai/deepseek-v4.1-flash-1214 (including the old IDs zai-org/glm-5.3-flash and deepseek-ai/deepseek-v4-flash)
     condition: Organization on the free tier
-    note: Also 150,000 input tokens and 15,000 output tokens per minute. Other chat models with a free tier allow from 2.5 to 200 requests per minute, each with its own per-minute input and output token limits; see the per-model tables on that page. deepseek-v4.1-flash-1214 has 2.5 requests, 250,000 input tokens and 2,000 output tokens per minute, and the old ID deepseek-v4-flash uses these limits since 2026-12-26. Free limits do not rise automatically. glm-5.3-flash is deprecated and becomes an alias of deepseek-v4.1-flash-1214 on 2026-12-29.
+    note: Also 250,000 input tokens and 2,000 output tokens per minute. zai-org/glm-5.3-flash was replaced by deepseek-v4.1-flash-1214 on 2026-12-29 and the old ID now uses these limits (previously 10 requests, 150,000 input tokens and 15,000 output tokens per minute). Other chat models with a free tier allow from 15 to 200 requests per minute, each with its own per-minute input and output token limits; see the per-model tables on that page. A cache read counts as 0.1 of an input token on the per-minute input limit. Free limits do not rise automatically.
   terms:
   - Do not bypass usage limits or use another person's credentials without authorization (section 5)
   - Do not share your password or publish API keys in client code (section 3)
