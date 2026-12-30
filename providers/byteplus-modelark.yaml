@@ -4,8 +4,8 @@ homepage: https://www.byteplus.com/en/product/modelark
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
-summary: 字节跳动海外云平台 BytePlus 的大模型服务，新用户每个大语言模型送 50 万 Token，各模型分别计算；官方称额度不过期，但可能调整，且仅限符合条件的客户。另有数据协作奖励计划，实名认证并授权平台使用输入输出数据后，每日最多送 500 万 Token，参与资格的官方说法前后不一致。
+last_verified: '2026-12-30'
+summary: 字节跳动海外云平台 BytePlus 的大模型服务，新用户每个大语言模型送 50 万 Token，各模型分别计算；官方称额度不过期，但可能调整，且仅限符合条件的客户。另有数据协作奖励计划，实名认证并授权平台使用输入输出数据后，每日最多送 500 万 Token，参与资格的官方说法前后不一致。初创公司另可申请创业加速计划的 AI 模型额度，2,000 美元起。
 api:
   protocol:
   - openai
@@ -39,6 +39,14 @@ quotas:
   note: 每日发放的资源包等于前一日该模型的实际用量，不超过每日上限，首日不发，有效期 30 天，只抵扣在线推理的按量费用，超出部分按用量计费。授权数据会被永久用于改进模型服务，撤回授权后已给出的许可仍然有效。页面开头称这是面向企业和个人开发者的长期计划，但同页条款写明需受邀并提交企业信息，截止日期为 2025-11-30，两处说法不一致；500 万是否按模型分别计算也未写清，以控制台显示为准。
   evidence: https://ai.byteplus.com/ark/region:ap-southeast-1/docs/ModelArk/1391869
   quote: You can then start enjoying a free daily quota of 5 million tokens through the plan!
+- unit: usd
+  amount: 2000
+  period: one-time
+  scope: account
+  condition: D 轮及以前的初创公司申请 BytePlus AI Startups Accelerator，需提交公司邮箱、公司法定名称和融资轮次等信息
+  note: 活动页写 2,000 美元无门槛 AI 模型额度，最高 100,000 美元，按 2,000 美元填；申请页则写最高 100,000 美元云代金券，另列语音模型额度和 100 亿以上 Token 的大语言模型额度，两页说法不同，实际金额和适用模型以官方答复为准。
+  evidence: https://www.byteplus.com/en/activity/vstart
+  quote: $2,000 non-threshold AI models credits
 overage: unknown
 expires: null
 onboarding:
@@ -59,7 +67,7 @@ sources:
 - https://raw.githubusercontent.com/byteplus-sdk/byteplus-python-sdk-v2/main/byteplussdkarkruntime/_constants.py
 - https://docs.byteplus.com/en/legal/docs/terms-of-service
 en:
-  summary: The model service of BytePlus, ByteDance's overseas cloud. New users get 500K free tokens for each large language model, counted separately per model; BytePlus says the quota does not expire but may change, and is only for eligible customers. A separate data collaboration program gives up to 5M free tokens a day after real-name verification and authorizing the platform to use your input and output data; the official page is inconsistent about who can join.
+  summary: The model service of BytePlus, ByteDance's overseas cloud. New users get 500K free tokens for each large language model, counted separately per model; BytePlus says the quota does not expire but may change, and is only for eligible customers. A separate data collaboration program gives up to 5M free tokens a day after real-name verification and authorizing the platform to use your input and output data; the official page is inconsistent about who can join. Startups can also apply to the startup accelerator for AI model credits, starting at $2,000.
   signup_notes: The terms of service require an account to have a valid email address and a valid form of payment; they do not say whether that must be a bank card, or whether it can be skipped when using only the free quota.
   tags:
   - New-user credits
@@ -71,6 +79,8 @@ en:
   - models: Models in the data collaboration program, as shown on the campaign page in the console; 18 models, including Dola-Seed-2.0-pro / lite / mini, DeepSeek-V4-Pro-GA, DeepSeek-V4-Flash-GA and DeepSeek-V3.2, left the program from 2026-10-08
     condition: Complete real-name verification, activate the model service, turn off Free Tokens Only mode, and authorize the platform to use the input and output data of the selected endpoints
     note: Each daily pack equals the previous day's actual usage of that model, up to the daily cap; none is issued on the first day. Packs are valid for 30 days and only offset pay-as-you-go online inference; usage beyond them is billed. Authorized data is used permanently to improve the model services, and the licence already granted continues after you withdraw. The top of the page calls this a long-term program for enterprises and individual developers, but the terms on the same page require an invitation and enterprise information and give an expiration date of 2025-11-30. It is also unclear whether the 5M applies per model; go by what the console shows.
+  - condition: Startups at or before round D that apply to the BytePlus AI Startups Accelerator, providing a company email, legal company name, funding round and other details
+    note: The program page says $2,000 in non-threshold AI model credits and up to $100,000, listed here as $2,000. The application page instead says up to $100,000 in cloud coupons, plus voice model credits and 10B+ tokens in LLM credits. The two pages differ, so go by BytePlus's reply for the actual amount and the models covered.
   terms:
   - Only one account per email address unless the terms explicitly permit otherwise (section 2)
   - Unless otherwise agreed, you license BytePlus and its affiliates to use data you upload or generate for operating and providing the services (section 4)
