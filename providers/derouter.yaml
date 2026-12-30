@@ -1,0 +1,93 @@
+id: derouter
+name: deRouter
+homepage: https://derouter.app
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-30'
+summary: 聚合路由平台，不需要 Key、账号或银行卡即可调用默认模型 Gemma 4 31B Heretic，每天 10 条消息，单次回答最多 1,024 tokens；其他模型需用 Solana 钱包创建 Key 并按量付费。有 Solana 链上历史的钱包另有 0.10 美元一次性试用额度，每日发放总量有限。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://api.derouter.app/v1
+  anthropic_base_url: https://api.derouter.app
+  models_url: https://api.derouter.app/v1/models
+  models_access: paid
+  free_models:
+  - coder3101/gemma-4-31B-it-heretic-TEE
+  free_model_rule: 仅默认模型可免 Key 免费调用，每天 10 条；带 Key 调用该模型按标价扣费
+signup:
+  url: https://derouter.app/app/#/keys
+  requires: []
+  min_age: 18
+  notes: 免费消息无需注册，请求不带 Authorization 头即可；创建 Key 需用 Solana 钱包签名登录，不需要邮箱或银行卡。网页中的跨站请求不带 Key 会返回 403，应从服务器或本地程序调用。
+quotas:
+- unit: requests
+  amount: 10
+  period: day
+  reset: 00:00 UTC
+  scope: ip
+  models: 默认模型 coder3101/gemma-4-31B-it-heretic-TEE
+  condition: 不带 Key 调用
+  note: 单次回答最多 1,024 tokens（见 api.derouter.app/v1/anonymous）；隐私页说明按 IP 地址生成的代码统计免费消息数。官方称免费限额可能调整，也可能随时结束。
+  evidence: https://derouter.app/llms.txt
+  quote: 'Without a key: 10 messages a day with the default model, no Authorization header'
+- unit: usd
+  amount: 0.1
+  period: one-time
+  scope: account
+  condition: 用有 Solana 链上历史的钱包登录，且当天的发放总量未用完
+  new_users: true
+  note: 官网称可用于低价模型，高价模型的首次请求可能超出该额度；有效期未说明。官方 GitHub 说明称无钱包也能领取，但官网多处写明无钱包的新账号没有免费额度，此处以官网为准。
+  evidence: https://derouter.app/docs/agents.md
+  quote: A wallet with history on Solana gets $0.10 of free credit while the daily budget lasts.
+overage: blocked
+expires: null
+onboarding:
+  level: L1
+  key_page: https://derouter.app/app/#/keys
+terms:
+- point: 免费消息和免费试用有限额，限额可能变化，免费使用可能随时结束
+  url: https://derouter.app/terms
+- point: 使用者须年满 18 岁，且所在地法律允许使用 AI 模型及用 SOL 或 USDC 付款
+  url: https://derouter.app/terms
+- point: 请求会转发给实际运行模型的供应商，供应商的规则同样适用；默认模型由 Chutes 提供
+  url: https://derouter.app/terms
+- point: deRouter 称不保存可读的提问和回答，但会保存每次请求的计费记录，且未设删除期限
+  url: https://derouter.app/privacy
+- point: 充值的额度不能退款、提现或转到其他钱包
+  url: https://derouter.app/terms
+tags:
+- 聚合
+- 免费模型
+- 试用
+sources:
+- https://derouter.app/llms.txt
+- https://derouter.app/docs/agents.md
+- https://derouter.app/docs
+- https://api.derouter.app/v1/anonymous
+- https://derouter.app/app/#/keys
+- https://derouter.app/app/#/developers
+- https://derouter.app/terms
+- https://derouter.app/privacy
+en:
+  summary: Aggregating router. The default model, Gemma 4 31B Heretic, can be called without a key, account or card, 10 messages a day with answers of up to 1,024 tokens; other models need a key made with a Solana wallet and are paid per use. A wallet with history on Solana also gets a one-time $0.10 trial credit, subject to a daily total.
+  signup_notes: The free messages need no sign-up; send the request without an Authorization header. Creating a key requires signing in with a Solana wallet, with no email or card. Requests from other websites without a key get error 403, so call from a server or a local program.
+  free_model_rule: Only the default model is free without a key, 10 messages a day; calls to it with a key are charged at the listed price
+  tags:
+  - Aggregator
+  - Free model
+  - Trial
+  quotas:
+  - models: Default model coder3101/gemma-4-31B-it-heretic-TEE
+    condition: Calls without a key
+    note: Answers are limited to 1,024 tokens (see api.derouter.app/v1/anonymous); the privacy page says free messages are counted with a code made from the IP address. deRouter says the free limits can change and free use can end at any time.
+  - condition: Sign in with a wallet that has history on Solana, while the total for the day lasts
+    note: The site says the credit covers cheap models only, and a first request to an expensive model can exceed it; no validity period is stated. The official GitHub readme says the credit is available without a wallet, but the site says in several places that new accounts without a wallet get none; this entry follows the site.
+  terms:
+  - Free messages and free trials have limits; the limits can change and free use can end at any time
+  - Users must be at least 18, and using AI models and paying with SOL or USDC must be legal where they are
+  - Requests are passed to the supplier that runs the model, and the supplier's rules also apply; the default model is served by Chutes
+  - deRouter says it does not store prompts or answers in readable form, but it keeps a billing record of every request with no deletion date
+  - Credits cannot be refunded, paid out or moved to another wallet
