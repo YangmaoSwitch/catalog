@@ -4,8 +4,8 @@ homepage: https://getheli.ru/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
-summary: 俄罗斯的模型聚合平台，提供 13 个标价为 0 的模型（12 个对话、1 个向量），余额为 0 也可调用，每个账号每分钟 10 次、每天 100 次请求，需验证邮箱。另有首次充值优惠码，加赠 10%，最多 1000 卢布。
+last_verified: '2026-12-30'
+summary: 俄罗斯的模型聚合平台，提供 13 个标价为 0 的模型（12 个对话、1 个向量），余额为 0 也可调用，每个账号每分钟 4 次、每天 20 次请求，需验证邮箱；充值后为每分钟 10 次、每天 60 次。另有首次充值优惠码，加赠 10%，最多 1000 卢布。
 api:
   protocol:
   - openai
@@ -36,22 +36,22 @@ signup:
   notes: 邮箱注册需验证邮箱；也可用 Google 或 Yandex ID 登录，无需再验证邮箱。调用免费模型不需要充值。
 quotas:
 - unit: requests
-  amount: 100
+  amount: 20
   period: day
   scope: account
   models: ID 以 :free 结尾的模型
-  condition: 需验证邮箱
-  note: 重置时间未写明；超出后返回 HTTP 429，高峰期也可能返回 429。服务条款（第 4 条）写余额为 0 时请求不执行并返回 402，但免费模型页明确写 :free 模型可在余额为 0 时调用。
+  condition: 需验证邮箱；余额为 0（未充值）时适用
+  note: 重置时间未写明；超出后返回 HTTP 429，高峰期也可能返回 429；模型侧的 429/404 错误不计入每日次数。官方 Playground 页仍写注册后每天 100 次，与免费模型页不一致，此处按较低的 20 次填写。服务条款（第 4 条）写余额为 0 时请求不执行并返回 402，但免费模型页明确写 :free 模型可在余额为 0 时调用。
   evidence: https://getheli.ru/free
-  quote: "Для таких запросов действует лимит частоты на аккаунт: 10 запросов в минуту и 100 запросов в сутки; при превышении API вернёт HTTP 429 с заголовком Retry-After."
+  quote: "Для таких запросов действует лимит частоты на аккаунт: 4 запросов в минуту и 20 запросов в сутки (после пополнения баланса — 10 запросов/мин и 60 запросов/сутки); ошибки 429/404 на стороне модели не расходуют суточную квоту, а при превышении API вернёт HTTP 429 с заголовком Retry-After."
 - unit: requests
-  amount: 10
+  amount: 4
   period: minute
   scope: account
   models: ID 以 :free 结尾的模型
-  condition: 需验证邮箱
+  condition: 需验证邮箱；余额为 0（未充值）时适用
   evidence: https://getheli.ru/free
-  quote: "Для таких запросов действует лимит частоты на аккаунт: 10 запросов в минуту и 100 запросов в сутки; при превышении API вернёт HTTP 429 с заголовком Retry-After."
+  quote: "Для таких запросов действует лимит частоты на аккаунт: 4 запросов в минуту и 20 запросов в сутки (после пополнения баланса — 10 запросов/мин и 60 запросов/сутки); ошибки 429/404 на стороне модели не расходуют суточную квоту, а при превышении API вернёт HTTP 429 с заголовком Retry-After."
 - unit: credits
   amount: 1000
   period: one-time
@@ -60,6 +60,23 @@ quotas:
   note: 1 点按 1 卢布计，1000 卢布是加赠上限，不是直接赠送，须先付费充值（СБП 或俄罗斯银行卡 100 卢布起）。优惠码有效至 2027-12-31（莫斯科时间）。不与 СБП 充值自动加赠的 1.5% 叠加；申请退款时赠送部分作废。赠送余额的有效期未写明。
   evidence: https://getheli.ru/docs/payment
   quote: "Публичный промокод APITRACKER даёт +10% к первому пополнению (максимум 1 000 ₽ бонуса, действует до 31.12.2027 МСК)."
+- unit: requests
+  amount: 60
+  period: day
+  scope: account
+  models: ID 以 :free 结尾的模型
+  condition: 充值余额后适用，代替每天 20 次的限制
+  note: 调用免费模型本身不扣费；所需充值金额和重置时间未写明。
+  evidence: https://getheli.ru/free
+  quote: "Для таких запросов действует лимит частоты на аккаунт: 4 запросов в минуту и 20 запросов в сутки (после пополнения баланса — 10 запросов/мин и 60 запросов/сутки); ошибки 429/404 на стороне модели не расходуют суточную квоту, а при превышении API вернёт HTTP 429 с заголовком Retry-After."
+- unit: requests
+  amount: 10
+  period: minute
+  scope: account
+  models: ID 以 :free 结尾的模型
+  condition: 充值余额后适用，代替每分钟 4 次的限制
+  evidence: https://getheli.ru/free
+  quote: "Для таких запросов действует лимит частоты на аккаунт: 4 запросов в минуту и 20 запросов в сутки (после пополнения баланса — 10 запросов/мин и 60 запросов/сутки); ошибки 429/404 на стороне модели не расходуют суточную квоту, а при превышении API вернёт HTTP 429 с заголовком Retry-After."
 overage: blocked
 expires: null
 onboarding:
@@ -85,7 +102,7 @@ sources:
 - https://getheli.ru/security
 - https://getheli.ru/legal/terms
 en:
-  summary: Russian model aggregator with 13 models priced at 0 (12 chat, 1 embeddings), callable with a zero balance; 10 requests per minute and 100 per day per account, email verification required. A promo code also adds 10% to the first top-up, up to 1,000 RUB.
+  summary: Russian model aggregator with 13 models priced at 0 (12 chat, 1 embeddings), callable with a zero balance; 4 requests per minute and 20 per day per account, email verification required; 10 per minute and 60 per day after a top-up. A promo code also adds 10% to the first top-up, up to 1,000 RUB.
   signup_notes: Email sign-up requires verifying the address; you can also sign in with Google or Yandex ID, with no further email verification. No top-up is needed for the free models.
   free_model_rule: Models whose ID ends in :free are priced at 0 for input and output; nvidia/nemotron-3.5-embed-8b:free is an embeddings model and cannot be used for chat; the list may change without notice
   tags:
@@ -93,12 +110,17 @@ en:
   - Free models
   quotas:
   - models: Models whose ID ends in :free
-    condition: Email verification required
-    note: Reset time not stated; requests over the limit return HTTP 429, which may also occur at peak load. The terms (section 4) say requests are not executed at a zero balance and return 402, but the free models page explicitly says :free models can be called with a zero balance.
+    condition: Email verification required; applies at a zero balance (no top-up)
+    note: Reset time not stated; requests over the limit return HTTP 429, which may also occur at peak load; 429/404 errors on the model side do not count toward the daily quota. The Playground page still says 100 requests per day after registration, which conflicts with the free models page; the lower figure of 20 is used here. The terms (section 4) say requests are not executed at a zero balance and return 402, but the free models page explicitly says :free models can be called with a zero balance.
   - models: Models whose ID ends in :free
-    condition: Email verification required
+    condition: Email verification required; applies at a zero balance (no top-up)
   - condition: Enter the public promo code APITRACKER on the first top-up; the bonus is 10% of the amount paid
     note: 1 credit is counted as 1 RUB. 1,000 RUB is the maximum bonus, not a direct gift, and a paid top-up is required first (from 100 RUB by SBP or Russian bank card). The code is valid until 2027-12-31 Moscow time. It does not stack with the automatic 1.5% bonus for SBP top-ups, and bonuses are cancelled on a refund. The validity of the bonus balance is not stated.
+  - models: Models whose ID ends in :free
+    condition: Applies after a balance top-up, in place of the 20 per day limit
+    note: Calls to the free models themselves are not charged; the required top-up amount and the reset time are not stated.
+  - models: Models whose ID ends in :free
+    condition: Applies after a balance top-up, in place of the 4 per minute limit
   terms:
   - Free models are meant for tests and prototypes; models may be removed from the list or become paid without notice
   - Requests and responses of liquid/lfm-3-1.7b:free may be stored; the provider advises against using it for sensitive or personal data
