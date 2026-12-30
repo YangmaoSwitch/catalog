@@ -4,7 +4,7 @@ homepage: https://arka.builditomi.com/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
+last_verified: '2026-12-30'
 summary: 印度 BuildItOmi 的模型 API，每个账号一次性赠送 100 万 tokens（输入输出合计），无需绑卡，不过期；用完后需充值才能继续调用，首次充值赠送等额用量；仅提供 arka-1.2-max 一个模型。
 api:
   protocol:
