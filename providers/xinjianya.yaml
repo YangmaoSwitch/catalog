@@ -5,14 +5,14 @@ homepage: https://new.xinjianya.top
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-28'
+last_verified: '2026-12-30'
 summary: 个人运营的公益 API 中转站（New API 站），官网首页写明完全免费，额度通过在个人资料页签到获取，签到额度数值未公布；站方自述不稳定、随时可能中断，并曾因服务器更新丢失数据要求重新注册。
 api:
   protocol:
   - openai
   base_url: https://new.xinjianya.top/v1
   models_access: quota
-  free_model_rule: 2026-12-27 公开价格接口列出 37 个模型，default 与 GPT 两个分组倍率均为 0、模型单价为 0；此前 FAQ 写明需通过签到获取额度才能调用（2026-12-27 文档站无法访问，未能复核），两处说法并存，按“需要签到额度”处理。模型广场中部分模型成功率为 0%，可用模型以站内模型广场和排行榜为准。站方未说明各模型的上游来源，此前联系页写明接受用户贡献渠道。
+  free_model_rule: 2026-12-30 公开价格接口列出 20 个模型（2026-12-27 为 37 个），均在 default 分组，GPT 分组下没有模型；两个分组倍率均为 0、模型单价为 0。此前 FAQ 写明需通过签到获取额度才能调用（2026-12-30 文档站仍无法访问，未能复核），两处说法并存，按“需要签到额度”处理。模型广场中部分模型成功率很低或为 0%，可用模型以站内模型广场和排行榜为准。站方未说明各模型的上游来源，此前联系页写明接受用户贡献渠道。
 signup:
   url: https://new.xinjianya.top/register
   requires:
@@ -26,7 +26,7 @@ quotas:
   condition: 需登录后在个人资料页手动签到
   evidence: https://new.xinjianya.top/api/status
   quote: 签到得额度不变
-  note: 官方未公布每次签到的额度数值，也未写明签到周期，此处按每日签到填写，待确认。站内额度以自定义货币显示（公告称 1 刀:10 银狮）。公开价格接口同时显示 default 分组倍率为 0。原出处文档站 FAQ 在 2026-12-27 无法访问，改以站点状态接口中的公告为出处。
+  note: 官方未公布每次签到的额度数值，也未写明签到周期，此处按每日签到填写，待确认。站内额度以自定义货币显示（公告称 1 刀:10 银狮）。公开价格接口同时显示 default 分组倍率为 0。原出处文档站 FAQ 在 2026-12-27 和 2026-12-30 均无法访问，以站点状态接口中的公告为出处。
 overage: unknown
 expires: null
 onboarding:
@@ -57,12 +57,12 @@ sources:
 en:
   summary: A personally run non-profit API relay (New API site). Its home page says it is completely free; quota is obtained by checking in on the profile page, and the check-in amount is not published. The operator describes the service as unstable and liable to stop at any time, and once asked users to re-register after a server update lost data.
   signup_notes: Email sign-up needs a verification code; the site status endpoint also shows GitHub and LinuxDO (trust level 1 or above) sign-in enabled. Check-in is on the profile page and needs a captcha. The docs also list a second station at https://星见雅.cn/v1.
-  free_model_rule: On 2026-12-27 the public pricing endpoint listed 37 models, with a group ratio of 0 for both the default and GPT groups and a model price of 0, while the FAQ previously said calls need quota from check-in (the docs site was unreachable on 2026-12-27, so this could not be re-checked); this entry assumes check-in quota is needed. Some models show a 0% success rate; check the site's model page and rankings for what works. The site does not say where its upstream model access comes from; the contact page previously said it accepts channels contributed by users.
+  free_model_rule: On 2026-12-30 the public pricing endpoint listed 20 models (37 on 2026-12-27), all in the default group and none in the GPT group, with a group ratio of 0 for both groups and a model price of 0. The FAQ previously said calls need quota from check-in (the docs site was still unreachable on 2026-12-30, so this could not be re-checked); this entry assumes check-in quota is needed. Some models show a very low or 0% success rate; check the site's model page and rankings for what works. The site does not say where its upstream model access comes from; the contact page previously said it accepts channels contributed by users.
   tags:
   - Daily credits
   quotas:
   - condition: Check in manually on the profile page after logging in
-    note: The amount per check-in is not published and the check-in interval is not stated; entered here as daily, to be confirmed. Quota is shown in a custom currency (an announcement gives 1 USD to 10 units). The public pricing endpoint also shows a group ratio of 0 for the default group. The FAQ used as the earlier source was unreachable on 2026-12-27, so the source is now the announcement in the site status endpoint.
+    note: The amount per check-in is not published and the check-in interval is not stated; entered here as daily, to be confirmed. Quota is shown in a custom currency (an announcement gives 1 USD to 10 units). The public pricing endpoint also shows a group ratio of 0 for the default group. The FAQ used as the earlier source was unreachable on both 2026-12-27 and 2026-12-30, so the source is the announcement in the site status endpoint.
   terms:
   - Do not register several accounts and use them at the same time; accounts found doing so are banned
   - Sharing your key on LM Speed is prohibited and leads to a ban
