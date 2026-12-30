@@ -4,8 +4,8 @@ homepage: https://naga.ac
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
-summary: 聚合平台（API 中转），ID 以 :free 结尾的模型免费调用，全部免费模型合计每分钟 10 次、每天 100 次请求，无需充值；其余模型按用量付费。
+last_verified: '2026-12-30'
+summary: 聚合平台（API 中转），ID 以 :free 结尾的模型免费调用，全部免费模型合计每分钟 10 次、每天 100 次请求，无需充值；其余模型按用量付费。另有新年充值活动（2026-12-31 15:00 UTC 至 2027-01-10），充值满 25 美元加赠 10% 至 30% 额度，每个账号最多赠 100 美元。
 api:
   protocol:
   - openai
@@ -39,6 +39,25 @@ quotas:
   models: 全部免费模型合计（ID 以 :free 结尾）
   evidence: https://naga.ac/pricing
   quote: 'Rate limits: 10 RPM / 100 RPD'
+- unit: usd
+  amount: 100
+  period: one-time
+  scope: account
+  models: 付费模型
+  condition: 新年充值活动，须先付费充值；2026-12-31 15:00 UTC 至 2027-01-10（UTC）期间发起的充值，满 25 美元赠 10%，满 50 美元赠 20%，满 100 美元赠 30%
+  note: 100 美元是整个活动期间每个账号的赠送上限，不是直接赠送。自动充值也适用，银行转账不适用；与邀请首充加赠不叠加，取较高的一项；退款时赠送额度一并收回。
+  evidence: https://docs.naga.ac/account/add-credits.md
+  quote: An account gets at most $100 in bonus credits over the whole offer.
+- unit: usd
+  amount: null
+  period: one-time
+  scope: account
+  models: 付费模型
+  condition: 通过他人邀请链接注册的用户，首次付费充值时加赠 25% 额度
+  new_users: true
+  note: 赠送额按首次充值金额的 25% 计算，邀请文档未写明上限；充值活动期间取两项中较高的一项。
+  evidence: https://docs.naga.ac/account/referrals.md
+  quote: A referred user gets 25% extra credits on their first top-up.
 overage: blocked
 expires: null
 onboarding:
@@ -64,7 +83,7 @@ sources:
 - https://naga.ac/legal/terms
 - https://naga.ac/legal/privacy
 en:
-  summary: Aggregator (API relay); models whose ID ends in :free cost nothing, with 10 requests per minute and 100 per day across all free models and no top-up needed; other models are pay-as-you-go.
+  summary: Aggregator (API relay); models whose ID ends in :free cost nothing, with 10 requests per minute and 100 per day across all free models and no top-up needed; other models are pay-as-you-go. A New Year top-up offer (2026-12-31 15:00 UTC to 2027-01-10) adds 10% to 30% in bonus credits on top-ups of $25 or more, up to $100 per account.
   signup_notes: Sign up with email, Google, GitHub or Discord; free models need no top-up.
   free_model_rule: Only models whose ID ends in :free are free; other models priced at 0 still need a balance of at least 0.05 credits (1 credit is 1 US dollar)
   tags:
@@ -74,6 +93,12 @@ en:
   - models: All free models combined (IDs ending in :free)
     note: The window starts with the first request and resets after 24 hours; shared by all keys, and adding credits does not change the free-model limit.
   - models: All free models combined (IDs ending in :free)
+  - models: Paid models
+    condition: New Year top-up offer, paid top-up required; top-ups started from 2026-12-31 15:00 UTC through 2027-01-10 (UTC) get 10% from $25, 20% from $50 and 30% from $100
+    note: $100 is the maximum bonus per account over the whole offer, not a direct gift. Auto top-up counts, bank transfers do not; it does not stack with the referral first top-up bonus (the larger one applies), and a refund removes the bonus.
+  - models: Paid models
+    condition: Users who signed up through someone's referral link get 25% extra credits on their first paid top-up
+    note: The bonus is 25% of the first top-up, and the referral doc states no cap; while a top-up offer runs, the larger of the two bonuses applies.
   terms:
   - One account per person; using multiple accounts is prohibited (section 4)
   - NagaAI does not train on inputs or outputs, but third-party providers process each request and NagaAI cannot guarantee they do not retain it or train on it; this applies to free and paid models
