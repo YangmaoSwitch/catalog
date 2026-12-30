@@ -4,8 +4,8 @@ homepage: https://zenmux.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
-summary: 模型聚合网关，模型列表中标为 Free 的几个模型（以及单价同为 0 的 LingSante-3.1-air-VL）输入输出单价为 0 美元，可用按量付费 API Key 调用；官方未公布这些模型的用量上限，账户余额不能为负。另有 12 月 23 日至 1 月 8 日的消费返额度活动，须先报名并用自己充值的余额消费，最高返 500 美元。
+last_verified: '2026-12-30'
+summary: 模型聚合网关，模型列表中标为 Free 的几个模型（以及单价同为 0 的 LingSante-3.1-air-VL）输入输出单价为 0 美元，可用按量付费 API Key 调用；官方未公布这些模型的用量上限，账户余额不能为负。另有 12 月 23 日至 1 月 8 日的消费返额度活动，须先报名并用自己充值的余额消费，最高返 500 美元；推荐好友注册并完成首次充值，每成功一位得 5 美元额度。
 api:
   protocol:
   - openai
@@ -46,6 +46,14 @@ quotas:
   note: 活动页标注时间为 Dec 23 - Jan 8（页面未写年份，按当前活动理解为 2026-12-23 至 2027-01-08）。500 美元是返还上限，不是直接赠送，须先付费消费。活动详情页未能读到，返还额度的有效期、到账时间和适用模型范围未确认，以活动详情为准
   evidence: https://zenmux.ai/campaign
   quote: Join first to earn up to $500 on full-price, pay-as-you-go usage funded by your own top-ups.
+- unit: usd
+  amount: 5
+  period: one-time
+  scope: account
+  condition: 好友须通过推荐链接注册并完成首次充值；每成功推荐一位，推荐人得 5 美元额度
+  note: 5 美元为每位成功推荐的奖励，自动到账，官方写明推荐奖励次数不限；注册本身不赠送，须好友付费充值。被推荐的好友首次充值另得 5% 的按量付费（PAYG）额度。奖励额度的有效期未写明。价格总览页另列按量付费充值赠送 +10% 额度，未写规则
+  evidence: https://zenmux.ai/pricing/promotions
+  quote: You get $5 Credit reward per successful referral
 overage: unknown
 expires: null
 onboarding:
@@ -75,7 +83,7 @@ sources:
 - https://zenmux.ai/docs/guide/advanced/error-codes.html
 - https://zenmux.ai/docs/terms-of-service.html
 en:
-  summary: Model aggregation gateway; the few models marked Free in the model list (plus LingSante-3.1-air-VL, also priced at $0) are priced at $0 for input and output and can be called with a pay-as-you-go API key; no usage limits are published for them, and the account balance must not be negative. A spend-back event also runs from December 23 to January 8, returning up to $500 in credits on usage paid from your own top-ups after you join.
+  summary: Model aggregation gateway; the few models marked Free in the model list (plus LingSante-3.1-air-VL, also priced at $0) are priced at $0 for input and output and can be called with a pay-as-you-go API key; no usage limits are published for them, and the account balance must not be negative. A spend-back event also runs from December 23 to January 8, returning up to $500 in credits on usage paid from your own top-ups after you join. Referring a friend who signs up and completes a first top-up earns $5 in credits per successful referral.
   signup_notes: Sign in with email, GitHub or Google. The Free subscription plan works only in the web Studio Chat and has no API access; calling free models through the API uses a pay-as-you-go (PAYG) API key.
   free_model_rule: Follow the Free filter in the official model list; prices are shown as $0 per million input and output tokens; inclusionai/lingsante-3.1-air-vl is not under the Free filter but is priced at $0 on its model page; meta/muse-ember-1.1 is no longer under the Free filter and is now priced at $0.07 input and $0.35 output per million tokens; inclusionai/lingdt-decision-fast-1.0 is no longer under the Free filter and is now priced at $0.03 per million input tokens ($0 output); inclusionai/ling-3.2-flash became paid in 2026-11 ($0.3 input / $0.9 output per million tokens); the list changes
   tags:
@@ -87,6 +95,8 @@ en:
   - models: Full-price pay-as-you-go (PAYG) usage
     condition: Join the event first, then spend at full price from your own top-ups; each $1 spent returns $1 in AI credits
     note: The campaign page gives the dates as Dec 23 - Jan 8 (no year shown; read as 2026-12-23 to 2027-01-08 for the current event). $500 is the maximum returned, not a direct gift, and paid spending is required first. The event detail page could not be read, so the validity of the returned credits, when they arrive and which models count are unconfirmed; follow the event details
+  - condition: The friend must sign up through your referral link and complete a first top-up; you get $5 in credits per successful referral
+    note: The $5 is per successful referral and credited automatically, and the page states no limit on referral rewards; signing up alone gives nothing, the friend has to make a paid top-up. The referred friend also gets a 5% pay-as-you-go (PAYG) bonus on the first top-up. How long the reward credits stay valid is not stated. The pricing overview page separately lists a +10% credits top-up bonus for pay-as-you-go without giving rules
   terms:
   - No frequent or bulk account registration (3.3)
   - Accounts may not be lent, leased, transferred or used by others without consent (3.3)
