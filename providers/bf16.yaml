@@ -4,7 +4,7 @@ homepage: https://bf16.ai/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
+last_verified: '2026-12-30'
 summary: 提供去除拒答的开源权重模型（DeepSeek、GLM、Kimi、Qwen）的 API 平台，新账号验证邮箱后获赠 0.20 美元额度，30 天内有效，无需绑卡；开源项目维护者可另行申请 50 美元 API 额度，在主流公开平台发布接入教程或测评的作者经 72 小时阅读量观察和人工审核后可获 20–50 美元 API 额度（爆款内容最多每篇 150 美元）。
 api:
   protocol:
@@ -56,6 +56,15 @@ quotas:
   note: 图文教程 20 美元，视频教程或深度测评 50 美元；内容获得 1 万以上自然浏览或带来 10 个以上付费读者时可再申请 50–100 美元奖励（每篇合计最多 150 美元）；另可通过个人推荐链接获得被推荐读者付费消费 10% 的额度（每位读者最多 50 美元，推荐人数不限，30 天结算期，不过期）；非现金 API 额度，不可提现、不可转让；一次性额度技术上 365 天过期，活跃创作者可申请延期；每发布一篇覆盖不同客户端、模型或主要流程的新教程可再次申请；不会自动发放；刷屏推广、私信群发、虚假测评不予发放。
   evidence: https://bf16.ai/creator-grants
   quote: $20 or $50 after 72-hour readership review (repeatable)
+- unit: usd
+  amount: null
+  period: one-time
+  scope: account
+  new_users: true
+  condition: 仅限通过他人推荐链接注册的新用户，首次充值后获得（充值最低 10 美元）
+  note: 首充赠送额度，需先付费充值；官方公开页面未公布金额，登录后在控制台的 Referrals 页面查看；每个账号和身份限一次；该笔充值退款或发生支付争议时，未用完的赠送额度作废，已用部分会被追回。
+  evidence: https://bf16.ai/creator-grants
+  quote: anyone signing up via your link also unlocks an exclusive new-user first-top-up perk
 overage: blocked
 expires: null
 onboarding:
@@ -104,6 +113,8 @@ en:
     note: Non-cash API credits, usable for API calls only, not withdrawable, never expire; an "Inference supported by bf16.ai" attribution link is required on the project docs or homepage and in the README; credits are only for project development, CI and demos; actively maintained repositories can apply for renewal once the credits are spent.
   - condition: 'Creator grants: first publish an original, reproducible bf16.ai setup guide or honest review on an established major public platform (YouTube, Bilibili, X, Threads, Medium, dev.to, Substack, Zenn, Qiita, note, Velog, Zhihu, Juejin, WeChat Official Accounts, CSDN, CNBlogs, Xiaohongshu or an active public GitHub repository), with a link to bf16.ai and a disclosure of referral links or the grant; anonymous paste sites (like Rentry), little-known personal sites and zero-readership posts do not qualify; submit the URL via the on-site form while signed in or email it from your account address to hello@bf16.ai; a first email reply comes after 3 hours confirming platform eligibility, and final manual review happens after 72 hours of public organic readership'
     note: $20 for a written walkthrough, $50 for a video tutorial or in-depth review; a post that reaches 10,000+ organic views or 10+ paying readers can request an extra $50–$100 (up to $150 total per post); a personal referral link also earns 10% of referred readers' paid spend as credit (up to $50 per reader, no cap on the number of readers, 30-day hold, never expires); non-cash API credits, not withdrawable or transferable; one-time grants carry a technical 365-day expiry that active creators can have extended; you can apply again for each substantially new guide covering a different client, model or workflow; credits are never auto-issued; spam, DM blasts and fake reviews are disqualified.
+  - condition: Only new users who sign up through someone's referral link, on their first top-up (minimum top-up $10)
+    note: First-top-up bonus credit, so a paid top-up is required; the amount is not published on public pages and is shown in Console → Referrals after sign-in; once per account and identity; if that top-up is refunded or disputed, the unspent bonus is forfeited and any spent part is recovered.
   terms:
   - The welcome credit is limited to one per person; it may be withheld or revoked for accounts created by scripts or in bulk, accounts using relay or disposable email addresses, and duplicate accounts (section 3)
   - Using multiple accounts to abuse promotional credit is prohibited (Tier 3)
