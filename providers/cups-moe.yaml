@@ -5,7 +5,7 @@ homepage: https://free-llm.cups.moe
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-30'
+last_verified: '2026-12-31'
 summary: 小欢博客站长个人运营的公益 API 中转站（New API 站），登录即送 200 次调用额度，每位用户每分钟限 2 次，剩余不超过 50 次时可留言申请补充；站方写明是试运营服务、随时可能停止，2026-03-12 公告称 GPT、Gemini 等部分模型因上游故障不可用，目前可用模型未确认。
 api:
   protocol:
