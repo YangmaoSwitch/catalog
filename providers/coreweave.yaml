@@ -4,7 +4,7 @@ homepage: https://coreweave.com/forge
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2026-12-31'
 summary: CoreWeave Forge 免费档提供 Serverless Inference 的 OpenAI 兼容 API，含一定 Inference 额度（官方未公布具体数值和是否按月发放），用尽后停止调用，需升级到 Pro 才能继续（已有 Inference 按量付费订阅的组织除外）。
 api:
   protocol:
