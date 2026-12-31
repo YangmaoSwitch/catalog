@@ -4,8 +4,8 @@ homepage: https://crowllm.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
-summary: 聚合网关，价格为 0 的“免费货架”模型不收费，无需绑卡；免费模型有每分钟次数上限（官方未公布具体数值），余额为 0 时能否继续调用官方只写明订阅套餐可以。另有付费充值翻倍活动（至 2026-12-31），需付款，不属于免费额度。
+last_verified: '2026-12-31'
+summary: 聚合网关，价格为 0 的“免费货架”模型不收费，无需绑卡；免费模型有每分钟次数上限（官方未公布具体数值），余额为 0 时能否继续调用官方只写明订阅套餐可以。另有付费充值翻倍活动（至 2027-01-29 21:00 UTC），需付款，不属于免费额度。
 api:
   protocol:
   - openai
@@ -51,7 +51,7 @@ sources:
 - https://crowllm.com/v1/models
 - https://crowllm.com/api/status
 en:
-  summary: Aggregator gateway; models on its zero-price "free shelf" cost nothing and need no card. Free calls have a per-minute ceiling (number not published); the site only states that plans keep the free shelf open at a zero balance. A paid top-up bonus (2x credit, until 2026-12-31) also runs; it requires payment and is not a free quota.
+  summary: Aggregator gateway; models on its zero-price "free shelf" cost nothing and need no card. Free calls have a per-minute ceiling (number not published); the site only states that plans keep the free shelf open at a zero balance. A paid top-up bonus (2x credit, until 2027-01-29 21:00 UTC) also runs; it requires payment and is not a free quota.
   free_model_rule: Models priced at zero for both input and output and open to the free group in the official price list (/api/pricing); a ":free" suffix alone does not mean free
   signup_notes: No credit card; sign in with GitHub, Google or Discord, no email/password registration
   tags:
