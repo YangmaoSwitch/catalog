@@ -4,7 +4,7 @@ homepage: https://fireworks.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2026-12-31'
 summary: 美国开源模型推理平台，新账号带 1 美元起步额度，用完后未绑定支付方式的账号会被暂停；另有 Inkling 2 Small 和 GLM 5.3 Flash 的 Serverless 训练（微调）限时免费到 1 月 7 日，推理照常计费；经已有用户邀请并领取邀请的 Nexus 新用户可得 1 周 Nexus Pro。
 api:
   protocol:
@@ -42,7 +42,7 @@ quotas:
   models: Inkling 2 Small、GLM 5.3 Flash（仅 Serverless 训练）
   condition: 限时活动，免费到 1 月 7 日；只免模型训练（微调）费用，不是免费推理
   evidence: https://fireworks.ai/pricing
-  note: 官方未设金额或 token 上限；每个账号每个模型同时只能有 1 个免费训练任务，排在付费任务之后调度；训练 token 和训练会话内对自己检查点的采样免费，训练后的部署与普通推理按正常价格计费；官方写明无需信用卡；截止日按 2026-12-07 的公告推算为 2027-01-07
+  note: 官方写明没有金额或 token 上限；每个账号每个模型同时只能有 1 个免费训练任务，计入账号的 Serverless 训练配额，排在付费任务之后调度；训练 token 免费，对自己检查点的采样仅在训练任务进行期间免费，训练会话删除或过期后按付费价计费；训练后的部署与普通推理按正常价格计费；官方未说明是否需要绑卡；截止日按 2026-12-07 的公告推算为 2027-01-07
   quote: Train Inkling 2 Small and GLM-5.3-Flash for free
 - unit: tokens
   amount: null
@@ -78,7 +78,7 @@ quotas:
   expires_days: 7
   new_users: true
   evidence: https://docs.fireworks.ai/nexus/plans
-  note: 被邀请人获赠 1 周 Nexus Pro；官方文档写明 Pro 套餐每月含 40 美元开源模型用量，并有每月上限和 5 小时会话上限，免费 1 周可用多少官方未说明；推荐功能并非对所有账号开放，需邀请人账号可用 Invite & Earn；Nexus 账号、Key 和计费与 Fireworks 平台账号分开，平台 Key 不带 Nexus 套餐；官方未说明是否需要绑卡、到期后是否自动续费
+  note: 被邀请人获赠 1 周 Nexus Pro；套餐内含用量只覆盖 Fireworks 开源模型，有每月上限和 5 小时会话上限，具体数值官方文档未公布；推荐功能并非对所有账号开放，需邀请人账号可用 Invite & Earn；Nexus 账号、Key 和计费与 Fireworks 平台账号分开，平台 Key 不带 Nexus 套餐；官方未说明是否需要绑卡、到期后是否自动续费
   quote: Gets a free week of Nexus Pro when they claim your invitation.
 overage: blocked
 expires: null
@@ -111,7 +111,7 @@ en:
   - condition: No payment method or no credits
   - models: Inkling 2 Small, GLM 5.3 Flash (Serverless Training only)
     condition: Limited-time promotion, free through January 7; covers model training (fine-tuning) only, not free inference
-    note: No dollar or token cap is stated; one active free run per model per account, scheduled behind paid work; trainer tokens and sampling from your own run's checkpoints are free, while deployments and regular inference are billed at normal rates; the provider says no credit card is required; the end date is taken as 2027-01-07 based on the 2026-12-07 announcement
+    note: The provider states that no dollar or token cap applies; one active free run per model per account, counted toward the account's serverless training quota and scheduled behind paid work; trainer tokens are free, and sampling from your own run's checkpoints is free only while the training run is active, then billed at paid rates once the session is deleted or expires; deployments and regular inference are billed at normal rates; it is not stated whether a card is needed; the end date is taken as 2027-01-07 based on the 2026-12-07 announcement
   - models: Fireworks Nexus (Nexus Pro plan, used through Nexus Auto)
     condition: 'Limited-time event: register for the Fireworks Ultra-fast Buildathon (2026-12-14 to 12-20, online) without an existing Nexus account'
     note: Gives 7 days of Nexus Pro; the amount of included usage is not published; Nexus accounts, keys and billing are separate from the Fireworks platform account, so you sign up separately at nexus.fireworks.ai and a platform key does not carry a Nexus plan; Nexus access goes out on December 14; no registration deadline is stated, nor whether a card is needed or whether the plan renews into a paid one
@@ -120,6 +120,6 @@ en:
     note: Registrants who already have a Nexus account get $40 in credits instead of the 7-day Pro pass; what the credits can be spent on and how long they last is not stated; Nexus accounts are separate from the Fireworks platform account
   - models: Fireworks Nexus (Nexus Pro plan; Nexus Auto by default, or a chosen open model)
     condition: Claim an invitation through an existing Nexus user's referral link (referrals must be available on the inviter's account)
-    note: The invited friend gets a free week of Nexus Pro; the docs list $40 per month of included open model usage for Pro, with a monthly limit and a 5-hour session limit, but do not say how much of it a free week covers; referrals are not open to every account, so the inviter needs Invite & Earn; Nexus accounts, keys and billing are separate from the Fireworks platform account and a platform key does not carry a Nexus plan; it is not stated whether a card is needed or whether the plan renews into a paid one
+    note: The invited friend gets a free week of Nexus Pro; included usage covers Fireworks open models only, with a monthly limit and a 5-hour session limit whose amounts the docs do not publish; referrals are not open to every account, so the inviter needs Invite & Earn; Nexus accounts, keys and billing are separate from the Fireworks platform account and a platform key does not carry a Nexus plan; it is not stated whether a card is needed or whether the plan renews into a paid one
   terms:
   - Prepaid billing; usage pauses when the balance runs out unless Auto Reload is turned on, which the user must enable
