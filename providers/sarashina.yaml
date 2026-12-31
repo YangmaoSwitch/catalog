@@ -1,0 +1,104 @@
+id: sarashina
+name: Sarashina API
+homepage: https://sarashina.ai
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-31'
+summary: 软银子公司 SB Intuitions 的日语大模型服务，目前为免费测试版，10 个模型的 API 均可免费调用，按模型限每分钟 30 至 120 次请求；仅限日本境内的个人和法人使用，测试版结束时间未定。
+api:
+  protocol:
+  - openai
+  base_url: https://api.sarashina.ai/v1
+  models_access: free
+  free_models:
+  - sarashina3.2-mini-thinking
+  - sarashina3.2v-nano-thinking
+  - sarashina3-nano
+  - sarashina3-guard
+  - sarashina3-embedding
+  - sarashina3.2v-embedding
+  - sarashina3-rerank
+  - sarashina3.2-translate
+  - sarashina3.2-asr
+  - sarashina3.2-tts
+  free_model_rule: 免费测试版期间全部模型免费；其中对话生成模型为 sarashina3.2-mini-thinking、sarashina3.2v-nano-thinking 和 sarashina3-nano，其余为审核、向量、重排、翻译和语音专用模型
+signup:
+  url: https://chat.sarashina.ai/
+  requires:
+  - google
+  notes: 使用 Google 账号登录，无需事先申请。仅限居住在日本的个人或总部在日本的法人，日本境外访问会返回 403；未满 18 岁需监护人同意。
+quotas:
+- unit: requests
+  amount: 60
+  period: minute
+  scope: model
+  models: sarashina3.2-mini-thinking、sarashina3.2v-nano-thinking、sarashina3-rerank、sarashina3.2-translate、sarashina3.2-asr
+  note: 按签约主体与模型的组合分别计算；每日或每月总量上限官方未公布，限制值可能调整
+  evidence: https://docs.sarashina.ai/rate-limits
+  quote: sarashina3.2-mini-thinking60
+- unit: requests
+  amount: 120
+  period: minute
+  scope: model
+  models: sarashina3-nano、sarashina3-guard、sarashina3-embedding、sarashina3.2v-embedding
+  note: 按签约主体与模型的组合分别计算
+  evidence: https://docs.sarashina.ai/rate-limits
+  quote: sarashina3-nano120
+- unit: requests
+  amount: 30
+  period: minute
+  scope: model
+  models: sarashina3.2-tts
+  note: 按签约主体与模型的组合分别计算
+  evidence: https://docs.sarashina.ai/rate-limits
+  quote: sarashina3.2-tts30
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://chat.sarashina.ai/dashboard/api-keys
+terms:
+- point: 仅限居住在日本的个人或总部在日本的法人使用（第 3 条）
+  url: https://sarashina.ai/terms
+- point: 禁止为规避速率限制或免费额度而注册或使用多个账号（第 10 条）
+  url: https://sarashina.ai/terms
+- point: 输入和输出数据可被用于模型训练，只有付费方案可以选择退出（第 11 条）
+  url: https://sarashina.ai/terms
+- point: API Key 不得向第三方披露、出借或共享（特记事项第 1 条）
+  url: https://sarashina.ai/terms
+- point: 禁止用程序自动提取输出数据，禁止用于开发竞争或类似服务（第 10 条）
+  url: https://sarashina.ai/terms
+- point: 免费测试版的结束时间未定
+  url: https://sarashina.ai
+tags:
+- 免费模型
+sources:
+- https://sarashina.ai
+- https://docs.sarashina.ai/
+- https://docs.sarashina.ai/introduction
+- https://docs.sarashina.ai/rate-limits
+- https://docs.sarashina.ai/api-reference/chat-completions
+- https://sarashina.ai/terms
+- https://www.sbintuitions.co.jp/news/press/20261013_01/
+- https://www.sbintuitions.co.jp/blog/entry/2026/11/06/100000
+en:
+  summary: Japanese-focused LLM service from SoftBank subsidiary SB Intuitions, currently a free beta. All 10 models can be called through the API at no charge, limited to 30 to 120 requests per minute depending on the model. Only for individuals and companies in Japan; the end date of the beta is undecided.
+  signup_notes: Sign in with a Google account; no prior application needed. Only for individuals living in Japan or companies headquartered there, and access from outside Japan returns 403. Users under 18 need a guardian's consent.
+  free_model_rule: All models are free during the free beta. The chat models are sarashina3.2-mini-thinking, sarashina3.2v-nano-thinking and sarashina3-nano; the rest are dedicated moderation, embedding, rerank, translation and speech models
+  tags:
+  - Free models
+  quotas:
+  - models: sarashina3.2-mini-thinking, sarashina3.2v-nano-thinking, sarashina3-rerank, sarashina3.2-translate, sarashina3.2-asr
+    note: Counted separately for each combination of contracting party and model; no daily or monthly cap is published, and the limits may change
+  - models: sarashina3-nano, sarashina3-guard, sarashina3-embedding, sarashina3.2v-embedding
+    note: Counted separately for each combination of contracting party and model
+  - models: sarashina3.2-tts
+    note: Counted separately for each combination of contracting party and model
+  terms:
+  - Only for individuals living in Japan or companies headquartered in Japan (Article 3)
+  - Creating or using multiple accounts to get around rate limits or free allowances is prohibited (Article 10)
+  - Inputs and outputs may be used for model training; only paid plans can opt out (Article 11)
+  - API keys may not be disclosed, lent or shared with third parties (Special provisions, Article 1)
+  - Automated extraction of output data by programs, and use for developing competing or similar services, are prohibited (Article 10)
+  - The end date of the free beta is undecided
