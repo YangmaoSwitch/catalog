@@ -4,8 +4,8 @@ homepage: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
-summary: 法国云厂商 OVHcloud 的模型服务，不带 Key 匿名调用全部模型免费，按 IP、按模型每分钟限 2 次；自研 Olala 系列 3 个模型和 4 个 NVIDIA 语音合成模型在官方目录中标价为 0，带 Key 调用每分钟限 400 次；Batch API 官方页面标注测试期间免费，但所写的 2 个月测试时长已过，使用前需确认计费；首次创建 Public Cloud 项目另有 200 美元试用额度，一个月内有效，需先添加支付方式，用完或到期后自动扣费。
+last_verified: '2026-12-31'
+summary: 法国云厂商 OVHcloud 的模型服务，不带 Key 匿名调用全部模型免费，按 IP、按模型每分钟限 2 次；自研 Olala 系列 3 个模型和 4 个 NVIDIA 语音合成模型在官方目录中标价为 0，带 Key 调用每分钟限 400 次；Batch API 官方页面标注测试期间免费，但所写的 2 个月测试时长已过，使用前需确认计费；首次创建 Public Cloud 项目另有 200 美元试用额度，一个月内有效，需先添加支付方式，用完或到期后自动扣费；2027-01-28 前新老客户可用官方博客公布的代码激活 50 欧元 AI Endpoints 代金券，限前 100 次激活，一个月内有效，需先添加支付方式，超出或到期后自动扣费。
 api:
   protocol:
   - openai
@@ -67,7 +67,7 @@ quotas:
   amount: null
   period: one-time
   scope: project
-  models: 支持 Batch API 的对话模型和向量模型
+  models: 支持 Batch API 的对话模型、向量模型和 Qwen3Guard 内容审核模型
   condition: 仅限 Batch API（/v1/batches）异步任务，不支持匿名调用；需要 API Key，Key 需要已绑定支付方式的 Public Cloud 项目
   evidence: https://labs.ovhcloud.com/en/ai-endpoint-batch-api/
   note: 官方 Labs 页面标注“Beta open”和“Free during the beta”，官方未公布免费用量总额。同页写测试时长 2 个月、发布日期 2026-05-15，按此计算已过期，但页面仍显示测试开放中；同页写正式发布（General Availability）时价格为实时接口的 5 折，但规格表在测试版一栏也列出 5 折，FAQ 写成功处理的请求会计费，官方博客也写便宜 50%，说法不一致。实际是否扣费未经确认，使用前请先在控制台或向官方核实。文档写明单个文件最大 200 MB、每批最多 50,000 条请求、最多同时处理 5 批
@@ -81,6 +81,16 @@ quotas:
   evidence: https://catalog.endpoints.ai.ovh.net/rest/v1/models_v2?id=eq.nvr-tts-en-us
   note: 官方目录接口中这 4 个 NVIDIA Riva 语音合成模型按输入字符计价，标价均为 0，同一接口写明带 Key 限速 400 req/m；官方未公布免费期限，页面没有使用“免费”字样。只能把文字转成语音，不能对话，使用各模型单独的接口地址，不走 chat/completions。图片模型 stable-diffusion-xl-base-v10 目前标价也为 0，但官方已公布 2027-02-10 下线。超出返回 429
   quote: '"price_unit":"million_input_chars","price_usd":0,"price_xof":0}'
+- unit: credits
+  amount: 50
+  period: one-time
+  scope: account
+  expires_days: 30
+  models: AI Endpoints 的付费用量，免费服务（如免费测试中的服务）除外
+  condition: 2026-12-31 00:00 至 2027-01-28 23:59（巴黎时间）在控制台输入代码激活，限前 100 次激活，先到先得；新老客户均可，需先在账号中添加有效支付方式，并已有 Public Cloud 项目；额度用完或到期后的用量自动从该支付方式扣费
+  evidence: https://blog.ovhcloud.com/en/posts/ai-endpoints-coupon-new-year-2027/
+  note: 金额单位为欧元，即 50 欧元代金券，不含税，按账号所属市场的币种标示。官方博客公布的代码为“Advent calendar - AI Endpoints gift”，在控制台的 AI Endpoints 页面输入。自激活起一个月内有效，此处按 30 天填写；只抵扣激活所在项目的 AI Endpoints 账单，不能与其他优惠、代金券或折扣叠加。每个自然人或法人限用一张，有多个账号也一样。页面未显示剩余名额，可能提前领完
+  quote: And because this is the season for giving, we have a €50 coupon for AI Endpoints to share with you.
 overage: blocked
 onboarding:
   level: L1
@@ -90,7 +100,7 @@ tags:
 - 试用
 - 限时免费
 en:
-  summary: Model service of the French cloud provider OVHcloud. Anonymous calls without a key are free for every model, limited to 2 requests per minute per IP and per model; three OVHcloud Olala models and four NVIDIA text-to-speech models are listed at price 0 in the official catalog and allow 400 requests per minute with a key. The Batch API is marked free during its beta, but the stated 2-month duration has passed, so confirm billing before use. A first Public Cloud project also gets a US$ 200 trial credit valid for one month; a payment method must be added first, and usage after the credit is used up or expires is charged automatically.
+  summary: Model service of the French cloud provider OVHcloud. Anonymous calls without a key are free for every model, limited to 2 requests per minute per IP and per model; three OVHcloud Olala models and four NVIDIA text-to-speech models are listed at price 0 in the official catalog and allow 400 requests per minute with a key. The Batch API is marked free during its beta, but the stated 2-month duration has passed, so confirm billing before use. A first Public Cloud project also gets a US$ 200 trial credit valid for one month; a payment method must be added first, and usage after the credit is used up or expires is charged automatically. Until 2027-01-28, new and existing customers can activate a €50 AI Endpoints coupon with a code published on the official blog, limited to the first 100 activations and valid for one month; a payment method must be added first, and usage beyond the coupon or after it expires is charged automatically.
   signup_notes: Anonymous calls need no signup; creating an API key requires an OVHcloud account and a Public Cloud project with a payment method, and calls with a key are billed per use
   free_model_rule: Anonymous calls (no key) are free for every model; for real-time calls with a key only the models listed at price 0 in the official catalog cost nothing (currently the three Olala text models, plus four nvr-tts text-to-speech models and stable-diffusion-xl-base-v10, which is being retired), the others are billed per use; the Batch API is marked free during its beta, confirm billing before use
   tags:
@@ -110,9 +120,12 @@ en:
   - models: Qwen3Guard-Gen-0.6B, Qwen3Guard-Gen-8B, counted separately for each model
     condition: Calls with an API key; the key needs a Public Cloud project with a payment method
     note: The official catalog API lists input and output price 0 for these two models, marked beta (published 2026-01-21), and a keyed rate limit of 400 req/m; no end date is published and the pages do not use the word "free". Both are content-safety moderation models called through chat/completions; they only return a safety label (Safe / Controversial / Unsafe) and categories and cannot be used as general chat models. 429 when exceeded
-  - models: Chat and embedding models supported by the Batch API
+  - models: Chat, embedding and Qwen3Guard moderation models supported by the Batch API
     condition: Only asynchronous jobs through the Batch API (/v1/batches), no anonymous access; needs an API key, and the key needs a Public Cloud project with a payment method
     note: The official Labs page says "Beta open" and "Free during the beta"; no total free amount is published. The same page gives a duration of 2 months and a release date of 2026-05-15, which would have passed, yet it still shows the beta as open. It says the price is 50% of the real-time API at General Availability, but its specification table also lists 50% off in the beta column, its FAQ says successfully processed requests are billed, and the official blog says 50% cheaper, so the statements conflict. Whether usage is actually charged is unconfirmed; check in the console or with OVHcloud before use. The docs state a maximum of 200 MB per file, 50,000 requests per batch and 5 batches in progress at once
   - models: nvr-tts-en-us, nvr-tts-de-de, nvr-tts-es-es, nvr-tts-it-it (text to speech), counted separately for each model
     condition: Calls with an API key; the key needs a Public Cloud project with a payment method
     note: The official catalog API prices these four NVIDIA Riva text-to-speech models per input character at 0 and lists a keyed rate limit of 400 req/m; no end date is published and the pages do not use the word "free". They only turn text into speech, cannot chat, and use their own endpoint addresses instead of chat/completions. The image model stable-diffusion-xl-base-v10 is currently also priced 0, but its removal on 2027-02-10 has been announced. 429 when exceeded
+  - models: Paid use of AI Endpoints; free services (such as those in free beta) are excluded
+    condition: Activated by entering the code in the console between 2026-12-31 00:00 and 2027-01-28 23:59 (Paris time), limited to the first 100 activations, first come, first served; open to new and existing customers, who must first add a valid payment method and have an existing Public Cloud project; usage after the credit is used up or expires is charged automatically to that payment method
+    note: The amount is in euros (a €50 coupon), excludes tax and is expressed in the currency of the account's market. The code published on the official blog is "Advent calendar - AI Endpoints gift", entered on the AI Endpoints page of the console. Valid for one month from activation, entered here as 30 days; it is deducted only from the AI Endpoints invoices of the project where it was activated and cannot be combined with other promotions, coupons or discounts. One coupon per natural or legal person, even with several accounts. The page does not show how many activations are left, so it may run out early
