@@ -4,8 +4,8 @@ homepage: https://getheli.ru/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
-summary: 俄罗斯的模型聚合平台，提供 13 个标价为 0 的模型（12 个对话、1 个向量），余额为 0 也可调用，每个账号每分钟 4 次、每天 20 次请求，需验证邮箱；充值后为每分钟 10 次、每天 60 次。另有首次充值优惠码，加赠 10%，最多 1000 卢布。
+last_verified: '2026-12-31'
+summary: 俄罗斯的模型聚合平台，提供 12 个标价为 0 的对话模型，余额为 0 也可调用，每个账号每分钟 4 次、每天 20 次请求，需验证邮箱；充值后为每分钟 10 次、每天 60 次。另有首次充值优惠码，加赠 10%，最多 1000 卢布；经推荐链接注册的新用户首次充值也有加赠。
 api:
   protocol:
   - openai
@@ -26,9 +26,8 @@ api:
   - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
   - google/gemma-4-26b-a4b-it:free
   - google/gemma-4-31b-it:free
-  - nvidia/nemotron-3.5-embed-8b:free
   free_pattern: ':free$'
-  free_model_rule: ID 以 :free 结尾的模型输入、输出标价均为 0；其中 nvidia/nemotron-3.5-embed-8b:free 是向量模型，不能用于对话；清单可能不经通知变动
+  free_model_rule: ID 以 :free 结尾的模型输入、输出标价均为 0；目前均为对话模型，没有免费的向量模型；清单可能不经通知变动
 signup:
   url: https://getheli.ru/register
   requires:
@@ -77,6 +76,15 @@ quotas:
   condition: 充值余额后适用，代替每分钟 4 次的限制
   evidence: https://getheli.ru/free
   quote: "Для таких запросов действует лимит частоты на аккаунт: 4 запросов в минуту и 20 запросов в сутки (после пополнения баланса — 10 запросов/мин и 60 запросов/сутки); ошибки 429/404 на стороне модели не расходуют суточную квоту, а при превышении API вернёт HTTP 429 с заголовком Retry-After."
+- unit: credits
+  amount: 1000
+  period: one-time
+  scope: account
+  new_users: true
+  condition: 新用户通过他人的推荐链接或合作伙伴链接注册，首次充值按金额加赠 5%
+  note: 1 点按 1 卢布计，1000 卢布是加赠上限，不是直接赠送，须先付费充值。官方说法不一致：合作伙伴页写加赠 5%、最多 1000 卢布；2026-12-30 的 12 月月报写推荐计划已更新，被邀请人加赠 15%、最多 1500 卢布，此处按较低的填写。自己邀请自己的账号不计推荐奖励。能否与优惠码 APITRACKER 叠加、赠送余额的有效期均未写明。
+  evidence: https://getheli.ru/partners
+  quote: "+5% к первому пополнению клиента (до 1 000 ₽) по вашей реферальной ссылке"
 overage: blocked
 expires: null
 onboarding:
@@ -102,9 +110,9 @@ sources:
 - https://getheli.ru/security
 - https://getheli.ru/legal/terms
 en:
-  summary: Russian model aggregator with 13 models priced at 0 (12 chat, 1 embeddings), callable with a zero balance; 4 requests per minute and 20 per day per account, email verification required; 10 per minute and 60 per day after a top-up. A promo code also adds 10% to the first top-up, up to 1,000 RUB.
+  summary: Russian model aggregator with 12 chat models priced at 0, callable with a zero balance; 4 requests per minute and 20 per day per account, email verification required; 10 per minute and 60 per day after a top-up. A promo code also adds 10% to the first top-up, up to 1,000 RUB; new users who register through a referral link also get a bonus on their first top-up.
   signup_notes: Email sign-up requires verifying the address; you can also sign in with Google or Yandex ID, with no further email verification. No top-up is needed for the free models.
-  free_model_rule: Models whose ID ends in :free are priced at 0 for input and output; nvidia/nemotron-3.5-embed-8b:free is an embeddings model and cannot be used for chat; the list may change without notice
+  free_model_rule: Models whose ID ends in :free are priced at 0 for input and output; all of them are currently chat models, with no free embeddings model; the list may change without notice
   tags:
   - Aggregator
   - Free models
@@ -121,6 +129,8 @@ en:
     note: Calls to the free models themselves are not charged; the required top-up amount and the reset time are not stated.
   - models: Models whose ID ends in :free
     condition: Applies after a balance top-up, in place of the 4 per minute limit
+  - condition: New users who register through someone's referral or partner link; the bonus is 5% of the first top-up
+    note: 1 credit is counted as 1 RUB. 1,000 RUB is the maximum bonus, not a direct gift, and a paid top-up is required first. The official pages disagree. The partner page says 5%, up to 1,000 RUB; the December digest of 2026-12-30 says the referral programme was updated and the invited user gets 15%, up to 1,500 RUB. The lower figure is used here. Referring your own accounts earns no reward. Whether it stacks with the promo code APITRACKER and how long the bonus balance is valid are not stated.
   terms:
   - Free models are meant for tests and prototypes; models may be removed from the list or become paid without notice
   - Requests and responses of liquid/lfm-3-1.7b:free may be stored; the provider advises against using it for sensitive or personal data
