@@ -4,7 +4,7 @@ homepage: https://infercom.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2026-12-31'
 summary: 欧洲推理平台，新账号赠送 5 欧元额度，无需信用卡，服务条款写明注册 30 天后过期；未绑定付款方式时每个模型每天最多 20 次请求。
 api:
   protocol:
