@@ -4,7 +4,7 @@ homepage: https://platform.openai.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2026-12-31'
 summary: OpenAI API 的八类免费内容：一是数据共享计划，符合资格的组织开启“与 OpenAI 共享流量”后，每天在指定模型上获得免费 Token（00:00 UTC 重置），账户余额须为正，共享的提示词和回复会提供给 OpenAI，超出部分按原价扣费；二是付费 ChatGPT Pro 或 Business 订阅的所有者可把订阅关联到自己的 API 组织，每月领取最多 500 美元 API 额度，当期未用完即作废；三是开源项目维护者可申请 Codex for Open Source，入选者可能获得 API 额度（金额未公布）；四是研究人员可申请 Researcher Access Program，最多 1000 美元 API 额度，有效期 12 个月；五是合作风投所投的初创公司可能获得免费 API 额度（金额未公布）；六是社区黑客松主办方可为活动申请 API 额度（金额未公布）；七是防御性网络安全项目可申请 Cybersecurity Grant Program，资助形式包括 API 额度；八是开源项目维护者可申请 Patch the Planet 安全计划，OpenAI 称参与项目可获 API 额度（金额未公布）。后六类都需申请并经审核。
 api:
   protocol:
