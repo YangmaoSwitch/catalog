@@ -4,7 +4,7 @@ homepage: https://hemmingway.io
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2026-12-31'
 summary: 自研写作模型的 API 平台，新账号创建首个预付费 Key 时赠送 0.50 美元额度，无需绑卡；官方另注明符合条件的新账号才可能获得，用完后需充值，5 美元起。
 api:
   protocol:
@@ -27,7 +27,7 @@ quotas:
   condition: 新账号创建首个预付费（Credit）Key 时发放，无需绑卡
   note: 金额见官方 llms.txt（称约 500 次请求）；平台页写明首个 Key 自动附带赠送额度，但未写金额，其常见问题又称“符合条件的新账号可能获得”，条件未公布。赠送额度的有效期未写明。
   evidence: https://hemmingway.io/llms.txt
-  quote: New prepaid accounts start with $0.50 free starter credit (~500 requests, no card needed) on their first prepaid key
+  quote: free starter credit (~500 requests, no card needed) on their first prepaid key
 overage: blocked
 expires: null
 onboarding:
