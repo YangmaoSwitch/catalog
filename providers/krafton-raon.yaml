@@ -4,7 +4,7 @@ homepage: https://raon.krafton.ai/en/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2026-12-31'
 summary: 韩国 KRAFTON 的 Raon 平台，raon-1-mini 模型的 API 目前限时免费，未公布截止日期；按组织限制每分钟请求数和 Token 数，具体数值未在公开文档中写明。
 api:
   protocol:
