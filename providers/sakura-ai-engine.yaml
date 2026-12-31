@@ -4,7 +4,7 @@ homepage: https://www.sakura.ad.jp/aipf/ai-engine/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2026-12-31'
 summary: 日本 Sakura Internet 的模型 API，免费计划每月可调用对话模型共 3,000 次，超出后限流、不会自动转为付费计划；需验证电话并绑定信用卡。
 api:
   protocol:
