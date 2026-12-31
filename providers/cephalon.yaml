@@ -5,7 +5,7 @@ homepage: https://cephalon.cloud
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-29'
+last_verified: '2026-12-31'
 summary: 算力与模型聚合平台。在校学生用微信完成学生认证后，每月可免费领 10,000 脑力值（按官方换算合 10 元），对话模型 API 也按脑力值结算；其余用量按量付费。
 api:
   protocol:
