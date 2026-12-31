@@ -1,0 +1,54 @@
+id: yituohub
+name: Yituo AI
+name_zh: 易拓AI
+homepage: https://yituohub.si
+region: cn
+api_usable: true
+status: verified
+last_verified: '2026-12-31'
+summary: 基于 New API 的 API 中转站，首页写明联系客服可领取 2 美元额度；领取条件、有效期和适用模型未公布，其余用量按量付费。
+api:
+  protocol:
+  - openai
+  base_url: https://api.yituohub.com/v1
+  models_access: quota
+signup:
+  url: https://yituohub.si/sign-up
+  requires: []
+  notes: 注册页只要求填写用户名和密码，并完成滑块验证；2 美元额度需另外联系客服领取。
+quotas:
+- unit: usd
+  amount: 2
+  period: one-time
+  scope: account
+  condition: 需联系客服领取
+  note: 首页在客户端配置区域标注此额度；是否仅限新用户、能否重复领取、有效期和适用模型，可读到的官方页面均未说明。
+  evidence: https://yituohub.si
+  quote: Contact support for $2 credit
+overage: unknown
+expires: null
+onboarding:
+  level: L2
+terms:
+- point: 站内公告（2026-05-02）称受 GPT 渠道封控影响，API 调用成本上升，计划调整分组倍率并关闭月卡等订阅；上游来源未见说明
+  url: https://yituohub.si/api/status
+tags:
+- 聚合
+- 试用
+sources:
+- https://yituohub.si
+- https://yituohub.si/sign-up
+- https://yituohub.si/learn?lesson=project-ai-doc-assistant
+- https://yituohub.si/cases?case=case-021
+- https://yituohub.si/api/status
+en:
+  summary: An API relay built on New API. Its homepage says users can contact support for a $2 credit; the conditions, validity and eligible models are not published, and other usage is pay as you go.
+  signup_notes: The sign-up page asks only for a username and password plus a slider check; the $2 credit must be requested from support separately.
+  tags:
+  - Aggregator
+  - Trial
+  quotas:
+  - condition: Must be requested from support
+    note: The homepage shows this credit in its client setup section. The official pages we could read do not say whether it is for new users only, whether it can be claimed more than once, how long it is valid or which models it covers.
+  terms:
+  - A site notice (2026-05-02) says restrictions on GPT channels raised API costs, and that group multipliers would be adjusted and monthly and other subscriptions closed; we found no statement of upstream sources
