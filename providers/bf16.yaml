@@ -4,7 +4,7 @@ homepage: https://bf16.ai/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2026-12-31'
 summary: 提供去除拒答的开源权重模型（DeepSeek、GLM、Kimi、Qwen）的 API 平台，新账号验证邮箱后获赠 0.20 美元额度，30 天内有效，无需绑卡；开源项目维护者可另行申请 50 美元 API 额度，在主流公开平台发布接入教程或测评的作者经 72 小时阅读量观察和人工审核后可获 20–50 美元 API 额度（爆款内容最多每篇 150 美元）。
 api:
   protocol:
@@ -65,6 +65,14 @@ quotas:
   note: 首充赠送额度，需先付费充值；官方公开页面未公布金额，登录后在控制台的 Referrals 页面查看；每个账号和身份限一次；该笔充值退款或发生支付争议时，未用完的赠送额度作废，已用部分会被追回。
   evidence: https://bf16.ai/creator-grants
   quote: anyone signing up via your link also unlocks an exclusive new-user first-top-up perk
+- unit: usd
+  amount: null
+  period: one-time
+  scope: account
+  condition: 元旦充值活动：需付费充值，单笔满 100 美元起；活动截至太平洋时间 2027 年 1 月 2 日（北京时间 1 月 3 日 16:00）
+  note: 按单笔充值金额阶梯加赠 API 额度：满 100 美元送 10%，满 250 美元送 15%，满 500 美元送 20%，满 1,000 美元送 25%；公开页面未说明加赠额度的有效期，以及能否与推荐首充赠送叠加；赠送额度不可退款，也不计入升档所需的充值总额；该笔充值退款或发生支付争议时，未用完的关联赠送额度作废，已用部分会被追回。
+  evidence: https://bf16.ai/pricing
+  quote: $100 +10% · $250 +15% · $500 +20% · $1,000 +25%
 overage: blocked
 expires: null
 onboarding:
@@ -115,6 +123,8 @@ en:
     note: $20 for a written walkthrough, $50 for a video tutorial or in-depth review; a post that reaches 10,000+ organic views or 10+ paying readers can request an extra $50–$100 (up to $150 total per post); a personal referral link also earns 10% of referred readers' paid spend as credit (up to $50 per reader, no cap on the number of readers, 30-day hold, never expires); non-cash API credits, not withdrawable or transferable; one-time grants carry a technical 365-day expiry that active creators can have extended; you can apply again for each substantially new guide covering a different client, model or workflow; credits are never auto-issued; spam, DM blasts and fake reviews are disqualified.
   - condition: Only new users who sign up through someone's referral link, on their first top-up (minimum top-up $10)
     note: First-top-up bonus credit, so a paid top-up is required; the amount is not published on public pages and is shown in Console → Referrals after sign-in; once per account and identity; if that top-up is refunded or disputed, the unspent bonus is forfeited and any spent part is recovered.
+  - condition: 'New Year top-up event: a paid top-up of at least $100 in a single order is required; runs until January 2, 2027 Pacific time (January 3, 16:00 Beijing time)'
+    note: 'Bonus API credit tiered by the size of the single order: 10% from $100, 15% from $250, 20% from $500 and 25% from $1,000; the public pages do not say how long the bonus credit is valid or whether it stacks with the referral first-top-up bonus; bonus credit is not refundable and does not count toward the top-up total that raises the tier; if that top-up is refunded or disputed, the unspent linked bonus is forfeited and any spent part is recovered.'
   terms:
   - The welcome credit is limited to one per person; it may be withheld or revoked for accounts created by scripts or in bulk, accounts using relay or disposable email addresses, and duplicate accounts (section 3)
   - Using multiple accounts to abuse promotional credit is prohibited (Tier 3)
