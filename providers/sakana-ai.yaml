@@ -1,0 +1,80 @@
+id: sakana-ai
+name: Sakana AI
+homepage: https://sakana.ai
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-31'
+summary: 日本 Sakana AI 的模型 API，2027-01-31 前从 Sakana Code 登录并符合条件的账号可获 10 美元额度，每个账号一次，限前 5,000 个账号，额度自发放起 1 个月内有效；是否符合条件由官方判定。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://api.sakana.ai/v1
+  anthropic_base_url: https://api.sakana.ai
+  models:
+  - fugu-max
+  - fugu-max-v2.0
+  - fugu
+  - fugu-ultra
+  - sakana-namazu
+  models_access: quota
+signup:
+  url: https://console.sakana.ai/login
+  requires:
+  - email
+  regions_blocked:
+  - 欧洲经济区
+  - 英国
+  - 瑞士
+  min_age: 18
+  notes: 可用邮箱登录链接或 Google 账号登录；领取额度需安装 Sakana Code（桌面版支持 macOS，命令行版支持 macOS 和 Linux，暂不支持 Windows）并从中登录。公开页面未说明是否需要绑卡。
+quotas:
+- unit: usd
+  amount: 10
+  period: one-time
+  scope: account
+  condition: 2026-12-15 至 2027-01-31 23:59（日本时间）期间从 Sakana Code 登录 Sakana API Platform 账号，并符合官方条件；新老账号均可
+  expires_days: 30
+  note: 限前 5,000 个账号，名额用完会提前结束，剩余名额未公布；官方写明有效期为发放之日起 1 个月（此处按 30 天计）。额度存入 console.sakana.ai 账号余额；官方未列出额度适用的具体模型，判定标准也不公开。
+  evidence: https://sakana.ai/code/
+  quote: Eligible accounts receive $10 in launch credits to get started; eligibility is determined by Sakana AI.
+overage: unknown
+ends: '2027-01-31'
+onboarding:
+  level: L2
+  key_page: https://console.sakana.ai/api-keys
+terms:
+- point: 禁止用多个账号或组织等方式绕过用量限制（5.1）
+  url: https://console.sakana.ai/terms-of-service
+- point: 不得向第三方透露、出借、共享或转让账号凭证（3.1）
+  url: https://console.sakana.ai/terms-of-service
+- point: 输入和输出默认可能用于训练和改进模型，并可能由人工查看；可在账号设置中关闭训练用途
+  url: https://sakana.ai/code/
+- point: 不向欧洲经济区、英国和瑞士提供服务（第 1 条）
+  url: https://console.sakana.ai/terms-of-service
+- point: 禁止输入个人信息、健康信息和财务信息（5.1）
+  url: https://console.sakana.ai/terms-of-service
+tags:
+- 限时免费
+sources:
+- https://sakana.ai/sakana-code-release/
+- https://sakana.ai/code/
+- https://console.sakana.ai/pricing
+- https://console.sakana.ai/get-started
+- https://console.sakana.ai/models
+- https://console.sakana.ai/terms-of-service
+en:
+  summary: Model API from Japan's Sakana AI. Eligible accounts that sign in from Sakana Code by 2027-01-31 receive $10 in credits, once per account, limited to the first 5,000 accounts and valid for one month from the grant; Sakana AI decides eligibility.
+  signup_notes: Sign in with an email link or a Google account. To get the credits, install Sakana Code (desktop app on macOS, CLI on macOS and Linux, no Windows yet) and sign in from it. The public pages do not say whether a card is needed.
+  tags:
+  - Limited-time free
+  quotas:
+  - condition: Sign in to a Sakana API Platform account from Sakana Code between 2026-12-15 and 2027-01-31 23:59 JST and meet Sakana AI's conditions; new and existing accounts are both eligible
+    note: Limited to the first 5,000 accounts and ends early once they are used up; the number left is not published. The credits are valid for one month from the grant date (entered here as 30 days) and are held in the console.sakana.ai account balance. The page does not list which models the credits cover, and the eligibility criteria are not public.
+  terms:
+  - Getting around usage limits through multiple accounts or organizations or by other means is prohibited (5.1)
+  - Credentials may not be disclosed, lent, shared or transferred to third parties (3.1)
+  - Inputs and outputs may be used by default to train and improve models and may be seen by human reviewers; training use can be turned off in the account settings
+  - The service is not offered in the European Economic Area, the UK or Switzerland (Article 1)
+  - Entering personal, health or financial information is prohibited (5.1)
