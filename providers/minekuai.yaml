@@ -5,7 +5,7 @@ homepage: https://minekuai.cn
 region: cn
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-30'
+last_verified: '2026-12-31'
 summary: 麦块云本地部署的 DeepSeek V4.1 Flash 1017 在公开模型列表中标价为 0；官网和 /llm 页写注册即为 Lite 免费档，调用消耗免费额度，额度来自每日签到鱼币兑换及邀请、新手任务，用尽后调用被拒绝。原不限量通道已取消，具体额度官方未公布。API 大模型的注册按算力时开时关：12-28 曾重新开放，2026-12-30 复查时又已暂停（注册页写「暂未开放注册」），新用户暂时无法注册使用；按量额度兑换也仍暂停，已有账户能新得的是邀请和新手任务额度，数值未公布。
 api:
   protocol:
