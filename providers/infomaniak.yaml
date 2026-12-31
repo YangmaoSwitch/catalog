@@ -4,7 +4,7 @@ homepage: https://www.infomaniak.com/en/hosting/ai-services
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2026-12-31'
 summary: 瑞士云厂商 Infomaniak 的开源模型 API，开通后赠送 100 万 credits，可试用一个月；向量模型 All MiniLM L12 v2 在价格页标为免费；使用 API 需绑定信用卡，赠送之外的其他模型用量按量计费，月底出账。
 api:
   protocol:
