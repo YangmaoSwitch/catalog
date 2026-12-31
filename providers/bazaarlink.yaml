@@ -5,7 +5,7 @@ homepage: https://bazaarlink.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2026-12-31'
 summary: 台湾的模型聚合网关，免费模型每个账户每天 60 个加权单位、每分钟 10 次，充值后翻倍，无需信用卡。
 api:
   protocol:
@@ -69,6 +69,26 @@ quotas:
   ended: '2026-12-29'
   ended_quote: 5 free models with shared daily limits; paid models need credit or a membership
   ended_evidence: https://bazaarlink.ai/llms.txt
+- unit: requests
+  amount: 5
+  period: day
+  reset: 00:00 UTC
+  scope: account
+  models: '网络搜索（模型名加 :online 或 :social），两者共用'
+  condition: 没有余额的账户，邮箱需已验证
+  note: '只免搜索费，模型本身的费用另计；文档的网络搜索章节和 :online 介绍页只写按次收费（免费模型也收搜索费），没有提到这项每日免费次数，以实际扣费为准'
+  evidence: https://bazaarlink.ai/docs
+  quote: '與 :online 共用同一份每日免費搜尋額度（沒有餘額時每天 5 次，有餘額或訂閱時每天 10 次，於 UTC 00:00 重置）'
+- unit: requests
+  amount: 10
+  period: day
+  reset: 00:00 UTC
+  scope: account
+  models: '网络搜索（模型名加 :online 或 :social），两者共用'
+  condition: 有余额或订阅的账户，邮箱需已验证
+  note: 只免搜索费，模型本身的费用另计；超出后按次收费
+  evidence: https://bazaarlink.ai/docs
+  quote: '與 :online 共用同一份每日免費搜尋額度（沒有餘額時每天 5 次，有餘額或訂閱時每天 10 次，於 UTC 00:00 重置）'
 overage: auto_paid
 expires: null
 onboarding:
@@ -121,6 +141,12 @@ en:
     condition: Accounts with credit (also 20 per minute)
   - condition: Newly registered accounts
     note: 'This sign-up trial credit has been withdrawn from the official pages: llms.txt no longer says “Free trial credits on registration (no credit card required)” and now says the free tier is 5 free models with shared daily limits, with credit or a membership needed for paid models; the free tier page, the FAQ and the docs do not mention a sign-up credit. The sentence was still there at the 2026-12-28 re-check and gone at the 2026-12-29 re-check; no end notice was found, so it is marked ended on the date it disappeared. The amount and validity were never published'
+  - models: 'Web search (add :online or :social to the model name), shared by both'
+    condition: Accounts without balance; a verified email is required
+    note: 'Covers the search fee only, model usage is charged separately; the web search section of the docs and the :online page only describe per-search charges (also for free models) and do not mention this daily allowance, so check the actual charge'
+  - models: 'Web search (add :online or :social to the model name), shared by both'
+    condition: Accounts with balance or a subscription; a verified email is required
+    note: Covers the search fee only, model usage is charged separately; further searches are charged per search
   terms:
   - 'Once the free allowance is used up and the account has credit, requests continue at paid prices by default; send X-Free-Fallback: false to get 429 instead'
   - Keys may not be resold or transferred, and the service may not be redistributed to third parties without written consent (sections 4, 16)
