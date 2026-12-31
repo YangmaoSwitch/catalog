@@ -5,8 +5,8 @@ homepage: https://moark.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
-summary: 每个账号每天可免费调用模型共 100 次，使用系统默认的免费体验访问令牌，不产生扣费；另有部分标价为 0 的模型，需先购买任意金额的全模型资源包后用自建令牌调用。
+last_verified: '2026-12-31'
+summary: 每个账号每天可免费调用模型共 100 次，使用系统默认的免费体验访问令牌，不产生扣费；另有部分标价为 0 的模型，可用自建令牌调用，但令牌需勾选计费方式，且对应方式有可用余额或优惠券。
 api:
   protocol:
   - openai
@@ -15,14 +15,12 @@ api:
   modelsdev: moark
   models_access: quota
   free_models:
-  - Atria-Dawn-Free
-  - Intern-S2
   - Qwen3-8B
   - Qwen3-0.6B
   - internlm3-8b-instruct
   - DeepSeek-R1-Distill-Qwen-14B
   - Lingshu-32B
-  free_model_rule: 所列模型输入、输出标价均为 0，但需先购买任意金额的全模型资源包并创建访问令牌；Intern-S2 标注为限时免费，未公布截止日期
+  free_model_rule: 所列模型输入、输出标价均为 0，但需创建访问令牌并勾选计费方式（余额、代金券或算力券调用），且对应方式有可用余额或优惠券
 signup:
   url: https://moark.com
   requires:
@@ -42,10 +40,10 @@ quotas:
   period: day
   scope: account
   models: 标价为 0 的模型（见免费模型列表）
-  condition: 需先购买任意金额的全模型资源包，并创建访问令牌
+  condition: 需创建访问令牌并勾选计费方式（余额、代金券或算力券调用），且对应方式有可用余额或优惠券
   evidence: https://moark.com/docs/FAQ
-  note: 官方未公布这些模型的调用次数上限；Intern-S2 标注为限时免费，未公布截止日期
-  quote: 用户需购买任意金额的全模型资源包，并创建一个访问令牌（Token），使用该令牌即可调用免费的 API 服务。
+  note: 官方未公布这些模型的调用次数上限，也未写明所需的最低余额
+  quote: 用户需创建一个访问令牌（Token），在令牌中勾选可用的计费方式（余额调用、代金券调用或算力券调用），并确保对应方式有可用余额/优惠券，使用该令牌即可调用免费的 API 服务。
 overage: blocked
 onboarding:
   level: L2
@@ -62,17 +60,17 @@ sources:
 - https://moark.com/docs/getting-started
 - https://moark.com/docs/account/access-token
 en:
-  summary: Each account can call models for free 100 times a day in total, using the default free-trial access token, which is never charged. Some models are also priced at 0, but calling them with your own token first requires buying a full-model resource pack of any amount.
+  summary: Each account can call models for free 100 times a day in total, using the default free-trial access token, which is never charged. Some models are also priced at 0 and can be called with your own token, but the token needs a billing method enabled and that method must have available balance or coupons.
   signup_notes: Sign in with a Gitee account; the terms of service require identity verification
-  free_model_rule: The listed models are priced at 0 for input and output, but you must first buy a full-model resource pack of any amount and create an access token; Intern-S2 is marked as free for a limited time, with no end date announced
+  free_model_rule: The listed models are priced at 0 for input and output, but you must create an access token with a billing method enabled (balance, voucher or compute voucher) and have available balance or coupons for that method
   tags:
   - Daily credits
   - Free models
   quotas:
   - note: Shared by all models; reset time not stated; the free-trial token cannot be edited or deleted and is not meant for production
   - models: Models priced at 0 (see the free model list)
-    condition: Requires buying a full-model resource pack of any amount and creating an access token
-    note: No call limit is published for these models; Intern-S2 is marked as free for a limited time, with no end date announced
+    condition: Requires creating an access token with a billing method enabled (balance, voucher or compute voucher) and having available balance or coupons for that method
+    note: No call limit is published for these models, and the minimum balance needed is not stated
   terms:
   - The account is for your own use only and may not be given to others without consent
   - Do not cause abnormally heavy traffic or unreasonable use of resources
