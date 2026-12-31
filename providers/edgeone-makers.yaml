@@ -4,7 +4,7 @@ homepage: https://pages.edgeone.ai/use-cases/free-llm-api
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2026-12-31'
 summary: 腾讯云 EdgeOne Makers 的模型网关，每个账号每月有 50 万 Token 免费额度，可调用平台内置模型，官方标注为限时提供；其他厂商模型需绑定自己的 Key。
 api:
   protocol:
