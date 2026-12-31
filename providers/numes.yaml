@@ -4,14 +4,14 @@ homepage: https://numes.ai
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-30'
+last_verified: '2026-12-31'
 summary: 聚合平台，文档写明带 :free 后缀的模型只走零价格端点、不扣费，需先验证邮箱；具体限额未公布，当前有哪些免费模型尚未确认。
 api:
   protocol:
   - openai
   base_url: https://api.numes.ai/api/v1
   models_access: paid
-  free_pattern: ':free(:|$)'
+  free_pattern: :free(:|$)
   free_model_rule: 模型 ID 带 :free 后缀的为免费；不带后缀的同名模型需要余额
 signup:
   url: https://numes.ai/dashboard
