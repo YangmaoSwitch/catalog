@@ -1,0 +1,83 @@
+id: anti-refusal
+name: Anti-Refusal
+homepage: https://antirefusal.com/en/
+region: global
+api_usable: true
+status: verified
+last_verified: '2026-12-31'
+summary: 面向个人用户的预付费 API 中转平台，提供 DeepSeek、Qwen、GLM、Kimi 的去拒答版及部分原版模型；从未充值的用户验证邮箱后可领取一次 0.20 美元试用额度，7 天有效，无需绑卡，仅限 deepseek-v4.1-flash-uncensored，用完或到期即停。
+api:
+  protocol:
+  - openai
+  base_url: https://api.antirefusal.com/v1
+  models_access: paid
+  quota_models:
+  - deepseek-v4.1-flash-uncensored
+  models:
+  - deepseek-v4.1-flash-uncensored
+  - deepseek-v4.1-flash-1214
+  - qwen4-35b-uncensored
+  - glm-5.3-flash-uncensored
+  - glm-5.4-uncensored
+  - kimi-k3.1-pro-uncensored
+  - kimi-k3.1-pro
+signup:
+  url: https://api.antirefusal.com/pay/?lang=en#register
+  requires:
+  - email
+  min_age: 18
+  notes: 仅限个人注册，不接受企业账号；领取试用需验证邮箱，不接受一次性邮箱和加号别名邮箱；欧盟、英国、古巴、伊朗、朝鲜、叙利亚及克里米亚、顿涅茨克、卢甘斯克地区不可用。
+quotas:
+- unit: usd
+  amount: 0.2
+  period: one-time
+  scope: account
+  expires_days: 7
+  new_users: true
+  models: 仅 deepseek-v4.1-flash-uncensored
+  condition: 从未充值的个人用户，验证邮箱并在领取页面同意条件；每人一次，已注册但未充值的用户也可领取
+  note: 按正常单价扣费；试用期间每次请求限 256 KB 纯文本、最多输出 8,192 tokens；所有 Key 合计限 6 并发、任意 60 秒内 60 次请求；额度所剩很少时，请求可能在到期前就被拒绝；官方可不经通知暂停或结束领取。
+  evidence: https://antirefusal.com/en/trial-terms
+  quote: We grant $0.20 of credit, once per person.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://api.antirefusal.com/pay/?lang=en
+terms:
+- point: 试用每人限领一次，不得用其他邮箱或账号再次领取
+  url: https://antirefusal.com/en/trial-terms
+- point: 仅限账号持有人本人使用，不得共享、转让或转售账号和 API Key，也不得让他人使用自己的额度生成内容
+  url: https://antirefusal.com/en/terms
+- point: 仅限年满 18 岁且在居住地已成年的个人；居住或身处欧盟、英国、古巴、伊朗、朝鲜、叙利亚及克里米亚、顿涅茨克、卢甘斯克地区的人不可使用
+  url: https://antirefusal.com/en/pricing
+- point: 请求会转发给美国公司 Refuseless，高峰时可能再交由其合作方处理；官方要求不要提交个人信息和机密信息
+  url: https://antirefusal.com/en/terms
+- point: 官方转述 Refuseless 的隐私政策称不将输入输出用于训练，但说明未核实其合作方路由和实际删除情况
+  url: https://antirefusal.com/en/privacy
+tags:
+- 新人赠送
+- 试用
+sources:
+- https://antirefusal.com/en/trial-terms
+- https://antirefusal.com/en/pricing
+- https://antirefusal.com/en/terms
+- https://antirefusal.com/en/privacy
+- https://api.antirefusal.com/pay/?lang=en
+- https://antirefusal.com/models.json
+en:
+  summary: Prepaid API relay for individuals, offering reduced-refusal versions of DeepSeek, Qwen, GLM and Kimi models plus some originals; users who have never topped up can verify an email address and claim a one-time $0.20 trial credit, valid for 7 days, no card needed, for deepseek-v4.1-flash-uncensored only; it stops when used up or expired.
+  signup_notes: Individuals only, no corporate accounts; claiming the trial requires a verified email, and disposable or plus-addressed emails are not accepted; not available in the EU, the UK, Cuba, Iran, North Korea, Syria, Crimea, Donetsk or Luhansk.
+  tags:
+  - New-user credit
+  - Trial
+  quotas:
+  - models: deepseek-v4.1-flash-uncensored only
+    condition: Individuals who have never topped up, after verifying an email and agreeing on the claim screen; once per person; existing users who have not topped up can also claim
+    note: Charged at normal rates; during the trial each request is limited to 256 KB of text-only input and 8,192 output tokens; all keys share 6 concurrent requests and 60 requests in any 60-second window; when little credit is left, requests may be declined before it expires; new claims may be paused or ended without notice.
+  terms:
+  - One trial per person; it may not be claimed again with another address or account
+  - Only the account holder may use the API; accounts and API keys may not be shared, transferred or resold, and others may not generate responses using your credit
+  - Only for individuals aged 18 or older who are legal adults where they live; not for people living in or currently in the EU, the UK, Cuba, Iran, North Korea, Syria, Crimea, Donetsk or Luhansk
+  - Requests are sent to Refuseless, a US company, which may use partners at peak times; users are told not to submit personal or confidential information
+  - The operator reports that Refuseless's privacy policy says prompts and outputs are not used for training, but says it has not verified partner routing or actual deletion
