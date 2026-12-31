@@ -4,7 +4,7 @@ homepage: https://groq.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2026-12-31'
 summary: 免费计划按模型限速，组织内共享：gpt-oss-120b、gpt-oss-20b、Qwen3.8-27B 每分钟 10 次、每天 100 次，每分钟 8000、每天 20 万 tokens；响应头返回剩余额度。
 api:
   protocol:
@@ -25,7 +25,15 @@ quotas:
   models: openai/gpt-oss-120b、openai/gpt-oss-20b、qwen/qwen3.8-27b
   evidence: https://console.groq.com/docs/rate-limits
   note: 免费计划（Free Plan）；限额按组织计算，每个模型分别计数；其他模型限额不同（如 openai/gpt-oss-safeguard-20b 每分钟 3 次），以控制台 Limits 页为准；2026-12-14 复查时官方表格已由每分钟 30 次、每天 1000 次下调为每分钟 10 次、每天 100 次
-  quote: openai/gpt-oss-120b 10 100 8K 200K
+  quote: 'openai/gpt-oss-120b
+
+    10
+
+    100
+
+    8K
+
+    200K'
 - unit: requests
   amount: 100
   period: day
@@ -34,7 +42,15 @@ quotas:
   models: openai/gpt-oss-120b、openai/gpt-oss-20b、qwen/qwen3.8-27b
   evidence: https://console.groq.com/docs/rate-limits
   note: 官方未写每日重置时刻，按滚动 24 小时计；响应头 x-ratelimit-remaining-requests 返回当天剩余次数
-  quote: openai/gpt-oss-120b 10 100 8K 200K
+  quote: 'openai/gpt-oss-120b
+
+    10
+
+    100
+
+    8K
+
+    200K'
 - unit: tokens
   amount: 8000
   period: minute
@@ -43,7 +59,15 @@ quotas:
   models: openai/gpt-oss-120b、openai/gpt-oss-20b、qwen/qwen3.8-27b
   evidence: https://console.groq.com/docs/rate-limits
   note: 页面写作 8K；缓存命中的 token 不计入；响应头 x-ratelimit-remaining-tokens 返回本分钟剩余 tokens
-  quote: openai/gpt-oss-120b 10 100 8K 200K
+  quote: 'openai/gpt-oss-120b
+
+    10
+
+    100
+
+    8K
+
+    200K'
 - unit: tokens
   amount: 200000
   period: day
@@ -52,7 +76,15 @@ quotas:
   models: openai/gpt-oss-120b、openai/gpt-oss-20b、qwen/qwen3.8-27b
   evidence: https://console.groq.com/docs/rate-limits
   note: 页面写作 200K；官方未写每日重置时刻，按滚动 24 小时计
-  quote: openai/gpt-oss-120b 10 100 8K 200K
+  quote: 'openai/gpt-oss-120b
+
+    10
+
+    100
+
+    8K
+
+    200K'
 overage: blocked
 onboarding:
   level: L2
