@@ -4,7 +4,7 @@ homepage: https://www.coze.com/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2026-12-31'
 summary: AI 智能体开发平台，每个账号一次性赠送 30 次免费 API 调用；需先创建智能体并发布为 API 服务，用完后按 Token 消耗扣除购买的 Coze token。
 api:
   protocol:
