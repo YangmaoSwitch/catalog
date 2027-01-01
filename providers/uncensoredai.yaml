@@ -1,0 +1,82 @@
+id: uncensoredai
+name: UncensoredAI
+homepage: https://uncensoredai.click
+region: global
+api_usable: true
+status: verified
+last_verified: '2027-01-01'
+summary: 提供低拒答模型的 API 平台，由第三方推理服务承载；符合条件的新账号验证邮箱后获赠 0.30 美元额度，7 天内有效，无需绑卡，可调用除 Kimi 外的 7 个模型，仅限文本请求；不向中国大陆用户提供服务。
+api:
+  protocol:
+  - openai
+  base_url: https://api.uncensoredai.click/v1
+  models_access: paid
+  models:
+  - Kimi-K3.1-Pro-Uncensored
+  - Kimi-K3.1-Pro-Uncensored-Cyber
+  quota_models:
+  - DeepSeek_V4.1_Flash_1214_Uncensored
+  - DeepSeek_V4.1_Flash_1214_Fast_Uncensored
+  - GLM_5.3_Flash_Uncensored
+  - GLM_5.3_Uncensored
+  - MiMo_V2.6_Flash_Uncensored
+  - Qwen_4_35B_Uncensored
+  - Gemma_4_26B_Uncensored
+signup:
+  url: https://uncensoredai.click/signup
+  requires:
+  - email
+  regions_blocked:
+  - CN
+  min_age: 18
+  notes: 也可用 Google 账号或钱包注册，但赠送额度需验证邮箱后才发放；领取额度无需绑卡。
+quotas:
+- unit: usd
+  amount: 0.3
+  period: one-time
+  scope: account
+  models: DeepSeek V4.1 Flash 1214（含 Fast）、GLM 5.3 Flash、GLM 5.3、MiMo V2.6 Flash、Qwen 4 35B、Gemma 4 26B
+  condition: 符合条件的新账号，需验证邮箱
+  expires_days: 7
+  new_users: true
+  note: API 与网页聊天共用；不能用于 Kimi 模型和图片输入；首次充值前同时只能运行 1 个请求。价格页未说明“符合条件”的具体标准。
+  evidence: https://uncensoredai.click/pricing
+  quote: Eligible new accounts that verify their email receive $0.30 in signup credit, valid for 7 days.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://uncensoredai.click/keys
+terms:
+- point: 不向位于或常住中国大陆的个人及依中国大陆法律设立的实体提供服务，也禁止用虚假信息、代理或技术手段绕过（第 2 条）
+  url: https://uncensoredai.click/terms
+- point: 禁止滥用赠送额度，禁止绕过速率、并发、资格或地区限制；违规可暂停或撤销赠送额度（第 3、4 条）
+  url: https://uncensoredai.click/terms
+- point: 未经书面许可，禁止转售或共享账号凭据（第 3 条）
+  url: https://uncensoredai.click/terms
+- point: 官方称不保存 API 请求的提示词和回复内容，但保留计费与防滥用所需的元数据；处理请求的模型提供商按其自身政策处理
+  url: https://uncensoredai.click/privacy
+tags:
+- 新人赠送
+sources:
+- https://uncensoredai.click/pricing
+- https://uncensoredai.click/docs
+- https://uncensoredai.click/api-platform
+- https://uncensoredai.click/guides/sillytavern
+- https://uncensoredai.click/models/DeepSeek_V4.1_Flash_1214_Uncensored
+- https://uncensoredai.click/terms
+- https://uncensoredai.click/privacy
+en:
+  summary: API platform for models tuned to refuse less, hosted on third-party inference services; eligible new accounts get $0.30 in credit after verifying their email, valid for 7 days with no card required, usable on the 7 non-Kimi models for text requests only; not offered to users in mainland China.
+  signup_notes: Google or wallet sign-up is also available, but the credit is granted only after email verification; no card is needed for the credit.
+  tags:
+  - New-user credits
+  quotas:
+  - models: DeepSeek V4.1 Flash 1214 (including Fast), GLM 5.3 Flash, GLM 5.3, MiMo V2.6 Flash, Qwen 4 35B, Gemma 4 26B
+    condition: Eligible new accounts, email verification required
+    note: Shared by the API and web chat; cannot be used for Kimi models or image input; 1 request at a time until the first top-up. The pricing page does not say what makes an account eligible.
+  terms:
+  - Not offered to persons located or ordinarily resident in mainland China or entities established under mainland Chinese law; false information, proxies or technical workarounds to get around this are prohibited (Section 2)
+  - Abusing promotional credits or bypassing rate, concurrency, eligibility or regional controls is prohibited; promotional credits may be paused or revoked (Sections 3 and 4)
+  - Reselling or sharing account credentials without prior written approval is prohibited (Section 3)
+  - UncensoredAI says it does not store the prompt or response text of API requests but keeps metadata for billing and abuse prevention; the model provider serving the request processes it under its own policy
