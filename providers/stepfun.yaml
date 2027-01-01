@@ -5,8 +5,8 @@ homepage: https://www.stepfun.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
-summary: StepAudio 3 系列预览模型的限时免费已于 2026-11-23 结束。现有两类需审核的赠送额度：Step 5 企业尝鲜计划（企业报名，至 2026-12-31；新注册并完成企业认证的账号可得 100 元代金券，另评选 10 家发放 1000–5000 元代金券）和 Builder Program（个人即可申请模型资源与开发额度，数额未公布）。另有 Step Code 桌面端的新用户首调奖励：绑定邀请码并完成首次成功调用后可领取活动额度，数额和适用范围未公布。
+last_verified: '2027-01-01'
+summary: 现有两类赠送额度：Builder Program（个人即可申请模型资源与开发额度，需审核，数额未公布）和 Step Code 桌面端的新用户首调奖励（绑定邀请码并完成首次成功调用后可领取活动额度，数额和适用范围未公布）。Step 5 企业尝鲜计划已于 2026-12-31 截止报名，StepAudio 3 系列预览模型的限时免费已于 2026-11-23 结束。
 api:
   protocol:
   - openai
@@ -39,16 +39,22 @@ quotas:
   evidence: https://platform.stepfun.com/enterprise-program
   condition: 活动期内（2026-12-07 至 12-31）新注册、完成企业认证并报名的企业账号，经人工审核后发放
   new_users: true
-  note: Step 5 企业尝鲜计划的新账号赠送，与名额评选分开。代金券只能抵扣平台的模型 API 费用，不可提现，适用产品和有效期以券详情为准；活动开始前已完成企业认证的账号不享受；同一实名主体、手机号、设备、支付账户或 IP 视为同一企业。
+  note: 报名已于 2026-12-31 截止，逾期提交不再有参与资格。Step 5 企业尝鲜计划的新账号赠送，与名额评选分开。代金券只能抵扣平台的模型 API 费用，不可提现，适用产品和有效期以券详情为准；活动开始前已完成企业认证的账号不享受；同一实名主体、手机号、设备、支付账户或 IP 视为同一企业。
   quote: 凡是报名本次活动、完成企业认证的新用户，可获得100元API代金券
+  ended: '2026-12-31'
+  ended_quote: 活动报名时间为至【2026 年 12 月 31 日】，逾期提交的信息不纳入本次活动参与资格。
+  ended_evidence: https://platform.stepfun.com/enterprise-program
 - unit: cny
   amount: 5000
   period: one-time
   scope: account
   evidence: https://platform.stepfun.com/enterprise-program
   condition: 企业账号报名（2026-12-31 截止），经评估择优发放，共 10 个名额，2027-01-10 通知结果
-  note: Step 5 企业尝鲜计划的名额：5000 元 2 个、3000 元 3 个、1000 元 5 个，以平台代金券发放，并非报名即得。可完成企业认证后在平台报名（入选权重加 10%），或登录后填指定表单报名。
+  note: 报名已于 2026-12-31 截止，已报名的企业等待 2027-01-10 通知结果。Step 5 企业尝鲜计划的名额：5000 元 2 个、3000 元 3 个、1000 元 5 个，以平台代金券发放，并非报名即得。
   quote: 首批开放 10 个名额，单家企业最高可获 5000 元模型 API 额度。
+  ended: '2026-12-31'
+  ended_quote: 活动报名时间为至【2026 年 12 月 31 日】，逾期提交的信息不纳入本次活动参与资格。
+  ended_evidence: https://platform.stepfun.com/enterprise-program
 - unit: credits
   amount: null
   period: one-time
@@ -91,7 +97,7 @@ sources:
 - https://platform.stepfun.com/docs/zh/agreement/userservice
 - https://platform.stepfun.com/docs/zh/agreement/userprivacy
 en:
-  summary: 'The limited-time free period of the StepAudio 3 preview models ended on 2026-11-23. Two reviewed offers are open now: the Step 5 enterprise try-out (enterprise sign-up until 2026-12-31: a CNY 100 voucher for new accounts that complete enterprise verification, and CNY 1,000–5,000 vouchers for 10 selected enterprises) and the Builder Program (individuals can apply for model resources and development quota; no amount is published). The Step Code desktop app also has a first-call reward for new users: bind an invite code and make a first successful call to claim activity quota; its amount and scope are not published.'
+  summary: 'Two offers are open now: the Builder Program (individuals can apply for model resources and development quota; reviewed, no amount is published) and the first-call reward for new users of the Step Code desktop app (bind an invite code and make a first successful call to claim activity quota; its amount and scope are not published). Sign-up for the Step 5 enterprise try-out closed on 2026-12-31, and the limited-time free period of the StepAudio 3 preview models ended on 2026-11-23.'
   signup_notes: Sign up with a phone number or email; you must read and agree to the user agreement and privacy policy. Real-name verification is required before using models (individuals verify by face recognition through Alipay); one identity can verify at most two accounts.
   tags:
   - New-user credits
@@ -100,9 +106,9 @@ en:
   - models: stepaudio-3-gen-preview, stepaudio-3-music-preview, stepaudio-3-realtime-preview, stepaudio-3-chat-preview
     note: 'The limited-time free period is over: billed by the price list since 12:00 noon Beijing time on 2026-11-23. The four preview IDs can still be called until they stop on 2026-12-31; switch to the release IDs. No quota cap was published during the free period.'
   - condition: Enterprise accounts newly registered during the event (2026-12-07 to 12-31) that complete enterprise verification and sign up; issued after manual review
-    note: The new-account gift of the Step 5 enterprise try-out, separate from the selection. The voucher only pays the platform's model API charges and cannot be cashed out; eligible products and validity are shown on the voucher. Accounts verified before the event do not get it. The same verified entity, phone number, device, payment account or IP counts as one enterprise.
+    note: Sign-up closed on 2026-12-31; later submissions do not qualify. This was the new-account gift of the Step 5 enterprise try-out, separate from the selection. The voucher only pays the platform's model API charges and cannot be cashed out; eligible products and validity are shown on the voucher. Accounts verified before the event do not get it. The same verified entity, phone number, device, payment account or IP counts as one enterprise.
   - condition: Enterprise accounts sign up by 2026-12-31; 10 places awarded after evaluation, results on 2027-01-10
-    note: 'Places in the Step 5 enterprise try-out: two CNY 5,000, three CNY 3,000 and five CNY 1,000 vouchers; signing up does not guarantee one. Sign up on the platform after enterprise verification (10% higher weight), or log in and fill in the form.'
+    note: 'Sign-up closed on 2026-12-31; enterprises that signed up get the result on 2027-01-10. Places in the Step 5 enterprise try-out: two CNY 5,000, three CNY 3,000 and five CNY 1,000 vouchers; signing up does not guarantee one.'
   - condition: Apply with a form; after the team confirms the direction, the result and how to use the models are sent by email. Individuals can apply; no company or finished project needed
     note: StepFun Builder Program support covers model API, Step Plan, AI Studio and development quota; the amount, validity and eligible models are not published. It recruits each quarter; the form asks for name, email, phone or WeChat, platform UID and project details. The page also has an education verification form (needs a CHSI verification report) but does not say what it gives.
   - condition: New users bind an invite code in the Step Code desktop app, make a first successful call, then claim the reward manually
