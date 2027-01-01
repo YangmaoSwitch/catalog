@@ -4,7 +4,7 @@ homepage: https://derouter.app
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-31'
+last_verified: '2027-01-01'
 summary: 聚合路由平台，不需要 Key、账号或银行卡即可调用默认模型 Gemma 4 31B Heretic，每天 10 条消息，单次回答最多 1,024 tokens；其他模型需用 Solana 钱包创建 Key 并按量付费。有 Solana 链上历史的钱包另有 0.10 美元一次性试用额度，每日发放总量有限。
 api:
   protocol:
