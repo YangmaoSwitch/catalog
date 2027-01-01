@@ -4,8 +4,8 @@ homepage: https://agnes-ai.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
-summary: Agnes 自研的 Flash 系列文本、图像和视频模型目前按 0 元计费，免费用户按每分钟请求数限速。
+last_verified: '2027-01-01'
+summary: Agnes 自研的 Flash 系列文本、图像和视频模型目前按 0 元计费，免费用户按每分钟请求数限速，上限由平台动态调整；其中 agnes-3.1-flash 只向符合条件的账号开放。
 api:
   protocol:
   - openai
@@ -16,11 +16,12 @@ api:
   models_access: paid
   free_models:
   - agnes-3.0-flash
+  - agnes-3.1-flash
   - agnes-image-2.5-flash
   - agnes-image-2.1-flash
   - agnes-image-2.0-flash
   - agnes-video-2.5-flash
-  free_model_rule: 价格页的“Angel User Trial Price”为 0 元的模型；促销结束时间以平台公告为准，agnes-2.5-flash 已于 2026-11-30 下线
+  free_model_rule: 价格页的“Angel User Trial Price”为 0 元的模型，只适用于默认（免费）用户，Agent Plan 用量不适用；agnes-3.1-flash 正在向符合条件的账号逐步开放；促销结束时间以平台公告为准
 signup:
   url: https://platform.agnes-ai.com
   requires:
@@ -32,21 +33,23 @@ quotas:
   amount: null
   period: minute
   scope: account
-  evidence: https://wiki.agnes-ai.com/en/docs/faqs.md
-  models: agnes-3.0-flash 等 Flash 系列模型
-  note: 免费用户受每分钟请求数限制，具体数值未公布；同类型 Key 多建不叠加。各模型 0 元价格见价格页
-  quote: Free users are subject to RPM limits, which means the number of requests per minute may be limited.
+  evidence: https://wiki.agnes-ai.com/en/docs/tokenplan.md
+  models: agnes-3.0-flash、agnes-3.1-flash（限符合条件的账号）等 Flash 系列模型
+  note: 订阅计划页写明免费用户的每分钟请求数上限动态调整，以控制台显示为准，没有给出数值；错误码页则写免费用户限每分钟 20 次，两处不一致。常见问题页写明并发和用量上限也以控制台为准。限额按 Key 类型共用，同类型 Key 多建不叠加。各模型 0 元价格见价格页
+  quote: Free and enterprise RPM limits are adjusted dynamically; refer to the current limits in the console.
 overage: blocked
 onboarding:
   level: L1
   key_page: https://platform.agnes-ai.com
 terms:
 - point: 免费 Key 和 Token Plan Key 使用不同的限额；同一类型多建 Key 不会叠加每分钟请求数或订阅额度
-  url: https://wiki.agnes-ai.com/en/docs/faqs.md
+  url: https://wiki.agnes-ai.com/zh-Hans/docs/tokenplan.md
 - point: 禁止规避速率限制、访问控制等安全措施，禁止在未获书面许可时抓取服务数据
   url: https://wiki.agnes-ai.com/en/docs/terms-of-service.md
 - point: 不得与第三方共享账号凭据（含 API Key），授权的员工或承包商除外
   url: https://wiki.agnes-ai.com/en/docs/terms-of-service.md
+- point: 免费 API 的输入、输出等内容可用于改进和训练 Agnes 的模型，可按服务内的说明或发邮件到 support@agnes-ai.com 退出；付费 Token Plan 和企业服务默认不用于训练
+  url: https://wiki.agnes-ai.com/en/docs/privacy-policy.md
 tags:
 - 免费模型
 - 限时免费
@@ -57,17 +60,22 @@ sources:
 - https://wiki.agnes-ai.com/en/docs/agnes-30-flash.md
 - https://wiki.agnes-ai.com/en/docs/quickstart.md
 - https://wiki.agnes-ai.com/en/docs/terms-of-service.md
+- https://wiki.agnes-ai.com/en/docs/tokenplan.md
+- https://wiki.agnes-ai.com/en/docs/code.md
+- https://wiki.agnes-ai.com/en/docs/agnes-31-flash.md
+- https://wiki.agnes-ai.com/en/docs/privacy-policy.md
 en:
-  summary: Agnes's own Flash text, image and video models are currently billed at $0; free users are limited by requests per minute.
+  summary: Agnes's own Flash text, image and video models are currently billed at $0; free users are limited by requests per minute, and the platform adjusts that limit dynamically. agnes-3.1-flash is only open to eligible accounts.
   signup_notes: Google or GitHub sign-in also works; not available in sanctioned jurisdictions
-  free_model_rule: Models whose “Angel User Trial Price” is $0 on the pricing page; promotion end dates follow platform announcements, and agnes-2.5-flash was retired on 2026-11-30
+  free_model_rule: Models whose “Angel User Trial Price” is $0 on the pricing page, for default (free) users only and not for Agent Plan usage; agnes-3.1-flash is being rolled out to eligible accounts; promotion end dates follow platform announcements
   tags:
   - Free model
   - Limited-time free
   quotas:
-  - models: agnes-3.0-flash and other Flash models
-    note: Free users are limited by requests per minute; the number is not published, and extra keys of the same type do not add up. See the pricing page for the $0 prices
+  - models: agnes-3.0-flash, agnes-3.1-flash (eligible accounts only) and other Flash models
+    note: The subscription plans page says the requests-per-minute limit of free users is adjusted dynamically and shown in the console, and gives no number; the error code page says free users are limited to 20 requests per minute, so the two pages disagree. Per the FAQ, concurrency and usage limits also follow the console. Limits are shared by key type, so extra keys of the same type do not add up. See the pricing page for the $0 prices
   terms:
   - Free keys and Token Plan keys have separate limits; creating more keys of the same type does not add RPM or subscription quota
   - Circumventing rate limits, access controls or other security measures is prohibited, as is scraping the service without written permission
   - Account credentials, including API keys, must not be shared with third parties other than authorized employees or contractors
+  - Inputs, outputs and other interactions on the free API may be used to improve and train Agnes's models; you can opt out through the service or by emailing support@agnes-ai.com. Paid Token Plans and Enterprise Services are excluded by default
