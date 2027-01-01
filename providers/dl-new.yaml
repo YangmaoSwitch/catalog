@@ -4,8 +4,8 @@ homepage: https://dl.new/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-31'
-summary: 面向编程工具的模型路由平台，免费计划每周约 1000 万 tokens（按 95.5% 输入命中缓存估算），仅限 DeepSeek V4.1 Flash，用 GitHub 登录，无需信用卡；缓存命中少时实际可用量会更低。另可通过 dl 命令行免账号领取 24 小时有效的 100 万 tokens 试用 Key。
+last_verified: '2027-01-01'
+summary: 面向编程工具的模型路由平台，免费计划每周约 1000 万 tokens（按 95.5% 输入命中缓存估算），仅限 DeepSeek V4.1 Flash，用 GitHub 登录，无需信用卡；缓存命中少时实际可用量会更低。官方接口在 2027-01-01 显示免费计划容量已满，可能暂时用不了。另可通过 dl 命令行免账号领取 24 小时有效的 100 万 tokens 试用 Key。
 api:
   protocol:
   - openai
@@ -34,7 +34,7 @@ quotas:
   reset: Monday 00:00 UTC
   scope: account
   models: DeepSeek V4.1 Flash（deepseek/deepseek-v4.1-flash-1214）
-  note: 1000 万是按 95.5% 输入命中缓存估算的数字；缓存输入按 2% 计，其余输入和输出按全额计。官方接口 api.dl.new/v1/plans 列出的每周计费量为 641000 tokens，完全没有缓存时大约只能用这么多。未用完的不结转。隐私政策称会根据 GitHub 账号的注册时长、公开仓库数、关注者数和贡献数决定账号能得到多少免费 tokens，实际额度可能因账号而异。隐私政策另称免费档需在最近 24 小时内有 dl 会话事件才会持续提供免费 tokens，而免费计划页写明可用自建 Key 直接调用，两处说法未统一。
+  note: 1000 万是按 95.5% 输入命中缓存估算的数字；缓存输入按 2% 计，其余输入和输出按全额计。官方接口 api.dl.new/v1/plans 列出的每周计费量为 641000 tokens，完全没有缓存时大约只能用这么多。未用完的不结转。该接口在 2027-01-01 显示免费计划容量已满（available 为 false，capacityFull 为 true）；官方公开源码说明所有免费账号共用一个每周费用上限，超出后新的免费请求会收到容量已满的提示，而免费计划页和价格页没有提到这一点，仍可看到免费计划入口。隐私政策称会根据 GitHub 账号的注册时长、公开仓库数、关注者数和贡献数决定账号能得到多少免费 tokens，实际额度可能因账号而异。隐私政策另称免费档需在最近 24 小时内有 dl 会话事件才会持续提供免费 tokens，而免费计划页写明可用自建 Key 直接调用，两处说法未统一。
   evidence: https://dl.new/free
   quote: 10M DeepSeek V4.1 Flash tokens a week (95.5% caching applied), reset every Monday 00:00 UTC.
 - unit: tokens
@@ -78,7 +78,7 @@ sources:
 - https://dl.new/terms
 - https://dl.new/privacy
 en:
-  summary: Model router for coding tools; the free plan gives about 10M tokens a week (an estimate that assumes 95.5% cached input) on DeepSeek V4.1 Flash only, with GitHub sign-in and no credit card. Fewer cache hits means fewer usable tokens. The dl command line also offers a try key with 1M tokens for 24 hours, with no account.
+  summary: Model router for coding tools; the free plan gives about 10M tokens a week (an estimate that assumes 95.5% cached input) on DeepSeek V4.1 Flash only, with GitHub sign-in and no credit card. Fewer cache hits means fewer usable tokens. On 2027-01-01 the official endpoint showed the free plan as full, so it may be temporarily unavailable. The dl command line also offers a try key with 1M tokens for 24 hours, with no account.
   signup_notes: The free plan uses GitHub sign-in and needs no credit card; the platform checks GitHub account age and may decline or limit new or flagged accounts.
   tags:
   - Aggregator
@@ -86,7 +86,7 @@ en:
   - Trial
   quotas:
   - models: DeepSeek V4.1 Flash (deepseek/deepseek-v4.1-flash-1214)
-    note: The 10M figure assumes 95.5% cached input; cached input counts as 2%, other input and output count in full. The official endpoint api.dl.new/v1/plans lists 641,000 counted tokens a week, which is roughly all you get with no caching. Unused tokens do not carry over. The privacy policy says GitHub account age, public repositories, followers and contributions are used to decide how many free tokens an account gets, so the actual allowance may differ by account. The privacy policy also says the free tier needs a dl session event in the last 24 hours to keep serving free tokens, while the free plan page says you can call the API directly with your own key; the two statements do not match.
+    note: The 10M figure assumes 95.5% cached input; cached input counts as 2%, other input and output count in full. The official endpoint api.dl.new/v1/plans lists 641,000 counted tokens a week, which is roughly all you get with no caching. Unused tokens do not carry over. On 2027-01-01 that endpoint showed the free plan as full (available is false, capacityFull is true); the provider's public source code says all free accounts share one weekly spending cap, and past it new free requests get a capacity-full message. The free plan and pricing pages do not mention this and still offer the free plan. The privacy policy says GitHub account age, public repositories, followers and contributions are used to decide how many free tokens an account gets, so the actual allowance may differ by account. The privacy policy also says the free tier needs a dl session event in the last 24 hours to keep serving free tokens, while the free plan page says you can call the API directly with your own key; the two statements do not match.
   - models: DeepSeek V4.1 Flash
     condition: Install the dl command line and run dl or dl claude with no saved key; the provider says it works from a normal home connection
     note: A try key with no account and no card, valid for 24 hours. The 1M figure also assumes 95.5% cached input, so fewer cache hits means fewer usable tokens. Signing in with dl login claims the key and its usage carries over to the account. The provider does not say clearly whether the try key can be used in other tools; the install page still says the first dl run opens a browser sign-in, which does not match.
