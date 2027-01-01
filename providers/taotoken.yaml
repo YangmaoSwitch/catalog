@@ -4,7 +4,7 @@ homepage: https://taotoken.net
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-31'
+last_verified: '2027-01-01'
 summary: CSDN 旗下北京灵明智码运营的模型聚合平台，按量付费；模型列表中每个模型标有一次性赠送 Token，多数为 100,000，新用户横幅称注册赠送百万 Token，无需充值。
 api:
   protocol:
@@ -21,6 +21,7 @@ api:
   - deepseek-v4.1-flash-1017
   - glm-5.3-flash
   - glm-5.3
+  - qwen3.5-omni-flash
 signup:
   url: https://taotoken.net/
   requires:
@@ -33,9 +34,18 @@ quotas:
   scope: model
   models: 模型列表中的多数文本模型（Qwen3.8-27B、Doubao-Seed-Evolving 标为 10,000，Kimi-K3 标为 20,000）
   new_users: true
-  note: 官网新人横幅写“新人专属福利 百万Token 可直接用于 API 调用，无需充值”，未说明与各模型赠送额度的关系和有效期；赠送用完后按价格从账户余额扣费。
+  note: 官网新人横幅写“新人专属福利 百万Token 可直接用于 API 调用，无需充值”，并称 20+ 模型的额度不共享、每个独立赠送；未说明有效期。赠送用完后按价格从账户余额扣费。
   evidence: https://taotoken.net/models
   quote: 赠送：100,000 (Tokens)
+- unit: tokens
+  amount: 1000
+  period: one-time
+  scope: model
+  models: Qwen3.5-Omni-Flash（全模态）
+  new_users: true
+  note: 全模态体验页显示该模型的免费 Token 为 1,000；该页未单独说明这部分额度是否可用于 API 调用，也未说明有效期。
+  evidence: https://taotoken.net/models/detail/omni
+  quote: 当前模型剩余免费 Tokens：1,000 / 1,000
 overage: unknown
 expires: null
 onboarding:
@@ -65,7 +75,9 @@ en:
   - New-user credits
   quotas:
   - models: Most text models on the model list (Qwen3.8-27B and Doubao-Seed-Evolving show 10,000, Kimi-K3 shows 20,000)
-    note: The new-user banner says "a million tokens usable for API calls, no top-up needed" but does not explain how it relates to the per-model grants or when it expires; after the grant is used, calls are charged to the account balance.
+    note: The new-user banner says "a million tokens usable for API calls, no top-up needed" and that the grants for 20+ models are separate and not shared; no expiry is stated. After the grant is used, calls are charged to the account balance.
+  - models: Qwen3.5-Omni-Flash (omni-modal)
+    note: The omni playground page shows 1,000 free tokens for this model; it does not separately say whether they can be used for API calls or when they expire.
   terms:
   - Accounts may not be lent, transferred or sold (3.2)
   - Bypassing billing, quotas or rate limits, or extracting platform resources by technical means, is prohibited (Art. 5)
