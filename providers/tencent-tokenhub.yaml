@@ -31,6 +31,7 @@ quotas:
   note: 在模型广场或开通管理页勾选领取，首次调用支持免费体验的模型时也会自动领取；文档另写“同一账号下的所有模型共享额度”，以控制台显示为准
   quote: 所有语言模型均提供 100 万 Tokens 的免费体验额度，有效期 1 年。
 overage: blocked
+ended: '2026-12-31'
 expires: null
 ends: '2026-12-31'
 onboarding:
