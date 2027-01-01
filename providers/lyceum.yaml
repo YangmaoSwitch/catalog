@@ -4,8 +4,8 @@ homepage: https://lyceum.technology
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
-summary: 欧洲开源模型推理平台，新账号不会自动获得赠金；可发邮件申请测试额度，由官方逐个审核，金额未公布。没有长期免费模型，服务条款写明仅面向商业客户。
+last_verified: '2027-01-01'
+summary: 欧洲开源模型推理平台，新账号不会自动获得赠金；可发邮件申请测试额度，由官方逐个审核，金额未公布。正在使用 Claude 或 OpenAI 的公司可申请迁移赠金，最高 1,000 美元，需通话确认资格。没有长期免费模型，服务条款写明仅面向商业客户。
 api:
   protocol:
   - openai
@@ -51,6 +51,15 @@ quotas:
   note: 官方未公布测试额度的金额，也未承诺一定发放；文中的 20 美元只是费用计算示例。额度不过期。
   evidence: https://lyceum.technology/magazine/eu-llm-inference-providers-with-free-pocs-or-trial-credits/
   quote: To ask for a test credit, email sales@lyceum.technology and tell us what you want to test.
+- unit: usd
+  amount: 1000
+  period: one-time
+  scope: org
+  models: 官方自有 GPU 上运行的模型，如 GLM-5.3、DeepSeek V4.1 Flash
+  condition: 仅限正在使用 Claude 或 OpenAI 的公司；需带上月账单与官方通话，由官方确认是否符合资格
+  note: 1,000 美元（或 1,000 欧元）是上限，不是固定金额；实际金额为所迁移用量按 Lyceum 价格计算的一个月费用。不能与其他折扣同时使用。
+  evidence: https://lyceum.technology/switch/
+  quote: The credits cover one month of the usage you move, at our prices, up to $1,000 or €1,000.
 overage: blocked
 expires: null
 onboarding:
@@ -77,7 +86,7 @@ sources:
 - https://lyceum.technology/pricing
 - https://lyceum.technology/terms
 en:
-  summary: European inference platform for open models. New accounts get no automatic credit; you can ask for a test credit by email, which is reviewed case by case and has no published amount. There are no permanently free models, and the terms cover commercial customers only.
+  summary: European inference platform for open models. New accounts get no automatic credit; you can ask for a test credit by email, which is reviewed case by case and has no published amount. Companies using Claude or OpenAI today can apply for switching credits of up to $1,000, with eligibility confirmed on a call. There are no permanently free models, and the terms cover commercial customers only.
   signup_notes: Sign in with email, Google, GitHub or SSO. A payment card must be verified; the docs say there is no charge until you add credits.
   tags:
   - Trial
@@ -86,6 +95,9 @@ en:
     note: Sign-up grant formerly stated in the API docs at https://docs.lyceum.technology/api-reference/billing/create-signup-grant-setup-intent.md, which now returns 404; a Magazine article on the website says credit is not added to new accounts automatically.
   - condition: Email sales@lyceum.technology with your sign-up address, company and what you want to test; each request is reviewed
     note: The amount of the test credit is not published and approval is not promised; the $20 in the article is only a cost example. Credits don't expire.
+  - models: Models run on Lyceum's own GPUs, such as GLM-5.3 and DeepSeek V4.1 Flash
+    condition: Only for companies that use Claude or OpenAI today; bring last month's bill to a call, where Lyceum confirms whether you qualify
+    note: $1,000 (or €1,000) is the maximum, not a fixed amount; the credits equal one month of the usage you move, at Lyceum's prices. Can't be combined with another discount.
   terms:
   - The terms apply to commercial customers, not consumers (1.1, 1.3)
   - Inference inputs and outputs are not used to train models (5.2)
