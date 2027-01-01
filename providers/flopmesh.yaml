@@ -4,8 +4,8 @@ homepage: https://flopmesh.com/broker
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-28'
-summary: FLOP 测试网上的聚合网关，官方称可领取免费 Key 调用开源模型，模型标价为 0；未公布用量上限，免费 Key 的领取方式待确认。
+last_verified: '2027-01-01'
+summary: FLOP 测试网上的聚合网关，官方称可领取免费 Key 调用开源模型，模型标价为 0；未公布用量上限，免费 Key 的领取方式待确认。FLOPMesh 另外运营 FLOP Bridge 接口，地址和 Key 与网关分开：用 FLOP 钱包登录领取 Key，每条消息付 0.5 测试网 FLOP（可从水龙头免费领取）；Qwen3-14B 只付 FLOP，Claude、GPT、Gemini 等模型再扣美元额度，新钱包起始 0.25 美元。
 api:
   protocol:
   - openai
@@ -16,10 +16,12 @@ api:
   - qwen/qwen3-14b
   - qwen/qwen2.5-14b-instruct
   - qwen/qwen3-32b-fp8
+  - qwen/qwen3-8b
+  - qwen/qwen3-4b
 signup:
   url: https://flopmesh.com/v1
   requires: []
-  notes: 官方说明免费 Key 的领取地址列在 flopmesh.com/v1；该页给出的地址用浏览器方式（GET）访问返回 404，领取步骤和所需资料未见说明。
+  notes: 官方说明免费 Key 的领取地址列在 flopmesh.com/v1；该页给出的地址用浏览器方式（GET）访问返回 404，领取步骤和所需资料未见说明。FLOP Bridge 的 Key 在 https://bridge.flopmesh.com/#key 领取：连接 FLOP 钱包（Talisman、SubWallet 或 Polkadot.js）并签名登录；钱包里有测试网 FLOP（在 faucet.flop.network 免费领取，常要排队）并签名授权 FLOPMesh 代开会话后，Key 才能使用。Key 有效 30 天，到期重新登录再领。页面没有提到需要邮箱、手机号或银行卡。
 quotas:
 - unit: requests
   amount: null
@@ -29,32 +31,76 @@ quotas:
   note: 官方未公布免费 Key 的调用次数或 token 上限，周期仅为占位；服务运行在测试网上，可用模型会变化
   evidence: https://flopmesh.com/brokers
   quote: flopmesh.com/v1 lists where to get a free one
+- unit: requests
+  amount: null
+  period: day
+  scope: account
+  models: FLOP Bridge 接口的 qwen/qwen3-14b
+  condition: FLOP 钱包里有测试网 FLOP，并已签名授权 FLOPMesh 代开会话
+  note: FLOP Bridge 的 OpenAI 格式地址为 https://bridge.flopmesh.com/v1，Anthropic 格式地址为 https://bridge.flopmesh.com。每条消息付 0.5 测试网 FLOP，不扣美元额度；每次开会话另付约 1.4 至 1.9 FLOP 网络费，8 FLOP 的会话含 16 条消息，未用完不退。官方未公布每天的请求次数（只写每个钱包每分钟最多 120 次调用），能用多少取决于从水龙头领到的 FLOP：手册写首次 5 FLOP（首个会话 5 条消息），之后为已花费的 2 倍且至少 10，24 小时最多 100，实际以水龙头为准。首页写会给新钱包 20 FLOP，但 /v1/bridge/info 显示这项赠送目前关闭（off）。测试网 FLOP 没有价值。
+  evidence: https://bridge.flopmesh.com/llms.txt
+  quote: 'With an API key, chat with `qwen/qwen3-14b`: 0.5 FLOP a message, no credit.'
+- unit: usd
+  amount: 0.25
+  period: one-time
+  scope: account
+  new_users: true
+  models: FLOP Bridge 接口的其他模型（Claude、GPT、Gemini 等），按 0G 的价格扣减
+  condition: 每次请求同时付测试网 FLOP（对话每条 0.5）；当天的起始额度发完后，新钱包从 0 美元开始
+  note: 接口地址和 Key 同上一项。用 FLOP 支付的回答会累积额度：第一次 0.50 美元，之后每次 0.02 美元起，再乘 0.5 至 3 的系数，取决于当天总量还剩多少。每个钱包每天最多用 15 美元，同一网络 30 美元，没用完的额度保留。这些模型用的是 FLOPMesh 在 0G 的每日总量，用完后到 00:00 UTC 之前只有 Qwen3-14B 可用。网页上的免 Key 试用（每天 20 次）没有 API，不计入。
+  evidence: https://bridge.flopmesh.com/llms.txt
+  quote: 'Credit: $0.25 at the start, $0.50 for the first paid answer, $0.02 and more for each paid answer.'
 overage: unknown
 expires: null
 onboarding:
-  level: L3
+  level: L1
 terms:
 - point: 测试网会话会留下公开记录（时间、工作量、提示词和回复的指纹），官方提示不要在提示词中放入私密数据
   url: https://flopmesh.com/broker
 - point: 请求会转发给 FLOPMesh 自己或其他运营者的 GPU
   url: https://flopmesh.com/broker
+- point: FLOP Bridge 每人限用一个钱包，同一网络每天最多 3 个新钱包
+  url: https://bridge.flopmesh.com/llms-full.txt
+- point: 使用 FLOP Bridge 要签名生成一把由 FLOPMesh 持有的受限密钥：可代开会话，也可从钱包转出 FLOP，每笔最多 12、每天最多 110，20 天后失效，可随时收回；官方称转出只用于支付本人会话的网络费
+  url: https://bridge.flopmesh.com/llms-full.txt
+- point: FLOP Bridge 的提示词：问 Qwen 时交给 FLOPMesh 的 GPU 节点，用其他模型时交给 0G 和模型供应商，有时也交给该节点；节点加密保存提问和回答，密钥由 FLOPMesh 持有，官方提示不要发送密码、密钥等机密
+  url: https://bridge.flopmesh.com/llms-full.txt
+- point: 按 0G 的条款，FLOP Bridge 在部分国家不可用（返回 blocked_region），页面未列出是哪些国家
+  url: https://bridge.flopmesh.com/llms-full.txt
 tags:
 - 聚合
 - 免费模型
+- 新人赠送
 sources:
 - https://flopmesh.com/broker
 - https://flopmesh.com/brokers
 - https://flopmesh.com/v1
 - https://flopmesh.com/v1/models
+- https://bridge.flopmesh.com/
+- https://bridge.flopmesh.com/llms.txt
+- https://bridge.flopmesh.com/llms-full.txt
+- https://bridge.flopmesh.com/v1/bridge/info
+- https://bridge.flopmesh.com/v1/models
 en:
-  summary: Aggregator gateway on the FLOP testnet; the provider says a free key is available for calling open models, which are priced at 0. No usage limit is published, and how to get the free key still needs confirming.
-  signup_notes: The provider says flopmesh.com/v1 lists where to get a free key; the address given there returns 404 to a normal GET request, and no steps or required details were found.
+  summary: 'Aggregator gateway on the FLOP testnet; the provider says a free key is available for calling open models, which are priced at 0. No usage limit is published, and how to get the free key still needs confirming. FLOPMesh also runs FLOP Bridge, a separate API with its own address and keys: sign in with a FLOP wallet and pay 0.5 testnet FLOP a message (free from a faucet). Qwen3-14B costs only FLOP; Claude, GPT, Gemini and other models also use dollar credit, which starts at $0.25 for a new wallet.'
+  signup_notes: 'The provider says flopmesh.com/v1 lists where to get a free key; the address given there returns 404 to a normal GET request, and no steps or required details were found. FLOP Bridge keys come from https://bridge.flopmesh.com/#key: connect a FLOP wallet (Talisman, SubWallet or Polkadot.js) and sign in. The key works once the wallet holds testnet FLOP (free from faucet.flop.network, often with a queue) and has signed the permission for FLOPMesh to open sessions. A key is valid for 30 days; signing in again gives a new one. The pages mention no email address, phone number or card.'
   tags:
   - Aggregator
   - Free models
+  - New-user credits
   quotas:
   - models: Models priced at 0 in the model list
     note: No request or token limit is published for the free key, and the period is only a placeholder; the service runs on a testnet and the available models change
+  - models: qwen/qwen3-14b on the FLOP Bridge API
+    condition: A FLOP wallet that holds testnet FLOP and has signed the permission for FLOPMesh to open sessions
+    note: 'FLOP Bridge uses https://bridge.flopmesh.com/v1 for the OpenAI format and https://bridge.flopmesh.com for the Anthropic format. A message costs 0.5 testnet FLOP and no dollar credit; opening a session costs about 1.4 to 1.9 FLOP more in network fees, a session of 8 FLOP holds 16 messages, and unused messages are not paid back. No daily number of requests is published (only a limit of 120 calls a minute per wallet): it depends on the FLOP received from the faucet. The manual gives 5 FLOP at first (a first session of 5 messages), then 2 times what was spent and at least 10, up to 100 in 24 hours; the faucet''s own limits apply. The home page says a new wallet is sent 20 FLOP, but /v1/bridge/info shows that gift as off. Testnet FLOP has no value.'
+  - models: Other models on the FLOP Bridge API (Claude, GPT, Gemini and others), charged at 0G's prices
+    condition: Each request also costs testnet FLOP (0.5 a chat message); once the day's start credits are given out, a new wallet starts with $0
+    note: 'Same API address and key as the previous item. Answers paid with FLOP earn credit: $0.50 for the first, then $0.02 or more each, multiplied by 0.5 to 3 depending on how much of the day''s allowance is left. At most $15 per wallet and $30 per network can be used a day, and unused credit stays. These models draw on a daily allowance FLOPMesh has at 0G; once it is used up, only Qwen3-14B answers until 00:00 UTC. The keyless playground on the page (20 requests a day) has no API and is not counted.'
   terms:
   - Testnet sessions leave public traces (times, amounts of work, fingerprints of prompts and replies); the provider advises keeping private data out of prompts
   - Requests are passed to GPUs run by FLOPMesh or by other operators
+  - FLOP Bridge allows one wallet per person and at most 3 new wallets a day from one network
+  - 'FLOP Bridge needs a signature that creates a limited key held by FLOPMesh: it can open sessions and move FLOP out of the wallet, at most 12 FLOP per transaction and 110 FLOP a day, for 20 days, and can be taken back at any time; FLOPMesh says it moves FLOP only to pay the network fees of the user''s own sessions'
+  - On FLOP Bridge, prompts to Qwen go to a GPU node run by FLOPMesh; prompts to other models go to 0G and the model's provider, and sometimes to that node as well. The node keeps questions and answers encrypted, with the key held by FLOPMesh; the provider says not to send passwords, keys or other secrets
+  - 0G's terms block FLOP Bridge in some countries (error blocked_region); the pages do not list them
