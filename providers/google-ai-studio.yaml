@@ -4,8 +4,8 @@ homepage: https://aistudio.google.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-31'
-summary: Gemini API 免费档，按项目限速，免费档可用 Gemini Helium（2026-12-18 发布，接替 Gemini 4 Hydrogen）、Gemini 4 Hydrogen、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite 等模型，实时音视频模型 Gemini Live 1、Gemini Live Duplex 1、Gemini 4 Live，实时翻译模型 Gemini 4 Live Translate，判断模型 Gemini Decision 2 和 Decision 1，以及转写模型 Gemini Transcribe 1 和 Transcribe Live 1 也有免费档；Gemini 4 Carbon/Neon 仅付费档可用（Gemini 4 Argon 已于 2026-12-15 弃用）；部分项目需先用手机扫码验证设备；文本模型的具体限额在 AI Studio 页面显示。
+last_verified: '2027-01-01'
+summary: Gemini API 免费档，按项目限速，免费档可用 Gemini Helium（2026-12-18 发布，接替 Gemini 4 Hydrogen）、Gemini 4 Hydrogen、Gemini 3.8 Flash、Gemini 3.5 Flash-Lite 等模型，实时音视频模型 Gemini Live 1、Gemini Live Duplex 1、Gemini 4 Live、Gemini 3.8 Live，实时翻译模型 Gemini 4 Live Translate，判断模型 Gemini Decision 2 和 Decision 1，转写模型 Gemini Transcribe 1 和 Transcribe Live 1，以及机器人视觉语言模型 Gemini Robotics ER 2（预览）也有免费档；Gemini 4 Carbon/Neon 仅付费档可用（Gemini 4 Argon 已于 2026-12-15 弃用）；部分项目需先用手机扫码验证设备；文本模型的具体限额在 AI Studio 页面显示。
 api:
   protocol:
   - openai
@@ -109,6 +109,24 @@ quotas:
   evidence: https://aistudio.google.com/docs/rate-limits.md
   note: 免费档 Gemini Decision 1 每分钟 200 次请求、每分钟 50,000 token、每天 10,000 次请求；只返回是非、单选、评分的概率，不生成文本，通过 Decisions API（v1beta）调用。2026-11-11 发布，新版本为 Gemini Decision 2
   quote: Free 200 50,000 10,000
+- unit: requests
+  amount: null
+  period: day
+  scope: project
+  reset: 00:00 America/Los_Angeles
+  models: gemini-robotics-er-2-preview
+  evidence: https://aistudio.google.com/docs/models/gemini-robotics-er-2-preview.md
+  note: 免费档 Gemini Robotics ER 2（预览，面向机器人的视觉语言模型，输出文本）输入和输出免费，具体限额官方文档未公布，可在 AI Studio 查看；官方示例通过 Interactions API 调用。另有实时版 gemini-robotics-er-2-streaming-preview，通过 Live API 调用，输入和输出同样免费。2026-07-30 发布
+  quote: Input price Free of charge
+- unit: requests
+  amount: null
+  period: day
+  scope: project
+  reset: 00:00 America/Los_Angeles
+  models: gemini-3.8-live
+  evidence: https://aistudio.google.com/docs/models/gemini-3.8-live.md
+  note: 免费档 Gemini 3.8 Live（上一代实时语音对话模型）输入和输出免费，具体限额官方文档未公布，可在 AI Studio 查看；通过 Live API 调用，不走 OpenAI 兼容接口。2026-09-15 发布，官方现推荐改用 Gemini Live 1
+  quote: Input price Free of charge
 overage: blocked
 onboarding:
   level: L2
@@ -123,7 +141,7 @@ tags:
 - 永久免费
 - 免费模型
 en:
-  summary: Free tier of the Gemini API, rate-limited per project; the free tier includes models such as Gemini Helium (released 2026-12-18, succeeding Gemini 4 Hydrogen), Gemini 4 Hydrogen, Gemini 3.8 Flash and Gemini 3.5 Flash-Lite. The real-time audio/video models Gemini Live 1, Gemini Live Duplex 1 and Gemini 4 Live, the live translation model Gemini 4 Live Translate, the decision models Gemini Decision 2 and Decision 1, and the transcription models Gemini Transcribe 1 and Transcribe Live 1 also have a free tier; Gemini 4 Carbon/Neon are paid only (Gemini 4 Argon was deprecated on 2026-12-15); some projects must first pass a device check by scanning a QR code with a phone; the limits for text models are shown in AI Studio.
+  summary: Free tier of the Gemini API, rate-limited per project; the free tier includes models such as Gemini Helium (released 2026-12-18, succeeding Gemini 4 Hydrogen), Gemini 4 Hydrogen, Gemini 3.8 Flash and Gemini 3.5 Flash-Lite. The real-time audio/video models Gemini Live 1, Gemini Live Duplex 1, Gemini 4 Live and Gemini 3.8 Live, the live translation model Gemini 4 Live Translate, the decision models Gemini Decision 2 and Decision 1, the transcription models Gemini Transcribe 1 and Transcribe Live 1, and the robotics vision-language model Gemini Robotics ER 2 (preview) also have a free tier; Gemini 4 Carbon/Neon are paid only (Gemini 4 Argon was deprecated on 2026-12-15); some projects must first pass a device check by scanning a QR code with a phone; the limits for text models are shown in AI Studio.
   signup_notes: Apps made available to users in the EEA, the UK or Switzerland may only use the paid service
   tags:
   - Always free
@@ -139,6 +157,8 @@ en:
   - note: Free tier for Gemini 4 Live Translate (live speech translation, audio input only) is 20,000 TPM, with requests per minute and per day listed as "Not set"; used through the Live API (WebSocket), not the OpenAI-compatible endpoint. Released 2026-12-02
   - note: Free tier for Gemini Transcribe Live 1 (live speech to text) is 50,000 TPM, with requests per minute and per day listed as "Not set" and sessions of up to 10 minutes; used through the Live API (WebSocket), not the OpenAI-compatible endpoint. Released 2026-12-10
   - note: Free tier for Gemini Decision 1 is 200 RPM, 50,000 TPM and 10,000 requests per day; it returns yes/no, choice and score probabilities and generates no text, through the Decisions API (v1beta). Released 2026-11-11; Gemini Decision 2 is the newer version
+  - note: Input and output are free on the free tier for Gemini Robotics ER 2 (preview, a vision-language model for robotics with text output); the docs do not publish its limits, which can be checked in AI Studio. The official examples use the Interactions API. A streaming version, gemini-robotics-er-2-streaming-preview, is used through the Live API and also has free input and output. Released 2026-07-30
+  - note: Input and output are free on the free tier for Gemini 3.8 Live (previous-generation real-time voice model); the docs do not publish its limits, which can be checked in AI Studio. Used through the Live API, not the OpenAI-compatible endpoint. Released 2026-09-15; Google now recommends Gemini Live 1
   terms:
   - Free-tier inputs and outputs are used to improve the products
   - Limits must not be circumvented
