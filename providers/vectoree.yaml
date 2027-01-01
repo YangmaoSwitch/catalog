@@ -4,7 +4,7 @@ homepage: https://vectoree.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2027-01-01'
 summary: 面向编程智能体的后端云，模型网关聚合多家模型；新人完成三步新手引导最多得 3 美元，另有邀请奖励、需申请的团队试用额度和需在 Discord 申请的封闭测试奖励（是否仍招募未确认），余额用完需充值。
 api:
   protocol:
