@@ -5,15 +5,14 @@ homepage: https://free.pirten.com
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
-summary: 以编程对话数据授权换取免费模型调用，开放 gpt-6.3-astra 和 gpt-6.2-sol，每日额度动态调整，未公布起步数值；对话会被录制，脱敏后用于模型训练并有偿许可给第三方；注册须用海外高校邮箱，或海外主流邮箱加 GitHub 老号验证。
+last_verified: '2027-01-01'
+summary: 以编程对话数据授权换取免费模型调用，开放 gpt-6.3-astra，另有仅限 OpenCode 使用的 gemini-4-neon-high。新账号起始额度 25 美元（按原价统计用量，不实际扣费），会话检查合格后逐级升到最高 200 美元，首次检查后按质量分档，复核通过后续额。对话会被录制，脱敏后用于模型训练并有偿许可给第三方；注册须用海外高校邮箱，或海外主流邮箱加 GitHub 老号验证；中国大陆 IP 直连接口会返回 403。
 api:
   protocol:
   - openai
   base_url: https://api.pirten.com/v1
   models:
   - gpt-6.3-astra
-  - gpt-6.2-sol
   models_access: quota
 signup:
   url: https://free.pirten.com/register
@@ -21,53 +20,71 @@ signup:
   - email
   - github
   min_age: 18
-  notes: 支持海外高校教育邮箱（无需 GitHub），或 Gmail、Outlook、iCloud、Proton、Yahoo、Fastmail 等 11 个海外主流邮箱域名（须先用 GitHub 登录验证老号：账号注册满 180 天，每个 GitHub 账号只能绑定一次）；两种方式都需邮箱验证码；登录后须签署数据授权协议（四项勾选、填写出生年月核验年满 18 周岁、逐字输入同意声明），之后自动生成 API 密钥。接口只开放 OpenAI Responses（HTTP 与 WebSocket），/v1/chat/completions 和 /v1/messages 默认关闭，只支持 Chat Completions 的客户端无法使用。首页开头另给出 Anthropic Messages 地址，与同页实时规则写的默认关闭不一致。
+  notes: 支持范围内的海外高校邮箱可直接用邮箱验证码注册，无需 GitHub；或用 Gmail、Outlook、iCloud、Proton、Yahoo、Fastmail 等 11 个海外主流邮箱域名，须先用 GitHub 登录验证老号（账号注册满 180 天，每个 GitHub 账号只能绑定一次），再获取邮箱验证码；不支持一次性邮箱。登录后须签署数据授权协议（勾选四项、核验年满 18 周岁、亲手输入同意声明），然后到密钥页查看密钥的创建结果。中国大陆 IP 直连 api.pirten.com 会返回 403。官网列出的开放接口协议只有 OpenAI Responses（HTTP 与 WebSocket），地址为 https://api.pirten.com/v1，输入上限 250K tokens，单次请求体上限 32 MiB，同一出口 IP 共享 128 并发；Gemini 用另一组密钥和 https://api.pirten.com/v1beta，仅限 OpenCode。
 quotas:
-- unit: cny
-  amount: null
-  period: day
-  reset: 00:00 Asia/Shanghai
+- unit: usd
+  amount: 25
+  period: one-time
   scope: account
-  models: gpt-6.3-astra、gpt-6.2-sol
-  condition: 需签署数据授权协议，并使用 Codex CLI 等编程客户端调用
-  note: 官方未公布起步额度的数值，只写明按对话质量、效率和算力情况动态调整；新用户和通过率较低的用户每天都有起步额度，高峰时根据剩余算力调整；另有常规每日上限，数值未公布（用量页金额按原价统计，不实际扣费）；2 并发起步，最高 32；单会话最多 100 次调用；通过率过低会自动暂停调用；满足高通过率等条件的老用户不限额。首页有一处写唯一模型为 gpt-6.3-astra，实时规则和协议页列出两个模型。
-  evidence: https://free.pirten.com/contribute
-  quote: 额度按编程对话质量动态分配，北京时间 0 点重置。
+  models: gpt-6.3-astra
+  condition: 新账号，签署数据授权协议后、首次检查完成前适用；须用 Codex CLI、Claude Code、OpenCode、Cline 等编程客户端调用
+  new_users: true
+  note: 起始 25 美元；首次检查前，前四次合格各升一阶，依次为 45、70、95、120 美元，满 10 次判定且通过率 80% 以上升到 200 美元。并发 2 起步，通过率 95% 以上时满 5 次、10 次判定分别升到 4、8，低于 60% 限 1。合格的会话要在同一会话里完成 15 至 80 轮有效助手消息和至少 2 轮用户消息，并有实际工具调用及结果；单会话最多 95 次调用；站方要求新账号直接开始编程任务，不要发送 ping 之类的单轮测活请求。首次检查后按近 50 条有效会话的通过率和工程质量分 S、A、B、C 档，额度跨日累计、复核通过后续额：S 档每 600 美元、A 档每 500 美元复核一次，B 档首次 600 美元、之后每 300 美元复核一次，C 档暂停续额。金额按原价统计用量，不实际扣费，该站没有充值功能。起始额度是否按日重置、是否也用于 Gemini，官方未写明，这里按一次性填写
+  evidence: https://free.pirten.com/?lang=zh
+  quote: $25 → $45 → $70 → $95 → $120 → $200 首检前，前四次合格各升一阶。
+- unit: usd
+  amount: null
+  period: one-time
+  scope: account
+  models: gemini-4-neon-high
+  condition: 使用单独的 Gemini 分组密钥；仅限 OpenCode，不再支持 Gemini CLI
+  note: 在 OpenCode 的提供商设置里把 baseURL 设为 https://api.pirten.com/v1beta。Gemini 单独的额度数值和周期官方未公布，是否计入上一项额度也未写明。输入上限 1M tokens；分档用户新开会话最多共享 8 路并发，繁忙时优先续聊，新会话可能返回 429；账号处于安全复核期间会暂停 Gemini。北京时间 2027-01-01 22:20 之后发起的请求按 10 倍真实成本计入个人金额通过率，通过率低只限制 Gemini 的并发，不影响 GPT
+  evidence: https://free.pirten.com/?lang=zh
+  quote: Gemini (gemini-4-neon-high) 使用独立分组密钥和 /v1beta。
 overage: blocked
 expires: null
 onboarding:
   level: L2
   key_page: https://free.pirten.com/keys
 terms:
-- point: 全部请求与回复（含代码、文件、命令输出）都会被录制，脱敏后用于模型训练、评测，并有偿许可给第三方；用户无现金报酬，不参与分成
+- point: 签署授权协议后，请求和回复会被录制，符合条件的对话脱敏后用于模型训练、微调和评测，并有偿许可给第三方；用户不获现金报酬，也不参与分成；自动脱敏可能遗漏敏感信息
+  url: https://free.pirten.com/?lang=zh
+- point: 撤回授权会立即中断在途请求；每段会话从最近一次录制起至少有 24 小时的数据交付冷静期，能否撤回以每条会话显示的截止时间和按钮为准
+  url: https://free.pirten.com/?lang=zh
+- point: 不得用于工作事务，只适合泄露了也无所谓的个人小项目；不得提交公司或客户代码、他人隐私、密码或密钥，违反的责任由用户承担
+  url: https://free.pirten.com/?lang=zh
+- point: 授权协议正文现在登录后才能查看；协议公开时写明数据存放在法国和美国弗吉尼亚，请求会转发至上游模型服务商，签署前请核对当前版本
   url: https://free.pirten.com/contribute
-- point: 可随时撤回同意，撤回后 API 立即停用；已交付给合作机构的数据无法收回
-  url: https://free.pirten.com/contribute
-- point: 不得用于工作事务，不得提交公司或客户代码、他人个人信息、密码或密钥，违反的责任由用户承担
-  url: https://free.pirten.com/contribute
-- point: 数据存放在法国和美国弗吉尼亚，中国境内用户的数据会出境；请求会转发至上游模型服务商（协议写明如 OpenAI 及合规算力接入方）
-  url: https://free.pirten.com/contribute
-- point: 不支持裸脚本刷量或中转站转发；免费额度不可提现、转让或兑换
-  url: https://free.pirten.com/contribute
+- point: 须用正规编程客户端调用，不支持裸脚本刷量或中转站转发；不得折叠、压缩、改写已发送的历史
+  url: https://free.pirten.com/register?lang=zh
 tags:
-- 每日赠送
+- 新人赠送
+- 免费模型
 sources:
 - https://free.pirten.com
+- https://free.pirten.com/?lang=zh
 - https://free.pirten.com/contribute
 - https://free.pirten.com/register
 - https://free.pirten.com/isolation
+- https://free.pirten.com/handoff?lang=zh
+- https://free.pirten.com/status?lang=zh
 en:
-  summary: Free model calls in exchange for licensing your coding conversations; gpt-6.3-astra and gpt-6.2-sol are open, with a daily quota that is adjusted dynamically and no published starting amount. Conversations are recorded, de-identified, used for model training and licensed to third parties for a fee. Registration needs an overseas university email, or a mainstream overseas email plus an established GitHub account.
-  signup_notes: 'Accepts overseas university email addresses (no GitHub needed), or 11 mainstream overseas email domains such as Gmail, Outlook, iCloud, Proton, Yahoo and Fastmail (these first require signing in with an established GitHub account: at least 180 days old, and each GitHub account can be linked once). Both routes need an email verification code. After login you must sign a data licence agreement (four checkboxes, birth month to verify you are 18 or older, and a consent statement typed word for word); an API key is then created automatically. Only the OpenAI Responses API (HTTP and WebSocket) is open; /v1/chat/completions and /v1/messages are off by default, so clients that only support Chat Completions will not work. The top of the home page also gives an Anthropic Messages address, which contradicts the live rules on the same page that say it is off by default.'
+  summary: Free model calls in exchange for licensing your coding conversations. gpt-6.3-astra is open, and gemini-4-neon-high is available for OpenCode only. New accounts start with a $25 allowance (usage is counted at list price and nothing is charged) that rises in steps to at most $200 as sessions pass review; after the first review, quality tiers apply and the allowance is renewed when a review is passed. Conversations are recorded, de-identified, used for model training and licensed to third parties for a fee. Registration needs an overseas university email, or a mainstream overseas email plus an established GitHub account. Direct connections to the API from mainland China IP addresses get 403.
+  signup_notes: 'Supported overseas university email addresses can register with an email code, no GitHub needed. Otherwise use one of 11 mainstream overseas email domains such as Gmail, Outlook, iCloud, Proton, Yahoo and Fastmail, after signing in with an established GitHub account (at least 180 days old; each GitHub account can be linked once). No disposable addresses. After login you must sign a data licence agreement (tick four boxes, verify you are 18 or older, type the consent statement yourself), then check the keys page for the keys created. Direct connections to api.pirten.com from mainland China IP addresses get 403. The only API the site lists as open is OpenAI Responses (HTTP and WebSocket) at https://api.pirten.com/v1: input limit 250K tokens, request body limit 32 MiB, 128 concurrent requests shared per egress IP. Gemini uses a separate group key and https://api.pirten.com/v1beta, for OpenCode only.'
   tags:
-  - Daily credits
+  - New-user credits
+  - Free models
   quotas:
-  - models: gpt-6.3-astra, gpt-6.2-sol
-    condition: Requires signing the data licence agreement and using a coding client such as Codex CLI
-    note: The starting amount is not published; the quota is adjusted by conversation quality, efficiency and available capacity. New users and users with lower pass rates get a starting allowance every day, adjusted to remaining capacity at peak times. There is also a standard daily cap whose amount is not published (the usage page shows estimates at list price; nothing is charged). Concurrency starts at 2 and goes up to 32; at most 100 calls per session; a low pass rate suspends access automatically; long-term users who meet the high pass rate and other conditions have no quota limit. One passage on the home page names gpt-6.3-astra as the only model, while the live rules and the agreement page list two.
+  - models: gpt-6.3-astra
+    condition: New accounts that have signed the data licence agreement, until their first review is completed; requires a coding client such as Codex CLI, Claude Code, OpenCode or Cline
+    note: 'Starts at $25. Before the first review, each of the first four passes raises it one step, to $45, $70, $95 and $120; after 10 reviews with a pass rate of at least 80% it rises to $200. Concurrency starts at 2 and goes to 4 and 8 after 5 and 10 reviews at a pass rate of at least 95%; below 60% it is 1. To pass, one session needs 15 to 80 valid assistant turns, at least 2 user turns and actual tool calls with their results; a session allows at most 95 calls. The site asks new accounts to start with a real coding task and not to send single-turn tests such as ping. After the first review, accounts are placed in tier S, A, B or C by the pass rate over the last 50 eligible sessions and by engineering quality; the allowance then carries over across days and is renewed when a review is passed: every $600 in tier S, every $500 in tier A, $600 first and then every $300 in tier B; tier C is not renewed. Usage is counted at list price and nothing is charged; there are no paid top-ups. The
+      site does not say whether the starting allowance resets daily or also covers Gemini; it is recorded here as one-time'
+  - models: gemini-4-neon-high
+    condition: Needs a separate Gemini group key; OpenCode only, Gemini CLI is no longer supported
+    note: In the OpenCode provider settings, set baseURL to https://api.pirten.com/v1beta. The site publishes no separate amount or period for Gemini and does not say whether it counts toward the allowance above. Input limit 1M tokens; accounts in a tier share up to 8 slots for new sessions, ongoing sessions go first under load and new ones may get 429; Gemini is paused while an account is under security review. Requests started after 22:20 Beijing time on 2027-01-01 count 10 times toward the spend pass rate; a low pass rate only limits Gemini concurrency and does not affect GPT
   terms:
-  - All requests and replies (including code, files and command output) are recorded, de-identified, used for model training and evaluation, and licensed to third parties for a fee; users get no cash payment or revenue share
-  - Consent can be withdrawn at any time, which stops API access immediately; data already delivered to partners cannot be recalled
-  - Not for work use; do not submit company or client code, other people's personal information, passwords or keys; the user is liable for violations
-  - Data is stored in France and Virginia, USA, so data of users in China leaves the country; requests are forwarded to upstream model providers (the agreement names OpenAI and compliant compute providers as examples)
-  - Bare scripts that run up usage and forwarding through relay sites are not supported; the free quota cannot be cashed out, transferred or exchanged
+  - After you sign the agreement, requests and replies are recorded; eligible conversations are de-identified, used for model training, fine-tuning and evaluation, and licensed to third parties for a fee. Users get no cash payment or revenue share, and automated redaction may miss sensitive information
+  - Withdrawing consent interrupts requests in progress immediately; each session has a cooling-off period of at least 24 hours from its last recording before data is delivered, and whether it can be withdrawn depends on the deadline and button shown for that session
+  - Not for work use, only for small personal projects that are safe to share; do not submit company or client code, other people's private information, passwords or keys; the user is liable for violations
+  - The agreement can now be read only after signing in; while it was public it said that data is stored in France and Virginia, USA, and that requests are forwarded to upstream model providers, so check the current version before you sign
+  - Use a proper coding client; bare scripts that run up usage and forwarding through relay sites are not supported, and sent history must not be folded, compacted or rewritten
