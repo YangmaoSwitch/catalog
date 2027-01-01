@@ -4,7 +4,7 @@ homepage: https://megaseek.dev
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-31'
+last_verified: '2027-01-01'
 summary: 独立运营的 OpenAI 兼容 API，每个账号每天可免费使用 deepseek-v4.1-flash 共 1 亿 tokens，限每分钟 10 次请求、3 个并发，无需绑卡；当前是否开放新用户注册待确认。
 api:
   protocol:
