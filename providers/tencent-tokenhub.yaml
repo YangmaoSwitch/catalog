@@ -5,8 +5,8 @@ homepage: https://cloud.tencent.com/product/tokenhub
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
-summary: 腾讯云大模型服务平台，新用户每个语言模型和多模态理解模型各送 100 万 Token，1 年有效，未开启后付费时用完即停。
+last_verified: '2027-01-01'
+summary: 腾讯云大模型服务平台，新用户每个语言模型和多模态理解模型各送 100 万 Token，1 年有效，未开启后付费时用完即停。文档写的本期活动截止日期（2026-12-31）已过，产品页仍在展示这项赠送，能否领取以控制台为准。
 api:
   protocol:
   - openai
@@ -24,16 +24,14 @@ quotas:
   amount: 1000000
   period: one-time
   scope: model
-  evidence: https://cloud.tencent.com/document/product/1823/130053
+  evidence: https://cloud.tencent.com/product/tokenhub
   expires_days: 365
   models: 所有语言模型和多模态理解模型
-  condition: 每个主账号每个模型限领一次；本期领取活动截至 2026-12-31
-  note: 在模型广场或开通管理页勾选领取，首次调用支持免费体验的模型时也会自动领取；文档另写“同一账号下的所有模型共享额度”，以控制台显示为准
-  quote: 所有语言模型均提供 100 万 Tokens 的免费体验额度，有效期 1 年。
+  condition: 新用户；每个主账号每个模型限领一次
+  note: 在模型广场或开通管理页勾选领取，首次调用支持免费体验的模型时也会自动领取；文档另写“同一账号下的所有模型共享额度”，以控制台显示为准；文档写本期活动截至 2026-12-31，“后续安排将根据运营情况延续或调整，具体以页面展示或平台公告为准”，没有写新的日期；产品页 2027-01-01 仍写着新用户可领，不标日期
+  quote: 新用户零门槛领取百万免费 tokens
 overage: blocked
-ended: '2026-12-31'
 expires: null
-ends: '2026-12-31'
 onboarding:
   level: L1
   key_page: https://console.cloud.tencent.com/tokenhub/apikey
@@ -50,13 +48,13 @@ sources:
 - https://cloud.tencent.com/document/product/1823/130058
 - https://cloud.tencent.com/document/product/1729/97731
 en:
-  summary: Tencent Cloud's LLM platform; new users get 1M tokens for each language and multimodal-understanding model, valid for 1 year, and calls stop when used up unless pay-as-you-go is turned on.
+  summary: Tencent Cloud's LLM platform; new users get 1M tokens for each language and multimodal-understanding model, valid for 1 year, and calls stop when used up unless pay-as-you-go is turned on. The end date the docs give for the current campaign (2026-12-31) has passed; the product page still shows the offer, so check the console for whether it can be claimed.
   signup_notes: Requires a Tencent Cloud account with real-name verification; the old Tencent Hunyuan platform is moving to TokenHub, and new model services must be opened in TokenHub
   tags:
   - New users
   quotas:
   - models: All language and multimodal-understanding models
-    condition: Each main account can claim once per model; the current claim period ends on 2026-12-31
-    note: Claim it on the Model Square or Activation page, or it is claimed automatically on the first call to an eligible model; the doc also says all models under one account share the quota, so check the console
+    condition: New users; each main account can claim once per model
+    note: Claim it on the Model Square or Activation page, or it is claimed automatically on the first call to an eligible model; the doc also says all models under one account share the quota, so check the console; the docs say the current campaign runs until 2026-12-31 and that what follows will be extended or adjusted, as shown on the page or announced, and give no new date; on 2027-01-01 the product page still offers it to new users, undated
   terms:
   - The free quota applies per main account and cannot be transferred, stacked or exchanged for cash
