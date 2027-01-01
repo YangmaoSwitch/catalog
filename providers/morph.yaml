@@ -4,7 +4,7 @@ homepage: https://www.morphllm.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-31'
+last_verified: '2027-01-01'
 summary: 面向编程智能体的推理平台，预付费按量计费，余额用完后请求暂停；此前的每月 200 次免费请求和 WarpGrep 每月 10 美元免费算力已从官方页面撤下（没有找到下线公告）；加速器成员或早期初创公司仍可申请 Startup Credits Program，通过审核后最高得 1,000 美元 API 额度。
 api:
   protocol:
