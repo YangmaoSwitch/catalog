@@ -4,7 +4,7 @@ homepage: https://flushapi.fun
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2027-01-01'
 summary: 基于 New API 的模型中转站，用 GitHub 新注册的账号自动获得 15 美元余额，按量从余额扣费；站点状态接口显示已开启签到功能，额度未公布；上游来源未公开。
 api:
   protocol:
