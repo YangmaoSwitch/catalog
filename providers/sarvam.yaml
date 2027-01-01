@@ -9,15 +9,15 @@ summary: 印度 Sarvam AI 的模型 API，新用户注册送 100 卢比额度，
 api:
   protocol:
   - openai
-  base_url: https://api.sarvam.ai/v1
-  models_url: https://api.sarvam.ai/v1/models
+  base_url: https://api.sarvam.ai/v2
+  models_url: https://api.sarvam.ai/v2/models
   modelsdev: sarvam
   models_access: quota
 signup:
   url: https://indus.sarvam.ai/key-management
   requires:
   - email
-  notes: 注册 Sarvam 控制台后需手动创建 API Key，Key 只显示一次。对话接口可用 api-subscription-key 头或 Authorization Bearer；/v1 只提供 sarvam-105b 系列，GLM、Gemma、DeepSeek 等开源模型走 /v2/chat/completions。
+  notes: 注册 Sarvam 控制台后需手动创建 API Key，Key 只显示一次。对话接口可用 api-subscription-key 头或 Authorization Bearer；/v2 提供 sarvam-105b 系列和 GLM、Gemma、DeepSeek 等开源模型，旧的 /v1 只有 sarvam-105b 系列。
 quotas:
 - unit: credits
   amount: 100
@@ -58,8 +58,8 @@ terms:
   url: https://www.sarvam.ai/terms-of-service
 - point: 不得用服务或输出训练、改进其他 AI 模型，不得转售 API 访问（10.5(a)(d)）
   url: https://www.sarvam.ai/terms-of-service
-- point: 若用输入输出训练模型，按隐私政策并在需要时征得同意（17.5）
-  url: https://www.sarvam.ai/terms-of-service
+- point: 默认会用输入、上传内容和输出训练、改进其 AI 模型；可在 Settings → Organisation → General 关闭 Model training（仅 Owner 可操作），或写信退出
+  url: https://www.sarvam.ai/privacy-policy
 tags:
 - 新人
 sources:
@@ -69,9 +69,11 @@ sources:
 - https://docs.sarvam.ai/api-reference-docs/authentication.md
 - https://docs.sarvam.ai/api/token-factory/chat-completions.md
 - https://www.sarvam.ai/terms-of-service
+- https://www.sarvam.ai/privacy-policy
+- https://docs.sarvam.ai/api/platform/faq.md
 en:
   summary: Model API from India's Sarvam AI. New users get ₹100 of credit on signup that never expires, usable for LLM chat and all other APIs such as speech and translation. Startups can also apply to the Startup Program and, if approved, get API credits; the amount is not published.
-  signup_notes: After signing up to the Sarvam dashboard, create an API key manually; it is shown once. Chat accepts the api-subscription-key header or Authorization Bearer; /v1 serves only the sarvam-105b models, while open-weight models such as GLM, Gemma and DeepSeek use /v2/chat/completions.
+  signup_notes: After signing up to the Sarvam dashboard, create an API key manually; it is shown once. Chat accepts the api-subscription-key header or Authorization Bearer; /v2 serves the sarvam-105b models and open-weight models such as GLM, Gemma and DeepSeek; the older /v1 has the sarvam-105b models only.
   tags:
   - New users
   quotas:
@@ -86,4 +88,4 @@ en:
   - Creating accounts in bulk or by automated means is prohibited (9(c))
   - Free credits are discretionary and may be changed, limited or withdrawn at any time; they are non-transferable and have no cash value (5.4)
   - The service or its outputs may not be used to train or improve other AI models, and API access may not be resold (10.5(a)(d))
-  - Any use of inputs and outputs for training follows the privacy policy and requires consent where needed (17.5)
+  - Inputs, uploads and outputs are used to train and improve Sarvam's AI models by default; opt out by turning off Model training under Settings → Organisation → General (Owner only) or by writing to Sarvam
