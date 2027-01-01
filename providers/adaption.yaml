@@ -1,0 +1,66 @@
+id: adaption
+name: Adaption
+homepage: https://adaptionlabs.ai
+region: global
+api_usable: true
+status: unconfirmed
+last_verified: '2027-01-01'
+summary: 模型训练与推理平台，官方文档列有 Free 计划，托管模型调用限每分钟 25 次请求、25 万 tokens；模型按积分计费，Free 计划是否含积分及数量未见公开说明，能否免费调用待确认。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://api.prod.adaptionlabs.ai/api/v1
+  anthropic_base_url: https://api.prod.adaptionlabs.ai/api
+  models:
+  - gemma-4-31b-it
+  - glm-5.2
+  - qwen3.5-397b
+  - gemma-4-26b-a4b-it
+  - qwen4-35b-a3b
+  - deepseek-v4.1-flash-1017
+  - glm-5.3-flash
+  - nemotron-SEA-LION-v4.8-120b-a12b
+  - qwen-SEA-LION-v5-397b-a17b-plus
+signup:
+  url: https://adaptionlabs.ai/app/auth
+  requires:
+  - email
+  notes: 可用邮箱或 Google 账号登录；注册是否需要绑卡未见公开说明。
+quotas:
+- unit: requests
+  amount: 25
+  period: minute
+  scope: org
+  models: 全部托管模型
+  condition: Free 计划
+  note: 这是速率上限，不代表调用免费；模型按积分计费。常见问题页称每月会增加新积分、未用积分不过期，但没有写明数量和适用计划。
+  evidence: https://docs.adaptionlabs.ai/inference-stacks/models/
+  quote: Free25250,000
+- unit: tokens
+  amount: 250000
+  period: minute
+  scope: org
+  models: 全部托管模型
+  condition: Free 计划
+  note: 这是速率上限，不代表调用免费；模型按积分计费。
+  evidence: https://docs.adaptionlabs.ai/inference-stacks/models/
+  quote: Free25250,000
+overage: unknown
+onboarding:
+  level: L2
+  key_page: https://adaptionlabs.ai/app/settings?tab=api_keys
+sources:
+- https://docs.adaptionlabs.ai/inference-stacks/models/
+- https://docs.adaptionlabs.ai/resources/faq/
+- https://docs.adaptionlabs.ai/tools/other-coding-agents/
+en:
+  summary: Model training and inference platform. Its docs list a Free plan with hosted model calls limited to 25 requests and 250,000 tokens per minute. Models are billed in credits; no public statement was found on whether the Free plan includes credits, or how many, so free usage is unconfirmed.
+  signup_notes: Sign in with email or a Google account; no public statement was found on whether a card is needed.
+  quotas:
+  - models: All hosted models
+    condition: Free plan
+    note: This is a rate limit and does not mean calls are free; models are billed in credits. The FAQ says new credits are added each month and unused credits do not expire, but gives no amount and does not say which plans this covers.
+  - models: All hosted models
+    condition: Free plan
+    note: This is a rate limit and does not mean calls are free; models are billed in credits.
