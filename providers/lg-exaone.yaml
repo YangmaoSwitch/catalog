@@ -1,0 +1,65 @@
+id: lg-exaone
+name: LG EXAONE
+homepage: https://docs.exaone.ai/en
+region: global
+api_usable: true
+status: verified
+last_verified: '2027-01-01'
+summary: LG AI Research 的官方 API 平台，目前免费提供 K-EXAONE 对话模型；有每秒、每分钟、每天的请求次数限制，具体数值官方未公布，免费截止时间也未说明。
+api:
+  protocol:
+  - openai
+  base_url: https://api.exaone.ai/v1
+  models_access: free
+  models:
+  - k-exaone
+  free_models:
+  - k-exaone
+signup:
+  url: https://docs.exaone.ai/en
+  requires: []
+  notes: 需登录后创建 API Key；公开文档未写明注册所需信息，也未提到是否需要绑卡。
+quotas:
+- unit: requests
+  amount: null
+  period: day
+  scope: account
+  models: K-EXAONE（k-exaone）
+  note: 官方未公布每日次数，文档也未说明限额按账号还是按 Key 计算；实际上限可从响应头 x-day-rate-limit 查看，另有每秒和每分钟限制。在个人资料中同意将使用数据用于模型训练和服务改进，可获得更高的每日限额，该同意为可选。
+  evidence: https://docs.exaone.ai/en/docs/changelog
+  quote: This service is currently available free of charge.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://docs.exaone.ai/en
+  quota_headers:
+  - x-day-rate-limit
+  - x-day-rate-limit-remaining
+  - x-minute-rate-limit
+  - x-minute-rate-limit-remaining
+  - x-second-rate-limit
+  - x-second-rate-limit-remaining
+terms:
+- point: 可选择同意将使用数据用于 AI 模型训练和服务改进，同意后每日限额更高；不同意也可继续使用
+  url: https://docs.exaone.ai/en/docs/rate-limits
+- point: API Key 须保密，不得共享或暴露在客户端代码中
+  url: https://docs.exaone.ai/en/docs/authentication
+tags:
+- 免费模型
+sources:
+- https://docs.exaone.ai/en/docs/changelog
+- https://docs.exaone.ai/en/docs/rate-limits
+- https://docs.exaone.ai/en/docs/k-exaone
+- https://docs.exaone.ai/en/docs/agent-start
+en:
+  summary: LG AI Research's official API platform, currently offering the K-EXAONE chat model free of charge. Requests are limited per second, minute and day; the limits are not published, and no end date for the free access is stated.
+  signup_notes: You need to log in to create an API key; the public docs do not say what sign-up requires or whether a card is needed.
+  tags:
+  - Free models
+  quotas:
+  - models: K-EXAONE (k-exaone)
+    note: The daily limit is not published, and the docs do not say whether it applies per account or per key; the actual limit is shown in the x-day-rate-limit response header, and per-second and per-minute limits also apply. Opting in to the use of your usage data for model training and service improvement in your profile gives a higher daily limit; this consent is optional.
+  terms:
+  - You may opt in to your usage data being used for AI model training and service improvement in return for a higher daily limit; the service can still be used without opting in
+  - API keys must be kept secret and not shared or exposed in client-side code
