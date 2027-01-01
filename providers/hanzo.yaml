@@ -4,7 +4,7 @@ homepage: https://hanzo.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2027-01-01'
 summary: 美国 Hanzo AI 的模型平台，免费计划无需信用卡；官方文档写个人免费计划每天 50 次对话请求和 50 次 Kai 决策，可用默认路由 enso-auto 以及 zen-free、zen6-free、hanzo/zen、zen-vl 等免费模型，官方模型页和公开模型列表另有 Gemma 4、Nemotron、Qwen4 35B、Mistral Large 4、MiniMax M3.1 Flash 等标为免费的第三方模型；免费调用来自所有免费用户共用的池；用钱包签名注册的账号只有少量试用额度，官方未公布次数；模型页另给出一个无需注册的访客 Key，限额未公布。
 api:
   protocol:
@@ -33,6 +33,7 @@ api:
   - nvidia/nemotron-3.5-super-vl-120b-a12b
   - nvidia/nemotron-3.5-bolt-e4b
   - liquid/lfm-2.5-2.6b:free
+  - liquid/lfm-3-1.7b:free
   - dots-studio/dots-3-note-preview:free
   - recursive/flint-v1.0:free
   - minimaxai/minimax-m3.1-flash
@@ -53,9 +54,9 @@ quotas:
   amount: 50
   period: day
   scope: account
-  models: Enso Free、Zen Free（官方 /agents 页示例模型 ID 为 zen-free）、zen6-free、hanzo/zen、zen-vl、bolt，默认路由 enso-auto，以及官方模型页或公开模型列表标为免费的第三方模型（openrouter/free，Gemma 4、North Mini Code、Nemotron 3 / 3.5、LFM2.5、Dots3-Note Preview、Flint、Xing4.0 的 :free 版本，以及 MiniMax M3.1 Flash、Mistral Large 4、Laguna XS 2.1、Qwen4 35B 等，准确 ID 见免费模型列表）
+  models: Enso Free、Zen Free（官方 /agents 页示例模型 ID 为 zen-free）、zen6-free、hanzo/zen、zen-vl、bolt，默认路由 enso-auto，以及官方模型页或公开模型列表标为免费的第三方模型（openrouter/free，Gemma 4、North Mini Code、Nemotron 3 / 3.5、LFM2.5、LFM3-1.7B、Dots3-Note Preview、Flint、Xing4.0 的 :free 版本，以及 MiniMax M3.1 Flash、Mistral Large 4、Laguna XS 2.1、Qwen4 35B 等，准确 ID 见免费模型列表）
   condition: 个人账号的免费计划
-  note: 次数出自官方文档（免费计划每天 50 次，文档写经 enso-auto）；hanzo.ai/agents 页只写有免费额度、未写次数。第三方免费模型在 hanzo.ai/models 的模型页标为输入输出免费，或在公开模型列表（/v1/models）标为 free，官方未单独公布它们的次数，价格页只写每日额度覆盖免费模型和 Kai；同一价格页的对比表在免费计划的“Hanzo 模型（Enso、Zen、Kai）”一栏是空的，与文档说法不一。bolt、MiniMax M3.1 Flash、Mistral Large 4、Laguna XS 2.1、Qwen4 35B 和不带 :free 的 Nemotron 版本是 2026-12-30 在公开模型列表中看到标为免费的；Xing4.0 在模型页名称标为 free，但未显示价格。nvidia/nemotron-3-ultra-550b-a55b 不带 :free 的版本在模型列表标为免费、在模型页却有标价，未列入。用钱包签名注册的账号，文档只写有少量免费试用额度、未公布次数，以 GET /v1/allowance 返回为准。用完返回 429（free_plan_cap），到窗口重置为止；GET /v1/billing/tier 和 GET /v1/allowance 可查剩余。hanzo.ai/agents 的示例模型是 zen-free；2026-12-22 公开模型列表查不到 zen-free，hanzo/zen 和 zen-vl 标为免费，enso-auto 标为非免费，但其说明写无人付费时走不收费的线路；2026-12-24 官方模型页把 zen-free 和 zen6-free 标为输入输出免费。zen5、zen5-coder、zen5-flash、zen5-mini、zen5-pro 在官方模型页也标为免费，但快速入门文档写调用 zen5 会消耗余额，说法不一，未列入免费模型。重置时间官方说法不一：文档写每天 50 次，额度接口文档写个人免费用户的窗口是从首次调用起算的 5 小时会话，实际以接口返回的 window 和 resets 为准。免费调用来自所有免费用户共用的池，池忙或用尽时可能暂时不可用。
+  note: 次数出自官方文档（免费计划每天 50 次，文档写经 enso-auto）；hanzo.ai/agents 页只写有免费额度、未写次数。第三方免费模型在 hanzo.ai/models 的模型页标为输入输出免费，或在公开模型列表（/v1/models）标为 free，官方未单独公布它们的次数，价格页只写每日额度覆盖免费模型和 Kai；同一价格页的对比表在免费计划的“Hanzo 模型（Enso、Zen、Kai）”一栏是空的，与文档说法不一。bolt、MiniMax M3.1 Flash、Mistral Large 4、Laguna XS 2.1、Qwen4 35B 和不带 :free 的 Nemotron 版本是 2026-12-30 在公开模型列表中看到标为免费的；官方模型页上 MiniMax M3.1 Flash、Nemotron 3.5 Lightning 和 Nemotron 3.5 Super VL 另有标价的条目，调用时请使用免费模型列表中的准确 ID。Xing4.0 和 LFM3-1.7B 在模型页名称标为 free，但未显示价格。nvidia/nemotron-3-ultra-550b-a55b 不带 :free 的版本在模型列表标为免费、在模型页却有标价，未列入。用钱包签名注册的账号，文档只写有少量免费试用额度、未公布次数，以 GET /v1/allowance 返回为准。用完返回 429（free_plan_cap），到窗口重置为止；GET /v1/billing/tier 和 GET /v1/allowance 可查剩余。hanzo.ai/agents 的示例模型是 zen-free；2026-12-22 公开模型列表查不到 zen-free，hanzo/zen 和 zen-vl 标为免费，enso-auto 标为非免费，但其说明写无人付费时走不收费的线路；2026-12-24 官方模型页把 zen-free 和 zen6-free 标为输入输出免费。zen5、zen5-coder、zen5-flash、zen5-mini、zen5-pro 在官方模型页也标为免费，但快速入门文档写调用 zen5 会消耗余额，说法不一，未列入免费模型。重置时间官方说法不一：文档写每天 50 次，额度接口文档写个人免费用户的窗口是从首次调用起算的 5 小时会话，实际以接口返回的 window 和 resets 为准。免费调用来自所有免费用户共用的池，池忙或用尽时可能暂时不可用。
   evidence: https://docs.hanzo.ai/docs/agents.md
   quote: 50 requests a day through `enso-auto`, the
 - unit: requests
@@ -75,7 +76,7 @@ quotas:
   condition: 使用官方模型页公开的访客 Key（guest_temp_key），无需注册
   note: 官方未公布次数、周期、计量范围和有效期，这里的“每天”和“按 Key”只是占位。官方模型页写无需账号即可在终端试用；该 Key 未经实际调用验证，适合临时试用。
   evidence: https://hanzo.ai/models/nvidia
-  quote: 'Test right now from your terminal. No credentials needed:'
+  quote: Try without an account
 overage: blocked
 expires: null
 onboarding:
@@ -117,9 +118,9 @@ en:
   - Daily credits
   - Free models
   quotas:
-  - models: Enso Free, Zen Free (the official /agents page uses model ID zen-free), zen6-free, hanzo/zen, zen-vl, bolt, the default router enso-auto, and third-party models the official model pages or public model list mark as free (openrouter/free; the :free versions of Gemma 4, North Mini Code, Nemotron 3 / 3.5, LFM2.5, Dots3-Note Preview, Flint and Xing4.0; and MiniMax M3.1 Flash, Mistral Large 4, Laguna XS 2.1, Qwen4 35B and others; see the free model list for exact IDs)
+  - models: Enso Free, Zen Free (the official /agents page uses model ID zen-free), zen6-free, hanzo/zen, zen-vl, bolt, the default router enso-auto, and third-party models the official model pages or public model list mark as free (openrouter/free; the :free versions of Gemma 4, North Mini Code, Nemotron 3 / 3.5, LFM2.5, LFM3-1.7B, Dots3-Note Preview, Flint and Xing4.0; and MiniMax M3.1 Flash, Mistral Large 4, Laguna XS 2.1, Qwen4 35B and others; see the free model list for exact IDs)
     condition: Free plan of a personal account
-    note: The number comes from the official docs (50 a day on the Free plan; the docs say through enso-auto); the hanzo.ai/agents page only says there is a free allowance. The third-party free models are shown as free in and free out on their pages under hanzo.ai/models or marked free in the public model list (/v1/models); no separate number is published for them, and the pricing page only says the daily allowance covers free models and Kai. The comparison table on that same pricing page leaves "Hanzo models (Enso, Zen, Kai)" blank for the Free plan, which disagrees with the docs. bolt, MiniMax M3.1 Flash, Mistral Large 4, Laguna XS 2.1, Qwen4 35B and the Nemotron versions without :free were seen marked free in the public model list on 2026-12-30; Xing4.0 is labelled free in its name on the model page, with no price shown. nvidia/nemotron-3-ultra-550b-a55b without :free is marked free in the model list but priced on the model page, so it is not listed. For accounts registered with a wallet the docs only promise a small free allowance and publish no number, so go by what GET /v1/allowance returns. Past the allowance you get 429 (free_plan_cap) until the window resets; GET /v1/billing/tier and GET /v1/allowance show what is left. The example model on hanzo.ai/agents is zen-free; on 2026-12-22 the public model list did not return zen-free, marked hanzo/zen and zen-vl as free, and marked enso-auto as not free, though its description said it answers at no charge when nothing pays for a tier; on 2026-12-24 the official model pages showed zen-free and zen6-free as free in and free out. The model pages also show zen5, zen5-coder, zen5-flash, zen5-mini and zen5-pro as free, but the quickstart says a zen5 call draws down credit, so they are not listed as free models here. Official pages disagree on the reset; the docs say 50 a day, while the allowance API doc says a Free person's window is a five-hour session that opens at the first call, so go by the window and resets values the API returns. Free calls come from one pool shared by all free users, which can be busy or exhausted for a while.
+    note: The number comes from the official docs (50 a day on the Free plan; the docs say through enso-auto); the hanzo.ai/agents page only says there is a free allowance. The third-party free models are shown as free in and free out on their pages under hanzo.ai/models or marked free in the public model list (/v1/models); no separate number is published for them, and the pricing page only says the daily allowance covers free models and Kai. The comparison table on that same pricing page leaves "Hanzo models (Enso, Zen, Kai)" blank for the Free plan, which disagrees with the docs. bolt, MiniMax M3.1 Flash, Mistral Large 4, Laguna XS 2.1, Qwen4 35B and the Nemotron versions without :free were seen marked free in the public model list on 2026-12-30; the official model pages also carry priced entries for MiniMax M3.1 Flash, Nemotron 3.5 Lightning and Nemotron 3.5 Super VL, so use the exact IDs in the free model list. Xing4.0 and LFM3-1.7B are labelled free in their names on the model pages, with no price shown. nvidia/nemotron-3-ultra-550b-a55b without :free is marked free in the model list but priced on the model page, so it is not listed. For accounts registered with a wallet the docs only promise a small free allowance and publish no number, so go by what GET /v1/allowance returns. Past the allowance you get 429 (free_plan_cap) until the window resets; GET /v1/billing/tier and GET /v1/allowance show what is left. The example model on hanzo.ai/agents is zen-free; on 2026-12-22 the public model list did not return zen-free, marked hanzo/zen and zen-vl as free, and marked enso-auto as not free, though its description said it answers at no charge when nothing pays for a tier; on 2026-12-24 the official model pages showed zen-free and zen6-free as free in and free out. The model pages also show zen5, zen5-coder, zen5-flash, zen5-mini and zen5-pro as free, but the quickstart says a zen5 call draws down credit, so they are not listed as free models here. Official pages disagree on the reset; the docs say 50 a day, while the allowance API doc says a Free person's window is a five-hour session that opens at the first call, so go by the window and resets values the API returns. Free calls come from one pool shared by all free users, which can be busy or exhausted for a while.
   - models: kai (the /v1/decisions endpoint, not chat)
     condition: Free plan of a personal account
     note: The number comes from the official docs; the pricing page only says Daily allowance across free models and Kai. No number is published for accounts registered with a wallet, so go by what GET /v1/allowance returns.
