@@ -4,7 +4,7 @@ homepage: https://uncensoredlabs.dev/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
+last_verified: '2027-01-01'
 summary: 托管 DeepSeek、GLM、Kimi、MiniMax、Mistral、Muse、Qwen 模型（含原版及 abliterated 去拒答版本）的预付费 API，新账号一次性赠送 0.10 美元用量额度；Qwen4 35B A3B Abliterated、Mistral 5 Nano Abliterated 和 Muse Glimmer 1.5 Abliterated 限时免费（余额为 0 时或使用 :free 模型 ID，10 RPM，Mistral 限 1 并发、其余两款限 2 并发，需验证邮箱），其余模型用完额度需用加密货币充值。
 api:
   protocol:
@@ -66,7 +66,7 @@ expires: null
 onboarding:
   level: L2
 terms:
-- point: 禁止绕过账号限制，未经授权不得转售访问权限
+- point: 禁止绕过账号限制；免费档访问权限和注册赠送额度不得汇集或转售（充值购买的 API 访问可以转售，无需事先同意，见服务条款）
   url: https://uncensoredlabs.dev/acceptable-use
 - point: 只能用于合法用途；违规或密钥泄露可能导致账号被暂停
   url: https://uncensoredlabs.dev/acceptable-use
@@ -111,7 +111,7 @@ en:
     condition: Account must have a verified email (verified_email_required in /v1/models)
     note: Limited-time free with no announced end date; the provider does not say whether the limit is shared with other free models; limited to 2 concurrent requests, 256K context and 32K max output; with prepaid credits the base ID bills the priority lane (256K context, higher RPM)
   terms:
-  - Do not bypass account limits or resell access without authorization
+  - Do not bypass account limits, or pool or resell free-tier access or promotional signup credits (paid prepaid API access may be resold without prior consent; see the terms of service)
   - Lawful use only; accounts may be suspended for abuse or compromised keys
   - The operator says application servers do not store prompts or responses or use them for training; usage and billing metadata are kept
   - Failed or interrupted requests are not necessarily free; reserved credit may stay held until reconciliation
