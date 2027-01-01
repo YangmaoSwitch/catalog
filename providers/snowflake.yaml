@@ -4,8 +4,8 @@ homepage: https://www.snowflake.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-31'
-summary: 云数据平台 Snowflake 的新试用账号有 30 天试用期和 400 美元额度，绑定信用卡后可用于 Cortex REST API 的模型调用；标准试用到期或额度用完即停用，不会自动转为付费；另有单独注册的 CoCo 试用，到期不取消会转为每月 20 美元的订阅；模型功能不在中国大陆提供。
+last_verified: '2027-01-01'
+summary: 云数据平台 Snowflake 的新试用账号有 30 天试用期和 400 美元额度，绑定信用卡后可用于 Cortex REST API 的模型调用；标准试用到期或额度用完即停用，不会自动转为付费；学生试用入口提供 120 天试用和 400 美元额度；另有单独注册的 CoCo 试用，到期不取消会转为每月 20 美元的订阅；模型功能不在中国大陆提供。
 api:
   protocol:
   - openai
@@ -42,6 +42,16 @@ quotas:
   note: 与标准试用是不同的注册入口，官方未说明两者可叠加；试用共 400 美元，其中 360 美元用于计算、存储和其他 AI 功能，另外 40 美元只能用于 CoCo 编程助手（CLI、桌面端、网页）；页面未点名 Cortex REST API，也未说明是否需要绑卡；30 天到期或额度用完后，不取消会自动转为每月 20 美元的订阅
   evidence: https://signup.snowflake.com/cortex-code
   quote: Includes $40 USD for Snowflake CoCo inference credits (inclusive only of CLI, Desktop, and Web) and $360 for all other fees including compute or storage and usage of other AI features for the first 30 days of trial or until you have exhausted your credits, whichever is earlier.
+- unit: usd
+  amount: 400
+  period: one-time
+  scope: account
+  new_users: true
+  expires_days: 120
+  condition: 通过学生试用入口 signup.snowflake.com/?trial=student 注册
+  note: 与标准试用是不同的注册入口，官方未说明两者可叠加；页面未写明学生资格要求，也未提及 AI 功能；试用账号文档写明自助试用账号需绑定信用卡才能开启 AI 功能，该文档只介绍 30 天试用，未提及 120 天试用
+  evidence: https://signup.snowflake.com/?trial=student
+  quote: Start your 120-day free Snowflake trial which includes $400 worth of free usage
 overage: blocked
 expires: null
 onboarding:
@@ -68,7 +78,7 @@ sources:
 - https://docs.snowflake.com/en/user-guide/programmatic-access-tokens
 - https://docs.snowflake.com/en/guides-overview-ai-features
 en:
-  summary: New trial accounts on the Snowflake cloud data platform get a 30-day trial with $400 in credits, usable for model calls through the Cortex REST API once a credit card is added; the standard trial account is suspended when the trial ends or the credits run out, and it does not turn into a paid account automatically. A separate CoCo trial with its own sign-up becomes a $20 monthly subscription unless cancelled. The model features are not available in mainland China.
+  summary: New trial accounts on the Snowflake cloud data platform get a 30-day trial with $400 in credits, usable for model calls through the Cortex REST API once a credit card is added; the standard trial account is suspended when the trial ends or the credits run out, and it does not turn into a paid account automatically. A student trial sign-up page offers 120 days with $400 of usage. A separate CoCo trial with its own sign-up becomes a $20 monthly subscription unless cancelled. The model features are not available in mainland China.
   signup_notes: Sign-up needs no payment details; the form asks for a work email, company name and job title. AI features are off by default on self-service trial accounts until a credit card is added; adding a card does not upgrade the account or end the trial. Replace ACCOUNT_IDENTIFIER in the API address with your own account identifier. The key is a programmatic access token (PAT), generated in Snowsight under Governance & security » Users & roles; by default the user must be subject to a network policy to authenticate with a PAT, which can be bypassed temporarily after generating it. The Anthropic endpoint needs the PAT sent as a Bearer token.
   tags:
   - New-user credits
@@ -78,6 +88,8 @@ en:
     note: Credits are shared by compute, storage and AI features; the trial ends after 30 days or when the credits run out, whichever comes first, and the account is then suspended and unused credits expire; after a manual upgrade to a paid account, remaining credits still apply and usage beyond them is billed
   - condition: Sign up separately for the Snowflake CoCo trial at signup.snowflake.com/cortex-code
     note: This is a different sign-up path from the standard trial, and Snowflake does not say the two can be combined. The trial totals $400, of which $360 covers compute, storage and other AI features; the other $40 is only for the CoCo coding agent (CLI, Desktop, Web). The page does not name the Cortex REST API or say whether a card is required. After 30 days or when the credits run out, it becomes a $20 monthly subscription unless cancelled
+  - condition: Sign up through the student trial page at signup.snowflake.com/?trial=student
+    note: This is a different sign-up path from the standard trial, and Snowflake does not say the two can be combined. The page does not state student eligibility requirements or mention AI features. The trial account docs say self-service trial accounts need a credit card to enable AI features; those docs only describe a 30-day trial and do not mention the 120-day one
   terms:
   - Cortex AI model features are not available in mainland China
   - OpenAI models from GPT-5.6 onward are subject to model provider requirements and may not be available to some accounts
