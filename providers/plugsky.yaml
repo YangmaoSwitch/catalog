@@ -4,7 +4,7 @@ homepage: https://plugsky.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
+last_verified: '2027-01-01'
 summary: OpenAI 兼容 API 平台，免费计划无需信用卡，可调用 plugsky-micro 和 plugsky-lite，新账号每天约 100 次请求、5 万 tokens，按滚动 5 小时窗口计量。
 api:
   protocol:
@@ -19,9 +19,10 @@ api:
   - plugsky-lite
 signup:
   url: https://plugsky.com/dashboard
-  requires: []
+  requires:
+  - email
   min_age: 16
-  notes: 官方写明免费计划无需信用卡；注册所需信息页面未写明。
+  notes: 免费计划无需信用卡。注册后须用邮箱收到的 6 位验证码完成验证，验证前不能创建 API Key；也可用 Google 账号登录。
 quotas:
 - unit: requests
   amount: 100
@@ -30,7 +31,7 @@ quotas:
   scope: account
   models: plugsky-micro、plugsky-lite 合计
   condition: 2026 年 11 月 2 日及之后注册的账号
-  note: 实际按滚动 5 小时窗口计量，每个窗口约 21 次请求，100 次/天为参考值；另限 1 个并发、每分钟 30 次，单次输入 32K、输出 2K。服务条款写的是新账号仅前 24 小时为 100 次/天、之后为 500 次/天，与价格页不一致，这里按价格页较低的数字填写。
+  note: 实际按滚动 5 小时窗口计量，每个窗口约 21 次请求，100 次/天为参考值；另限 1 个并发、每分钟 30 次，单次输入 32K、输出 2K。服务条款写的是新账号仅前 24 小时为 100 次/天（其间单次输入 16K、输出 1K）、之后为 500 次/天，与价格页不一致，这里按价格页较低的数字填写。
   evidence: https://plugsky.com/pricing
   quote: Accounts created from 2 November 2026 receive about 21 requests and 10,400 tokens per rolling 5-hour window (100 / 50,000 per day reference), one concurrent request, and 30 RPM.
 - unit: tokens
@@ -60,6 +61,8 @@ onboarding:
 terms:
 - point: 创建多个账号、共享 Key、转售或大量自动化调用可能被限速或封停（3.1）
   url: https://plugsky.com/terms
+- point: Plugsky 可以用提示词、回答、上传的文档和工具调用等内容训练和改进自己的 AI 模型；条款没有写免费计划可以关闭这项用途，只有企业客户可书面约定不用于训练。内容可随时删除，已存的训练样本会在 30 天内移除，也不再用于以后的训练，但已训练好的模型权重无法撤回（5）。常见问题页（2026-11-19 审阅）仍写不用于训练，与 2026-12-28 生效的现行条款不一致，以条款为准
+  url: https://plugsky.com/terms
 - point: 请求会转发给第三方模型提供方（如 opencode.ai、NVIDIA NIM），需同时遵守其使用条款（7）
   url: https://plugsky.com/terms
 - point: OpenAI、Anthropic 等模型名只是兼容别名，实际由 Plugsky 自己的模型处理，不是原厂模型
@@ -76,9 +79,12 @@ sources:
 - https://plugsky.com/docs
 - https://plugsky.com/facts
 - https://api.plugsky.com/v1/models
+- https://plugsky.com/legal/privacy
+- https://plugsky.com/free-api-key
+- https://plugsky.com/faq
 en:
   summary: OpenAI-compatible API platform; the Free plan needs no card and covers plugsky-micro and plugsky-lite, with about 100 requests and 50,000 tokens per day for new accounts, metered in a rolling 5-hour window.
-  signup_notes: The Free plan needs no credit card per the official pages; what sign-up requires is not stated.
+  signup_notes: The Free plan needs no credit card. After signing up, verify your email with the 6-digit code; API keys cannot be created until the address is verified. Google sign-in is also available.
   tags:
   - Free forever
   - Free model
@@ -86,7 +92,7 @@ en:
   quotas:
   - models: plugsky-micro and plugsky-lite combined
     condition: Accounts created on or after 2 November 2026
-    note: Metered per rolling 5-hour window, about 21 requests per window; 100/day is a reference figure. Also 1 concurrent request, 30 RPM, 32K input / 2K output per request. The terms say new accounts get 100/day only for the first 24 hours and 500/day after; this conflicts with the pricing page, so the lower pricing-page figure is used.
+    note: Metered per rolling 5-hour window, about 21 requests per window; 100/day is a reference figure. Also 1 concurrent request, 30 RPM, 32K input / 2K output per request. The terms say new accounts get 100/day only for the first 24 hours (with 16K input / 1K output per request in that period) and 500/day after; this conflicts with the pricing page, so the lower pricing-page figure is used.
   - models: plugsky-micro and plugsky-lite combined
     condition: Accounts created on or after 2 November 2026
     note: Metered per rolling 5-hour window, about 10,400 tokens per window; 50,000/day is a reference figure.
@@ -94,6 +100,7 @@ en:
     condition: Free plan
   terms:
   - Multiple accounts, key sharing, resale or high-volume automated workloads may be throttled or suspended (3.1)
+  - Plugsky may use prompts, completions, uploaded documents, tool calls and other content to train and improve its own AI models; the terms mention no way to turn this off on the Free plan, and only Enterprise customers may agree a written training exclusion. Content can be deleted at any time, and stored training examples are then removed within 30 days and left out of future training, but already trained model weights cannot be un-trained (5). The FAQ page (last reviewed 2026-11-19) still says content is not used for training, which disagrees with the current terms (effective 2026-12-28); the terms govern
   - Requests are routed to third-party model providers (e.g. opencode.ai, NVIDIA NIM), whose terms also apply (7)
   - OpenAI, Anthropic and other model names are compatibility aliases served by Plugsky's own models, not the original vendors
   - The Free plan has no SLA, best effort only (8)
