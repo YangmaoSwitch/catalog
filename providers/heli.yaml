@@ -4,7 +4,7 @@ homepage: https://getheli.ru/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-31'
+last_verified: '2027-01-01'
 summary: 俄罗斯的模型聚合平台，提供 12 个标价为 0 的对话模型，余额为 0 也可调用，每个账号每分钟 4 次、每天 20 次请求，需验证邮箱；充值后为每分钟 10 次、每天 60 次。另有首次充值优惠码，加赠 10%，最多 1000 卢布；经推荐链接注册的新用户首次充值也有加赠。
 api:
   protocol:
