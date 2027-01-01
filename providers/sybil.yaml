@@ -4,7 +4,10 @@ homepage: https://sybil.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-31'
+last_verified: '2027-01-01'
+ended: '2027-01-01'
+ended_quote: Starting January 1, 2027 at 9:00 AM Pacific Time, use of the Service is paid. Before then, usage is free as a promotion. There is no free plan after billing starts.
+ended_evidence: https://sybil.com/terms
 summary: 开源权重模型推理平台，美国太平洋时间 2027 年 1 月 1 日 9:00（北京时间 1 月 2 日 1:00）前，全部已开放模型的聊天和 API 调用不收费；免费账号注册满 72 小时后每分钟 20 次请求、每 24 小时 1 亿输入 token，注册 72 小时内为每分钟 10 次、500 万输入 token；活动结束后没有免费计划。
 api:
   protocol:
