@@ -6,7 +6,7 @@ region: cn
 api_usable: true
 status: verified
 last_verified: '2027-01-01'
-summary: 以编程对话数据授权换取免费模型调用，开放 gpt-6.3-astra，另有仅限 OpenCode 使用的 gemini-4-neon-high。新账号起始额度 25 美元（按原价统计用量，不实际扣费），会话检查合格后逐级升到最高 200 美元，首次检查后按质量分档，复核通过后续额。对话会被录制，脱敏后用于模型训练并有偿许可给第三方；注册须用海外高校邮箱，或海外主流邮箱加 GitHub 老号验证；中国大陆 IP 直连接口会返回 403。
+summary: 以编程对话数据授权换取免费模型调用，开放 gpt-6.3-astra，另有仅限 OpenCode 使用的 gemini-4-neon-high。新账号起始额度 25 美元（按原价统计用量，不实际扣费），会话检查合格后逐级升到最高 200 美元，首次检查后按质量分档，复核通过后续额；另有独立统计的 GPT 基础算力，可用时不限每日个人额度，满载时可能返回 429。对话会被录制，脱敏后用于模型训练并有偿许可给第三方；注册须用海外高校邮箱，或海外主流邮箱加 GitHub 老号验证；中国大陆 IP 直连接口会返回 403。
 api:
   protocol:
   - openai
@@ -29,7 +29,7 @@ quotas:
   models: gpt-6.3-astra
   condition: 新账号，签署数据授权协议后、首次检查完成前适用；须用 Codex CLI、Claude Code、OpenCode、Cline 等编程客户端调用
   new_users: true
-  note: 起始 25 美元；首次检查前，前四次合格各升一阶，依次为 45、70、95、120 美元，满 10 次判定且通过率 80% 以上升到 200 美元。并发 2 起步，通过率 95% 以上时满 5 次、10 次判定分别升到 4、8，低于 60% 限 1。合格的会话要在同一会话里完成 15 至 80 轮有效助手消息和至少 2 轮用户消息，并有实际工具调用及结果；单会话最多 95 次调用；站方要求新账号直接开始编程任务，不要发送 ping 之类的单轮测活请求。首次检查后按近 50 条有效会话的通过率和工程质量分 S、A、B、C 档，额度跨日累计、复核通过后续额：S 档每 600 美元、A 档每 500 美元复核一次，B 档首次 600 美元、之后每 300 美元复核一次，C 档暂停续额。金额按原价统计用量，不实际扣费，该站没有充值功能。起始额度是否按日重置、是否也用于 Gemini，官方未写明，这里按一次性填写
+  note: 起始 25 美元；首次检查前，前四次合格各升一阶，依次为 45、70、95、120 美元，满 10 次判定且通过率 80% 以上升到 200 美元。并发 2 起步，通过率 95% 以上时满 5 次、10 次判定分别升到 4、8，低于 60% 限 1。合格的会话要在同一会话里完成 15 至 80 轮有效助手消息和至少 2 轮用户消息，并有实际工具调用及结果；单会话最多 95 次调用；站方要求新账号直接开始编程任务，不要发送 ping 之类的单轮测活请求。首次检查后按近 50 条有效会话的通过率和工程质量分 S、A、B、C 档，额度跨日累计、复核通过后续额：S 档每 600 美元、A 档每 500 美元复核一次，B 档首次 600 美元、之后每 300 美元复核一次；用到 80% 启动预审，滚动期最多 80 美元缓冲；C 档符合条件的可用不限额度的 GPT 基础池（见基础算力一项），其他情况暂停续额。并发 S 档 32，A 档 16（通过率 95% 以上为 32），B 档 2 至 8，C 档通常 1、符合条件最高 8。金额按原价统计用量，不实际扣费，该站没有充值功能。起始额度是否按日重置、是否也用于 Gemini，官方未写明，这里按一次性填写
   evidence: https://free.pirten.com/?lang=zh
   quote: $25 → $45 → $70 → $95 → $120 → $200 首检前，前四次合格各升一阶。
 - unit: usd
@@ -41,6 +41,15 @@ quotas:
   note: 在 OpenCode 的提供商设置里把 baseURL 设为 https://api.pirten.com/v1beta。Gemini 单独的额度数值和周期官方未公布，是否计入上一项额度也未写明。输入上限 1M tokens；分档用户新开会话最多共享 8 路并发，繁忙时优先续聊，新会话可能返回 429；账号处于安全复核期间会暂停 Gemini。北京时间 2027-01-01 22:20 之后发起的请求按 10 倍真实成本计入个人金额通过率，通过率低只限制 Gemini 的并发，不影响 GPT
   evidence: https://free.pirten.com/?lang=zh
   quote: Gemini (gemini-4-neon-high) 使用独立分组密钥和 /v1beta。
+- unit: usd
+  amount: null
+  period: day
+  scope: account
+  models: gpt-6.3-astra（基础算力）
+  condition: 合规用户；首页写明仅限已启用路由、已核验且无风控限制、仅因质量评为 C 档的账号的 GPT 新会话
+  note: 可用时不限每日个人额度，因此没有填写数值。适用范围两处写法不同：算力状态页写对所有合规用户生效，标准算力触顶后新开会话自动转用基础算力；首页和规则页只写了符合条件的 C 档账号，建议以个人页面显示为准。基础算力独立统计，不扣减标准算力额度，也不计入标准算力质量评估；C 档并发通常 1，符合条件最高 8；满载时可能返回 429，需退避重试
+  evidence: https://free.pirten.com/status?lang=zh
+  quote: 基础算力已对所有合规用户生效。可用时不限每日个人额度。
 overage: blocked
 expires: null
 onboarding:
@@ -69,7 +78,7 @@ sources:
 - https://free.pirten.com/handoff?lang=zh
 - https://free.pirten.com/status?lang=zh
 en:
-  summary: Free model calls in exchange for licensing your coding conversations. gpt-6.3-astra is open, and gemini-4-neon-high is available for OpenCode only. New accounts start with a $25 allowance (usage is counted at list price and nothing is charged) that rises in steps to at most $200 as sessions pass review; after the first review, quality tiers apply and the allowance is renewed when a review is passed. Conversations are recorded, de-identified, used for model training and licensed to third parties for a fee. Registration needs an overseas university email, or a mainstream overseas email plus an established GitHub account. Direct connections to the API from mainland China IP addresses get 403.
+  summary: Free model calls in exchange for licensing your coding conversations. gpt-6.3-astra is open, and gemini-4-neon-high is available for OpenCode only. New accounts start with a $25 allowance (usage is counted at list price and nothing is charged) that rises in steps to at most $200 as sessions pass review; after the first review, quality tiers apply and the allowance is renewed when a review is passed. Separately tracked Basic Compute for GPT has no personal daily limit when available and may return 429 when full. Conversations are recorded, de-identified, used for model training and licensed to third parties for a fee. Registration needs an overseas university email, or a mainstream overseas email plus an established GitHub account. Direct connections to the API from mainland China IP addresses get 403.
   signup_notes: 'Supported overseas university email addresses can register with an email code, no GitHub needed. Otherwise use one of 11 mainstream overseas email domains such as Gmail, Outlook, iCloud, Proton, Yahoo and Fastmail, after signing in with an established GitHub account (at least 180 days old; each GitHub account can be linked once). No disposable addresses. After login you must sign a data licence agreement (tick four boxes, verify you are 18 or older, type the consent statement yourself), then check the keys page for the keys created. Direct connections to api.pirten.com from mainland China IP addresses get 403. The only API the site lists as open is OpenAI Responses (HTTP and WebSocket) at https://api.pirten.com/v1: input limit 250K tokens, request body limit 32 MiB, 128 concurrent requests shared per egress IP. Gemini uses a separate group key and https://api.pirten.com/v1beta, for OpenCode only.'
   tags:
   - New-user credits
@@ -77,11 +86,13 @@ en:
   quotas:
   - models: gpt-6.3-astra
     condition: New accounts that have signed the data licence agreement, until their first review is completed; requires a coding client such as Codex CLI, Claude Code, OpenCode or Cline
-    note: 'Starts at $25. Before the first review, each of the first four passes raises it one step, to $45, $70, $95 and $120; after 10 reviews with a pass rate of at least 80% it rises to $200. Concurrency starts at 2 and goes to 4 and 8 after 5 and 10 reviews at a pass rate of at least 95%; below 60% it is 1. To pass, one session needs 15 to 80 valid assistant turns, at least 2 user turns and actual tool calls with their results; a session allows at most 95 calls. The site asks new accounts to start with a real coding task and not to send single-turn tests such as ping. After the first review, accounts are placed in tier S, A, B or C by the pass rate over the last 50 eligible sessions and by engineering quality; the allowance then carries over across days and is renewed when a review is passed: every $600 in tier S, every $500 in tier A, $600 first and then every $300 in tier B; tier C is not renewed. Usage is counted at list price and nothing is charged; there are no paid top-ups. The
-      site does not say whether the starting allowance resets daily or also covers Gemini; it is recorded here as one-time'
+    note: 'Starts at $25. Before the first review, each of the first four passes raises it one step, to $45, $70, $95 and $120; after 10 reviews with a pass rate of at least 80% it rises to $200. Concurrency starts at 2 and goes to 4 and 8 after 5 and 10 reviews at a pass rate of at least 95%; below 60% it is 1. To pass, one session needs 15 to 80 valid assistant turns, at least 2 user turns and actual tool calls with their results; a session allows at most 95 calls. The site asks new accounts to start with a real coding task and not to send single-turn tests such as ping. After the first review, accounts are placed in tier S, A, B or C by the pass rate over the last 50 eligible sessions and by engineering quality; the allowance then carries over across days and is renewed when a review is passed: every $600 in tier S, every $500 in tier A, $600 first and then every $300 in tier B. Early review starts at 80% of the allowance, with up to $80 grace in rolling windows. Eligible tier C accounts can use the basic GPT pool with no quota limit (see the Basic Compute item); otherwise tier C renewal is paused. Concurrency is 32 in tier S, 16 in tier A (32 at a pass rate of at least 95%), 2 to 8 in tier B, and normally 1 in tier C, up to 8 if eligible. Usage is counted at list price and nothing is charged; there are no paid top-ups. The site does not say whether the starting allowance resets daily or also covers Gemini; it is recorded here as one-time'
   - models: gemini-4-neon-high
     condition: Needs a separate Gemini group key; OpenCode only, Gemini CLI is no longer supported
     note: In the OpenCode provider settings, set baseURL to https://api.pirten.com/v1beta. The site publishes no separate amount or period for Gemini and does not say whether it counts toward the allowance above. Input limit 1M tokens; accounts in a tier share up to 8 slots for new sessions, ongoing sessions go first under load and new ones may get 429; Gemini is paused while an account is under security review. Requests started after 22:20 Beijing time on 2027-01-01 count 10 times toward the spend pass rate; a low pass rate only limits Gemini concurrency and does not affect GPT
+  - models: gpt-6.3-astra (Basic Compute)
+    condition: Compliant users; the home page limits it to new GPT sessions on verified, unrestricted accounts that are in tier C for quality reasons only and have routing enabled
+    note: 'No personal daily limit when available, so no amount is given. The site describes the scope in two ways: the compute status page says it is open to all eligible users and that new sessions move to Basic Compute once Standard Compute is used up, while the home and rules pages mention only eligible tier C accounts, so check your own dashboard. Basic Compute is tracked separately and does not count toward Standard Compute limits or quality assessments. Tier C concurrency is normally 1, up to 8 if eligible; it may return 429 when full, so back off before retrying'
   terms:
   - After you sign the agreement, requests and replies are recorded; eligible conversations are de-identified, used for model training, fine-tuning and evaluation, and licensed to third parties for a fee. Users get no cash payment or revenue share, and automated redaction may miss sensitive information
   - Withdrawing consent interrupts requests in progress immediately; each session has a cooling-off period of at least 24 hours from its last recording before data is delivered, and whether it can be withdrawn depends on the deadline and button shown for that session
