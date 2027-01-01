@@ -76,6 +76,7 @@ quotas:
   evidence: https://www.tencentcloud.com/techpedia/144120
   quote: 'TokenHub''s free tier solves this: 1 million tokens per primary account, covering nearly all mainstream language models.'
 overage: blocked
+ended: '2026-12-31'
 expires: null
 ends: '2026-12-31'
 onboarding:
