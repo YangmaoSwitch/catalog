@@ -4,7 +4,7 @@ homepage: https://www.merkium.nl
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-28'
+last_verified: '2027-01-01'
 summary: 葡萄牙个人运营的独立 AI 实验室，API 文档列出 Charon 1.2、Charon 1.2 RP 和 Neptune 1.1 免费，每个 Key 每分钟 30 次请求，无需信用卡；Ceres 1.2 按 token 从账户余额扣费，旗舰 Proximus Preview 为付费模型，目前暂停提供。
 api:
   protocol:
@@ -22,11 +22,11 @@ api:
   - ceres-1.2
   - proximus-preview
 signup:
-  url: https://chat.merkium.nl/
+  url: https://chat.merkium.cv/
   requires:
   - email
   min_age: 16
-  notes: 在 chat.merkium.nl 注册登录后到控制台 API 页创建 Key，免费且无需信用卡；运营者是个人，不是注册公司。
+  notes: 在 chat.merkium.cv 注册登录后到控制台 API 页创建 Key，免费且无需信用卡；运营者是个人，不是注册公司。
 quotas:
 - unit: requests
   amount: 30
@@ -56,13 +56,13 @@ overage: blocked
 expires: null
 onboarding:
   level: L2
-  key_page: https://chat.merkium.nl/console
+  key_page: https://chat.merkium.cv/console
 terms:
 - point: 服务条款自 2026-12-03 起生效；运营者为个人，在葡萄牙亚速尔群岛圣米格尔岛独立经营，不是注册公司
   url: https://www.merkium.nl/legal
 - point: 隐私政策称用户对话不会用于训练、微调或评估模型
   url: https://www.merkium.nl/legal
-- point: 当前模型免费，价格可能变化
+- point: 价格页称 Charon 1.2 和 Neptune 1.1 目前免费，价格可能变化
   url: https://www.merkium.nl/pricing
 - point: 不得转售或共享 API Key，不得绕过安全措施或速率限制，不得用自动化手段在 API 允许范围之外提取服务内容（第 4 条）
   url: https://www.merkium.nl/legal
@@ -76,7 +76,7 @@ sources:
 - https://www.merkium.nl/legal
 en:
   summary: Independent AI lab run by an individual in Portugal; the API docs list Charon 1.2, Charon 1.2 RP and Neptune 1.1 as free at 30 requests per minute per key, no credit card needed; Ceres 1.2 is paid per token from account credits, and the flagship Proximus Preview is a paid model that is currently suspended.
-  signup_notes: Sign in at chat.merkium.nl and create a key on the Console API tab; it is free with no card. The operator is an individual, not a registered company.
+  signup_notes: Sign in at chat.merkium.cv and create a key on the Console API tab; it is free with no card. The operator is an individual, not a registered company.
   tags:
   - Free model
   quotas:
@@ -89,5 +89,5 @@ en:
   terms:
   - The terms of service took effect on December 3, 2026; the operator is an individual running an independent business from São Miguel, Azores, Portugal, not a registered company
   - The privacy policy says user conversations are never used to train, fine-tune or evaluate models
-  - Current models are free; pricing may change
+  - The pricing page says Charon 1.2 and Neptune 1.1 are currently free and that pricing may change
   - Reselling or sharing API keys, bypassing security or rate limits, and using automated means to extract the service beyond what the API allows are prohibited (section 4)
