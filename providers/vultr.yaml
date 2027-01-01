@@ -4,8 +4,8 @@ homepage: https://www.vultr.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
-summary: 云服务平台 Vultr 的模型 API，提供 DeepSeek V4.1 Flash 1214 和 Qwen 3.8 Flash Next 两个免费对话模型，每个模型每分钟 30 次请求、同时 4 个请求；其他对话模型按用量付费。
+last_verified: '2027-01-01'
+summary: 云服务平台 Vultr 的模型 API，提供 DeepSeek V4.1 Flash 1214 和 Qwen 3.8 Flash Next 两个免费对话模型，每个模型每分钟 30 次请求、同时 4 个请求；其他对话模型按用量付费。Vultr 另向新账户提供 250 美元云服务赠金，是否可用于模型 API 未确认。
 api:
   protocol:
   - openai
@@ -41,6 +41,15 @@ quotas:
   note: 按每个订阅、每个模型计算，同时最多 4 个请求；页面未列出每日或每月上限，也未写明免费截止日期
   evidence: https://api.vultrinference.com/docs/models/qwen3.8-flash-next:free.md
   quote: 'Chat and reasoning: 30 requests a minute, 4 at once'
+- unit: usd
+  amount: 250
+  period: one-time
+  scope: account
+  new_users: true
+  condition: 通过活动页 https://www.vultr.com/promo/try250/ 注册新账户；Vultr 帮助页要求使用优惠码的账户已绑定有效信用卡或 PayPal，每位用户限用一个优惠码
+  note: Vultr 云服务赠金，不是模型 API 专属；已核对的官方页面未明确说明可否用于 Serverless Inference。帮助页写明赠金会过期、不可转让，具体有效期未能核实，请以活动页为准
+  evidence: https://discover.vultr.com/tech-talks
+  quote: Explore Vultr IAM and get started on Vultr with $250 in free credits for new accounts
 overage: blocked
 expires: null
 onboarding:
@@ -55,20 +64,24 @@ terms:
   url: https://api.vultrinference.com/docs/concepts/data-retention.md
 tags:
 - 免费模型
+- 新人赠送
 sources:
 - https://api.vultrinference.com/docs/models
 - https://api.vultrinference.com/docs/get-started/sdks.md
 - https://docs.vultr.com/products/compute/serverless-inference/management/connection
 - https://docs.vultr.com/support/platform/billing/why-do-i-need-to-enter-a-payment-method
 en:
-  summary: Model API of the cloud platform Vultr, with two free chat models, DeepSeek V4.1 Flash 1214 and Qwen 3.8 Flash Next, each limited to 30 requests per minute and 4 at once; other chat models are billed by usage.
+  summary: Model API of the cloud platform Vultr, with two free chat models, DeepSeek V4.1 Flash 1214 and Qwen 3.8 Flash Next, each limited to 30 requests per minute and 4 at once; other chat models are billed by usage. Vultr also offers new accounts $250 in cloud credits; whether they cover the model API is not confirmed.
   signup_notes: The free model pages say no funding is required, but a Vultr help page says a valid payment method must be added before deploying resources. Vultr does not say whether subscriptions using only free models are exempt, so it is listed as required here. PayPal, Alipay and others are accepted besides cards. Create a Serverless Inference subscription in the console, then copy its API key.
   free_model_rule: Only chat models with the :free suffix are free; the same models without the suffix are paid
   tags:
   - Free models
+  - Sign-up credits
   quotas:
   - note: Counted per subscription and per model, with up to 4 requests at once; the page lists no daily or monthly cap and no end date for the free offer
   - note: Counted per subscription and per model, with up to 4 requests at once; the page lists no daily or monthly cap and no end date for the free offer
+  - condition: Sign up for a new account through https://www.vultr.com/promo/try250/; a Vultr help page says promo codes need a valid credit card or PayPal account linked, with one code per user
+    note: General Vultr cloud credits, not specific to the model API; the official pages checked do not say whether they can be used for Serverless Inference. The help page says credits expire and are non-transferable; the exact validity period could not be verified, so check the promo page
   terms:
   - The chat routes do not reject an unknown model ID; the request goes to the paid deepseek-v4.1-flash-1214, so check the model field in the response
   - Requests over the per-minute limit get a 429; requests over the concurrency limit queue for up to two minutes
