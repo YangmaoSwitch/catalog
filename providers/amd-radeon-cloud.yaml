@@ -4,7 +4,7 @@ homepage: https://developer.amd.com.cn/radeon/tokenfactory
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2027-01-01'
 summary: Token Factory 模型 API 免费，所有模型共用账号的每日用量上限（以 pts 计），北京时间 0 点重置；新用户活动期间额度更高；打开积分兑换后，当天第一次调用使用 1 积分，当天可用量翻倍。加入 AMD AI 开发者计划默认发放 100 开发者积分，按计划介绍页每 5 分可兑换 1 小时 Radeon Cloud 算力（每天最多兑换 100 分）；创意工场跨年活动（2026-12-28 至 2027-01-11）另送出开发者积分，AMD GPU × 魔搭联合激励计划 2.0（至 2027-01-02）的激励包含 Radeon Cloud 算力积分。每日具体数值官方公开页面未公布。
 api:
   protocol:
