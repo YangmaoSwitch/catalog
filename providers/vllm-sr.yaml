@@ -4,7 +4,7 @@ homepage: https://app.vllm-sr.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-31'
+last_verified: '2027-01-01'
 summary: vLLM Semantic Router 的免费服务，无需账号即可创建 Key，对话接口每个 Key 每天最多 200 万次请求、100 亿 token，另有每分钟限制；仅限研究和评估，禁止商用，请求内容会被记录并用于训练。
 api:
   protocol:
