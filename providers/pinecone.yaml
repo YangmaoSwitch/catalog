@@ -4,7 +4,7 @@ homepage: https://www.pinecone.io
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-31'
+last_verified: '2027-01-01'
 summary: 向量数据库平台，免费的 Starter 计划每月含 50 万输入 Token 和 30 万输出 Token，可通过 Pinecone Assistant（基于上传文件的问答服务）调用 GPT、Claude、Gemini 模型；须先创建助手，用完后停用至下个计费周期；另含向量和重排额度。
 api:
   protocol:
@@ -46,9 +46,9 @@ quotas:
   scope: model
   models: 向量模型（gemini-embedding-2 除外），每个模型分别计算
   condition: Starter 计划（$0/月）
-  note: 仅用于向量模型，不能用于对话，也不走上面的对话地址；2026-11-04 至 2026-12-31 促销期间为每个模型每月 1,000 万 Token，2027-01-01 恢复为 500 万
+  note: 仅用于向量模型，不能用于对话，也不走上面的对话地址
   evidence: https://docs.pinecone.io/reference/api/database-limits/rate-limits.md
-  quote: Allowances return to the values in the table on January 1, 2027.
+  quote: '| Embedding tokens per month per model | 5,000,000 | 10,000,000 | Unlimited | Unlimited |'
 - unit: requests
   amount: 500
   period: month
@@ -109,7 +109,7 @@ en:
     note: Counted separately from the input allowance; resets at the start of the next billing period
   - models: Embedding models except gemini-embedding-2, counted per model
     condition: Starter plan ($0/month)
-    note: For embedding models only, not chat, and not served at the chat address above. A promotion raises this to 10M tokens per model per month from 2026-11-04 to 2026-12-31; it returns to 5M on 2027-01-01
+    note: For embedding models only, not chat, and not served at the chat address above
   - models: Reranking model bge-reranker-v2-m3
     condition: Starter plan ($0/month)
     note: For reranking only, not chat. The docs limits table also lists 500 requests per month for pinecone-rerank-v0, but the pricing page says Starter can use bge-reranker-v2-m3 only
