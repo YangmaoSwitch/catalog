@@ -1,0 +1,109 @@
+id: nexroute
+name: NexRoute
+homepage: https://nexroute.run/
+region: global
+api_usable: true
+status: verified
+last_verified: '2027-01-01'
+summary: 开源模型 API 聚合中转平台，邮箱注册后每个账号每天可免费使用 2 个指定模型（1 个对话、1 个向量），合计 200 次请求、10 万 tokens；另可绑定 Telegram 一次性获得 0.30 美元额度，用于付费模型。
+api:
+  protocol:
+  - openai
+  base_url: https://nexroute.run/v1
+  models_url: https://nexroute.run/v1/models
+  models_access: quota
+  free_models:
+  - granite-4.0-h-micro
+  - bge-base-en-v1.5
+  free_model_rule: 仅所列 2 个模型有每日免费用量，其中 bge-base-en-v1.5 是向量模型；模型列表接口显示的是超出免费用量后的单价
+signup:
+  url: https://nexroute.run/register
+  requires:
+  - email
+  notes: 只需邮箱，不需要手机号或实名；平台会检查邮箱域名、限制同一 IP 的注册数量，并可能要求 Telegram 验证。
+quotas:
+- unit: requests
+  amount: 200
+  period: day
+  reset: 00:00 UTC
+  scope: account
+  models: granite-4.0-h-micro、bge-base-en-v1.5 合计
+  note: 账号下所有 Key 合计，与每日 token 上限同时生效。用完后，账户有余额时按单价从余额扣费，没有余额则返回 429。
+  evidence: https://nexroute.run/llms.txt
+  quote: 'Daily quota, the same for every account right after e-mail sign-up: 100000 tokens and 200 requests, counted over all the keys of the account.'
+- unit: tokens
+  amount: 100000
+  period: day
+  reset: 00:00 UTC
+  scope: account
+  models: granite-4.0-h-micro、bge-base-en-v1.5 合计
+  note: 账号下所有 Key 合计；单次请求输出最多 2,048 tokens。
+  evidence: https://nexroute.run/llms.txt
+  quote: 'Daily quota, the same for every account right after e-mail sign-up: 100000 tokens and 200 requests, counted over all the keys of the account.'
+- unit: requests
+  amount: 1
+  period: second
+  scope: key
+  models: granite-4.0-h-micro、bge-base-en-v1.5
+  note: 同一时间只能处理 1 个请求。
+  evidence: https://nexroute.run/llms.txt
+  quote: 'Pace: 1 request per second per key, one request at a time'
+- unit: usd
+  amount: 0.3
+  period: one-time
+  scope: account
+  models: 付费模型
+  condition: 在控制台绑定 Telegram，每个账号限一次
+  note: 注册本身不送余额；该额度不能提现，也不改变每日免费用量。
+  evidence: https://nexroute.run/register
+  quote: No balance is credited at sign-up. Link Telegram in the dashboard — $0.30 will land on the balance.
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+terms:
+- point: 禁止自动化批量注册账号获取奖励；发现多个账号等违规时，可不经通知限制访问或封禁 Key、账号（5、6）
+  url: https://nexroute.run/terms
+- point: 禁止绕过限制，未经同意不得与第三方共享 Key（5）
+  url: https://nexroute.run/terms
+- point: 免费用量、速率和免费模型清单可能变动，以控制台显示为准（4）
+  url: https://nexroute.run/terms
+- point: 请求内容会转发给模型供应商，隐私政策未列出供应商名称；官方称不存储请求和回答内容，也不用于训练模型（2、5）
+  url: https://nexroute.run/privacy
+tags:
+- 聚合
+- 永久免费
+- 免费模型
+- 每日赠送
+sources:
+- https://nexroute.run/
+- https://nexroute.run/docs
+- https://nexroute.run/llms.txt
+- https://nexroute.run/register
+- https://nexroute.run/terms
+- https://nexroute.run/privacy
+- https://nexroute.run/v1/models
+en:
+  summary: API aggregator and relay for open models. After email sign-up, each account can use 2 specified models for free every day (1 chat, 1 embedding), 200 requests and 100,000 tokens combined. Linking Telegram also gives a one-time $0.30 credit for the paid models.
+  signup_notes: Email only, no phone number or identity verification; the platform checks email domains, limits sign-ups per IP address and may ask for Telegram verification.
+  free_model_rule: Only the 2 listed models have free daily usage, and bge-base-en-v1.5 is an embedding model; the prices in the model list endpoint apply past the free quota
+  tags:
+  - Aggregator
+  - Free forever
+  - Free models
+  - Daily credits
+  quotas:
+  - models: granite-4.0-h-micro and bge-base-en-v1.5 combined
+    note: Counted over all keys of the account and applied together with the daily token limit. Past the quota, requests are charged to the balance if there is one; otherwise they return 429.
+  - models: granite-4.0-h-micro and bge-base-en-v1.5 combined
+    note: Counted over all keys of the account; output is capped at 2,048 tokens per request.
+  - models: granite-4.0-h-micro and bge-base-en-v1.5
+    note: Only one request at a time.
+  - models: Paid models
+    condition: Link Telegram in the dashboard; once per account
+    note: Sign-up itself gives no balance; the credit cannot be withdrawn and does not change the daily free quota.
+  terms:
+  - Automated creation of accounts to obtain bonuses is prohibited; if multiple accounts or other violations are detected, access may be restricted or keys and accounts blocked without notice (5, 6)
+  - Circumventing limits is prohibited, as is sharing a key with third parties without approval (5)
+  - The free quota, pace and list of free models may change; current values are shown in the dashboard (4)
+  - Request content is passed to model providers, which the privacy policy does not name; the service says it does not store requests or responses or use them to train models (2, 5)
