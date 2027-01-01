@@ -4,7 +4,7 @@ homepage: https://antirefusal.com/en/
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-31'
+last_verified: '2027-01-01'
 summary: 面向个人用户的预付费 API 中转平台，提供 DeepSeek、Qwen、GLM、Kimi 的去拒答版及部分原版模型；从未充值的用户验证邮箱后可领取一次 0.20 美元试用额度，7 天有效，无需绑卡，仅限 deepseek-v4.1-flash-uncensored，用完或到期即停。
 api:
   protocol:
