@@ -4,8 +4,8 @@ homepage: https://neuralwatt.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
-summary: 按能耗计费的推理平台，新账号添加付款方式后获得试用额度，不扣款，30 天内有效；金额官方页面不一致，快速开始、价格页和 FAQ 写 5 美元，限速页写 1 美元。初创公司另可申请创业计划，通过审核后获得 500 美元起的额度。
+last_verified: '2027-01-01'
+summary: 按能耗计费的推理平台，新账号添加付款方式后获得试用额度，不扣款，30 天内有效；金额官方页面不一致，快速开始、价格页和 FAQ 写 5 美元，限速页写 1 美元。预览模型 Qwen4 35B Eco 申请开通后可免费使用至 2027 年 1 月 12 日 00:00 UTC。初创公司另可申请创业计划，通过审核后获得 500 美元起的额度。
 api:
   protocol:
   - openai
@@ -14,6 +14,9 @@ api:
   anthropic_base_url: https://api.neuralwatt.com
   models_url: https://api.neuralwatt.com/v1/models
   models_access: quota
+  free_models:
+  - qwen4-35b-eco-preview
+  free_model_rule: qwen4-35b-eco-preview 需先在登记页申请开通，免费至 2027 年 1 月 12 日 00:00 UTC，之后按 Qwen4 35B 标准价格计费；其余模型使用试用额度或付费。
 signup:
   url: https://portal.neuralwatt.com/auth/register
   requires:
@@ -66,6 +69,15 @@ quotas:
   note: 10,000 美元为上限，实际金额逐案确定；计划为期 6 个月，同页的计划条款写额度发放 90 天后过期；每个公司域名只能获得一次创业计划额度。
   evidence: https://neuralwatt.com/startups
   quote: Up to $10,000 case by case
+- unit: requests
+  amount: null
+  period: minute
+  scope: account
+  models: qwen4-35b-eco-preview
+  condition: 登录后在登记页申请开通该预览模型
+  note: 限时免费至 2027 年 1 月 12 日 00:00 UTC，期间按 0 美元计费，之后按 Qwen4 35B 标准价格计费；官方未公布具体限额，只说明容量有限，并发和速率限制可能比正式模型更严；页面未说明是否需要先添加付款方式或有余额。
+  evidence: https://portal.neuralwatt.com/enroll/qwen4-35b-eco-preview
+  quote: Usage during the initial 14-day preview window (through January 12, 2027 00:00 UTC) is complimentary ($0 billed) while we measure real-world energy and quality; standard Qwen4 35B rates apply once the complimentary window ends.
 overage: blocked
 expires: null
 onboarding:
@@ -82,6 +94,7 @@ terms:
 tags:
 - 新人赠送
 - 试用
+- 限时免费
 sources:
 - https://docs.neuralwatt.com/quickstart.md
 - https://neuralwatt.com/pricing
@@ -89,11 +102,13 @@ sources:
 - https://docs.neuralwatt.com/guides/rate-limits.md
 - https://docs.neuralwatt.com/api/overview.md
 en:
-  summary: Inference platform billed by energy use; new accounts get trial credit after adding a payment method, with no charge, valid for 30 days. Official pages disagree on the amount - the quickstart, pricing page and FAQ say 5 USD, the rate limits page says 1 USD. Startups can also apply to the startup program and, if approved, get credits starting at 500 USD.
+  summary: Inference platform billed by energy use; new accounts get trial credit after adding a payment method, with no charge, valid for 30 days. Official pages disagree on the amount - the quickstart, pricing page and FAQ say 5 USD, the rate limits page says 1 USD. The preview model Qwen4 35B Eco is free until January 12, 2027, 00:00 UTC once access is granted. Startups can also apply to the startup program and, if approved, get credits starting at 500 USD.
   signup_notes: Sign up with email, Google or GitHub; new accounts start at a zero balance, and the trial credit is only granted after adding a payment method under Dashboard > Billing. The provider states that no charge is taken.
+  free_model_rule: qwen4-35b-eco-preview requires requesting access on its enrollment page and is free until January 12, 2027, 00:00 UTC, then billed at standard Qwen4 35B rates; other models use trial credit or are paid.
   tags:
   - New-user credits
   - Trial
+  - Limited-time free
   quotas:
   - condition: Granted after a new account adds a payment method
     note: Official pages disagree - the rate limits page says 1 USD, while the quickstart, pricing page and FAQ say 5 USD; the lower figure is used here. The 30-day validity is stated in the quickstart and FAQ.
@@ -105,6 +120,9 @@ en:
     note: Given in two halves over six months, while the program terms on the same page say credits expire 90 days after they are granted; Spark applications are reviewed first; one startup program grant per company domain, ever.
   - condition: Applicants to the Scale program that are approved; for companies backed by a partner fund or accelerator, or startups already using 100 kWh or more a month
     note: 10,000 USD is the cap and the actual amount is decided case by case; the program runs six months, while the program terms on the same page say credits expire 90 days after they are granted; one startup program grant per company domain, ever.
+  - models: qwen4-35b-eco-preview
+    condition: Sign in and request access to this preview model on its enrollment page
+    note: Free for a limited time, until January 12, 2027, 00:00 UTC, with usage billed at 0 USD; standard Qwen4 35B rates apply afterwards. Exact limits are not published - the provider only says capacity is limited and that concurrency and rate limits may be tighter than on generally available models. The page does not say whether a payment method or a balance is needed.
   terms:
   - Circumventing rate limits, usage restrictions or billing mechanisms is prohibited (section 5)
   - API inputs and outputs are not used to train models
