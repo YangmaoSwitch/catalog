@@ -71,6 +71,7 @@ quotas:
   evidence: https://www.scnet.cn/home/subject/tjg/index.html
   quote: 注册并实名即得价值千元新人礼包（2000核时+200卡时+1000万Tokens）
 overage: auto_paid
+ended: '2026-12-31'
 expires: 30 天
 ends: '2026-12-31'
 onboarding:
