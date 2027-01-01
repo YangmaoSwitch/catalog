@@ -4,7 +4,7 @@ homepage: https://hemmingway.io
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-31'
+last_verified: '2027-01-01'
 summary: 自研写作模型的 API 平台，新账号创建首个预付费 Key 时赠送 0.50 美元额度，无需绑卡；官方另注明符合条件的新账号才可能获得，用完后需充值，5 美元起。
 api:
   protocol:
