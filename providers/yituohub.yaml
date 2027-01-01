@@ -5,7 +5,7 @@ homepage: https://yituohub.si
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-31'
+last_verified: '2027-01-01'
 summary: 基于 New API 的 API 中转站，首页写明联系客服可领取 2 美元额度；领取条件、有效期和适用模型未公布，其余用量按量付费。
 api:
   protocol:
