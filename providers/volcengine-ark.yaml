@@ -5,8 +5,8 @@ homepage: https://www.volcengine.com/product/ark
 region: cn
 api_usable: true
 status: verified
-last_verified: '2026-12-31'
-summary: 新用户豆包模型各送 50 万 Token；开启“安心体验模式”可避免产生费用。另有协作奖励计划：授权采集推理数据后，按前一日采集量次日返还等量免费资源包（每模型每日最多 5M tokens，30 天有效）。
+last_verified: '2027-01-01'
+summary: 新用户每个支持的模型各送 50 万 Token（含豆包及部分第三方模型，以控制台显示为准）；开启“安心体验模式”可避免产生费用。另有协作奖励计划：授权采集推理数据后，按前一日采集量次日返还等量免费资源包（每模型每日最多 5M tokens，30 天有效）。
 api:
   protocol:
   - openai
@@ -17,6 +17,18 @@ api:
   - Doubao-Seed-2.1-pro
   - Doubao-Seed-2.1-turbo
   - doubao-seed-evolving
+  - doubao-seed-2-2-turbo-261215
+  - coze-2-2-turbo-261215
+  - doubao-seed-2-1-pro-260915
+  - doubao-seed-2-1-lite-260915
+  - doubao-seed-2-0-lite-260428
+  - doubao-seed-2-0-mini-260428
+  - glm-5-4-261123
+  - glm-5-3-flash-260828
+  - kimi-k3-2-flash-261221
+  - kimi-k3-1-pro-261024
+  - deepseek-v4-1-flash-261214
+  - deepseek-v4-1-flash-economy-261214
 signup:
   url: https://console.volcengine.com/ark
   requires:
@@ -29,8 +41,8 @@ quotas:
   scope: model
   new_users: true
   evidence: https://docs.volcengine.com/docs/ark/activation-management
-  models: Doubao-Seed-2.1-pro、Doubao-Seed-2.1-turbo 等（各模型分别计算，以控制台“开通管理”页显示为准）
-  note: 主账号下共享；仅抵扣按 token 后付费的在线推理，不抵扣批量推理、插件、知识库和缓存存储费用。
+  models: Doubao-Seed-Evolving、Doubao-Seed-2.2-turbo、Doubao-Seed-2.1 系列、Coze-2.2-turbo、GLM-5.4、Kimi-K3.2-Flash、DeepSeek-V4.1-Flash 等（各模型分别计算，以控制台“开通管理”页显示为准）
+  note: 主账号下共享；仅抵扣按 token 后付费的在线推理，不抵扣批量推理、插件、知识库和缓存存储费用。安心体验模式不支持多模态向量化、同声传译、Hyper3D-Gen2 和 Hitem3D-2.0；仅未开通过模型服务的账号可开启，关闭后无法再次开启。
   quote: 在安心体验模式下，您调用推理 API 时仅消耗平台赠送的 50w token 免费额度，免费额度用尽后服务将暂停，避免产生额外费用。
 - unit: tokens
   amount: 5000000
@@ -40,7 +52,7 @@ quotas:
   models: Doubao-Seed-Evolving 等（以活动页公示为准）
   condition: 需实名认证、开通模型服务并关闭安心体验模式，授权火山引擎采集该接入点的推理数据用于模型优化；按前一日实际采集量次日返还等量资源包，仅抵扣按 token 后付费在线推理；同一用户仅限一个账号参与
   expires_days: 30
-  note: 每日奖励为返还，需先产生用量；首次授权另送冷启动资源包，数额官方未公布；企业认证用户的上限更高，以活动页为准。规则写合作期延长至 2026-09-30，但页面（2026-12-24 更新）仍在运行并列出 2026-10-08 退出的模型（含 Doubao-Seed-2.1-pro/turbo），以页面为准。
+  note: 每日奖励为返还，需先产生用量；首次授权另送冷启动资源包，数额官方未公布；企业认证用户的上限更高，以活动页为准。规则写合作期延长至 2026-09-30，但页面（2026-12-27 更新）仍在运行并列出 2026-10-08 退出的模型（含 Doubao-Seed-2.1-pro/turbo），以页面为准。
   quote: 调用已获授权的推理接入点，每日将采集每个模型不超过 5M tokens 的推理数据，并于次日发放有效期为30天的等量免费资源包；未获授权的接入点数据将不予采集，该部分使用量次日也不会返还资源包。
 overage: manual
 onboarding:
@@ -50,14 +62,14 @@ tags:
 - 新人
 - 每日赠送
 en:
-  summary: New users get 500K tokens for each Doubao model; turning on “Worry-free trial mode” avoids charges. A collaboration reward program also returns, the next day, a free resource pack equal to the inference data you authorize for collection (up to 5M tokens per model per day, valid 30 days).
+  summary: New users get 500K tokens for each supported model (Doubao and some third-party models; see the console for the exact amount); turning on “Worry-free trial mode” avoids charges. A collaboration reward program also returns, the next day, a free resource pack equal to the inference data you authorize for collection (up to 5M tokens per model per day, valid 30 days).
   tags:
   - New users
   - Daily credits
   signup_notes: Before calling the API, activate the model's service on the Activation management page in the console; until then the free quota works only in the Experience Center, and API calls return ModelNotOpen (the account has not activated the model service). After activation the free quota is still used first; to stay on the free quota only, turn on Worry-free trial mode, which pauses the service as the free quota runs out, with no charges.
   quotas:
-  - models: Doubao-Seed-2.1-pro, Doubao-Seed-2.1-turbo and others (counted separately per model; see the Activation management page in the console)
-    note: Shared across the main account; covers only pay-per-token online inference, not batch inference, plugins, knowledge bases or cache storage.
+  - models: Doubao-Seed-Evolving, Doubao-Seed-2.2-turbo, the Doubao-Seed-2.1 series, Coze-2.2-turbo, GLM-5.4, Kimi-K3.2-Flash, DeepSeek-V4.1-Flash and others (counted separately per model; see the Activation management page in the console)
+    note: Shared across the main account; covers only pay-per-token online inference, not batch inference, plugins, knowledge bases or cache storage. Worry-free trial mode does not support multimodal embedding, simultaneous interpretation, Hyper3D-Gen2 or Hitem3D-2.0; only accounts that have never activated a model service can turn it on, and once turned off it cannot be turned on again.
   - models: Doubao-Seed-Evolving and others (per the activity page)
     condition: Requires real-name verification, an activated model service and Worry-free trial mode turned off; you authorize Volcengine to collect that endpoint's inference data for model improvement. An equal resource pack is returned the next day based on the previous day's collected usage, usable only for pay-per-token online inference; one account per user.
-    note: The daily reward is a rebate, so usage comes first; a cold-start pack on first authorization has no published amount; enterprise-verified users get a higher cap (see the activity page). The rules state the cooperation period was extended to 2026-09-30, yet the page (updated 2026-12-24) is still live and lists models that exited on 2026-10-08 (including Doubao-Seed-2.1-pro/turbo); the page is followed.
+    note: The daily reward is a rebate, so usage comes first; a cold-start pack on first authorization has no published amount; enterprise-verified users get a higher cap (see the activity page). The rules state the cooperation period was extended to 2026-09-30, yet the page (updated 2026-12-27) is still live and lists models that exited on 2026-10-08 (including Doubao-Seed-2.1-pro/turbo); the page is followed.
