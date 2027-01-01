@@ -4,8 +4,8 @@ homepage: https://platform.trueopen.ai/
 region: global
 api_usable: true
 status: unconfirmed
-last_verified: '2026-12-31'
-summary: 自托管开放权重模型的 API 平台，符合条件的新账号完成邮箱验证或用 Google 注册后，可能获得一次性试用额度；金额未公布，平台设有资格检查和每日发放总量上限，不是每个新账号都能获得。
+last_verified: '2027-01-01'
+summary: 自托管开放权重模型的 API 平台，符合条件的新账号完成邮箱验证或用 Google 注册后，可获得一次性 0.50 美元试用额度；平台设有资格检查和每日发放总量上限，不是每个新账号都能获得。
 api:
   protocol:
   - openai
@@ -26,15 +26,15 @@ signup:
   notes: 可用邮箱或 Google 账号注册，无需钱包或信用卡；邮箱注册需验证邮箱，Google 注册免验证。
 quotas:
 - unit: usd
-  amount: null
+  amount: 0.5
   period: one-time
   scope: account
   new_users: true
   models: 接受赠送额度的模型
-  condition: 符合条件的新账号，验证邮箱或通过 Google 等第三方登录注册；每个邮箱限一次，同一网络有数量限制，每日发放总量有上限
-  note: 官方未公布金额和有效期，并说明可随时更改或结束该活动；试用额度先于付费余额使用，不可提现或转让。官方模型接口标明 4 个图片、语音、视频模型可用试用额度，另有 4 个视频模型不可用；唯一的对话模型没有标注，官网首页的新用户步骤以它作调用示例，但未明说可用。
-  evidence: https://platform.trueopen.ai/terms
-  quote: Eligible new accounts may receive a one-time trial credit when they verify their email address or sign up through a third-party sign-in we offer (such as Google).
+  condition: 符合条件的新账号，验证邮箱或通过 Google 等第三方登录注册；每人限一次，每个邮箱限一次，一次性邮箱不符合条件，同一网络近期领取过多或当日（UTC）发放预算用完时不发放，之后也不补发
+  note: 官方模型页和 GitHub 快速入门写明 0.50 美元，服务条款未写金额，只说符合条件的新账号可能获得；未见有效期说明，官方可随时更改或结束该活动。试用额度先于付费余额使用，不可提现或转让。快速入门列出的 5 个模型可用，包括对话模型；官方模型接口另标明 1 个语音克隆模型和 4 个视频模型不可用试用额度。首次充值前，视频任务同时限 1 个、每天（UTC）最多 3 个。
+  evidence: https://www.trueopen.ai/en/models/qwen-27b/
+  quote: Sign up with email or Google to get the $0.50 free credit (no card, once per person).
 overage: blocked
 expires: null
 onboarding:
@@ -59,15 +59,15 @@ sources:
 - https://platform.trueopen.ai/privacy
 - https://llm.trueopen.ai/v1/models?modality=all
 en:
-  summary: API platform serving self-hosted open-weight models. Eligible new accounts may receive a one-time trial credit after verifying their email or signing up with Google. The amount is not published, and eligibility checks and a daily limit on the total given out apply, so not every new account gets it.
+  summary: API platform serving self-hosted open-weight models. Eligible new accounts get a one-time $0.50 trial credit after verifying their email or signing up with Google. Eligibility checks and a daily limit on the total given out apply, so not every new account gets it.
   signup_notes: Sign up with email or a Google account, no wallet or credit card required; email sign-ups must verify the address, Google sign-ups need not.
   tags:
   - New-user credits
   - Trial
   quotas:
   - models: Models that accept credits
-    condition: Eligible new accounts that verify their email or sign up through a third-party sign-in such as Google; one per email address, with limits per network and a daily limit on the total given out
-    note: The amount and validity period are not published, and TrueOpen says it may change or end the offer at any time. Trial credit is used before paid balance and cannot be withdrawn or transferred. The official model endpoint marks 4 image, speech and video models as accepting trial credit and 4 other video models as not accepting it. The only chat model carries no such mark; the homepage's new-user steps use it as the example call but do not say outright that the credit covers it.
+    condition: Eligible new accounts that verify their email or sign up through a third-party sign-in such as Google; once per person and per email address, disposable addresses excluded. None is given, then or later, if too many credits were recently claimed from the same network or the day's trial budget (UTC) has run out
+    note: The official model page and GitHub quickstart state $0.50; the Terms give no amount and say only that eligible new accounts may receive a credit. No validity period was found, and TrueOpen says it may change or end the offer at any time. Trial credit is used before paid balance and cannot be withdrawn or transferred. It works on the 5 models listed in the quickstart, including the chat model; the official model endpoint marks 1 voice-cloning model and 4 other video models as not accepting it. Until the first top-up, video jobs are limited to 1 at a time and 3 per day (UTC).
   terms:
   - A person or organisation may not create multiple accounts to get around limits (Section 1); credits obtained in breach of the terms, for example through multiple accounts, may be removed (Section 5)
   - Bypassing rate limits or account limits is prohibited (Section 3)
