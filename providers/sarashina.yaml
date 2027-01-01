@@ -4,7 +4,7 @@ homepage: https://sarashina.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-31'
+last_verified: '2027-01-01'
 summary: 软银子公司 SB Intuitions 的日语大模型服务，目前为免费测试版，10 个模型的 API 均可免费调用，按模型限每分钟 30 至 120 次请求；仅限日本境内的个人和法人使用，测试版结束时间未定。
 api:
   protocol:
