@@ -4,7 +4,7 @@ homepage: https://zerolimitai.com
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
+last_verified: '2027-01-02'
 summary: OpenAI 兼容的免费模型路由服务，注册后可创建 API Key 免费试用 7 天，每天 25 次调用，无需信用卡；试用期后需购买付费计划。
 api:
   protocol:
@@ -18,7 +18,7 @@ signup:
   requires:
   - email
   min_age: 13
-  notes: 可用邮箱或 Google 账号注册，无需信用卡。试用期结束后 Key 返回 HTTP 402，需购买 Annual 或 Lifetime 计划。
+  notes: 可用邮箱或 Google 账号注册，无需信用卡；条款写明账号确认邮箱后 Key 才能用。试用期结束后 Key 返回 HTTP 402，要继续用 API 只能买 Lifetime 计划（一次性 99 美元，用自己的上游 Key）；Annual 自 2026-12-31 起不再向新用户出售，Chat 计划不含 API。
 quotas:
 - unit: requests
   amount: 25
@@ -26,11 +26,11 @@ quotas:
   reset: 00:00 UTC
   scope: account
   models: auto（自动路由到当前排名最高的免费模型）
-  condition: 从创建第一个 API Key 起 7 天内有效，仅用于评估
+  condition: 账号需先确认邮箱；从创建第一个 API Key 起 7 天内有效，仅用于评估
   expires_days: 7
   new_users: true
   evidence: https://zerolimitai.com/terms
-  quote: 'Developer API, free week: every account can create an API key that works for 7 days from the first key it creates, with 25 calls per day, for evaluation.'
+  quote: 'Developer API, free week: every account can create an API key that works for 7 days from the first key it creates, with 25 calls per day, for evaluation, once the account has confirmed its email address.'
   note: 另有每个 Key 每分钟 60 次、每个 IP 每分钟 120 次的限制；免费账号单次请求输入约 16,000 tokens 上限；上游免费额度紧张时，免费请求可能由较弱模型应答。
 overage: blocked
 onboarding:
@@ -57,17 +57,18 @@ tags:
 sources:
 - https://zerolimitai.com
 - https://zerolimitai.com/developers
+- https://zerolimitai.com/pricing
 - https://zerolimitai.com/terms
 en:
   summary: OpenAI-compatible router over free models; after sign-up you can create an API key for a 7-day free trial with 25 calls per day, no credit card; after the trial a paid plan is needed.
-  signup_notes: Sign up with email or Google, no credit card. After the trial the key returns HTTP 402 until you buy the Annual or Lifetime plan.
+  signup_notes: Sign up with email or Google, no credit card; the terms say the key works once the account has confirmed its email address. After the trial the key returns HTTP 402, and the only plan with the API on sale is Lifetime ($99 once, on your own upstream key); Annual is no longer sold to new customers since 2026-12-31, and the Chat plan leaves out the API.
   tags:
   - Free model
   - New-user credits
   - Trial
   quotas:
   - models: auto (routes to the currently top-ranked free model)
-    condition: Valid for 7 days from the first API key created, for evaluation only
+    condition: The account must confirm its email first; valid for 7 days from the first API key created, for evaluation only
     note: Also 60 requests per minute per key and 120 per minute per IP; free accounts are limited to about 16,000 input tokens per request; when the upstream free allowance is low, free requests may be answered by a lesser model.
   terms:
   - Do not share your account or let others use your plan limits
