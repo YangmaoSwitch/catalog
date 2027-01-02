@@ -4,30 +4,29 @@ homepage: https://www.powertokens.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
-summary: 聚合国内大模型的 API 平台，模型页标明 glm-4.7-flash 输入输出价格均为 0；其余模型按量付费，限额官方未公布。
+last_verified: '2027-01-02'
+summary: 聚合国内大模型的 API 平台，按量付费；官方举办活动时，新用户注册可获赠积分，金额未公布，活动并非一直有。原先标价为 0 的 glm-4.7-flash 已从模型列表撤下。
 api:
   protocol:
   - openai
   base_url: https://api.powertokens.ai/v1
   models_access: paid
-  free_models:
-  - glm-4.7-flash
 signup:
   url: https://www.powertokens.ai
   requires:
   - email
   min_age: 18
-  notes: 可用 Google、GitHub 或邮箱注册；免费模型调用是否需要账户有余额，官方未写明。
+  notes: 可用 Google、GitHub 或邮箱注册。
 quotas:
 - unit: tokens
   amount: null
   period: day
   scope: account
   models: glm-4.7-flash
-  note: 模型页标价输入、输出均为 0 Credits / 1M Tokens；调用次数和 token 限额官方未公布。
+  note: 此前模型页标价输入、输出均为 0 Credits / 1M Tokens。2027-01-01 起该模型页返回 404，公开模型列表和站点地图里也没有这个模型；接口文档还在，但没有写价格。官方没有发布下架说明，是否仍能免费调用未能确认。
   evidence: https://www.powertokens.ai/models/glm-4.7-flash
   quote: Output$0/ 1M Tokens(0 Credits)
+  ended: '2027-01-01'
 - unit: credits
   amount: null
   period: one-time
@@ -53,24 +52,23 @@ terms:
   url: https://www.powertokens.ai/terms-of-use
 tags:
 - 聚合
-- 免费模型
 - 新人赠送
 sources:
-- https://www.powertokens.ai/models/glm-4.7-flash
+- https://www.powertokens.ai/models
+- https://www.powertokens.ai/models/glm-4.7
 - https://www.powertokens.ai/pricing
 - https://docs.powertokens.ai/en/
 - https://docs.powertokens.ai/en/guides/api-key-and-model-call.md
 - https://www.powertokens.ai/terms-of-use
 en:
-  summary: API platform aggregating Chinese models; the model page lists glm-4.7-flash at 0 for both input and output. Other models are pay-as-you-go; limits are not published.
-  signup_notes: Sign up with Google, GitHub or email; whether calling the free model requires a positive balance is not stated.
+  summary: Pay-as-you-go API platform aggregating Chinese models; new users get bonus credits only while a sign-up promotion is running, with no published amount. glm-4.7-flash, earlier priced at 0, has been taken off the model list.
+  signup_notes: Sign up with Google, GitHub or email.
   tags:
   - Aggregator
-  - Free model
   - New-user credits
   quotas:
   - models: glm-4.7-flash
-    note: The model page prices input and output at 0 Credits / 1M tokens; request and token limits are not published.
+    note: The model page used to price input and output at 0 Credits / 1M tokens. Since 2027-01-01 that page returns 404 and the model is missing from the public model list and the sitemap; the API reference is still up but states no price. No delisting notice was published, and whether it can still be called for free could not be confirmed.
   - condition: Only while a new-user sign-up bonus promotion is running and its requirements are met
     note: The quickstart says this promotion is not always available; the model page says sign-up gives free test credits. Amount not published; treated conservatively as not guaranteed. Terms 8.10 says new-user registration points are generally valid for 7 days from issuance (the period shown in the system prevails) and are forfeited if unused.
   terms:
