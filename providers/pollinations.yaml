@@ -4,8 +4,8 @@ homepage: https://pollinations.ai
 region: global
 api_usable: true
 status: verified
-last_verified: '2026-12-30'
-summary: 开源社区运营的多模态生成平台，完成官方任务可获得 Quest 余额，用于调用文本、图像等常规模型；另有少数模型标为免费（官方的分类判断模型 Span-01 Lite，以及 Nemotron 3.5 Lightning、Llama3.1 8B xTurbo、GPT 6 Luna (FREE)、S5-Nano 等社区模型）。所有免费模型共用每个账户每分钟 20 次、任意 24 小时 2000 次的上限，并要求账户有正的 Quest 余额或充值余额。
+last_verified: '2027-01-02'
+summary: 开源社区运营的多模态生成平台，完成官方任务可获得 Quest 余额，用于调用文本、图像等常规模型；另有少数模型标为免费（官方的分类判断模型 Span-01 Lite，以及 Nemotron 3.5 Lightning、Llama3.1 8B xTurbo、GPT 6 Luna (FREE)、S5-Nano 等社区模型）。所有免费模型共用每个账户每分钟 20 次、任意 24 小时 2000 次的上限，并要求账户有正的 Quest 余额或充值余额。另有不用注册、不用 Key 的 Classic 文本接口，每个网络每天 30 次回复。
 api:
   protocol:
   - openai
@@ -25,7 +25,7 @@ signup:
   requires:
   - github
   - google
-  notes: 用 GitHub 或 Google 账号登录即自动注册；标为 Free 的模型不按次扣费，但 2026-12-14 起要求账户里有正的 Quest 余额或充值余额；Quest 余额只能用于常规模型，标为 paid_only 的模型（如全部视频模型，以及除两个免费 Sandflow 模型以外的 3D 模型）需要充值余额。不用注册、不用 Key 的 Classic 文本接口（https://text.pollinations.ai，此前写明按 IP 每天 100 次回复）2026-12-23 用新的提问实测两次，都返回模型名无效的错误（HTTP 400）；2026-12-29 复查时官方接口文档和仓库的 APIDOCS.md 里都没有这个接口的说明，未列为额度。
+  notes: 用 GitHub 或 Google 账号登录即自动注册；标为 Free 的模型不按次扣费，但 2026-12-14 起要求账户里有正的 Quest 余额或充值余额；Quest 余额只能用于常规模型，标为 paid_only 的模型（如全部视频模型，以及除两个免费 Sandflow 模型以外的 3D 模型）需要充值余额。另有不用注册、不用 Key 的 Classic 文本接口（https://text.pollinations.ai），每个网络每天 30 次回复，见额度列表。
 quotas:
 - unit: usd
   amount: 0.25
@@ -245,6 +245,16 @@ quotas:
   note: 社区模型 S5-Nano，发布方为 BlazerChat，简介称这是 4.3B 参数的模型，擅长巴西葡萄牙语和英语；官方模型列表的免费筛选（free=1）和模型目录都列为免费，每个账户限每分钟 3 次请求，仅文本输入，支持工具调用和推理，页面未写上下文长度；同时适用全站免费模型共用的上限；标注为 Alpha 模型，属实验性质，可能不稳定；官方提示社区模型的请求由独立提供方及其配置的备用渠道按各自的政策处理，应避免提交敏感数据；官方未公布截止日期；此前复查时为 Down 而未单独列出，2026-12-29 复查时为 Degraded（最近 50 次请求成功率 92% 至 94%），在默认模型列表中显示
   evidence: https://enter.pollinations.ai/models?q=source:community+S5-Nano
   quote: This model allows 3 requests per minute per account.
+- unit: requests
+  amount: 30
+  period: day
+  reset: 00:00 UTC
+  scope: ip
+  models: Classic 文本接口（Nemotron 3.5 Lightning）
+  condition: 不用注册、不用 Key
+  note: 接口地址与本条目的 base_url 不同：GET https://text.pollinations.ai/提示词，或 OpenAI 兼容的 POST https://text.pollinations.ai/v1/chat/completions；同一网络一次只处理一个请求，两次至少间隔 45 秒；不带推理，提示词最多 16,000 个字符，回复最多 1,500 tokens；超出上限返回 402；官方写明尽力提供、不保证可用，限制和模型可能调整；2026-12-29 由每天 100 次下调为 30 次；2027-01-02 实测 GET 一次、POST 两次都正常返回
+  evidence: https://github.com/pollinations/pollinations/blob/master/APIDOCS.md
+  quote: At most 30 replies a day per network, reset at 00:00 UTC
 overage: blocked
 expires: null
 onboarding:
@@ -272,10 +282,11 @@ sources:
 - https://enter.pollinations.ai/quests
 - https://gen.pollinations.ai/docs/llm.txt
 - https://github.com/pollinations/pollinations/blob/main/APIDOCS.md
+- https://github.com/pollinations/pollinations/blob/master/APIDOCS.md
 - https://github.com/pollinations/pollinations/blob/main/BRING_YOUR_OWN_POLLEN.md
 en:
-  summary: Community-run open-source generation platform. Completing official quests earns Quest balance that pays for regular text, image and other models; a few models are marked free (the official classification model Span-01 Lite, plus community models such as Nemotron 3.5 Lightning, Llama3.1 8B xTurbo, GPT 6 Luna (FREE) and S5-Nano). All free models share a limit of 20 requests per minute and 2,000 in any 24 hours per account, and the account must hold a positive Quest or paid balance.
-  signup_notes: Signing in with GitHub or Google creates the account. Models marked Free are not charged per request, but since 2026-12-14 the account must hold a positive Quest or paid balance; Quest balance only pays for regular models; models marked paid_only (such as all video models and every 3D model except the two free Sandflow ones) need a paid balance. For the Classic text API that needs no account or key (https://text.pollinations.ai, previously stated as 100 replies a day per IP), two requests with new prompts on 2026-12-23 both failed with an invalid model name (HTTP 400), and at the 2026-12-29 re-check neither the API docs nor the repository's APIDOCS.md describe it, so it is not listed as a quota.
+  summary: Community-run open-source generation platform. Completing official quests earns Quest balance that pays for regular text, image and other models; a few models are marked free (the official classification model Span-01 Lite, plus community models such as Nemotron 3.5 Lightning, Llama3.1 8B xTurbo, GPT 6 Luna (FREE) and S5-Nano). All free models share a limit of 20 requests per minute and 2,000 in any 24 hours per account, and the account must hold a positive Quest or paid balance. A separate Classic text API needs no account or key and allows 30 replies a day per network.
+  signup_notes: Signing in with GitHub or Google creates the account. Models marked Free are not charged per request, but since 2026-12-14 the account must hold a positive Quest or paid balance; Quest balance only pays for regular models; models marked paid_only (such as all video models and every 3D model except the two free Sandflow ones) need a paid balance. A separate Classic text API (https://text.pollinations.ai) needs no account or key and allows 30 replies a day per network; see the quota list.
   tags:
   - New user credits
   - Free models
@@ -327,6 +338,9 @@ en:
     note: Community model Llama3.1 8B xTurbo, published by Zandy, whose description only says "55k tps is the future of ai"; listed as free in the official model list's free filter (free=1) and in the catalog, 120,000-token context window, text input only, no tool calling or reasoning listed; the page shows 20 RPM, the account-wide limit of 20 requests per minute shared by all free models, with no separate limit; labelled an Alpha model, experimental and may be unstable; Pollinations notes that community model requests are processed by independent providers and configured fallbacks under their own policies and says to avoid sensitive data; no end date announced; it was not listed separately at earlier re-checks because it was Down; Degraded (88% success over the last 50 requests) and shown in the default model list at the 2026-12-25 re-check; still Degraded (90% success over the last 50 requests) at the 2026-12-29 re-check
   - models: community/Davizigjojo/S5-Nano
     note: Community model S5-Nano, published by BlazerChat and described as a 4.3B-parameter model good in Brazilian Portuguese and English; listed as free in the official model list's free filter (free=1) and in the catalog, limited to 3 requests per minute per account, text input only, supports tool calling and reasoning, context window not stated on the page; the account-wide limits shared by all free models also apply; labelled an Alpha model, experimental and may be unstable; Pollinations notes that community model requests are processed by independent providers and configured fallbacks under their own policies and says to avoid sensitive data; no end date announced; it was not listed separately at earlier re-checks because it was Down; Degraded (92% to 94% success over the last 50 requests) and shown in the default model list at the 2026-12-29 re-check
+  - models: Classic text API (Nemotron 3.5 Lightning)
+    condition: No account or key needed
+    note: "Not at this entry's base_url: GET https://text.pollinations.ai/your-prompt, or the OpenAI-compatible POST https://text.pollinations.ai/v1/chat/completions. One request at a time per network, at least 45 seconds apart; no reasoning, prompts up to 16,000 characters and replies up to 1,500 tokens; 402 beyond the limit; best effort with no uptime guarantee, and limits and models can change; lowered from 100 to 30 replies a day on 2026-12-29; one GET and two POST requests on 2027-01-02 were answered normally"
   terms:
   - Quest balance cannot pay for paid_only models; an exhausted balance or key budget returns 402
   - Identical requests may be answered from a shared cache; change the prompt or seed for a new result
