@@ -1,0 +1,72 @@
+id: fukaka-ai
+name: Fukaka AI
+name_zh: 芙卡卡の小食堂
+homepage: https://api.fuka.win
+region: cn
+api_usable: true
+status: unconfirmed
+last_verified: '2027-01-02'
+summary: 独立运营的第三方 API 中转站（New API 站），通过他人邀请链接注册，邀请双方各得 50 点；注册仅开放 QQ 邮箱验证，模型列表和扣点标准需登录后查看，平台未说明各模型的上游来源。
+api:
+  protocol:
+  - openai
+  base_url: https://api.fuka.win/v1
+  models_access: quota
+  free_model_rule: 公开页面没有写明有免费模型；模型广场需登录才能查看，准确模型 ID、每次调用扣多少点以及赠送点数能否用于全部模型，以登录后为准。官方状态页的监控分组有 claude、gemini、gpt、glm、deepseek。
+signup:
+  url: https://api.fuka.win/sign-up
+  requires:
+  - email
+  - qq
+  notes: 站内公告写明目前注册仅开放 QQ 邮箱验证。要获得邀请赠送，需通过已有用户的邀请链接注册；直接注册是否赠送点数，公开页面未写明。
+quotas:
+- unit: points
+  amount: 50
+  period: one-time
+  scope: account
+  new_users: true
+  condition: 通过已有用户的邀请链接注册
+  note: 邀请人同样得 50 点。官方未写明有效期、适用模型和邀请次数上限。公告链接的寄售店铺中，100 点兑换码标价 3 元（2027-01-02 查看时元旦活动另加赠 10 点）。站点状态接口显示签到功能已开启，但公开页面没有签到规则和数额，因此未单列签到额度。
+  evidence: https://api.fuka.win/api/notice
+  quote: 邀请好友注册，双方各得50点
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://api.fuka.win/keys
+terms:
+- point: 禁止批量注册、超频请求、绕过风控等行为；违规可被扣减额度或永久封禁，且不予退款（5.1、5.3）
+  url: https://api.fuka.win/api/user-agreement
+- point: 未经书面许可，不得转售、分销本平台服务（5.1）
+  url: https://api.fuka.win/api/user-agreement
+- point: 平台可随时调整计费标准，也可随时变更、中止或终止服务（4.4、8.1）
+  url: https://api.fuka.win/api/user-agreement
+- point: 请求内容会转发给上游提供方，并可能跨境传输、存储或处理（6.1、7.2）
+  url: https://api.fuka.win/api/privacy-policy
+tags:
+- 新人赠送
+- 聚合
+sources:
+- https://api.fuka.win
+- https://api.fuka.win/api/notice
+- https://api.fuka.win/api/status
+- https://api.fuka.win/api/about
+- https://api.fuka.win/api/user-agreement
+- https://api.fuka.win/api/privacy-policy
+- https://status.fuka.win/status/api
+- https://catfk.com/shop/VGUI7GZ3/czdjkh
+en:
+  summary: An independently run third-party API relay (New API site). Signing up through another user's invitation link gives 50 points to both the new user and the inviter. Sign-up is open only to QQ Mail addresses, the model list and point costs are visible only after login, and the platform does not say where its upstream model access comes from.
+  signup_notes: The site notice says sign-up currently accepts QQ Mail verification only. To get the invitation bonus you must sign up through an existing user's invitation link; the public pages do not say whether signing up directly gives any points.
+  free_model_rule: The public pages do not mention any free models. The model page needs a login, so check there for exact model IDs, points charged per call and whether bonus points work on every model. The official status page has monitor groups for claude, gemini, gpt, glm and deepseek.
+  tags:
+  - Sign-up bonus
+  - Aggregator
+  quotas:
+  - condition: Sign up through an existing user's invitation link
+    note: The inviter also gets 50 points. No expiry, eligible models or cap on invitations is stated. In the reseller shop linked from the notice, a 100-point code is priced at CNY 3 (with 10 extra points in a New Year promotion when checked on 2027-01-02). The site status endpoint shows check-in as enabled, but no public page gives its rules or amount, so it is not listed as a separate quota.
+  terms:
+  - Bulk registration, excessive request rates and bypassing risk controls are prohibited; violations can lead to loss of quota or a permanent ban with no refund (5.1, 5.3)
+  - Reselling or redistributing the service without written permission is prohibited (5.1)
+  - The platform may change its prices at any time, and may change, suspend or end the service at any time (4.4, 8.1)
+  - Requests are forwarded to upstream providers and may be transferred, stored or processed across borders (6.1, 7.2)
