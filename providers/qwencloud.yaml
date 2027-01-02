@@ -1,0 +1,74 @@
+id: qwencloud
+name: QwenCloud
+homepage: https://qwen.ai/apiplatform
+region: global
+api_usable: true
+status: verified
+last_verified: '2027-01-02'
+summary: 千问（Qwen）国际版 API 平台，新用户补全付款信息后，新加坡地域的部分模型各有一份独立免费额度，通常为 100 万 Token，有效期通常为 90 天；用完或到期后默认按量计费，可手动开启用尽即停。
+api:
+  protocol:
+  - openai
+  - anthropic
+  base_url: https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1
+  anthropic_base_url: https://ap-southeast-1.maas.qwencloudapi.com/apps/anthropic
+  models_access: paid
+  quota_models:
+  - qwen4-max
+  - qwen3.8-max
+  free_model_rule: 只有部分模型有免费额度，此处只列出在价格页核对到的两个，完整范围以登录后的 Benefits 页面为准
+signup:
+  url: https://home.qwencloud.com/
+  requires:
+  - email
+  - phone
+  - card
+  notes: 可用邮箱或 GitHub 账号注册。领取免费额度需补全付款信息，包括验证手机号和绑定付款方式；除银行卡外，也可选 PayPal、Google Pay、Apple Pay 等。绑定银行卡或 PayPal 时会有 1 美元预授权。
+quotas:
+- unit: tokens
+  amount: 1000000
+  period: one-time
+  scope: model
+  models: 新加坡地域的部分模型，如 qwen4-max、qwen3.8-max，以 Benefits 页面显示为准
+  condition: 新用户首次开通并补全付款信息；须使用在新加坡地域创建的按量付费 API Key 和新加坡接入地址
+  expires_days: 90
+  new_users: true
+  note: 官方写明“通常为 1,000,000 Token”，输入和输出合并计算；每个模型（含不同快照版本）单独一份，不能合并或转移。有效期从账号开通之日起算，开通后新上线的模型从发布之日起算。只抵扣实时推理，不抵扣批量调用、内置工具、微调和部署。官方已对新用户取消许多模型的免费额度，最近一批为 2026-12-23。
+  evidence: https://docs.qwencloud.com/resources/free-quota.md
+  quote: has its own free quota, typically 1,000,000 tokens.
+overage: auto_paid
+onboarding:
+  level: L2
+  key_page: https://home.qwencloud.com/api-keys
+terms:
+- point: “Free quota only”（用尽即停）默认关闭，需在 Benefits 页面手动开启，否则用完后按量扣费
+  url: https://docs.qwencloud.com/resources/free-quota.md
+- point: 每个用户只能领取一次新人免费额度，平台会按证件、手机号、邮箱等关联信息判断多个账号是否属于同一用户
+  url: https://docs.qwencloud.com/resources/free-quota.md
+- point: 官方说明不会使用用户数据进行模型训练
+  url: https://docs.qwencloud.com/resources/faq-account.md
+tags:
+- 新人赠送
+sources:
+- https://qwen.ai/apiplatform
+- https://qwen.ai/blog?id=qwen3.8
+- https://docs.qwencloud.com/resources/free-quota.md
+- https://docs.qwencloud.com/changelog/removed-free-quotas.md
+- https://docs.qwencloud.com/developer-guides/getting-started/regions.md
+- https://docs.qwencloud.com/developer-guides/getting-started/model-prices.md
+- https://docs.qwencloud.com/resources/billing-overview.md
+- https://docs.qwencloud.com/resources/faq-account.md
+en:
+  summary: The international API platform for Qwen. After completing payment information, new users get a separate free quota for each of some models in the Singapore region, typically 1M tokens per model and typically valid for 90 days. Once it is used up or expires, calls are billed by default; a stop-when-used-up switch can be turned on manually.
+  signup_notes: Sign up with email or GitHub. Getting the free quota requires completing payment information, including verifying a phone number and linking a payment method; besides bank cards, options include PayPal, Google Pay and Apple Pay. Linking a bank card or PayPal triggers a $1 pre-authorization.
+  free_model_rule: Only some models have a free quota; the two listed here are those confirmed on the pricing page, and the Benefits page shown after sign-in has the full range
+  tags:
+  - New-user gift
+  quotas:
+  - models: Some models in the Singapore region, such as qwen4-max and qwen3.8-max; see the Benefits page for the full range
+    condition: New users who activate for the first time and complete payment information; requires a pay-as-you-go API key created in Singapore and the Singapore endpoint
+    note: The docs say "typically 1,000,000 tokens", with input and output combined. Each model (including each snapshot version) has its own quota, which cannot be merged or transferred. Validity starts on the account activation date, or on the release date for models launched later. Covers real-time inference only, not batch calls, built-in tools, fine-tuning or deployment. Free quotas for many models have been removed for new users, most recently on 2026-12-23.
+  terms:
+  - The "Free quota only" switch is off by default and must be turned on in the Benefits page; otherwise usage beyond the quota is billed
+  - Each user can claim the new-user quota only once; the platform uses linked details such as ID document, phone number and email to decide whether several accounts belong to the same user
+  - The provider states that it does not use customer data for model training
