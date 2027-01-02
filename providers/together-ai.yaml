@@ -1,0 +1,84 @@
+id: together-ai
+name: Together AI
+homepage: https://www.together.ai
+region: global
+api_usable: true
+status: verified
+last_verified: '2027-01-02'
+summary: 美国开源模型推理平台，Ternary Bonsai 27B 一个模型输入输出标价免费，但须先购买至少 15 美元额度才能创建 API Key 和调用；注册不赠送额度，其余模型按用量付费。初创公司另可申请加速器计划的平台额度，需审核。
+api:
+  protocol:
+  - openai
+  base_url: https://api.together.ai/v1
+  models_access: paid
+  free_models:
+  - Prism-ML/Ternary-Bonsai-27B
+  free_model_rule: 官方模型表中输入、输出价格均标为 Free 的模型；调用前组织须已完成首次至少 15 美元的额度购买，且余额大于 0
+signup:
+  url: https://api.together.ai/
+  requires:
+  - email
+  - card
+  min_age: 13
+  notes: 新组织首次须购买至少 15 美元额度，此前不能创建 API Key，推理请求返回 402；赠送额度不算购买。支持信用卡或借记卡（不接受预付卡），也可用美国银行账户付款。购买的额度不过期。
+quotas:
+- unit: tokens
+  amount: null
+  period: day
+  scope: org
+  models: Ternary Bonsai 27B（Prism-ML/Ternary-Bonsai-27B）
+  condition: 组织须先购买至少 15 美元额度，并保持余额大于 0
+  note: 官方未公布该模型的次数或 token 上限，也未说明免费到何时；限流文档只写明需求高时可能限制请求，返回 429 或 503。
+  evidence: https://docs.together.ai/docs/serverless-models
+  quote: Prism MLTernary Bonsai 27BPrism-ML/Ternary-Bonsai-27B262144Free-Free-YesYes
+- unit: usd
+  amount: 15000
+  period: one-time
+  scope: org
+  models: Serverless 推理、专用端点、微调等平台产品（预留 GPU 集群除外）
+  condition: 融资额不超过 500 万美元的初创公司，申请 Startup Accelerator 的 Build 档并通过审核
+  note: 15000 美元是该档上限，不是固定金额。融资 500 万至 1000 万美元的 Scale 档最高 3 万美元，融资超过 1000 万美元的 Grow 档最高 5 万美元。计费文档写明赠送额度不算购买，不能解除新组织的限制。
+  evidence: https://www.together.ai/startup-accelerator
+  quote: Up to $15K in free platform credits*
+overage: blocked
+expires: null
+onboarding:
+  level: L2
+  key_page: https://api.together.ai/settings/projects/~current/api-keys
+  key_pattern: ^tgp_v1_
+terms:
+- point: 新组织注册不赠送额度；赠送额度只通过初创公司加速器、仅限受邀的学生研究额度等计划发放
+  url: https://docs.together.ai/docs/administration/billing.md
+- point: 余额降到 0 后请求返回 402；自动充值需管理员自行开启，开启后会从付款方式扣费
+  url: https://docs.together.ai/docs/administration/billing.md
+- point: 新组织默认不存储提示词和输出；用于训练模型需另行开启，默认关闭
+  url: https://docs.together.ai/docs/administration/privacy.md
+tags:
+- 免费模型
+sources:
+- https://docs.together.ai/docs/serverless-models
+- https://www.together.ai/pricing
+- https://docs.together.ai/docs/quickstart
+- https://docs.together.ai/docs/administration/billing.md
+- https://docs.together.ai/docs/administration/api-keys.md
+- https://docs.together.ai/docs/rate-limits
+- https://docs.together.ai/docs/openai-api-compatibility
+- https://www.together.ai/startup-accelerator
+- https://www.together.ai/terms-of-service
+en:
+  summary: US open-model inference platform. One model, Ternary Bonsai 27B, is priced Free for input and output, but you must first buy at least $15 in credits before you can create an API key or make calls. There are no sign-up credits, and other models are pay-as-you-go. Startups can also apply for platform credits through the accelerator program, subject to review.
+  signup_notes: A new organization's first credit purchase must be at least $15; until then it cannot create API keys and inference requests return 402. Free credits do not count as a purchase. Credit or debit cards are accepted (not prepaid cards), as are US bank accounts. Purchased credits do not expire.
+  free_model_rule: Models whose input and output prices are both shown as Free in the official model table; the organization must have made its first credit purchase of at least $15 and have a balance above 0
+  tags:
+  - Free models
+  quotas:
+  - models: Ternary Bonsai 27B (Prism-ML/Ternary-Bonsai-27B)
+    condition: The organization must first buy at least $15 in credits and keep a balance above 0
+    note: No request or token limit is published for this model, nor how long it stays free; the rate limit docs only say requests may be limited when demand is high, returning 429 or 503.
+  - models: Platform products such as serverless inference, dedicated endpoints and fine-tuning (not Reserved GPU Clusters)
+    condition: Startups that have raised up to $5M, apply to the Build tier of the Startup Accelerator and are accepted
+    note: $15,000 is the maximum for this tier, not a fixed amount. The Scale tier ($5M-$10M raised) gives up to $30,000 and the Grow tier (over $10M raised) up to $50,000. The billing docs say free credits do not count as a purchase and do not lift the limits on new organizations.
+  terms:
+  - New organizations get no credits at sign-up; free credits come only through programs such as the Startup Accelerator and the invite-only research credits program for students
+  - Requests return 402 once the balance reaches 0; auto-recharge must be turned on by an admin and then charges the payment method
+  - New organizations do not have prompts and outputs stored by default; use for model training is a separate opt-in that is off by default
